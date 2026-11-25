@@ -1130,7 +1130,7 @@ export interface IPopupData {
         y: number;
     } | null;
     // (undocumented)
-    focus: StackHandle | null;
+    focusHandle: StackHandle | null;
     // (undocumented)
     placement: Placement;
     // (undocumented)
