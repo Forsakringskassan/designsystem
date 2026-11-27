@@ -3,6 +3,8 @@ import { defineComponent, nextTick } from "vue";
 import * as logic from "@fkui/logic";
 import { type VueWrapper, flushPromises, mount } from "@vue/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { FPaginateDataset } from "../FPaginateDataset";
+import { FSortFilterDataset } from "../FSortFilterDataset";
 import { FTableButton } from "../FTableButton";
 import FCrudDataset from "./FCrudDataset.vue";
 
@@ -668,5 +670,290 @@ describe("html-validate", () => {
             </f-crud-dataset>
         `;
         await expect(markup).toBeValid();
+    });
+});
+
+describe("with FSortFilterDataset", () => {
+    interface Fruit {
+        id: number;
+        name: string;
+    }
+
+    function createSortFilterWrapper(): VueWrapper {
+        return mount(
+            defineComponent({
+                components: { FCrudDataset, FSortFilterDataset },
+                data() {
+                    return {
+                        items: [
+                            { id: 1, name: "banana" },
+                            { id: 2, name: "apple" },
+                            { id: 3, name: "bandana" },
+                        ] as Fruit[],
+                    };
+                },
+                methods: {
+                    onCreate(commit: (item: Fruit) => void): void {
+                        commit({ id: 4, name: "kiwi" });
+                    },
+                    onUpdate(item: Fruit, commit: (item: Fruit) => void): void {
+                        commit({ ...item, name: `${item.name}!` });
+                    },
+                    onDelete(_item: Fruit, commit: () => void): void {
+                        commit();
+                    },
+                },
+                template: /* HTML */ `
+                    <f-crud-dataset
+                        v-model="items"
+                        :on-create
+                        :on-update
+                        :on-delete
+                    >
+                        <template #default="{ updateItem, deleteItem }">
+                            <f-sort-filter-dataset
+                                :data="items"
+                                show-filter
+                                show-sort
+                                :sortable-attributes="{ name: 'Namn' }"
+                            >
+                                <template #default="{ sortFilterResult }">
+                                    <ul>
+                                        <li
+                                            v-for="item in sortFilterResult"
+                                            :key="item.id"
+                                        >
+                                            {{ item.name }}
+                                            <button
+                                                :id="'modify-' + item.id"
+                                                type="button"
+                                                @click="updateItem(item)"
+                                            >
+                                                Ändra
+                                            </button>
+                                            <button
+                                                :id="'delete-' + item.id"
+                                                type="button"
+                                                @click="deleteItem(item)"
+                                            >
+                                                Ta bort
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </template>
+                            </f-sort-filter-dataset>
+                        </template>
+                    </f-crud-dataset>
+                `,
+            }),
+        );
+    }
+
+    async function filterAndSort(wrapper: VueWrapper): Promise<void> {
+        /* "Namn (fallande)" */
+        await wrapper
+            .get(".sort-filter-dataset__sort option:nth-child(3)")
+            .setValue();
+        await wrapper
+            .find(".sort-filter-dataset__search input")
+            .setValue("ban");
+        await flushPromises();
+    }
+
+    function searchString(wrapper: VueWrapper): string {
+        return wrapper.get<HTMLInputElement>(
+            ".sort-filter-dataset__search input",
+        ).element.value;
+    }
+
+    function names(wrapper: VueWrapper): string[] {
+        return wrapper.findAll("li").map((it) => it.text().split(" ", 1)[0]);
+    }
+
+    it("should keep search and row order when an item is created", async () => {
+        expect.assertions(3);
+        const wrapper = createSortFilterWrapper();
+        await filterAndSort(wrapper);
+        expect(names(wrapper)).toEqual(["bandana", "banana"]);
+
+        await wrapper
+            .get("[data-test='f-crud-dataset-add-button']")
+            .trigger("click");
+        await flushPromises();
+
+        expect(searchString(wrapper)).toBe("ban");
+        expect(names(wrapper)).toEqual(["bandana", "banana", "kiwi"]);
+    });
+
+    it("should keep search and row order when an item is modified", async () => {
+        expect.assertions(2);
+        const wrapper = createSortFilterWrapper();
+        await filterAndSort(wrapper);
+
+        await wrapper.get("#modify-1").trigger("click");
+        await flushPromises();
+
+        expect(searchString(wrapper)).toBe("ban");
+        expect(names(wrapper)).toEqual(["bandana", "banana!"]);
+    });
+
+    it("should keep search and row order when an item is removed", async () => {
+        expect.assertions(2);
+        const wrapper = createSortFilterWrapper();
+        await filterAndSort(wrapper);
+
+        await wrapper.get("#delete-3").trigger("click");
+        await flushPromises();
+
+        expect(searchString(wrapper)).toBe("ban");
+        expect(names(wrapper)).toEqual(["banana"]);
+    });
+});
+
+describe("with FSortFilterDataset and FPaginateDataset", () => {
+    interface Row {
+        id: number;
+        name: string;
+    }
+
+    /* 7 rows with 3 rows per page: n1-n3, n4-n6, n7 */
+    async function createPaginateWrapper(page: number): Promise<VueWrapper> {
+        const wrapper = mount(
+            defineComponent({
+                components: {
+                    FCrudDataset,
+                    FSortFilterDataset,
+                    FPaginateDataset,
+                },
+                data() {
+                    return {
+                        items: Array.from({ length: 7 }, (_, index) => ({
+                            id: index + 1,
+                            name: `n${String(index + 1)}`,
+                        })),
+                        page,
+                    };
+                },
+                methods: {
+                    onCreate(commit: (item: Row) => void): void {
+                        commit({ id: 8, name: "new" });
+                    },
+                    onUpdate(item: Row, commit: (item: Row) => void): void {
+                        commit({ ...item, name: `${item.name}!` });
+                    },
+                    onDelete(_item: Row, commit: () => void): void {
+                        commit();
+                    },
+                },
+                template: /* HTML */ `
+                    <f-crud-dataset
+                        v-model="items"
+                        :on-create
+                        :on-update
+                        :on-delete
+                    >
+                        <template #default="{ updateItem, deleteItem }">
+                            <f-sort-filter-dataset
+                                :data="items"
+                                :sortable-attributes="{ name: 'Namn' }"
+                            >
+                                <template #default="{ sortFilterResult }">
+                                    <f-paginate-dataset
+                                        v-model="page"
+                                        :items="sortFilterResult"
+                                        :items-per-page="3"
+                                    >
+                                        <template
+                                            #default="{ items: pageItems }"
+                                        >
+                                            <span id="page">{{ page }}</span>
+                                            <ul>
+                                                <li
+                                                    v-for="item in pageItems"
+                                                    :key="item.id"
+                                                >
+                                                    {{ item.name }}
+                                                    <button
+                                                        :id="'modify-' + item.id"
+                                                        type="button"
+                                                        @click="updateItem(item)"
+                                                    >
+                                                        Ändra
+                                                    </button>
+                                                    <button
+                                                        :id="'delete-' + item.id"
+                                                        type="button"
+                                                        @click="deleteItem(item)"
+                                                    >
+                                                        Ta bort
+                                                    </button>
+                                                </li>
+                                            </ul>
+                                        </template>
+                                    </f-paginate-dataset>
+                                </template>
+                            </f-sort-filter-dataset>
+                        </template>
+                    </f-crud-dataset>
+                `,
+            }),
+        );
+        await flushPromises();
+        return wrapper;
+    }
+
+    function currentPage(wrapper: VueWrapper): string {
+        return wrapper.get("#page").text();
+    }
+
+    function names(wrapper: VueWrapper): string[] {
+        return wrapper.findAll("li").map((it) => it.text().split(" ", 1)[0]);
+    }
+
+    it("should stay on current page when an item is modified", async () => {
+        expect.assertions(3);
+        const wrapper = await createPaginateWrapper(2);
+        expect(names(wrapper)).toEqual(["n4", "n5", "n6"]);
+
+        await wrapper.get("#modify-5").trigger("click");
+        await flushPromises();
+
+        expect(currentPage(wrapper)).toBe("2");
+        expect(names(wrapper)).toEqual(["n4", "n5!", "n6"]);
+    });
+
+    it("should stay on current page when an item is removed", async () => {
+        expect.assertions(2);
+        const wrapper = await createPaginateWrapper(2);
+
+        await wrapper.get("#delete-5").trigger("click");
+        await flushPromises();
+
+        expect(currentPage(wrapper)).toBe("2");
+        expect(names(wrapper)).toEqual(["n4", "n6", "n7"]);
+    });
+
+    it("should go to previous page when the last page becomes empty", async () => {
+        expect.assertions(2);
+        const wrapper = await createPaginateWrapper(3);
+
+        await wrapper.get("#delete-7").trigger("click");
+        await flushPromises();
+
+        expect(currentPage(wrapper)).toBe("2");
+        expect(names(wrapper)).toEqual(["n4", "n5", "n6"]);
+    });
+
+    it("should go to last page when an item is created", async () => {
+        expect.assertions(2);
+        const wrapper = await createPaginateWrapper(2);
+
+        await wrapper
+            .get("[data-test='f-crud-dataset-add-button']")
+            .trigger("click");
+        await flushPromises();
+
+        expect(currentPage(wrapper)).toBe("3");
+        expect(names(wrapper)).toEqual(["n7", "new"]);
     });
 });
