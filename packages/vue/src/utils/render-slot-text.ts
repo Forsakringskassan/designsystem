@@ -117,6 +117,7 @@ function getTextContent(
  */
 export function renderSlotText(
     render: Slot | undefined,
+    /* eslint-disable-next-line unicorn/prefer-options-parameter -- technical debt */
     props: Record<string, unknown> = {},
     options?: Partial<RenderSlotOptions>,
 ): string | undefined {
