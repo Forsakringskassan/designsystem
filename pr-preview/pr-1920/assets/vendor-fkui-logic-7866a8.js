@@ -784,7 +784,7 @@ function parseBankgiro(value) {
   if (isEmpty(value)) {
     return void 0;
   }
-  const match = value.match(BANKGIRO_REGEXP_HYPHEN);
+  const match = BANKGIRO_REGEXP_HYPHEN.exec(value);
   if (!match) {
     return void 0;
   }
@@ -1763,7 +1763,7 @@ function parsePersonnummer(value, now = FDate.now()) {
   if (!isSet(value)) {
     return void 0;
   }
-  const match = stripWhitespace(value).match(PERSONNUMMER_REGEXP);
+  const match = PERSONNUMMER_REGEXP.exec(stripWhitespace(value));
   if (!match) {
     return void 0;
   }
@@ -1839,7 +1839,7 @@ function formatPostalCode(value) {
   if (isEmpty(value)) {
     return void 0;
   }
-  const match = value.match(POSTAL_CODE_REGEXP);
+  const match = POSTAL_CODE_REGEXP.exec(value);
   if (match === null) {
     return void 0;
   }
@@ -1853,7 +1853,7 @@ function parseOrganisationsnummer(value) {
   if (isEmpty(value)) {
     return void 0;
   }
-  const match = value.match(ORGANISATIONSNUMMER_REGEXP);
+  const match = ORGANISATIONSNUMMER_REGEXP.exec(value);
   if (!match) {
     return void 0;
   }
