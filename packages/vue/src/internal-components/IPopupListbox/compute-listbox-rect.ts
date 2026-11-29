@@ -134,6 +134,7 @@ export function tryAbove(
 export function computeListboxRect(
     anchor: HTMLElementLike,
     options: ListboxOptions,
+    /* eslint-disable-next-line unicorn/prefer-options-parameter -- technical debt */
     root: DocumentElementLike = document.documentElement,
     { scrollY, scrollX }: WindowLike = window,
 ): ListboxRect | undefined {
