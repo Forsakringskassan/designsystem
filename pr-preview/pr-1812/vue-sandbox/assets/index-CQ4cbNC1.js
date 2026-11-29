@@ -6730,7 +6730,7 @@ var BANKGIRO_REGEXP_HYPHEN = /^(\d{3,4})-?(\d{4})$/;
 */
 function parseBankgiro(value) {
 	if (isEmpty(value)) return;
-	const match = value.match(BANKGIRO_REGEXP_HYPHEN);
+	const match = BANKGIRO_REGEXP_HYPHEN.exec(value);
 	if (!match) return;
 	if (!testLuhnChecksum(`${match[1]}${match[2]}`)) return;
 	return `${match[1]}-${match[2]}`;
@@ -7689,7 +7689,7 @@ function isValidDate(date, now) {
 */
 function parsePersonnummer(value, now = FDate.now()) {
 	if (!isSet(value)) return;
-	const match = stripWhitespace(value).match(PERSONNUMMER_REGEXP);
+	const match = PERSONNUMMER_REGEXP.exec(stripWhitespace(value));
 	if (!match) return;
 	const { year, month, day, sign, check } = match.groups;
 	const dayWithoutSamordning = getDayWithoutSamordning(day);
@@ -7753,7 +7753,7 @@ var POSTAL_CODE_REGEXP = /^([1-9]\d{2}) ?(\d{2})$/;
 */
 function formatPostalCode(value) {
 	if (isEmpty(value)) return;
-	const match = value.match(POSTAL_CODE_REGEXP);
+	const match = POSTAL_CODE_REGEXP.exec(value);
 	if (match === null) return;
 	return `${match[1]} ${match[2]}`;
 }
@@ -7769,7 +7769,7 @@ var ORGANISATIONSNUMMER_REGEXP = /^(\d{6})-?(\d{4})$/;
 */
 function parseOrganisationsnummer(value) {
 	if (isEmpty(value)) return;
-	const match = value.match(ORGANISATIONSNUMMER_REGEXP);
+	const match = ORGANISATIONSNUMMER_REGEXP.exec(value);
 	if (!match) return;
 	if (!testLuhnChecksum(`${match[1]}${match[2]}`)) return;
 	return `${match[1]}-${match[2]}`;
