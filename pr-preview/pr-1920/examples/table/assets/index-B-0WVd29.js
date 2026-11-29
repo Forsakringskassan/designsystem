@@ -46835,30 +46835,30 @@ prefersReducedMotion.addEventListener("change", (event) => {
 });
 function expandAnimation(element) {
 	let animation = null;
-	let isOpen = false;
+	const isOpen = /* @__PURE__ */ ref(false);
 	let isClosing = false;
 	let isExpanding = false;
 	return {
 		get isOpen() {
-			return isOpen;
+			return isOpen.value;
 		},
 		toggle() {
 			if (useAnimation) {
 				element.style.overflow = "hidden";
-				if (isExpanding || isOpen) {
-					isOpen = false;
+				if (isExpanding || isOpen.value) {
+					isOpen.value = false;
 					shrink();
-				} else if (isClosing || !isOpen) {
-					isOpen = true;
+				} else if (isClosing || !isOpen.value) {
+					isOpen.value = true;
 					open();
 				}
 				return;
 			}
-			if (isOpen) {
-				isOpen = false;
+			if (isOpen.value) {
+				isOpen.value = false;
 				element.setAttribute("aria-expanded", "false");
 			} else {
-				isOpen = true;
+				isOpen.value = true;
 				element.setAttribute("aria-expanded", "true");
 			}
 		}
@@ -47320,7 +47320,7 @@ var LiveExample_default = /* @__PURE__ */ defineComponent({
 			},
 			render() {
 				const renderFunction = compileToFunction(this.template);
-				if (!renderFunction) return h$1("div", { style: "color: red" }, "Failed to compile Vue render function!");
+				if (!renderFunction) return h$1("div", { class: "live-example__error" }, "Failed to compile Vue render function!");
 				return h$1({
 					name: "LiveComponent",
 					data() {
