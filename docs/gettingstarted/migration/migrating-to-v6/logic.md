@@ -16,7 +16,7 @@ Den deprekerade entrypointen `@fkui/logic/lib/polyfills` är borttagen och ersat
 
 ## Validator `personnummer`
 
-Den deprekerade validatorn `personnummer` är borttagen och ersätts med validatorerna {@link validators#personnummer_format_personnummerformat `personnummerFormat`} och {@link validators#personnummer_checksumma_personnummerluhn `personnummerLuhn`}.
+Den deprekerade validatorn `personnummer` är borttagen och ersätts med validatorerna {@link validators#personnummer_format `personnummerFormat`} och {@link validators#personnummer_checksumma `personnummerLuhn`}.
 
 ```diff
     <f-text-field

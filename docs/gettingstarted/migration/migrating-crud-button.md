@@ -19,7 +19,7 @@ Så ersätter du propsen:
 
 ## Tabell
 
-Se {@link FCrudDataset#tabell-med-redigering Tabell med redigering} för ett exempel med `menu`-kolumn.
+Se {@link FCrudDataset#tabell_med_lagg_till_knapp Tabell med redigering} för ett exempel med `menu`-kolumn.
 
 ## Lista och övrigt
 

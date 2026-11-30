@@ -131,4 +131,4 @@ injectSpritesheet();
 Om du behöver andra ikoner utöver de standardikoner som finns kan du ändra på befintliga ikoner eller lägga till nya.
 Du bygger då ett nytt ikonbibliotek.
 
-{@link icon-library#skapa-eget-ikonbibliotek Läs mer här om hur du tar fram egna ikoner.}
+{@link icon-library#skapa_eget_ikonbibliotek Läs mer här om hur du tar fram egna ikoner.}
