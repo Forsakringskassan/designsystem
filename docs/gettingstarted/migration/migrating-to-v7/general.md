@@ -12,42 +12,44 @@ search:
         - Javascript-ingång
 ---
 
-## Ny palette
+## Ny färgpalett
 
-Vi introducerar en helt ny färgpalett och finjusterar kontraster och färger, särskilt för mörkt läge för att göra gränssnitten tydligare.
+Om du använder Sass-variabler från den tidigare färgpaletten i `@fkui/theme-default` behöver du byta till CSS-variabler.
 
-### Färgpaletten är CSS-variabler
+De tidigare Sass-variablerna hade prefixet `$palette-color-`.
+Palettens CSS-variabler har prefixet `--fkds-palette-color-`.
 
-I samband med införande av ny palette har vi skrivit om paletten till att vara byggd med CSS-variabler. Detta påverkar dig som använder Sass-variabler från `@fkui/theme-default`.
-
-I version 7 är färgpaletten i `@fkui/theme-default` CSS-variabler istället för Sass-variabler.
-Paletten följer namnstandarden `--fkds-palette-color-<namn>`, till exempel `--fkds-palette-color-neutral-900`.
-
-Sass-variablerna `$palette-color-<namn>` i `@fkui/theme-default/src/palette-variables` finns inte längre.
-
-Ersätt Sass-variabler med motsvarande CSS-variabel.
-Använd om möjligt de semantiska färgvariablerna istället för paletten direkt.
+Om du använder en palettfärg direkt i en CSS-egenskap kan du byta ut Sass-variabeln mot en referens till den nya paletten.
+Här ersätts FK-Black 100 med Neutral 900.
 
 ```diff
 -@use "@fkui/theme-default/src/palette-variables" as *;
 -
  .my-component {
--    color: $palette-color-neutral-900;
+-    color: $palette-color-fk-black-100;
 +    color: var(--fkds-palette-color-neutral-900);
  }
 ```
 
-### Användning av semantiska variabler i applikationer
+Se fler förslag i {@link migrating-to-v7-color-palette Mappning av palettfärger}.
 
-Applikationer bör inte ha beroenden till färgpaletten.
+### Byt till semantiska färgvariabler när det är möjligt
 
-Använd i stället de semantiska CSS-variabler som beskriver färgens avsedda
-användning.
-Paletten är en intern källa till färger för temana och kan ändras utan att
-applikationens färgval ska behöva uppdateras.
+Välj en variabel som beskriver hur färgen används i din applikation.
+Använd till exempel en textvariabel för `color` och en bakgrundsvariabel för `background-color`.
 
-Se alla semantiska variabler som FKUI tillhandahåller:
-{@link colors Semantiska variabler}
+Om du använder FK-Black 100 för vanlig text kan du byta till `--fkds-color-text-primary`.
+
+```css
+.my-component {
+    color: var(--fkds-color-text-primary);
+}
+```
+
+I det ljusa temat blir texten mörk och i det mörka temat blir den ljus.
+Om temat senare byter nyans för vanlig text kan du fortsätta använda samma variabel.
+
+I {@link colors#semantiska_farger Semantiska färger} kan du söka efter en färgvariabel och se vilken färg den har i ljust och mörkt tema.
 
 ## @fkui/theme-desktop
 

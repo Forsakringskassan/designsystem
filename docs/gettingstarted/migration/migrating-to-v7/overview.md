@@ -27,7 +27,11 @@ Nu måste utvecklare aktivt välja att slå på dessa funktioner när de behövs
 
 ## Ny färgpalett
 
-Vi introducerar en helt ny färgpalett och finjusterar kontraster och färger, särskilt för mörkt läge för att göra gränssnitten tydligare.
+Vi inför en ny färgpalett med fler nyanser i färgskalorna.
+Paletten är anpassad för både ljust och mörkt tema.
+
+Om du använder Sass-variabler från den tidigare paletten behöver du {@link migrating-to-v7-general#ny_fargpalett byta till CSS-variabler}.
+På sidan {@link migrating-to-v7-color-palette Mappning av palettfärger} finns förslag på ersättare.
 
 ## Övriga ändringar
 
