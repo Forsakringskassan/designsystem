@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## 6.66.1 (2026-11-30)
+
+### Bug Fixes
+
+* **@fkui/design:** make pending wizard step circles transparent (refs SFKUI-6500) 93cb2cc
+* **@fkui/docs, @fkui/vue:** add icon slot to FExpandablePanel (fixes SFKUI-8353) ([#1919](undefined/Forsakringskassan/designsystem/issues/1919)) 86b460f
+* **@fkui/vue:** add submit event onSubmit proptyp ´FValidationForm´ (refs SFKUI-8159) ba09808
+* **@fkui/vue:** fix missing `Point` type for `IPopupData` (refs SFKUI-6500) f124172, closes #1706
+* **@fkui/vue:** infer FTable expandable slot type from expandableAttribute (fixes SFKUI-6396) bed949a
+* **deps:** update dependency @vueuse/core to v15.1.0 bcdd132
+* **deps:** update dependency i18next to v27.2.4 dbab3d5
+* **deps:** update dependency i18next to v27.2.6 0a7ffbe
+* **deps:** update dependency i18next to v27.2.7 bbc2cdc
+* **deps:** update dependency i18next to v27.2.9 9c30e7f
+* **deps:** update dependency vue-router to v5.5.2 8b421ed
+* **deps:** update dependency vue-router to v5.5.3 2041dea
+
 ## 6.66.0 (2026-11-25)
 
 ### Features
