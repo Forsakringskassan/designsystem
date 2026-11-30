@@ -6675,7 +6675,7 @@ input[type=search]:focus-visible,
 }
 .wizard-step--pending .wizard-step__icon-container__circle {
   border: 2px solid var(--fkds-color-border-strong);
-  background-color: var(--fkds-color-background-primary);
+  background-color: transparent;
   color: var(--fkds-color-text-primary);
 }
 .wizard-step--pending .wizard-step__line-down {

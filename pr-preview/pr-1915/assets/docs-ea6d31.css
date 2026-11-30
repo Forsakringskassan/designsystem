@@ -6677,7 +6677,7 @@ input[type=search]:focus-visible,
 }
 .wizard-step--pending .wizard-step__icon-container__circle {
   border: 2px solid var(--fkds-color-border-strong);
-  background-color: var(--fkds-color-background-primary);
+  background-color: transparent;
   color: var(--fkds-color-text-primary);
 }
 .wizard-step--pending .wizard-step__line-down {
@@ -8532,11 +8532,14 @@ main #docs-aside dd {
 
 .code-preview--borderless {
   width: 100%;
-  background-color: var(--docs-code-background-color);
 }
 
 .code-preview--borderless[data-tags~=live-example] {
   border-radius: 4px;
+}
+
+.code-preview--borderless .live-example__controls {
+  background-color: var(--docs-code-background-color);
 }
 
 .code-preview__preview {
@@ -9781,11 +9784,15 @@ body:has(#mobile-toggle:checked) {
 
 :root {
   --live-example-border-width: 1px;
-  --live-example-border-color: #ddddde;
+  --live-example-border-color: var(--docs-code-border-color, color-mix(in srgb, Canvas 88%, CanvasText));
   --live-example-space: 1.5rem;
   --live-example-controls-width: 17rem;
-  --live-example-button-text-color: #1b1e23;
-  --live-example-code-background: #f4f4f4;
+  --live-example-button-text-color: var(--docs-text-color-default, CanvasText);
+  --live-example-panel-background: var(--docs-code-block-background-color, var(--docs-code-background-color, Canvas));
+  --live-example-controls-background: var(--live-example-panel-background);
+  --live-example-code-background: var(--live-example-panel-background);
+  --live-example-error-text-color: var(--docs-text-color-default, CanvasText);
+  --live-example-error-border-color: var(--docs-error-color, currentColor);
 }
 
 .code-preview {
@@ -9812,6 +9819,7 @@ body:has(#mobile-toggle:checked) {
   .live-example__container:not(.live-example__container--single-column) > .live-example__controls {
     border-top: 0;
     border-left: var(--live-example-border-width) solid var(--live-example-border-color);
+    border-top-right-radius: max(0px, 4px - var(--live-example-border-width));
   }
 }
 .live-example__example {
@@ -9821,10 +9829,17 @@ body:has(#mobile-toggle:checked) {
   overflow: auto;
 }
 
+.live-example__error {
+  color: var(--live-example-error-text-color);
+  border-inline-start: 2px solid var(--live-example-error-border-color);
+  padding-inline-start: 0.75rem;
+}
+
 .live-example__controls {
   grid-area: controls;
   padding: var(--live-example-space);
   border-top: var(--live-example-border-width) solid var(--live-example-border-color);
+  background-color: var(--live-example-controls-background);
 }
 
 .live-example__code {
@@ -9845,8 +9860,20 @@ body:has(#mobile-toggle:checked) {
   border-radius: 0 0 max(0px, 4px - var(--live-example-border-width)) max(0px, 4px - var(--live-example-border-width));
 }
 
+.live-example__code pre code.hljs {
+  background-color: transparent;
+}
+
 .live-example__code-toggle {
   padding-left: var(--live-example-space);
+}
+
+.live-example__code-toggle .icon--code {
+  width: var(--docs-icon-size, 1rem);
+  height: var(--docs-icon-size, 1rem);
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z'/%3E%3C/svg%3E") center/contain no-repeat;
+  forced-color-adjust: none;
 }
 
 .live-example__code .live-example__code-toggle button {
@@ -9865,6 +9892,28 @@ body:has(#mobile-toggle:checked) {
   align-items: center;
   margin: 0.75rem var(--live-example-space) 0 var(--live-example-space);
   border-bottom: var(--live-example-border-width) solid var(--live-example-border-color);
+}
+
+:where(.live-example__code-languages) > fieldset {
+  border: 0;
+  margin: 0 0 0.75rem;
+  min-inline-size: 0;
+  padding: 0;
+}
+
+:where(.live-example__code-languages) legend {
+  font-weight: 600;
+  margin-block-end: 0.25rem;
+  padding: 0;
+}
+
+:where(.live-example__code-languages) :where(.radio-button-group__content) {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+:where(.live-example__code-languages) :where(.radio-button:not(:last-child)) {
+  margin-inline-end: 1rem;
 }
 
 :root {

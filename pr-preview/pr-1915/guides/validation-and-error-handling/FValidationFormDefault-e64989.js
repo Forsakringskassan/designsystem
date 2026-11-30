@@ -28,7 +28,7 @@ function setup(options) {
   app.mount(selector);
 }
 
-// virtual-entry:virtual:packages/vue/src/components/FValidationForm/docs/FValidationFormDefault.vue:FValidationFormDefault-6b1978.js
+// virtual-entry:virtual:packages/vue/src/components/FValidationForm/docs/FValidationFormDefault.vue:FValidationFormDefault-e64989.js
 import { defineComponent } from "vue";
 import {
   FButton,
@@ -62,8 +62,8 @@ var exampleComponent = defineComponent({
     };
   },
   methods: {
-    onSubmit() {
-      alert("Spara");
+    onSubmit(event) {
+      alert(event.type);
     },
     onCancel() {
       alert("Avbryt");
@@ -267,7 +267,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
 exampleComponent.render = render;
 setup({
   rootComponent: exampleComponent,
-  selector: "#example-6b1978"
+  selector: "#example-e64989"
 });
 export {
   render
