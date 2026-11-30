@@ -12,6 +12,16 @@
             >
             <router-link
                 class="anchor anchor--block"
+                :to="{ name: 'FInteractiveTableSortFilterExample' }"
+                >SortFilter (InteractiveTable)</router-link
+            >
+            <router-link
+                class="anchor anchor--block"
+                :to="{ name: 'FInteractiveTableCrudSortFilterExample' }"
+                >Crud + SortFilter (InteractiveTable)</router-link
+            >
+            <router-link
+                class="anchor anchor--block"
                 :to="{ name: 'FTableSortFilterPaginationExample' }"
                 >Pagination (SortFilter)</router-link
             >

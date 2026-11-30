@@ -1,4 +1,6 @@
 import FTableColumnLiveExample from "@fkui/table-docs-examples/FTableColumnLiveExample.vue";
+import FInteractiveTableCrudSortFilterExample from "@fkui/table-tests-examples/FInteractiveTableCrudSortFilterExample.vue";
+import FInteractiveTableSortFilterExample from "@fkui/table-tests-examples/FInteractiveTableSortFilterExample.vue";
 import FTableCrudDatasetExample from "@fkui/table-tests-examples/FTableCrudDatasetExample.vue";
 import FTableDynamicContextmenuExample from "@fkui/table-tests-examples/FTableDynamicContextmenuExample.vue";
 import FTableInputFieldsExample from "@fkui/table-tests-examples/FTableInputFieldsExample.vue";
@@ -19,6 +21,16 @@ const router = createRouter({
             path: "/sortfilter",
             name: "FTableSortFilterExample",
             component: FTableSortFilterExample,
+        },
+        {
+            path: "/interactivesortfilter",
+            name: "FInteractiveTableSortFilterExample",
+            component: FInteractiveTableSortFilterExample,
+        },
+        {
+            path: "/interactivecrudsortfilter",
+            name: "FInteractiveTableCrudSortFilterExample",
+            component: FInteractiveTableCrudSortFilterExample,
         },
         {
             path: "/paginationsort",
