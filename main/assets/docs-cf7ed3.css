@@ -8532,11 +8532,14 @@ main #docs-aside dd {
 
 .code-preview--borderless {
   width: 100%;
-  background-color: var(--docs-code-background-color);
 }
 
 .code-preview--borderless[data-tags~=live-example] {
   border-radius: 4px;
+}
+
+.code-preview--borderless .live-example__controls {
+  background-color: var(--docs-code-background-color);
 }
 
 .code-preview__preview {
