@@ -32287,9 +32287,9 @@ page });
 		};
 	}
 });
-// ../../node_modules/vue-router/dist/injectionSymbols-CXqzv9pR.js
+// ../../node_modules/vue-router/dist/injectionSymbols-CGHHjbrE.js
 /*!
-* vue-router v5.5.2
+* vue-router v5.5.3
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -32394,9 +32394,9 @@ var routerViewLocationKey = Symbol("");
 * @internal
 */
 var routerViewOnRouteRenderedKey = Symbol("");
-// ../../node_modules/vue-router/dist/RouterLink-07HK6n8v.js
+// ../../node_modules/vue-router/dist/RouterLink-TyasWdjU.js
 /*!
-* vue-router v5.5.2
+* vue-router v5.5.3
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -32826,9 +32826,9 @@ function getOriginalPath(record) {
 * @param defaultClass
 */
 var getLinkClass = (propClass, globalClass, defaultClass) => propClass != null ? propClass : globalClass != null ? globalClass : defaultClass;
-// ../../node_modules/vue-router/dist/devtools-CHUNuASM.js
+// ../../node_modules/vue-router/dist/devtools-BMoSDrUg.js
 /*!
-* vue-router v5.5.2
+* vue-router v5.5.3
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -33100,9 +33100,9 @@ function extractChangingRecords(to, from) {
 		enteringRecords
 	];
 }
-// ../../node_modules/vue-router/dist/RouterView-gv9uY8lO.js
+// ../../node_modules/vue-router/dist/RouterView-CtWCmpOu.js
 /*!
-* vue-router v5.5.2
+* vue-router v5.5.3
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -33224,9 +33224,9 @@ function normalizeSlot(slot, data) {
 * Component to display the current route the user is at.
 */
 var RouterView = RouterViewImpl;
-// ../../node_modules/vue-router/dist/useApi-MiEtomjp.js
+// ../../node_modules/vue-router/dist/useApi-A8c8Zi5P.js
 /*!
-* vue-router v5.5.2
+* vue-router v5.5.3
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -33240,7 +33240,7 @@ function useRoute(_name) {
 }
 // ../../node_modules/vue-router/dist/vue-router.js
 /*!
-* vue-router v5.5.2
+* vue-router v5.5.3
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
