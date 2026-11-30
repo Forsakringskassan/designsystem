@@ -7,15 +7,21 @@ redirect_from:
     - gettingstarted/migration/migrating-crud-button.html
 ---
 
-| Ändring i                                                                         | Beskrivning                                              |
-| :-------------------------------------------------------------------------------- | :------------------------------------------------------- |
-| {@link migrating-to-v7-vue#fmodal Modal (Fmodal)}                                 | Tagit bort template Api:et.                              |
-| {@link migrating-to-v7-vue#fwizard Guide (FWizard)}                               | Focushantering är opt in istället för opt out            |
-| {@link migrating-to-v7-vue#ftable Tabell (FTable)}                                | Egenskapen `text` har bytt namn till `screenreaderText`. |
-| {@link migrating-to-v7-vue#fvalidationform Valideringsformulär (FValidationForm)} | Propen `useErrorList` är inte längre aktiv som standard. |
-| {@link migrating-to-v7-vue#fformmodal Formulärsmodal (FFormModal)}                | Propen `useErrorList` är inte längre aktiv som standard. |
-| {@link migrating-to-v7-vue#fcrudbutton FCrudButton}                               | FCrudDataset öppnar inte längre några modaler själv.     |
-| {@link migrating-to-v7-vue#fcruddataset FCrudDataset}                             | Komponent är ...                                         |
+| Ändring i                                                                         | Beskrivning                                                                                                                   |
+| :-------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------- |
+| {@link migrating-to-v7-vue#fcrudbutton FCrudButton}                               | Komponenten är borttagen, använd `FButton` eller menyåtgärder.                                                                |
+| {@link migrating-to-v7-vue#ftable Tabell (FTable)}                                | Egenskapen `text` har bytt namn till `screenreaderText` och datamängds-API:et `useDatasetRef()` är borttaget.                 |
+| {@link migrating-to-v7-vue#fvalidationform Valideringsformulär (FValidationForm)} | Propen `useErrorList` är inte längre aktiv som standard.                                                                      |
+| {@link migrating-to-v7-vue#fmodal Modal (FModal)}                                 | Modaler kan endast öppnas programmatiskt, `is-open` och `size="fullscreen"` är borttagna.                                     |
+| {@link migrating-to-v7-vue#fconfirmmodal Bekräftelsemodal (FConfirmModal)}        | Öppnas programmatiskt med `confirmModal()`, `is-open` är borttagen.                                                           |
+| {@link migrating-to-v7-vue#fformmodal Formulärsmodal (FFormModal)}                | Öppnas programmatiskt med `formModal()`, `is-open` är borttagen, och propen `useErrorList` är inte längre aktiv som standard. |
+| {@link migrating-to-v7-vue#fcruddataset FCrudDataset}                             | Öppnar inte längre några modaler själv, applikationen öppnar dem via `onCreate`, `onUpdate` och `onDelete`.                   |
+| {@link migrating-to-v7-vue#fsortfilterdataset FSortFilterDataset}                 | `placeholderFilter` ersätts med `filterLabel` och sortering och sökfält är dolda som standard.                                |
+| {@link migrating-to-v7-vue#getlegacyinternalkey getLegacyInternalKey()}           | Ersätts med `findItemIdentifier()` eller `getItemIdentifier()`.                                                               |
+| {@link migrating-to-v7-vue#tablescroll TableScroll}                               | `TableScroll.VERTICAL` och `TableScroll.BOTH` stöds inte längre.                                                              |
+| {@link migrating-to-v7-vue#ipopup IPopup}                                         | Fokushantering är inte längre aktiv som standard.                                                                             |
+| {@link migrating-to-v7-vue#fwizard Guide (FWizard)}                               | Fokus på första steget är opt-in istället för opt-out.                                                                        |
+| {@link migrating-to-v7-vue#fwizardstep Guidesteg (FWizardStep)}                   | Propen `useErrorList` är inte längre aktiv som standard.                                                                      |
 
 ## FCrudButton
 
@@ -203,7 +209,222 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
 
 :::
 
+## `FModal`
+
+### Modaler öppnas programmatiskt
+
+Nu finns enbart stöd för att öppna modaler programmatiskt.
+
+Tidigare kunde en applikation ha en modal inbäddad i sin template och styra den med `is-open`:
+
+```vue static
+<script setup lang="ts">
+import { ref } from "vue";
+import { FButton, FModal } from "@fkui/vue";
+
+const isOpen = ref(false);
+
+function onClick(): void {
+    isOpen.value = true;
+}
+
+function onClose(): void {
+    isOpen.value = false;
+}
+</script>
+
+<template>
+    <f-button size="medium" variant="secondary" @click="onClick">
+        Öppna modal
+    </f-button>
+
+    <f-modal :is-open @close="onClose">
+        <template #header> My awesome modal </template>
+        <template #content> My awesome content </template>
+        <template #footer>
+            <div class="button-group">
+                <f-button
+                    class="button-group__item"
+                    size="large"
+                    variant="primary"
+                    @click="onClose"
+                >
+                    Close
+                </f-button>
+            </div>
+        </template>
+    </f-modal>
+</template>
+```
+
+För att öppna modalen programmatiskt istället:
+
+1. Flytta modalen till en egen komponent, till exempel `MyAwesomeModal.vue`.
+   Vid stängning ska modalen skicka ett `close`-event:
+
+```import static
+MyAwesomeModal.vue
+```
+
+2. Öppna sedan modalen med `openModal()` från {@link useModal `useModal()`}:
+
+```import static
+FModalUsage.vue
+```
+
+### `is-open` har tagits bort
+
+Propen `is-open` har tagits bort från `FModal` (se även {@link migrating-to-v7-vue#bekraftelsemodaler_oppnas_programmatiskt `FConfirmModal`} och {@link migrating-to-v7-vue#formularsmodaler_oppnas_programmatiskt `FFormModal`}).
+En modal är alltid öppen när den renderas och stängs genom att den tas bort (vilket `openModal()` gör när `close`-eventet skickas).
+
+```diff
+-<f-modal :is-open></f-modal>
++<f-modal></f-modal>
+```
+
+::: details 🤖 Prompt för AI Agenter
+
+Leta efter `FModal` som har propen `is-open` och ta bort den.
+
+Verifiera resultatet genom att bygga projektet och köra relevanta tester.
+Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.
+
+:::
+
+### `size="fullscreen"` har tagits bort
+
+Propen `size` stödjer inte längre aliaset `fullscreen` och är ersatt med `fullwidth`.
+
+```diff
+ const { openModal } = useModal();
+ const modal = openModal(FModal, {
+-    size: "fullscreen",
++    size: "fullwidth",
+ });
+```
+
+::: details 🤖 Prompt för AI Agenter
+
+För varje användning av egenskapen `size` till `openModal()`, `confirmModal()` eller `formModal()`, ersätt värdet `fullscreen` med `fullwidth`.
+Värdet är identisk i funktion.
+
+För varje användning av propen `size` av `FModal`, `FConfirmModal` och `FFormModal`, ersätt värdet `fullscreen` med `fullwidth`.
+Värdet är identisk i funktion.
+
+Verifiera resultatet genom att bygga projektet och köra enhetstester.
+Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.
+
+Be användaren göra en okulär granskning av de modaler som påverkats för att säkerställa att rätt storlek används.
+
+:::
+
+## `FConfirmModal`
+
+### Bekräftelsemodaler öppnas programmatiskt
+
+Tidigare kunde en bekräftelsemodal ligga inbäddad i applikationens template och styras med `is-open`:
+
+```vue static
+<script setup lang="ts">
+import { ref } from "vue";
+import { FButton, FConfirmModal } from "@fkui/vue";
+
+const isOpen = ref(false);
+
+const buttons = [
+    { label: "Ja, ta bort", event: "confirm", type: "primary" },
+    { label: "Nej, behåll", event: "dismiss", type: "secondary" },
+];
+
+function onConfirm(): void {
+    /* ta bort frukten */
+}
+</script>
+
+<template>
+    <f-button variant="secondary" @click="isOpen = true"> Ta bort </f-button>
+
+    <f-confirm-modal
+        :is-open
+        heading="Ta bort frukt"
+        content="Är du säker att du vill ta bort frukten?"
+        :buttons
+        @confirm="onConfirm"
+        @close="isOpen = false"
+    ></f-confirm-modal>
+</template>
+```
+
+Ta bort `FConfirmModal` från templaten och öppna istället modalen med `confirmModal()` från {@link useModal `useModal()`}.
+Du behöver ingen egen komponent, `confirmModal()` returnerar ett promise som löses ut med `true` om användaren bekräftar och `false` annars:
+
+```vue static
+<script setup lang="ts">
+import { FButton, useModal } from "@fkui/vue";
+
+const { confirmModal } = useModal();
+
+async function onClick(): Promise<void> {
+    const confirmed = await confirmModal({
+        heading: "Ta bort frukt",
+        content: "Är du säker att du vill ta bort frukten?",
+        confirm: "Ja, ta bort",
+        dismiss: "Nej, behåll",
+    });
+    if (confirmed) {
+        /* ta bort frukten */
+    }
+}
+</script>
+
+<template>
+    <f-button variant="secondary" @click="onClick"> Ta bort </f-button>
+</template>
+```
+
+Om du använder egna knappar (propen `buttons`) eller andra props än rubrik och brödtext, öppna `FConfirmModal` med `openModal()` istället.
+Promiset löses då ut med ett objekt där `reason` är eventet för knappen som användaren klickade på:
+
+```ts static
+import { FConfirmModal, useModal } from "@fkui/vue";
+
+const { openModal } = useModal();
+
+/* --- cut above --- */
+const { reason } = await openModal(FConfirmModal, {
+    props: {
+        heading: "Ta bort telefonnummer",
+        content: "Vill du ta bort ditt telefonnummer?",
+        buttons: [
+            { label: "Ja, ta bort", type: "primary", event: "confirm" },
+            { label: "Nej, uppdatera telefonnumret", event: "update" },
+            { label: "Nej, ta inte bort", event: "dismiss" },
+        ],
+    },
+});
+```
+
+Propen `is-open` har tagits bort från `FConfirmModal`.
+
+::: details 🤖 Prompt för AI Agenter
+
+Sök igenom applikationen efter användningar av `FConfirmModal` och `<f-confirm-modal>` i templates, renderfunktioner och JSX.
+För varje användning:
+
+1. Ta bort `<f-confirm-modal>` från templaten tillsammans med state som styr `is-open`.
+2. Öppna istället modalen med `confirmModal()` från `useModal()` där `is-open` tidigare sattes till `true`.
+   Använd `heading` och `content` som rubrik och brödtext och knapptexterna som `confirm` och `dismiss`.
+3. Flytta logik från `@confirm` till grenen där `confirmModal()` returnerar `true` och logik från `@dismiss` till grenen där den returnerar `false`.
+4. Om modalen har fler än två knappar, egna knappevent eller andra props, använd istället `openModal(FConfirmModal, { props })` och grena på `reason` i resultatet.
+
+Verifiera resultatet genom att bygga projektet och köra relevanta tester.
+Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.
+
+:::
+
 ## `FFormModal`
+
+### Fellistan visas inte som standard
 
 Propen `useErrorList` är inte längre aktiv som standard.
 
@@ -235,18 +456,126 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
 
 :::
 
-## FCrudDataset
+### Formulärsmodaler öppnas programmatiskt
 
-{@link FCrudDataset `FCrudDataset`} öppnar nu också sina modaler programmatiskt.
-Innehållet i slottarna `#add`, `#modify` och `#delete` renderas därför i en separat Vue-applikation (på samma sätt som för `openModal()`), men modalen placeras fortfarande inuti `.crud-dataset`-elementet så selektorer och pageobjects fungerar som tidigare.
+Tidigare kunde en formulärsmodal ligga inbäddad i applikationens template och styras med `is-open`:
 
-Det kan påverka er applikation om:
+```vue static
+<script setup lang="ts">
+import { ref } from "vue";
+import { FButton, FFormModal, FTextField } from "@fkui/vue";
 
-- komponenter i slottarna `#add`, `#modify` eller `#delete` använder `inject()` för att hämta värden som tillhandahålls (`provide()`) av en komponent ovanför `FCrudDataset`.
+interface Person {
+    name: string;
+}
+
+const isOpen = ref(false);
+const person = ref<Person>({ name: "" });
+
+function onSubmit({ data }: { data: Person }): void {
+    /* spara data */
+}
+</script>
+
+<template>
+    <f-button variant="secondary" @click="isOpen = true"> Lägg till </f-button>
+
+    <f-form-modal
+        :is-open
+        :value="person"
+        @submit="onSubmit"
+        @close="isOpen = false"
+    >
+        <template #header> Lägg till person </template>
+        <template #input-text-fields>
+            <f-text-field v-model="person.name"> Namn </f-text-field>
+        </template>
+    </f-form-modal>
+</template>
+```
+
+För att öppna modalen programmatiskt istället:
+
+1. Flytta modalen till en egen komponent, till exempel `PersonFormModal.vue`.
+   Komponenten tar emot objektet som propen `value` och skickar `close`-eventet vidare:
+
+    ```vue static
+    <script setup lang="ts">
+    import { FFormModal, FTextField } from "@fkui/vue";
+
+    interface Person {
+        name: string;
+    }
+
+    const { value } = defineProps<{ value: Person }>();
+    const emit = defineEmits<{
+        close: [payload: { reason: string; data?: Person }];
+    }>();
+    </script>
+
+    <template>
+        <f-form-modal :value @close="(event) => emit('close', event)">
+            <template #header> Lägg till person </template>
+            <template #input-text-fields>
+                <f-text-field v-model="value.name"> Namn </f-text-field>
+            </template>
+        </f-form-modal>
+    </template>
+    ```
+
+2. Öppna sedan modalen med `formModal()` från {@link useModal `useModal()`}.
+   Promiset löses ut med objektet när användaren skickar formuläret och avvisas om användaren avbryter:
+
+    ```ts static
+    import { type Component } from "vue";
+    import { useModal } from "@fkui/vue";
+
+    interface Person {
+        name: string;
+    }
+
+    const PersonFormModal = {} as Component;
+
+    /* --- cut above --- */
+    const { formModal } = useModal();
+
+    async function onClick(): Promise<void> {
+        try {
+            const person = await formModal<Person>(PersonFormModal, {
+                props: { value: { name: "" } },
+            });
+            /* spara person */
+        } catch {
+            /* användaren avbröt */
+        }
+    }
+    ```
+
+Propen `is-open` har tagits bort från `FFormModal`.
+Logik från eventen `submit` och `cancel` flyttas till platsen där `formModal()` anropas.
+
+::: details 🤖 Prompt för AI Agenter
+
+Sök igenom applikationen efter användningar av `FFormModal` och `<f-form-modal>` i templates, renderfunktioner och JSX där modalen styrs med `is-open`.
+För varje användning:
+
+1. Flytta `<f-form-modal>` med slottar till en ny komponent som tar emot propen `value` och vidarebefordrar `close`-eventet.
+   Ta bort `is-open`.
+   Flytta övriga props (till exempel `buttons`, `size`, `before-submit` och `before-validation`) till den nya komponenten eller skicka dem som props.
+2. Ta bort state som styr `is-open` och öppna istället den nya komponenten med `formModal()` från `useModal()` där `is-open` tidigare sattes till `true`.
+   Skicka objektet som tidigare bands till `value` som `props.value`.
+3. Flytta logik från `@submit` till efter `await formModal()` och logik från `@cancel` till ett `catch`-block.
+
+Om komponenten redan öppnas med `formModal()` eller `openModal()`, ta endast bort `is-open`.
+
+Verifiera resultatet genom att bygga projektet och köra relevanta tester.
+Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.
+
+:::
 
 ## `FCrudDataset`
 
-`FCrudDataset` öppnar inte längre några modaler själv.
+{@link FCrudDataset `FCrudDataset`} öppnar inte längre några modaler själv.
 Istället anropas `onCreate`, `onUpdate` och `onDelete` med en callback `commit` som applikationen anropar när åtgärden ska genomföras.
 Applikationen ansvarar för att öppna modaler, till exempel med {@link useModal `formModal()` och `confirmModal()`}.
 
@@ -336,15 +665,18 @@ async function onDelete(
 }
 ```
 
-Innehållet från slottarna `#add` och `#modify` flyttas till en egen modalkomponent baserad på `FFormModal` (se {@link migrating-to-v7-vue Modal API only}).
+Innehållet från slottarna `#add` och `#modify` flyttas till en egen modalkomponent baserad på `FFormModal` (se {@link migrating-to-v7-vue#formularsmodaler_oppnas_programmatiskt Formulärsmodaler öppnas programmatiskt}).
 `onUpdate` får en kopia av objektet, så originalet lämnas orört om användaren avbryter.
 Skicka det ändrade objektet till `commit()`.
+
+Modalkomponenten renderas i en separat Vue-applikation (som alla modaler som öppnas med `openModal()`, `formModal()` och `confirmModal()`).
+Komponenter som tidigare låg i slottarna och använder `inject()` för att hämta värden som tillhandahålls (`provide()`) av en komponent ovanför `FCrudDataset` behöver istället få värdena som props.
 
 ::: details 🤖 Prompt för AI Agenter
 
 För varje användning av `FCrudDataset`:
 
-1. Flytta innehållet i slottarna `#add` och `#modify` till en ny komponent som använder `FFormModal` med propparna `isOpen`, `value` och vidarebefordrar `close`-eventet.
+1. Flytta innehållet i slottarna `#add` och `#modify` till en ny komponent som använder `FFormModal` med propen `value` och vidarebefordrar `close`-eventet.
 2. Lägg till `onCreate(commit)` som öppnar modalen med `formModal()` från `useModal()`, med objektet som tidigare returnerades av `beforeCreate`, och anropar `commit(item)` med resultatet.
    Fånga avbrott (`formModal()` avvisar promise när användaren avbryter).
 3. Lägg till `onUpdate(item, commit)` på motsvarande sätt och anropa `commit(modified)`.
@@ -364,113 +696,6 @@ För varje användning av `FCrudDataset`:
     Ta bort kod som använder `Operation.NONE`.
 
 Verifiera resultatet genom att bygga projektet och köra enhetstester.
-
-:::
-
-## `FModal`
-
-Nu finns enbart stöd för att öppna modaler programmatiskt
-
-Tidigare kunde en applikation ha en modal inbäddad i sin template och styra den med `is-open`:
-
-```vue static
-<script setup lang="ts">
-import { ref } from "vue";
-import { FButton, FModal } from "@fkui/vue";
-
-const isOpen = ref(false);
-
-function onClick(): void {
-    isOpen.value = true;
-}
-
-function onClose(): void {
-    isOpen.value = false;
-}
-</script>
-
-<template>
-    <f-button size="medium" variant="secondary" @click="onClick">
-        Öppna modal
-    </f-button>
-
-    <f-modal :is-open @close="onClose">
-        <template #header> My awesome modal </template>
-        <template #content> My awesome content </template>
-        <template #footer>
-            <div class="button-group">
-                <f-button
-                    class="button-group__item"
-                    size="large"
-                    variant="primary"
-                    @click="onClose"
-                >
-                    Close
-                </f-button>
-            </div>
-        </template>
-    </f-modal>
-</template>
-```
-
-För att öppna modalen programmatiskt istället:
-
-1. Flytta modalen till en egen komponent, till exempel `MyAwesomeModal.vue`.
-   Vid stängning ska modalen skicka ett `close`-event:
-
-```import static
-MyAwesomeModal.vue
-```
-
-2. Öppna sedan modalen med `openModal()` från {@link useModal `useModal()`}:
-
-```import static
-FModalUsage.vue
-```
-
-### `is-open` har tagits bort
-
-Egenskapen `is-open` har tagits bort från `FModal`, `FConfirmModal` och `FFormModal`.
-En modal är alltid öppen när den renderas och stängs genom att den tas bort (vilket `openModal()` gör när `close`-eventet skickas).
-
-```diff
--<f-modal :is-open></f-modal>
-+<f-modal></f-modal>
-```
-
-::: details 🤖 Prompt för AI Agenter
-
-Leta efter `FModal`, `FConfirmModal` och `FFormModal` som har proppen `is-open` och ta bort den.
-
-Verifiera resultatet genom att bygga projektet och köra relevanta tester.
-Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.
-
-:::
-
-## FModal
-
-Propen `size` stödjer inte längre aliaset `fullscreen` och är ersatt med `fullwidth`.
-
-```diff
- const { openModal } = useModal();
- const modal = openModal(FModal, {
--    size: "fullscreen",
-+    size: "fullwidth",
- });
-```
-
-::: details 🤖 Prompt för AI Agenter
-
-För varje användning av egenskapen `size` till `openModal()`, `confirmModal()` eller `formModal()`, ersätt värdet `fullscreen` med `fullwidth`.
-Värdet är identisk i funktion.
-
-För varje användning av propen `size` av `FModal`, `FConfirmModal` och `FFormModal`, ersätt värdet `fullscreen`med `fullwidth`.
-Värdet är identisk i funktion.
-
-Verifiera resultatet genom att bygga projektet och köra enhetstester.
-Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.
-
-Be användaren göra en okulär granskning av de modaler som påverkats för att säkerställa att rätt storlek används.
 
 :::
 
