@@ -49,6 +49,95 @@ Sammanfattning av övriga ändringar som inte är brytande.
 | Länk till info om färgpalett | Ny färgpalett i fkui.                            |
 | Länk till info om stängknapp | Ny stängknapp i datumväljare, modal och tooltip. |
 
+## Prompt för AI agenter
+
+::: details 🤖 Prompt för AI Agenter
+
+I den här sessionen ska vi förbereda för uppdatering av Försäkringskassans designsystem (FKDS) från version 6 till 7 (brytande ändringar).
+Berörda NPM paket är `@fkui/*`, samtliga uppdateras tillsammans.
+
+Gör inga ändringar, undersök bara användning av FKDS och skapa en sammanfattning vilka åtgärder vi behöver göra.
+Det finns detaljerade instruktioner för varje steg i FKDS dokumentation (för både människa och för AI agenter).
+
+### Förkrav
+
+Innan vi börjar kontrollera att:
+
+- Vi kör version 6 på default-branchen i Git (det är inte möjligt att gå direkt från äldre versioner till version 7).
+- Vi utgår från default-branchen i Git (under pågående migrering kan vi ha en feature-branch).
+
+Avbryt om inte dessa krav är uppfyllda.
+
+### Toolchain
+
+Rekommenderad toolchain för version 7 är:
+
+- Vite
+- Vitest
+- (Cloneman med tillhörande applikationsmall)
+
+Om repository inte använder den rekommenderade toolchain föreslå att användaren genomför migrering med Cloneman först, innan vi går vidare.
+
+### Allmänna ändringar
+
+- Kontrollera att vi är i en miljö som där vi kan använda `import` istället för `require()`.
+  FKDS 7 stödjer bara ESM med `import`.
+- Om `@fkui/theme-desktop` används måste det ersättas med `@fkui-community/theme-int`.
+- Om `@fkui/theme-default` används måste vi uppdatera hur paketet importeras.
+- Om vi använder Sass-variabler `$palette-color-<namn>` måste de migreras till palette CSS-variabler.
+- Om vi använder färger med hex-koder i styling måste de migreras till semantiska CSS-variabler, annas kommer applikationen inte fungera med darkmode eller forced colors.
+
+### För användning av `@fkui/design`
+
+Använder man någon av följande klasser måste de ändras:
+
+- `button--discrete`
+- `button--discrete--black`
+- `button--text`
+- `button--text--black`
+
+Refererar man till någon av följande filerna måste användning uppdateras:
+
+- `fkui.css`
+- `fkui.min.css`
+
+### För användning av `@fkui/theme-builder`
+
+Använder applikationen verktyget måste användning uppdateras.
+
+### För användning av `@fkui/vue`
+
+Använder applikationen någon av följande måste användning uppdateras:
+
+- `FConfirmModal`
+- `FCrudButton`
+- `FCrudDataset`
+- `FFormModal`
+- `FModal`
+- `FSortFilterDataset`
+- `FTable`
+- `FValidationForm`
+- `FWizard`
+- `FWizardStep`
+- `getLegacyInternalKey()`
+- `IPopup`
+- `TableScroll`
+- `useDatasetRef()`
+
+### För Cypress testfall
+
+Använder man något av följande Pageobjekt eller metoder måste testfallen uppdateras:
+
+- `FCalenderDayPageobject`
+- `FFileItemPageObject.typeOfFileIcon()`
+- `FInteractiveTablePageObject.columnItem()`
+- `FInteractiveTablePageObject.headerRowItem()`
+- `FTableColumnPageObject`
+- `FTextareaFieldPageObject.errorIcon()`
+- `ICalendarNavbarPageObject.text()`
+
+:::
+
 ## Kontakta oss
 
 Har du frågor om migreringen till v7.0.0?
