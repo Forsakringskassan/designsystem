@@ -9928,8 +9928,9 @@ body:has(#mobile-toggle:checked) {
   color-scheme: light dark;
 }
 
-#content a.button.docs-button, #content a.docs-button.docs-example-button {
-  color: #fff;
+#docs-content a.button.sandbox-button, #docs-content a.sandbox-button.docs-example-button {
+  color: var(--fkds-color-action-text-inverted-default);
+  text-decoration: none;
 }
 
 .mermaid p {
