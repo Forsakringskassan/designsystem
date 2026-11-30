@@ -264,6 +264,7 @@ gettingstarted/migration/migrating-to-v6/design.html
 gettingstarted/migration/migrating-to-v6/logic.html
 gettingstarted/migration/migrating-to-v6/overview.html
 gettingstarted/migration/migrating-to-v6/vue.html
+gettingstarted/migration/migrating-to-v7/color-palette.html
 gettingstarted/migration/migrating-to-v7/design.html
 gettingstarted/migration/migrating-to-v7/general.html
 gettingstarted/migration/migrating-to-v7/overview.html
