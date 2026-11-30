@@ -1,7 +1,8 @@
 // node_modules/@forsakringskassan/docs-live-example/dist/esm/index.js
 import { defineComponent as defineComponent2 } from "vue";
 import { defineComponent as _defineComponent } from "vue";
-import { computed, nextTick, onMounted, ref, useTemplateRef, watch } from "vue";
+import { computed, nextTick, onMounted, ref as ref2, useTemplateRef, watch } from "vue";
+import { ref } from "vue";
 
 // node_modules/prettier/plugins/html.mjs
 var Ir = Object.defineProperty;
@@ -7339,30 +7340,30 @@ prefersReducedMotion.addEventListener("change", (event) => {
 });
 function expandAnimation(element) {
   let animation = null;
-  let isOpen = false;
+  const isOpen = ref(false);
   let isClosing = false;
   let isExpanding = false;
   return {
     get isOpen() {
-      return isOpen;
+      return isOpen.value;
     },
     toggle() {
       if (useAnimation) {
         element.style.overflow = "hidden";
-        if (isExpanding || isOpen) {
-          isOpen = false;
+        if (isExpanding || isOpen.value) {
+          isOpen.value = false;
           shrink();
-        } else if (isClosing || !isOpen) {
-          isOpen = true;
+        } else if (isClosing || !isOpen.value) {
+          isOpen.value = true;
           open();
         }
         return;
       }
-      if (isOpen) {
-        isOpen = false;
+      if (isOpen.value) {
+        isOpen.value = false;
         element.setAttribute("aria-expanded", "false");
       } else {
-        isOpen = true;
+        isOpen.value = true;
         element.setAttribute("aria-expanded", "true");
       }
     }
@@ -7726,14 +7727,14 @@ var LiveExampleSourcecode_default = /* @__PURE__ */ _defineComponent({
     __expose();
     const props = __props;
     let idPrefix = generateId(props.template);
-    const sourcecode = ref("");
+    const sourcecode = ref2("");
     const expandable = useTemplateRef("expandableRef");
-    const animation = ref({
+    const animation = ref2({
       isOpen: false,
       toggle() {
       }
     });
-    const selectedLanguage = ref(toSelectedLanguage(props.templateLanguage));
+    const selectedLanguage = ref2(toSelectedLanguage(props.templateLanguage));
     const codeToggleText = computed(() => {
       return animation.value.isOpen ? "D\xF6lj kod" : "Visa kod";
     });
@@ -7922,7 +7923,7 @@ var live_vue_code_default = defineComponent({
     const renderFunction = compile(this.template);
     if (!renderFunction) {
       const message = "Failed to compile Vue render function!";
-      return h2("div", { style: "color: red" }, message);
+      return h2("div", { class: "live-example__error" }, message);
     }
     return h2(
       {
