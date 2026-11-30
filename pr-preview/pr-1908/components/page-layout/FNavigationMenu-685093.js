@@ -31,15 +31,17 @@ function setup(options) {
 // virtual-entry:virtual:docs/components/page-layout/FNavigationMenu.md:FNavigationMenu-685093.js
 import { defineComponent as _defineComponent } from "vue";
 
-// node_modules/vue-router/dist/useApi-SF8tY_yo.js
-import { inject } from "vue";
+// node_modules/vue-router/dist/injectionSymbols-CGHHjbrE.js
 var routerKey = /* @__PURE__ */ Symbol(true ? "router" : "");
+
+// node_modules/vue-router/dist/useApi-A8c8Zi5P.js
+import { inject } from "vue";
 function useRouter() {
   return inject(routerKey);
 }
 
 // node_modules/vue-router/dist/vue-router.js
-import { computed, defineComponent, getCurrentInstance, h as h2, inject as inject2, nextTick, provide, ref, shallowRef, unref, watch } from "vue";
+import { nextTick, shallowRef, unref } from "vue";
 
 // virtual-entry:virtual:docs/components/page-layout/FNavigationMenu.md:FNavigationMenu-685093.js
 var exampleComponent = /* @__PURE__ */ _defineComponent({
@@ -65,10 +67,11 @@ setup({
 });
 /*! Bundled license information:
 
-vue-router/dist/useApi-SF8tY_yo.js:
+vue-router/dist/injectionSymbols-CGHHjbrE.js:
+vue-router/dist/useApi-A8c8Zi5P.js:
 vue-router/dist/vue-router.js:
   (*!
-  * vue-router v5.5.1
+  * vue-router v5.5.3
   * (c) 2026 Eduardo San Martin Morote
   * @license MIT
   *)
