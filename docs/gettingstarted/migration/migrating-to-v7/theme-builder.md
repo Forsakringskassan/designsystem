@@ -1,5 +1,5 @@
 ---
-title: "Version 7 migreringsguide: Ändringar i theme-builder"
+title: "Version 7 migreringsguide: @fkui/theme-builder"
 short-title: "@fkui/theme-builder"
 name: migrating-to-v7-theme-builder
 layout: article
@@ -11,8 +11,11 @@ Den här sektionen gäller enbart dig som bygger egna teman.
 
 ### `palette.json` genereras inte längre
 
-`palette.json` genereras inte längre.
-Palette-information finns i stället i `metadata.mjs` under nyckeln `palette`.
+Theme-builder genererar inte längre filen `palette.json`.
+Informationen om paletten finns i stället i `metadata.mjs` under nyckeln `palette`.
+Då hittar du både paletten och temats variabler på samma ställe.
+
+Om du läser `palette.json` i din kod behöver du byta till `metadata.mjs`.
 
 Exempel `dist/metadata.mjs`:
 
@@ -50,26 +53,24 @@ export default {
 Theme-builder läser nu CSS-variabler med palettprefixet
 `--<prefix>-palette-color-`.
 
-Med standardprefixet är ett giltigt namn exempelvis
-`--fkds-palette-color-neutral-900`.
+Med standardprefixet är ett giltigt namn exempelvis `--fkds-palette-color-neutral-900`.
 Andra CSS-variabler i palettkällan stoppar bygget.
 
-CSS-variabler kan finnas på rotnivå eller i en Sass-container och extraheras
-med hela namnet.
+CSS-variabler kan finnas på rotnivå eller i en Sass-container och extraheras med hela namnet.
 
 #### Sass-variabler stöds fortfarande
 
-Sass-variabler läses fortfarande från palettkällans rotnivå med sitt
-fullständiga namn, till exempel `$palette-color-neutral-900`.
-Vår rekommendation är dock att du migrerar över befintliga SASS-variabler till CSS.
+Sass-variabler läses fortfarande från palettkällans rotnivå med sitt fullständiga namn, till exempel `$palette-color-neutral-900`.
+Vi rekommenderar dock att du migrerar dina befintliga Sass-variabler till CSS-variabler.
 
 Sass- och CSS-variabler grupperas med `@group`, precis som tidigare.
 
 ### Temavariabler har flyttats i metadata
 
 `@fkui/theme-default` exporterar inte längre temavariabler som separata JavaScript-objekt.
+Temats värden finns i stället samlade i metadata, för både ljust och mörkt tema.
 
-Semantiska temavariabler finns fortfarande i metadata.
+Om du importerar temavariablerna som JavaScript-objekt behöver du hämta dem från metadata i stället.
 Exemplet hämtar värdet för varje variabel i det ljusa temat:
 
 ```js
