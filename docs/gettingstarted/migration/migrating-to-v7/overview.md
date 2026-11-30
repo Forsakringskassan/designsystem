@@ -19,9 +19,11 @@ Modaler har ändrats ifrån ett template-baserat api till ett enbart ett program
 
 Detta görs för att ha ett stabilare och enklare API.
 
+Se hur du {@link migrating-to-v7-FModal#modaler_oppnas_programmatiskt öppnar modaler programmatiskt}.
+
 ## Valbar funktionalitet
 
-Tidigare har vissa funktioner som automatiska felmeddelandelistor i formulär, sortering i listor och fokusstyrning i popup-rutor varit påslagna som standard.
+Tidigare har vissa funktioner som {@link migrating-to-v7-FValidationForm automatiska felmeddelandelistor i formulär}, {@link migrating-to-v7-FSortFilterDataset sorteringslistor} och {@link migrating-to-v7-IPopup fokusstyrning i popup-rutor} varit påslagna som standard.
 
 Nu måste utvecklare aktivt välja att slå på dessa funktioner när de behövs.
 
