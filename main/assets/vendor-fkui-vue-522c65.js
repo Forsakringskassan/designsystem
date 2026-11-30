@@ -18961,7 +18961,7 @@ function _sfc_render$18(_ctx, _cache, $props, $setup, $data, $options) {
           }, [
             createElementVNode("span", _hoisted_5$11, toDisplayString(_ctx.screenReaderNotificationText), 1),
             _cache[1] || (_cache[1] = createTextVNode()),
-            createVNode(_component_f_icon, { name: "bell" })
+            renderSlot(_ctx.$slots, "icon", {}, () => [createVNode(_component_f_icon, { name: "bell" })])
           ], 8, _hoisted_4$13)) : createCommentVNode("v-if", true)
         ]),
         _cache[3] || (_cache[3] = createTextVNode()),

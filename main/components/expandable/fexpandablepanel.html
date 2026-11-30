@@ -26,7 +26,7 @@
     "@fkui/vue/selectors": "../../assets/vendor-fkui-vue-selectors-6d13a8.js",
     "@fkui/logic": "../../assets/vendor-fkui-logic-7866a8.js",
     "@fkui/date": "../../assets/vendor-fkui-date-e69aa3.js",
-    "@fkui/vue": "../../assets/vendor-fkui-vue-295eb8.js",
+    "@fkui/vue": "../../assets/vendor-fkui-vue-522c65.js",
     "@fkui/vue-labs": "../../assets/vendor-fkui-vue-labs-a2a6fb.js",
     "@forsakringskassan/docs-live-example": "../../assets/vendor-forsakringskassan-docs-live-example-397dc2.js"
   },
@@ -35,7 +35,7 @@
     "../../assets/vendor-fkui-vue-selectors-6d13a8.js": "sha384-NYkO5TLAuzJjRsglb5KstXVyV90WedycBR7lUuRN9WUk3bGKGQL5zWx+L4TMtRql",
     "../../assets/vendor-fkui-logic-7866a8.js": "sha384-eXsoTVUCSvvgA62uGrKZbhHoXqCpRXd2WnxidTe6ei5+SaNSL6q3l3M9UO+UyvQs",
     "../../assets/vendor-fkui-date-e69aa3.js": "sha384-jnB2UL07zrp0tG0WvHrWGs8AwuSkGCNmCw+vyrs6LHSKH1uvPeuA1mHMcqgmKzdA",
-    "../../assets/vendor-fkui-vue-295eb8.js": "sha384-OVnisRrxvn4h+Qo9R7L9tQN+WCAcmoVzfyB53MPLWDY1lXJtvQJR0CB3bEtaY/Xt",
+    "../../assets/vendor-fkui-vue-522c65.js": "sha384-Nr/2h94NUuPWMeHAki9b/cnOqHv3K5ubgeEafQKGhjAhSnMAorb4cuUR95eX18re",
     "../../assets/vendor-fkui-vue-labs-a2a6fb.js": "sha384-h40XX4ozhvBgz6AWNQ0/PORIMa6s3scmYMA6oJTujg2racMU/GypyFfqTvLaa6oJ",
     "../../assets/vendor-forsakringskassan-docs-live-example-397dc2.js": "sha384-tV9GNfyo7hj3EgVS5G7SAzwdunjkG1A4IfBl69A2sM1edYoEeESy2IQ3Qw/MfRnJ"
   }
@@ -7127,7 +7127,7 @@
         <div class="docs-badge-list">
             
             
-            <a class="docs-badge docs-badge--component docs-badge-link" href="https://github.com/Forsakringskassan/designsystem/blob/b7c0ab60bc4491efa62312ced2d8a39b851f46d2/packages/vue/src/components/FExpandablePanel/FExpandablePanel.vue">
+            <a class="docs-badge docs-badge--component docs-badge-link" href="https://github.com/Forsakringskassan/designsystem/blob/86b460f9848eda1fb1ffcacc28e01bdc72dc3048/packages/vue/src/components/FExpandablePanel/FExpandablePanel.vue">
                 FExpandablePanel
             </a>
             
@@ -7242,16 +7242,18 @@ Med en expanderbar panel kan mängden information som visas vid en första anbli
 </code></pre>
                 </div>
             </div>
-        <p class="docs-paragraph">En expanderbar panel består av 3 ytor (slots):</p>
+        <p class="docs-paragraph">En expanderbar panel består av 4 ytor (slots):</p>
 <ul>
 <li>Title: panelens rubrik.</li>
 <li>Default: innehåll som ska visas när panelen är öppen.</li>
 <li>Outside: relaterat innehåll som visas under den öppna panelen.</li>
+<li>Icon: valfri slot för att ersätta standard ikonen som visas när panelen har notifieringar.</li>
 </ul>
-<p class="docs-paragraph">En expanderbar panel ger möjlighet att uppmärksamma användare på förändringar eller händelser.</p>
+<p class="docs-paragraph">En expanderbar panel ger möjlighet att uppmärksamma användare på förändringar eller händelser.
+Som standard visas en klock-ikon vid notifieringar, ikonen kan anpassas med sloten <code>icon</code>.</p>
 
             <div
-                id="example-e3d1e1"
+                id="example-da8eda"
                 class="code-preview code-preview--default"
                 data-test="notification-example"
                 
@@ -7261,13 +7263,13 @@ Med en expanderbar panel kan mängden information som visas vid en första anbli
                 
                 <div class="code-preview__preview user-background">
                     
-        <div id="example-55d46b"></div>
+        <div id="example-f0fc57"></div>
         <!-- [html-validate-disable-next element-permitted-content -- technical debt, should be inserted into <head>] -->
         <style>
             
         </style>
         <!-- [html-validate-disable-next require-sri -- technical debt, should generate integrity but we don't know the hash of the compiled file yet] -->
-        <script type="module" src="./FExpandablePanelNotificationExample-55d46b.js"></script>
+        <script type="module" src="./FExpandablePanelNotificationExample-f0fc57.js"></script>
     
                 </div>
                 <div>
@@ -7291,11 +7293,11 @@ Med en expanderbar panel kan mängden information som visas vid en första anbli
                     <pre class="code-preview__markup"><code class="hljs lang-html" tabindex="0"><span class="hljs-comment">&lt;!-- eslint-disable vue/component-api-style -- technical debt: should be migrated from options to composition api --&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">&quot;ts&quot;</span>&gt;</span><span class="language-javascript">
 <span class="hljs-keyword">import</span> { defineComponent } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;vue&quot;</span>;
-<span class="hljs-keyword">import</span> { <span class="hljs-title class_">FExpandablePanel</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@fkui/vue&quot;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">FExpandablePanel</span>, <span class="hljs-title class_">FIcon</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@fkui/vue&quot;</span>;
 
 <span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-title function_">defineComponent</span>({
     <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;FExpandablePanelExample&quot;</span>,
-    <span class="hljs-attr">components</span>: { <span class="hljs-title class_">FExpandablePanel</span> },
+    <span class="hljs-attr">components</span>: { <span class="hljs-title class_">FExpandablePanel</span>, <span class="hljs-title class_">FIcon</span> },
     <span class="hljs-title function_">data</span>(<span class="hljs-params"></span>) {
         <span class="hljs-keyword">return</span> {
             <span class="hljs-attr">expanded1</span>: <span class="hljs-literal">false</span>,
@@ -7316,13 +7318,14 @@ Med en expanderbar panel kan mängden information som visas vid en första anbli
 <span class="hljs-tag">&lt;<span class="hljs-name">template</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span>
         <span class="hljs-tag">&lt;<span class="hljs-name">f-expandable-panel</span> <span class="hljs-attr">:expanded</span>=<span class="hljs-string">&quot;expanded1&quot;</span> <span class="hljs-attr">:notifications</span>=<span class="hljs-string">&quot;1&quot;</span> @<span class="hljs-attr">toggle</span>=<span class="hljs-string">&quot;onToggle1&quot;</span>&gt;</span>
-            <span class="hljs-tag">&lt;<span class="hljs-name">template</span> #<span class="hljs-attr">title</span>&gt;</span> Titel med en notifiering <span class="hljs-tag">&lt;/<span class="hljs-name">template</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">template</span> #<span class="hljs-attr">title</span>&gt;</span> Titel med standard notifierings ikon <span class="hljs-tag">&lt;/<span class="hljs-name">template</span>&gt;</span>
             <span class="hljs-tag">&lt;<span class="hljs-name">template</span> #<span class="hljs-attr">default</span>&gt;</span> Innehåll <span class="hljs-tag">&lt;/<span class="hljs-name">template</span>&gt;</span>
         <span class="hljs-tag">&lt;/<span class="hljs-name">f-expandable-panel</span>&gt;</span>
 
         <span class="hljs-tag">&lt;<span class="hljs-name">f-expandable-panel</span> <span class="hljs-attr">:expanded</span>=<span class="hljs-string">&quot;expanded2&quot;</span> <span class="hljs-attr">:notifications</span>=<span class="hljs-string">&quot;2&quot;</span> @<span class="hljs-attr">toggle</span>=<span class="hljs-string">&quot;onToggle2&quot;</span>&gt;</span>
-            <span class="hljs-tag">&lt;<span class="hljs-name">template</span> #<span class="hljs-attr">title</span>&gt;</span> Titel med två notifieringar <span class="hljs-tag">&lt;/<span class="hljs-name">template</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">template</span> #<span class="hljs-attr">title</span>&gt;</span> Titel med anpassad notifierings ikon <span class="hljs-tag">&lt;/<span class="hljs-name">template</span>&gt;</span>
             <span class="hljs-tag">&lt;<span class="hljs-name">template</span> #<span class="hljs-attr">default</span>&gt;</span> Innehåll <span class="hljs-tag">&lt;/<span class="hljs-name">template</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">template</span> #<span class="hljs-attr">icon</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">f-icon</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;i&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">f-icon</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">template</span>&gt;</span>
         <span class="hljs-tag">&lt;/<span class="hljs-name">f-expandable-panel</span>&gt;</span>
     <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">template</span>&gt;</span>
@@ -7332,7 +7335,7 @@ Med en expanderbar panel kan mängden information som visas vid en första anbli
         <p class="docs-paragraph">En expanderbar panel kan visa relaterat innehåll under den panelen när den är öppen.</p>
 
             <div
-                id="example-9314ac"
+                id="example-8e1435"
                 class="code-preview code-preview--default"
                 data-test="related-example"
                 
@@ -7576,6 +7579,24 @@ Use <code>%VALUE%</code> as a placeholder for the number of notifications.</p>
                         </dd>
                     
                         <dt>
+                            <code id="fexpandablepanel-slot-icon"
+                                ><a class="docs-api__anchor" href="#fexpandablepanel-slot-icon"
+                                    ><span class="docs-api__name"
+                                        >icon</span
+                                    ></a
+                                ></code
+                            >
+                            
+                        </dt>
+                        <dd>
+                            &#8208;
+                            
+                            
+                            
+                            
+                        </dd>
+                    
+                        <dt>
                             <code id="fexpandablepanel-slot-default"
                                 ><a class="docs-api__anchor" href="#fexpandablepanel-slot-default"
                                     ><span class="docs-api__name"
@@ -7683,9 +7704,9 @@ Use <code>%VALUE%</code> as a placeholder for the number of notifications.</p>
         <a class="docs-footer__anchor" href="../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">main</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/b7c0ab60bc4491efa62312ced2d8a39b851f46d2">b7c0ab6</a>)<br />
+<div class="version"><span class="version-text-block">main</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/86b460f9848eda1fb1ffcacc28e01bdc72dc3048">86b460f</a>)<br />
         
-       <span class="version-text-block">2026-11-30 09:00</span>
+       <span class="version-text-block">2026-11-30 09:56</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">
