@@ -6339,10 +6339,10 @@ Utanför tabeller får du samma funktioner som slot-props i defaultslotten.</p>
                 </div>
             <h2 id="ftable" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#ftable">FTable</a></h2><p class="docs-paragraph">I <strong>FKUI v7</strong> har egenskapen <code>text</code> bytt namn till <code>screenreaderText</code> för tabellkolumner av typen <code>&quot;button&quot;</code> och <code>&quot;menu&quot;</code> i <code>FTable</code>.
 Ändringen förtydligar att strängen som returneras endast används som tillgänglighetstext för skärmläsare och inte visas visuellt i cellen.</p>
-<h3 id="sammanfattning_av_andringar" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#sammanfattning_av_andringar">Sammanfattning av ändringar</a></h3><h3 id="migrering_av_kolumndefinitioner" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#migrering_av_kolumndefinitioner">Migrering av kolumndefinitioner</a></h3><p class="docs-paragraph">Uppdatera samtliga kolumner med <code>type: &quot;button&quot;</code> eller <code>type: &quot;menu&quot;</code> i <code>defineTableColumns</code> genom att byta ut <code>text</code> mot <code>screenreaderText</code>:</p>
+<h3 id="migrering_av_kolumndefinitioner" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#migrering_av_kolumndefinitioner">Migrering av kolumndefinitioner</a></h3><p class="docs-paragraph">Uppdatera samtliga kolumner med <code>type: &quot;button&quot;</code> eller <code>type: &quot;menu&quot;</code> i <code>defineTableColumns</code> genom att byta ut <code>text</code> mot <code>screenreaderText</code>:</p>
 
                 <div
-                    id="example-bcd240"
+                    id="example-1cb1a0"
                     class="code-preview code-preview--default"
                     
                     
@@ -6381,6 +6381,8 @@ Utanför tabeller får du samma funktioner som slot-props i defaultslotten.</p>
                 <p class="docs-paragraph">Search the codebase for <code>defineTableColumns</code> and column objects containing <code>type: &quot;button&quot;</code> or <code>type: &quot;menu&quot;</code>.
 Rename <code>text</code> to <code>screenreaderText</code> on matching column objects.
 Run TypeScript type-checking (<code>tsc</code>) to verify no remaining type errors exist.</p>
+<p class="docs-paragraph">Verifiera resultatet genom att bygga projektet och köra relevanta tester.
+Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.</p>
 
             </details>
         <h3 id="datamangder_usedatasetref" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#datamangder_usedatasetref">Datamängder <code>useDatasetRef</code></a></h3><p class="docs-paragraph">Det metadata-baserade datamängds-API:et är borttaget.
@@ -6388,7 +6390,7 @@ Det omfattar typen <code>Dataset&lt;T&gt;</code>, typerna <code>DatasetArrayMeta
 <p class="docs-paragraph">Använd vanliga arrayer eller Vue-refar i stället för <code>useDatasetRef()</code>.</p>
 
                 <div
-                    id="example-bc456e"
+                    id="example-dbe07c"
                     class="code-preview code-preview--default"
                     
                     
@@ -6402,7 +6404,7 @@ Det omfattar typen <code>Dataset&lt;T&gt;</code>, typerna <code>DatasetArrayMeta
             <p class="docs-paragraph">För nästlade tabellrader anger du egenskapen med <code>expandable-attribute</code>:</p>
 
                 <div
-                    id="example-966119"
+                    id="example-ea6325"
                     class="code-preview code-preview--default"
                     
                     
@@ -6415,7 +6417,7 @@ Det omfattar typen <code>Dataset&lt;T&gt;</code>, typerna <code>DatasetArrayMeta
                 </div>
             
                 <div
-                    id="example-47993a"
+                    id="example-2d7b5a"
                     class="code-preview code-preview--default"
                     
                     
@@ -6431,7 +6433,7 @@ Ersätt den med <a href="../../../functions/functions/remove-table-rows.html"><c
 Ange <code>expandableAttribute</code> när rader ska kunna tas bort från nästlade arrayer:</p>
 
                 <div
-                    id="example-e16608"
+                    id="example-82c2cc"
                     class="code-preview code-preview--default"
                     
                     
@@ -6454,13 +6456,15 @@ Ta bort beroenden av datasetmetadata och uppdatera importer och typannoteringar.
 För nästlade rader i <code>FTable</code>, ange egenskapen med <code>expandable-attribute</code>.
 Ersätt <code>removeDatasetRows()</code> med <code>removeTableRows()</code> och ange egenskapen för nästlade rader när det behövs.
 Om befintlig funktionalitet använder metadata för att visa positioner, beräkna positionen utifrån applikationens data och bevara den avsedda presentationen.</p>
+<p class="docs-paragraph">Verifiera resultatet genom att bygga projektet och köra relevanta tester.
+Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.</p>
 
             </details>
         <h2 id="fvalidationform" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#fvalidationform"><code>FValidationForm</code></a></h2><p class="docs-paragraph">Propen <code>useErrorList</code> är inte längre aktiv som standard.</p>
 <p class="docs-paragraph">Om du vill behålla fellistan, lägg till propen explicit:</p>
 
                 <div
-                    id="example-247782"
+                    id="example-0b8311"
                     class="code-preview code-preview--default"
                     
                     
@@ -6474,7 +6478,7 @@ Om befintlig funktionalitet använder metadata för att visa positioner, beräkn
             <p class="docs-paragraph">Om du redan använder <code>:use-error-list=&quot;false&quot;</code> kan du ta bort det:</p>
 
                 <div
-                    id="example-4d2213"
+                    id="example-480d69"
                     class="code-preview code-preview--default"
                     
                     
@@ -6503,7 +6507,7 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
 <p class="docs-paragraph">Tidigare kunde en applikation ha en modal inbäddad i sin template och styra den med <code>is-open</code>:</p>
 
                 <div
-                    id="example-b5a8aa"
+                    id="example-b967ed"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -6556,7 +6560,7 @@ Vid stängning ska modalen skicka ett <code>close</code>-event:</li>
 </ol>
 
                 <div
-                    id="example-ce25e8"
+                    id="example-31826c"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -6594,7 +6598,7 @@ Vid stängning ska modalen skicka ett <code>close</code>-event:</li>
 </ol>
 
                 <div
-                    id="example-83f378"
+                    id="example-e1d933"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -6621,7 +6625,7 @@ Vid stängning ska modalen skicka ett <code>close</code>-event:</li>
 En modal är alltid öppen när den renderas och stängs genom att den tas bort (vilket <code>openModal()</code> gör när <code>close</code>-eventet skickas).</p>
 
                 <div
-                    id="example-0e5769"
+                    id="example-338804"
                     class="code-preview code-preview--default"
                     
                     
@@ -6645,7 +6649,7 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
         <h3 id="size_fullscreen_har_tagits_bort" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#size_fullscreen_har_tagits_bort"><code>size=&quot;fullscreen&quot;</code> har tagits bort</a></h3><p class="docs-paragraph">Propen <code>size</code> stödjer inte längre aliaset <code>fullscreen</code> och är ersatt med <code>fullwidth</code>.</p>
 
                 <div
-                    id="example-17b88c"
+                    id="example-7b9027"
                     class="code-preview code-preview--default"
                     
                     
@@ -6676,7 +6680,7 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
         <h2 id="fconfirmmodal" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#fconfirmmodal"><code>FConfirmModal</code></a></h2><h3 id="bekraftelsemodaler_oppnas_programmatiskt" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#bekraftelsemodaler_oppnas_programmatiskt">Bekräftelsemodaler öppnas programmatiskt</a></h3><p class="docs-paragraph">Tidigare kunde en bekräftelsemodal ligga inbäddad i applikationens template och styras med <code>is-open</code>:</p>
 
                 <div
-                    id="example-52d5e3"
+                    id="example-bb5e14"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -6717,7 +6721,7 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
 Du behöver ingen egen komponent, <code>confirmModal()</code> returnerar ett promise som löses ut med <code>true</code> om användaren bekräftar och <code>false</code> annars:</p>
 
                 <div
-                    id="example-9db2ac"
+                    id="example-40a55e"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -6751,7 +6755,7 @@ Du behöver ingen egen komponent, <code>confirmModal()</code> returnerar ett pro
 Promiset löses då ut med ett objekt där <code>reason</code> är eventet för knappen som användaren klickade på:</p>
 
                 <div
-                    id="example-2666e7"
+                    id="example-19cab0"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -6794,7 +6798,7 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
 <p class="docs-paragraph">Om du vill behålla fellistan, lägg till propen explicit:</p>
 
                 <div
-                    id="example-aeecf9"
+                    id="example-e2e58e"
                     class="code-preview code-preview--default"
                     
                     
@@ -6808,7 +6812,7 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
             <p class="docs-paragraph">Om du redan använder <code>:use-error-list=&quot;false&quot;</code> kan du ta bort det:</p>
 
                 <div
-                    id="example-def8e5"
+                    id="example-37073b"
                     class="code-preview code-preview--default"
                     
                     
@@ -6836,7 +6840,7 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
         <h3 id="formularsmodaler_oppnas_programmatiskt" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#formularsmodaler_oppnas_programmatiskt">Formulärsmodaler öppnas programmatiskt</a></h3><p class="docs-paragraph">Tidigare kunde en formulärsmodal ligga inbäddad i applikationens template och styras med <code>is-open</code>:</p>
 
                 <div
-                    id="example-717b96"
+                    id="example-b18a37"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -6883,7 +6887,7 @@ interface <span class="hljs-title class_">Person</span> {
 Komponenten tar emot objektet som propen <code>value</code> och skickar <code>close</code>-eventet vidare:</p>
 
                 <div
-                    id="example-ef1ada"
+                    id="example-66fc09"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -6919,7 +6923,7 @@ interface <span class="hljs-title class_">Person</span> {
 Promiset löses ut med objektet när användaren skickar formuläret och avvisas om användaren avbryter:</p>
 
                 <div
-                    id="example-38e618"
+                    id="example-f344e2"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -6991,7 +6995,7 @@ En egen komponent som presenterar raderna använder istället <code>useCrudDatas
 Om en callback returnerar ett promise som avvisas rapporteras felet till <code>app.config.errorHandler</code>.</p>
 
                 <div
-                    id="example-c67bb1"
+                    id="example-b2f308"
                     class="code-preview code-preview--default"
                     
                     
@@ -7012,7 +7016,7 @@ Om en callback returnerar ett promise som avvisas rapporteras felet till <code>a
                 </div>
             
                 <div
-                    id="example-e85703"
+                    id="example-6466ae"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -7082,13 +7086,14 @@ Använd ett namn eller annan egenskap som identifierar raden för användaren.</
 Flytta kod som grenar på <code>Operation.ADD</code>, <code>Operation.MODIFY</code> eller <code>Operation.DELETE</code> till <code>onCreate</code>, <code>onUpdate</code> respektive <code>onDelete</code>.
 Ta bort kod som använder <code>Operation.NONE</code>.</li>
 </ol>
-<p class="docs-paragraph">Verifiera resultatet genom att bygga projektet och köra enhetstester.</p>
+<p class="docs-paragraph">Verifiera resultatet genom att bygga projektet och köra relevanta tester.
+Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.</p>
 
             </details>
         <h2 id="fsortfilterdataset" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#fsortfilterdataset"><code>FSortFilterDataset</code></a></h2><p class="docs-paragraph">Propen <code>placeholderFilter</code> är borttagen och ersatt med <code>filterLabel</code>.</p>
 
                 <div
-                    id="example-4bca19"
+                    id="example-4e60e9"
                     class="code-preview code-preview--default"
                     
                     
@@ -7117,7 +7122,7 @@ Ange <code>showSort</code> och <code>showFilter</code> för att visa dem, om du 
 Du kan ange dem oberoende av varandra.</p>
 
                 <div
-                    id="example-471d36"
+                    id="example-66dfac"
                     class="code-preview code-preview--default"
                     
                     
@@ -7149,7 +7154,7 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
         <h2 id="getlegacyinternalkey" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#getlegacyinternalkey"><code>getLegacyInternalKey()</code></a></h2><p class="docs-paragraph">Använd <code>findItemIdentifier()</code> om objektet kan sakna en identifierare, eller <code>getItemIdentifier()</code> om identifieraren är garanterad att finnas, istället för att hämta ut nyckeln.</p>
 
                 <div
-                    id="example-e60cff"
+                    id="example-52981a"
                     class="code-preview code-preview--default"
                     
                     
@@ -7175,7 +7180,7 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
         <h2 id="tablescroll" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#tablescroll"><code>TableScroll</code></a></h2><p class="docs-paragraph"><code>FDataTable</code> och <code>FInteractiveTable</code> stödjer inte längre <code>TableScroll.VERTICAL</code> och <code>TableScroll.BOTH</code>.</p>
 
                 <div
-                    id="example-4261c4"
+                    id="example-7d960e"
                     class="code-preview code-preview--default"
                     
                     
@@ -7211,7 +7216,7 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
 Om popup tidigare använde standardbeteendet, lägg till <code>focus</code> för att fortsätta flytta fokus till det första tabbningsbara elementet när popup öppnas och återställa fokus när den stängs:</p>
 
                 <div
-                    id="example-6f3255"
+                    id="example-a7ce30"
                     class="code-preview code-preview--default"
                     
                     
@@ -7227,7 +7232,7 @@ Ta bort <code>:set-focus=&quot;false&quot;</code> eftersom avstängd fokushanter
 Ett dynamiskt värde för <code>set-focus</code> kan istället skickas till <code>focus</code>:</p>
 
                 <div
-                    id="example-31b714"
+                    id="example-2613ef"
                     class="code-preview code-preview--default"
                     
                     
@@ -7241,7 +7246,7 @@ Ett dynamiskt värde för <code>set-focus</code> kan istället skickas till <cod
             <p class="docs-paragraph">Om du använder <code>focus-element</code>, skicka funktionen till <code>focus</code> istället:</p>
 
                 <div
-                    id="example-da7ea8"
+                    id="example-9f3504"
                     class="code-preview code-preview--default"
                     
                     
@@ -7256,7 +7261,7 @@ Ett dynamiskt värde för <code>set-focus</code> kan istället skickas till <cod
 Exemplet utgår från att <code>shouldSetFocus</code> är en Vue-ref:</p>
 
                 <div
-                    id="example-7eedc6"
+                    id="example-1d72ea"
                     class="code-preview code-preview--default"
                     
                     
@@ -7270,7 +7275,7 @@ Exemplet utgår från att <code>shouldSetFocus</code> är en Vue-ref:</p>
                 </div>
             
                 <div
-                    id="example-85bf0b"
+                    id="example-8ab22c"
                     class="code-preview code-preview--default"
                     
                     
@@ -7291,7 +7296,7 @@ Detta gäller även om du hade stängt av fokushanteringen med <code>:set-focus=
 Behåll dynamiska värden för <code>keyboard-trap</code> och låt den vara avstängd där den tidigare var <code>false</code>.</p>
 
                 <div
-                    id="example-04e155"
+                    id="example-710a10"
                     class="code-preview code-preview--default"
                     
                     
@@ -7304,7 +7309,7 @@ Behåll dynamiska värden för <code>keyboard-trap</code> och låt den vara avst
                 </div>
             
                 <div
-                    id="example-c60083"
+                    id="example-61991a"
                     class="code-preview code-preview--default"
                     
                     
@@ -7331,8 +7336,8 @@ Kontrollera även om en dynamisk <code>focus-element</code> kan saknas och bevar
 Lägg till <code>keyboard-trap</code> där den tidigare var utelämnad, även när <code>set-focus</code> var <code>false</code>.
 Behåll dynamiska värden och låt <code>keyboard-trap</code> vara avstängd där den tidigare var <code>false</code>.</p>
 <p class="docs-paragraph">Kontrollera särskilt funktioner som kan returnera <code>null</code> eller popup-fönster utan tabbningsbara element.
-I version 7 återställs inte fokus i dessa fall; uppmärksamma användaren på beteendeförändringen och undersök om applikationen behöver egen fokushantering.
-Verifiera resultatet genom att bygga projektet och köra relevanta tester, inklusive tester för fokus när popup öppnas och stängs.
+I version 7 återställs inte fokus i dessa fall; uppmärksamma användaren på beteendeförändringen och undersök om applikationen behöver egen fokushantering.</p>
+<p class="docs-paragraph">Verifiera resultatet genom att bygga projektet och köra relevanta tester, inklusive tester för fokus när popup öppnas och stängs.
 Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.</p>
 
             </details>
@@ -7340,7 +7345,7 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
 <p class="docs-paragraph">Om du vill att det första steget ska få fokus när guiden öppnas, lägg till <code>focus-initial-step</code>:</p>
 
                 <div
-                    id="example-0591a1"
+                    id="example-5cbbd5"
                     class="code-preview code-preview--default"
                     
                     
@@ -7359,7 +7364,7 @@ Ta bort <code>disable-initial-focus</code> från befintlig kod om den används, 
 <p class="docs-paragraph">Om du vill behålla fellistan, lägg till propen explicit:</p>
 
                 <div
-                    id="example-22d491"
+                    id="example-0727c5"
                     class="code-preview code-preview--default"
                     
                     
@@ -7375,7 +7380,7 @@ Ta bort <code>disable-initial-focus</code> från befintlig kod om den används, 
             <p class="docs-paragraph">Om du redan använder <code>:use-error-list=&quot;false&quot;</code> kan du ta bort det:</p>
 
                 <div
-                    id="example-00e416"
+                    id="example-d5e36b"
                     class="code-preview code-preview--default"
                     
                     
@@ -7470,9 +7475,9 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
         <a class="docs-footer__anchor" href="../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">docs/tables</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/890e91efa8fd63f8f8d43c54ffe0104e431ddc45">890e91e</a>)<br />
+<div class="version"><span class="version-text-block">docs/tables</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/feae00ba2b4fb8e80f49c5cbe78548de44851693">feae00b</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1924">PR 1924</a><br />
-       <span class="version-text-block">2026-11-30 10:13</span>
+       <span class="version-text-block">2026-11-30 11:05</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">
