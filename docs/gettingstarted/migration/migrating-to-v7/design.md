@@ -5,15 +5,9 @@ name: migrating-to-v7-@fkui/design
 layout: article
 ---
 
-| Ändring i                                                                                  | Beskrivning                        |
-| :----------------------------------------------------------------------------------------- | :--------------------------------- |
-| {@link migrating-to-v7-@fkui/design#ersattning_av_klasser_pa_knappar Knapp (@fkui/design)} | Vissa klasser på `button` ersätts. |
+## Diskret knapp
 
-## Ersättning av klasser på knappar
-
-Vissa klasser på `button` ersätts med andra.
-
-### Migrering
+Vissa klasser på `button` ersätts med andra. Om du redan idag använder `FButton` så påverkas du inte av denna ändringen.
 
 Byt ut dessa klasser till den ersättande klassen.
 Om möjligt rekommendares det att använda `FButton` istället för egna knappar med dessa klasser.
@@ -26,7 +20,7 @@ Om möjligt rekommendares det att använda `FButton` istället för egna knappar
 Efter migreringen kommer knapparna ha lite rundade kanter och en `min-width`.
 Kontrollera om detta behöver överskrivas i din applikation.
 
-## Borttag utav tema i förkompilerad CSS
+## Förkompilerad CSS
 
 Ändringen gäller dig som använder FKUI:s förkompilerade CSS-fil (`fkui.min.css`).
 Om du däremot använder Sass och importerar temat före `@fkui/design` påverkas du inte av ändringen.

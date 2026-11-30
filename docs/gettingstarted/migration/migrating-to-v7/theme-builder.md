@@ -1,5 +1,5 @@
 ---
-title: "Version 7 migreringsguide: Ändringar i theme-builder"
+title: "Version 7 migreringsguide: @fkui/theme-builder"
 short-title: "@fkui/theme-builder"
 name: migrating-to-v7-theme-builder
 layout: article

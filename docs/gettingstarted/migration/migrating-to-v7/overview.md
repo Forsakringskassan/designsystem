@@ -11,45 +11,29 @@ Den här guiden hjälper dig att migrera din applikation från v6 till v7.
 På den här sidan finns en sammanställning och över de brytande ändringar som du behöver hantera för din applikation.
 Här finns även en översikt över andra ändringar i releasen som inte är brytande.
 
-## Brytande ändringar
+Observera att vi förutsätter att du redan har version 6 i din applikation innan du migrerar upp till version 7.
 
-### Generellt
+## Modal
 
-| Ändring i                                         | Beskrivning                                             |
-| :------------------------------------------------ | :------------------------------------------------------ |
-| {@link migrating-to-v7-general JavaScript-ingång} | FKUI-paketen stöder nu bara ESM, inte CommonJS (CJS).   |
-| {@link migrating-to-v7-general Cypress}           | Namnändringar och borttagna metoder i våra Pageobjects. |
+Modaler har ändrats ifrån ett template-baserat api till ett enbart ett programatiskt API. Varje modal måste numer mountas som sin egna vue-komponent.
 
-### @fkui/design
+Detta görs för att ha ett stabilare och enklare API.
 
-| Ändring i                                                                                  | Beskrivning                        |
-| :----------------------------------------------------------------------------------------- | :--------------------------------- |
-| {@link migrating-to-v7-@fkui/design#ersattning_av_klasser_pa_knappar Knapp (@fkui/design)} | Vissa klasser på `button` ersätts. |
+## Valbar funktionalitet
 
-### @fkui/vue
+Tidigare har vissa funktioner som automatiska felmeddelandelistor i formulär, sortering i listor och fokusstyrning i popup-rutor varit påslagna som standard.
 
-| Ändring i                                           | Beskrivning                                              |
-| :-------------------------------------------------- | :------------------------------------------------------- |
-| {@link migrating-to-v7-vue#fmodal Modal (Fmodal)}   | Tagit bort template Api:et.                              |
-| {@link migrating-to-v7-vue#fwizard Guide (FWizard)} | Focushantering är opt in istället för opt out            |
-| {@link migrating-to-v7-vue#ftable Tabell (FTable)}  | Egenskapen `text` har bytt namn till `screenreaderText`. |
+Nu måste utvecklare aktivt välja att slå på dessa funktioner när de behövs.
 
-### Övriga ändringar
+## Ny färgpalett
 
-| Ändring i                                   | Beskrivning                                             |
-| :------------------------------------------ | :------------------------------------------------------ |
-| {@link migrating-to-v7-theme-builder Teman} | Flera uppdateringar för dig som bygger dina egna teman. |
+Vi introducerar en helt ny färgpalett och finjusterar kontraster och färger, särskilt för mörkt läge för att göra gränssnitten tydligare.
 
 ## Övriga ändringar
 
-Sammanfattning av övriga ändringar som inte är brytande.
+För att se alla de ändringar som är gjorda i denna versionen, se undersidorna i menyn.
 
-| Ändring i                    | Beskrivning                                      |
-| :--------------------------- | :----------------------------------------------- |
-| Länk till info om färgpalett | Ny färgpalett i fkui.                            |
-| Länk till info om stängknapp | Ny stängknapp i datumväljare, modal och tooltip. |
-
-## Prompt för AI agenter
+Vi har även i denna versionen också tillhandahållit AI-promptar för att göra er migrering enklare. Det prompten kommer göra är att tala om vad för ändringar du behöver göra.
 
 ::: details 🤖 Prompt för AI Agenter
 
@@ -140,6 +124,6 @@ Använder man något av följande Pageobjekt eller metoder måste testfallen upp
 
 ## Kontakta oss
 
-Har du frågor om migreringen till v7.0.0?
+Har du frågor om migreringen?
 
 Gå till {@link help-and-support Hjälp och support} för kontaktinformation.
