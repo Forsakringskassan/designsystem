@@ -6730,7 +6730,7 @@ var BANKGIRO_REGEXP_HYPHEN = /^(\d{3,4})-?(\d{4})$/;
 */
 function parseBankgiro(value) {
 	if (isEmpty(value)) return;
-	const match = value.match(BANKGIRO_REGEXP_HYPHEN);
+	const match = BANKGIRO_REGEXP_HYPHEN.exec(value);
 	if (!match) return;
 	if (!testLuhnChecksum(`${match[1]}${match[2]}`)) return;
 	return `${match[1]}-${match[2]}`;
@@ -7689,7 +7689,7 @@ function isValidDate(date, now) {
 */
 function parsePersonnummer(value, now = FDate.now()) {
 	if (!isSet(value)) return;
-	const match = stripWhitespace(value).match(PERSONNUMMER_REGEXP);
+	const match = PERSONNUMMER_REGEXP.exec(stripWhitespace(value));
 	if (!match) return;
 	const { year, month, day, sign, check } = match.groups;
 	const dayWithoutSamordning = getDayWithoutSamordning(day);
@@ -7753,7 +7753,7 @@ var POSTAL_CODE_REGEXP = /^([1-9]\d{2}) ?(\d{2})$/;
 */
 function formatPostalCode(value) {
 	if (isEmpty(value)) return;
-	const match = value.match(POSTAL_CODE_REGEXP);
+	const match = POSTAL_CODE_REGEXP.exec(value);
 	if (match === null) return;
 	return `${match[1]} ${match[2]}`;
 }
@@ -7769,7 +7769,7 @@ var ORGANISATIONSNUMMER_REGEXP = /^(\d{6})-?(\d{4})$/;
 */
 function parseOrganisationsnummer(value) {
 	if (isEmpty(value)) return;
-	const match = value.match(ORGANISATIONSNUMMER_REGEXP);
+	const match = ORGANISATIONSNUMMER_REGEXP.exec(value);
 	if (!match) return;
 	if (!testLuhnChecksum(`${match[1]}${match[2]}`)) return;
 	return `${match[1]}-${match[2]}`;
@@ -17346,9 +17346,9 @@ function _sfc_render$1(_ctx, _cache) {
 	return openBlock(), createBlock(_component_router_view);
 }
 var App_default = /*#__PURE__*/ _plugin_vue_export_helper_default(_sfc_main, [["render", _sfc_render$1]]);
-// ../../node_modules/vue-router/dist/useApi-SF8tY_yo.js
+// ../../node_modules/vue-router/dist/injectionSymbols-CGHHjbrE.js
 /*!
-* vue-router v5.5.1
+* vue-router v5.5.3
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -17453,9 +17453,9 @@ var routerViewLocationKey = Symbol("");
 * @internal
 */
 var routerViewOnRouteRenderedKey = Symbol("");
-// ../../node_modules/vue-router/dist/devtools-RytpElE1.js
+// ../../node_modules/vue-router/dist/RouterLink-TyasWdjU.js
 /*!
-* vue-router v5.5.1
+* vue-router v5.5.3
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -17463,7 +17463,7 @@ var isBrowser = typeof document !== "undefined";
 /**
 * Encoding Rules (␣ = Space)
 * - Path: ␣ " < > # ? { }
-* - Query: ␣ " < > # & =
+* - Query: ␣ " < > # & = ' (`'` like the special-query set of new URL())
 * - Hash: ␣ " < > `
 *
 * On top of that, the RFC3986 (https://tools.ietf.org/html/rfc3986#section-2.2)
@@ -17471,9 +17471,11 @@ var isBrowser = typeof document !== "undefined";
 * in encodeURI https://github.com/whatwg/url/issues/369, so it may be safer to
 * also encode `!'()*`. Leaving un-encoded only ASCII alphanumeric(`a-zA-Z0-9`)
 * plus `-._~`. This extra safety should be applied to query by patching the
-* string returned by encodeURIComponent encodeURI also encodes `[\]^`. `\`
-* should be encoded to avoid ambiguity. Browsers (IE, FF, C) transform a `\`
-* into a `/` if directly typed in. The _backtick_ (`````) should also be
+* string returned by encodeURIComponent encodeURI also encodes `[\]^`.
+*
+* `\` is always encoded. In the path, browsers transform a `\` into a `/`.
+* In the query and hash, `new URL()` keeps it but it is not a valid URL code
+* point, so `%5C` keeps the URL valid. The _backtick_ (`````) should also be
 * encoded everywhere because some browsers like FF encode it when directly
 * written while others don't. Safari and IE don't encode ``"<>{}``` in hash.
 */
@@ -17488,15 +17490,13 @@ var SLASH_RE = /\//g;
 var EQUAL_RE = /=/g;
 var IM_RE = /\?/g;
 var PLUS_RE = /\+/g;
+var APOSTROPHE_RE = /'/g;
 /**
-* NOTE: It's not clear to me if we should encode the + symbol in queries, it
-* seems to be less flexible than not doing so and I can't find out the legacy
-* systems requiring this for regular requests like text/html. In the standard,
-* the encoding of the plus character is only mentioned for
-* application/x-www-form-urlencoded
-* (https://url.spec.whatwg.org/#urlencoded-parsing) and most browsers seems lo
-* leave the plus character as is in queries. To be more flexible, we allow the
-* plus character on the query, but it can also be manually encoded by the user.
+* NOTE: queries follow application/x-www-form-urlencoded, like
+* `URLSearchParams`: a space is encoded as `+`, a `+` as `%2B`, and
+* `parseQuery()` decodes `+` as a space. Search engines (e.g. Chrome's omnibox)
+* create links with `+` for spaces (#561). Always writing `+` keeps the
+* encoding consistent and idempotent, even if `new URL()` writes `%20`.
 *
 * Resources:
 * - https://url.spec.whatwg.org/#urlencoded-parsing
@@ -17526,6 +17526,8 @@ function commonEncode(text) {
 *
 * @param text - string to encode
 * @returns encoded string
+*
+* @internal Exposed for integrations (e.g. Nuxt). Not covered by semver.
 */
 function encodeHash(text) {
 	return commonEncode(text).replace(ENC_CURLY_OPEN_RE, "{").replace(ENC_CURLY_CLOSE_RE, "}").replace(ENC_CARET_RE, "^");
@@ -17536,14 +17538,18 @@ function encodeHash(text) {
 *
 * @param text - string to encode
 * @returns encoded string
+*
+* @internal Exposed for integrations (e.g. Nuxt). Not covered by semver.
 */
 function encodeQueryValue(text) {
-	return commonEncode(text).replace(PLUS_RE, "%2B").replace(ENC_SPACE_RE, "+").replace(HASH_RE, "%23").replace(AMPERSAND_RE, "%26").replace(ENC_BACKTICK_RE, "`").replace(ENC_CURLY_OPEN_RE, "{").replace(ENC_CURLY_CLOSE_RE, "}").replace(ENC_CARET_RE, "^");
+	return commonEncode(text).replace(PLUS_RE, "%2B").replace(ENC_SPACE_RE, "+").replace(HASH_RE, "%23").replace(AMPERSAND_RE, "%26").replace(APOSTROPHE_RE, "%27").replace(ENC_BACKTICK_RE, "`").replace(ENC_CURLY_OPEN_RE, "{").replace(ENC_CURLY_CLOSE_RE, "}").replace(ENC_CARET_RE, "^");
 }
 /**
 * Like `encodeQueryValue` but also encodes the `=` character.
 *
 * @param text - string to encode
+*
+* @internal Exposed for integrations (e.g. Nuxt). Not covered by semver.
 */
 function encodeQueryKey(text) {
 	return encodeQueryValue(text).replace(EQUAL_RE, "%3D");
@@ -17553,6 +17559,8 @@ function encodeQueryKey(text) {
 *
 * @param text - string to encode
 * @returns encoded string
+*
+* @internal Exposed for integrations (e.g. Nuxt). Not covered by semver.
 */
 function encodePath(text) {
 	return commonEncode(text).replace(HASH_RE, "%23").replace(IM_RE, "%3F");
@@ -17565,6 +17573,8 @@ function encodePath(text) {
 *
 * @param text - string to encode
 * @returns encoded string
+*
+* @internal Exposed for integrations (e.g. Nuxt). Not covered by semver.
 */
 function encodeParam(text) {
 	return encodePath(text).replace(SLASH_RE, "%2F");
@@ -17579,9 +17589,15 @@ function decode(text) {
 var TRAILING_SLASH_RE = /\/$/;
 var removeTrailingSlash = (path) => path.replace(TRAILING_SLASH_RE, "");
 /**
-* Transforms a URI into a normalized history location
+* Transforms a URI into a normalized history location.
 *
-* @param parseQuery
+* Only handles paths: a protocol and host (`https://a.com/x`) are not parsed
+* and end up in `path`. `path` is not decoded, `hash` is decoded. `fullPath` is
+* the resolved `path` plus the raw query and hash, so it does not keep a
+* relative input (`../a` gives `/a`).
+*
+* @internal no semver guarantee
+* @param parseQuery - receives the search without the leading `?`
 * @param location - URI to normalize
 * @param currentLocation - current absolute location. Allows resolving relative
 * paths. Must start with `/`. Defaults to `/`
@@ -17598,7 +17614,7 @@ function parseURL(parseQuery, location, currentLocation = "/") {
 		query = parseQuery(searchString.slice(1));
 	}
 	if (hashPos >= 0) {
-		path = path || location.slice(0, hashPos);
+		path = path != null ? path : location.slice(0, hashPos);
 		hash = location.slice(hashPos, location.length);
 	}
 	path = resolveRelativePath(path != null ? path : location, currentLocation);
@@ -17610,8 +17626,10 @@ function parseURL(parseQuery, location, currentLocation = "/") {
 	};
 }
 /**
-* Stringifies a URL object
+* Stringifies a URL object. `path` and `hash` are used as is (no encoding),
+* `hash` must start with `#`.
 *
+* @internal no semver guarantee
 * @param stringifyQuery
 * @param location
 */
@@ -17621,6 +17639,7 @@ function stringifyURL(stringifyQuery, location) {
 }
 /**
 * Strips off the base from the beginning of a location.pathname in a non-case-sensitive way.
+* `base` must be normalized like `router.options.history.base` (no trailing slash).
 *
 * @param pathname - location.pathname
 * @param base - base to strip off
@@ -17735,6 +17754,143 @@ function createReactiveRoute(routeRef) {
 	});
 	return /* @__PURE__ */ shallowReactive(route);
 }
+function isRouteLocation(route) {
+	return typeof route === "string" || route && typeof route === "object";
+}
+function isRouteName(name) {
+	return typeof name === "string" || typeof name === "symbol";
+}
+/**
+* Returns the internal behavior of a {@link RouterLink} without the rendering part.
+*
+* @param props - a `to` location and an optional `replace` flag
+*/
+function useLink(props) {
+	const router = inject(routerKey);
+	const currentRoute = inject(routeLocationKey);
+	const route = computed(() => {
+		const to = unref(props.to);
+		return router.resolve(to);
+	});
+	const activeRecordIndex = computed(() => {
+		const { matched } = route.value;
+		const { length } = matched;
+		const routeMatched = matched[length - 1];
+		const currentMatched = currentRoute.matched;
+		if (!routeMatched || !currentMatched.length) return -1;
+		const index = currentMatched.findIndex(isSameRouteRecord.bind(null, routeMatched));
+		if (index > -1) return index;
+		const parentRecordPath = getOriginalPath(matched[length - 2]);
+		return length > 1 && getOriginalPath(routeMatched) === parentRecordPath && currentMatched[currentMatched.length - 1].path !== parentRecordPath ? currentMatched.findIndex(isSameRouteRecord.bind(null, matched[length - 2])) : index;
+	});
+	const isActive = computed(() => activeRecordIndex.value > -1 && includesParams(currentRoute.params, route.value.params));
+	const isExactActive = computed(() => activeRecordIndex.value > -1 && activeRecordIndex.value === currentRoute.matched.length - 1 && isSameRouteLocationParams(currentRoute.params, route.value.params));
+	function navigate(e = {}) {
+		if (shouldHandleLinkClick(e)) {
+			e.preventDefault?.();
+			const p = router[unref(props.replace) ? "replace" : "push"](unref(props.to)).catch(noop);
+			if (props.viewTransition && typeof document !== "undefined" && "startViewTransition" in document) document.startViewTransition(() => p);
+			return p;
+		}
+		return Promise.resolve();
+	}
+	return {
+		route,
+		href: computed(() => route.value.href),
+		isActive,
+		isExactActive,
+		navigate
+	};
+}
+/** @internal */
+function preferSingleVNode(vnodes) {
+	return vnodes.length === 1 ? vnodes[0] : vnodes;
+}
+/**
+* Component to render a link that triggers a navigation on click.
+*/
+var RouterLink = /* @__PURE__ */ defineComponent({
+	name: "RouterLink",
+	compatConfig: { MODE: 3 },
+	props: {
+		to: {
+			type: [String, Object],
+			required: true
+		},
+		replace: Boolean,
+		activeClass: String,
+		exactActiveClass: String,
+		custom: Boolean,
+		ariaCurrentValue: {
+			type: String,
+			default: "page"
+		},
+		viewTransition: Boolean
+	},
+	useLink,
+	setup(props, { slots }) {
+		const link = /* @__PURE__ */ reactive(useLink(props));
+		const { options } = inject(routerKey);
+		const elClass = computed(() => ({
+			[getLinkClass(props.activeClass, options.linkActiveClass, "router-link-active")]: link.isActive,
+			[getLinkClass(props.exactActiveClass, options.linkExactActiveClass, "router-link-exact-active")]: link.isExactActive
+		}));
+		return () => {
+			const children = slots.default && preferSingleVNode(slots.default(link));
+			return props.custom ? children : h("a", {
+				"aria-current": link.isExactActive ? props.ariaCurrentValue : null,
+				href: link.href,
+				onClick: link.navigate,
+				class: elClass.value
+			}, children);
+		};
+	}
+});
+var BLANK_TARGET_RE = /\b_blank\b/i;
+/**
+* Checks if a click on a link should trigger a client-side navigation. Does
+* not call `e.preventDefault()`.
+*
+* @param e - the click event
+* @param el - the link element. Defaults to `e.currentTarget`. Pass it when
+* using event delegation.
+*
+* @internal no semver guarantee, can change in any release
+*/
+function shouldHandleLinkClick(e, el = e.currentTarget) {
+	return !(e.metaKey || e.altKey || e.ctrlKey || e.shiftKey || e.defaultPrevented || e.button || BLANK_TARGET_RE.test(el?.getAttribute?.("target") || ""));
+}
+/** @internal */
+function includesParams(outer, inner) {
+	for (const key in inner) {
+		const innerValue = inner[key];
+		const outerValue = outer[key];
+		if (isArray(innerValue)) {
+			if (!isArray(outerValue) || outerValue.length !== innerValue.length || innerValue.some((value, i) => value.valueOf() !== outerValue[i].valueOf())) return false;
+		} else if (innerValue !== outerValue) return false;
+	}
+	return true;
+}
+/**
+* Get the original path value of a record by following its aliasOf
+* @param record
+*/
+function getOriginalPath(record) {
+	return record ? record.aliasOf ? record.aliasOf.path : record.path : "";
+}
+/**
+* Utility class to get the active class based on defaults.
+* @param propClass
+* @param globalClass
+* @param defaultClass
+*/
+var getLinkClass = (propClass, globalClass, defaultClass) => propClass != null ? propClass : globalClass != null ? globalClass : defaultClass;
+// ../../node_modules/vue-router/dist/devtools-BMoSDrUg.js
+/*!
+* vue-router v5.5.3
+* (c) 2026 Eduardo San Martin Morote
+* @license MIT
+*/
 /**
 * Normalizes a base by removing any trailing slash and reading the base tag if
 * present.
@@ -17831,12 +17987,6 @@ function invalidateScrollPositions(position, replace = false) {
 * ScrollBehavior instance used by the router to compute and restore the scroll
 * position when navigating.
 */
-function isRouteLocation(route) {
-	return typeof route === "string" || route && typeof route === "object";
-}
-function isRouteName(name) {
-	return typeof name === "string" || typeof name === "symbol";
-}
 /**
 * Transforms a queryString into a {@link LocationQuery} object. Accept both, a
 * version with the leading `?` and without Should work as URLSearchParams
@@ -17945,11 +18095,18 @@ function guardToPromiseFn(guard, to, from, record, name, runWithContext = (fn) =
 				resolve();
 			}
 		};
-		const guardReturn = runWithContext(() => guard.call(record && record.instances[name], to, from, next));
+		const guardReturn = runWithContext(() => guard.call(record ? record.instances[name] : void 0, to, from, next));
 		let guardCall = Promise.resolve(guardReturn);
 		if (guard.length < 3) guardCall = guardCall.then(next);
 		guardCall.catch((err) => reject(err));
 	});
+}
+/**
+* Returns the guard defined in the options of a route component. Vapor
+* components have no Options API.
+*/
+function getOptionGuard(component, guardType) {
+	return !component.__vapor ? (component.__vccOpts || component)[guardType] : void 0;
 }
 function extractComponentsGuards(matched, guardType, to, from, runWithContext = (fn) => fn()) {
 	const guards = [];
@@ -17957,7 +18114,7 @@ function extractComponentsGuards(matched, guardType, to, from, runWithContext = 
 		let rawComponent = record.components[name];
 		if (guardType !== "beforeRouteEnter" && !record.instances[name]) continue;
 		if (isRouteComponent(rawComponent)) {
-			const guard = (rawComponent.__vccOpts || rawComponent)[guardType];
+			const guard = getOptionGuard(rawComponent, guardType);
 			guard && guards.push(guardToPromiseFn(guard, to, from, record, name, runWithContext));
 		} else {
 			let componentPromise = rawComponent();
@@ -17966,7 +18123,7 @@ function extractComponentsGuards(matched, guardType, to, from, runWithContext = 
 				const resolvedComponent = isESModule(resolved) ? resolved.default : resolved;
 				record.mods[name] = resolved;
 				record.components[name] = resolvedComponent;
-				const guard = (resolvedComponent.__vccOpts || resolvedComponent)[guardType];
+				const guard = getOptionGuard(resolvedComponent, guardType);
 				return guard && guardToPromiseFn(guard, to, from, record, name, runWithContext)();
 			}));
 		}
@@ -18002,134 +18159,133 @@ function extractChangingRecords(to, from) {
 		enteringRecords
 	];
 }
-/**
-* Returns the internal behavior of a {@link RouterLink} without the rendering part.
-*
-* @param props - a `to` location and an optional `replace` flag
+// ../../node_modules/vue-router/dist/RouterView-CtWCmpOu.js
+/*!
+* vue-router v5.5.3
+* (c) 2026 Eduardo San Martin Morote
+* @license MIT
 */
-function useLink(props) {
-	const router = inject(routerKey);
-	const currentRoute = inject(routeLocationKey);
-	const route = computed(() => {
-		const to = unref(props.to);
-		return router.resolve(to);
-	});
-	const activeRecordIndex = computed(() => {
-		const { matched } = route.value;
-		const { length } = matched;
-		const routeMatched = matched[length - 1];
-		const currentMatched = currentRoute.matched;
-		if (!routeMatched || !currentMatched.length) return -1;
-		const index = currentMatched.findIndex(isSameRouteRecord.bind(null, routeMatched));
-		if (index > -1) return index;
-		const parentRecordPath = getOriginalPath(matched[length - 2]);
-		return length > 1 && getOriginalPath(routeMatched) === parentRecordPath && currentMatched[currentMatched.length - 1].path !== parentRecordPath ? currentMatched.findIndex(isSameRouteRecord.bind(null, matched[length - 2])) : index;
-	});
-	const isActive = computed(() => activeRecordIndex.value > -1 && includesParams(currentRoute.params, route.value.params));
-	const isExactActive = computed(() => activeRecordIndex.value > -1 && activeRecordIndex.value === currentRoute.matched.length - 1 && isSameRouteLocationParams(currentRoute.params, route.value.params));
-	function navigate(e = {}) {
-		if (guardEvent(e)) {
-			const p = router[unref(props.replace) ? "replace" : "push"](unref(props.to)).catch(noop);
-			if (props.viewTransition && typeof document !== "undefined" && "startViewTransition" in document) document.startViewTransition(() => p);
-			return p;
-		}
-		return Promise.resolve();
-	}
-	/**
-	* NOTE: update {@link _RouterLinkI}'s `$slots` type when updating this
-	*/
-	return {
-		route,
-		href: computed(() => route.value.href),
-		isActive,
-		isExactActive,
-		navigate
-	};
-}
-/** @internal */
-function preferSingleVNode(vnodes) {
-	return vnodes.length === 1 ? vnodes[0] : vnodes;
-}
 /**
-* Component to render a link that triggers a navigation on click.
+* Props of the VDOM and Vapor `RouterView`.
+* @internal
 */
-var RouterLink = /* @__PURE__ */ defineComponent({
-	name: "RouterLink",
-	compatConfig: { MODE: 3 },
-	props: {
-		to: {
-			type: [String, Object],
-			required: true
-		},
-		replace: Boolean,
-		activeClass: String,
-		exactActiveClass: String,
-		custom: Boolean,
-		ariaCurrentValue: {
-			type: String,
-			default: "page"
-		},
-		viewTransition: Boolean
+var routerViewProps = {
+	name: {
+		type: String,
+		default: "default"
 	},
-	useLink,
-	setup(props, { slots }) {
-		const link = /* @__PURE__ */ reactive(useLink(props));
-		const { options } = inject(routerKey);
-		const elClass = computed(() => ({
-			[getLinkClass(props.activeClass, options.linkActiveClass, "router-link-active")]: link.isActive,
-			[getLinkClass(props.exactActiveClass, options.linkExactActiveClass, "router-link-exact-active")]: link.isExactActive
-		}));
+	route: Object
+};
+/**
+* State shared by the VDOM and Vapor `RouterView`.
+* @internal
+*/
+function useRouterViewState(props) {
+	const injectedRoute = inject(routerViewLocationKey);
+	const routeToDisplay = computed(() => props.route || injectedRoute.value);
+	const injectedDepth = inject(viewDepthKey, 0);
+	const depth = computed(() => {
+		let initialDepth = unref(injectedDepth);
+		const { matched } = routeToDisplay.value;
+		let matchedRoute;
+		while ((matchedRoute = matched[initialDepth]) && !matchedRoute.components) initialDepth++;
+		return initialDepth;
+	});
+	const matchedRouteRef = computed(() => routeToDisplay.value.matched[depth.value]);
+	provide(viewDepthKey, computed(() => depth.value + 1));
+	provide(matchedRouteKey, matchedRouteRef);
+	provide(routerViewLocationKey, routeToDisplay);
+	provide(routeLocationKey, createReactiveRoute(routeToDisplay));
+	const onRouteRenderedCallbacks = /* @__PURE__ */ new Set();
+	provide(routerViewOnRouteRenderedKey, onRouteRenderedCallbacks);
+	const viewRef = /* @__PURE__ */ shallowRef();
+	let settledRoute = START_LOCATION_NORMALIZED;
+	watch(() => [
+		viewRef.value,
+		matchedRouteRef.value,
+		props.name
+	], ([instance, to, name], [oldInstance, from, _oldName]) => {
+		if (to) {
+			if (from && from !== to && instance && instance === oldInstance) {
+				if (!to.leaveGuards.size) to.leaveGuards = from.leaveGuards;
+				if (!to.updateGuards.size) to.updateGuards = from.updateGuards;
+			}
+		}
+		if (instance && to && (!from || !isSameRouteRecord(to, from) || !oldInstance)) (to.enterCallbacks[name] || []).forEach((callback) => callback(instance));
+	}, { flush: "post" });
+	/**
+	* Calls the `onRouteRendered()` callbacks if `route` is displayed. Call it
+	* in a `nextTick()` after the view is in the document: other views and hooks
+	* of the same flush (nested RouterView, onActivated) run before it.
+	*
+	* @param route - route being displayed, read before the `nextTick()`
+	*/
+	const settle = (route) => {
+		if (settledRoute !== route && routeToDisplay.value === route) {
+			const from = settledRoute;
+			settledRoute = route;
+			for (const callback of onRouteRenderedCallbacks) callback(route, from);
+		}
+	};
+	return [
+		routeToDisplay,
+		matchedRouteRef,
+		viewRef,
+		settle
+	];
+}
+var RouterViewImpl = /*#__PURE__*/ defineComponent({
+	name: "RouterView",
+	inheritAttrs: false,
+	props: routerViewProps,
+	compatConfig: { MODE: 3 },
+	setup(props, { attrs, slots }) {
+		const [routeToDisplay, matchedRouteRef, viewRef, settle, depth] = useRouterViewState(props);
+		const { app } = getCurrentInstance().appContext;
 		return () => {
-			const children = slots.default && preferSingleVNode(slots.default(link));
-			return props.custom ? children : h("a", {
-				"aria-current": link.isExactActive ? props.ariaCurrentValue : null,
-				href: link.href,
-				onClick: link.navigate,
-				class: elClass.value
-			}, children);
+			const route = routeToDisplay.value;
+			const currentName = props.name;
+			const matchedRoute = matchedRouteRef.value;
+			const ViewComponent = matchedRoute && matchedRoute.components[currentName];
+			if (!ViewComponent) return normalizeSlot(slots.default, {
+				Component: ViewComponent,
+				route
+			});
+			const onVnodeSettled = (vnode) => {
+				matchedRoute.instances[currentName] = viewRef.value;
+				nextTick(() => {
+					while (!vnode.el && vnode.component) vnode = vnode.component.subTree;
+					if (vnode.el?.getRootNode() === app._container.getRootNode()) settle(route);
+				});
+			};
+			const routePropsOption = matchedRoute.props[currentName];
+			const component = h(ViewComponent, assign({}, routePropsOption ? routePropsOption === true ? route.params : typeof routePropsOption === "function" ? routePropsOption(route) : routePropsOption : null, attrs, {
+				onVnodeUnmounted: (vnode) => {
+					if (vnode.component.isUnmounted) matchedRoute.instances[currentName] = null;
+				},
+				onVnodeMounted: onVnodeSettled,
+				onVnodeUpdated: onVnodeSettled,
+				ref: viewRef
+			}));
+			return normalizeSlot(slots.default, {
+				Component: component,
+				route
+			}) || component;
 		};
 	}
 });
-/** @internal */
-function guardEvent(e) {
-	if (e.metaKey || e.altKey || e.ctrlKey || e.shiftKey) return;
-	if (e.defaultPrevented) return;
-	if (e.button !== void 0 && e.button !== 0) return;
-	if (e.currentTarget && e.currentTarget.getAttribute) {
-		const target = e.currentTarget.getAttribute("target");
-		if (/\b_blank\b/i.test(target)) return;
-	}
-	if (e.preventDefault) e.preventDefault();
-	return true;
-}
-/** @internal */
-function includesParams(outer, inner) {
-	for (const key in inner) {
-		const innerValue = inner[key];
-		const outerValue = outer[key];
-		if (isArray(innerValue)) {
-			if (!isArray(outerValue) || outerValue.length !== innerValue.length || innerValue.some((value, i) => value.valueOf() !== outerValue[i].valueOf())) return false;
-		} else if (innerValue !== outerValue) return false;
-	}
-	return true;
+function normalizeSlot(slot, data) {
+	if (!slot) return null;
+	const slotContent = slot(data);
+	return slotContent.length === 1 ? slotContent[0] : slotContent;
 }
 /**
-* Get the original path value of a record by following its aliasOf
-* @param record
+* Component to display the current route the user is at.
 */
-function getOriginalPath(record) {
-	return record ? record.aliasOf ? record.aliasOf.path : record.path : "";
-}
-/**
-* Utility class to get the active class based on defaults.
-* @param propClass
-* @param globalClass
-* @param defaultClass
-*/
-var getLinkClass = (propClass, globalClass, defaultClass) => propClass != null ? propClass : globalClass != null ? globalClass : defaultClass;
+var RouterView = RouterViewImpl;
 // ../../node_modules/vue-router/dist/vue-router.js
 /*!
-* vue-router v5.5.1
+* vue-router v5.5.3
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -18352,12 +18508,14 @@ function tokenizePath(path) {
 	let customRe = "";
 	function consumeBuffer() {
 		if (!buffer) return;
+		const lastToken = segment[segment.length - 1];
+		if (lastToken?.type === 1 && lastToken.repeatable) throw /* @__PURE__ */ new SyntaxError(`Invalid path "${path}"`);
 		if (state === 0) segment.push({
 			type: 0,
 			value: buffer
 		});
 		else if (state === 1 || state === 2 || state === 3) {
-			if (segment.length > 1 && (char === "*" || char === "+")) crash(`A repeatable param (${buffer}) must be alone in its segment. eg: '/:ids+.`);
+			if (segment.length && (char === "*" || char === "+")) throw /* @__PURE__ */ new SyntaxError(`Invalid path "${path}"`);
 			segment.push({
 				type: 1,
 				value: buffer,
@@ -18672,9 +18830,9 @@ function createRouterMatcher(routes, globalOptions) {
 			if (index > -1) {
 				matchers.splice(index, 1);
 				if (matcherRef.record.name) matcherMap.delete(matcherRef.record.name);
-				matcherRef.children.forEach(removeRoute);
-				matcherRef.alias.forEach(removeRoute);
 			}
+			matcherRef.children.forEach(removeRoute);
+			matcherRef.alias.forEach(removeRoute);
 		}
 	}
 	function getRoutes() {
@@ -18694,7 +18852,9 @@ function createRouterMatcher(routes, globalOptions) {
 			matcher = matcherMap.get(location.name);
 			if (!matcher) throw createRouterError(1, { location });
 			name = matcher.record.name;
-			params = assign(pickParams(currentLocation.params, matcher.keys.filter((k) => !k.optional).concat(matcher.parent ? matcher.parent.keys.filter((k) => k.optional) : []).map((k) => k.name)), location.params && pickParams(location.params, matcher.keys.map((k) => k.name)));
+			const inheritedParams = pickParams(currentLocation.params, matcher.keys.filter((k) => !k.optional).concat(matcher.parent ? matcher.parent.keys.filter((k) => k.optional) : []).map((k) => k.name));
+			params = assign({}, inheritedParams, location.params && pickParams(location.params, matcher.keys.map((k) => k.name)));
+			applyNullishParams(matcher, params, inheritedParams);
 			path = matcher.stringify(params);
 		} else if (location.path != null) {
 			path = location.path;
@@ -18714,6 +18874,7 @@ function createRouterMatcher(routes, globalOptions) {
 			});
 			name = matcher.record.name;
 			params = assign({}, currentLocation.params, location.params);
+			applyNullishParams(matcher, params, currentLocation.params);
 			path = matcher.stringify(params);
 		}
 		const matched = [];
@@ -18812,6 +18973,21 @@ function mergeMetaFields(matched) {
 	return matched.reduce((meta, record) => assign(meta, record.meta), {});
 }
 /**
+* Handles nullish values of explicit params: they remove optional params and
+* keep the inherited value of required params.
+*
+* @param matcher - matcher of the resolved location
+* @param params - merged params, modified in place
+* @param inheritedParams - params inherited from the current location
+*/
+function applyNullishParams(matcher, params, inheritedParams) {
+	for (const name in params) if (params[name] == null) {
+		const key = matcher.keys.find((k) => k.name === name);
+		if (key && !key.optional && name in inheritedParams) params[name] = inheritedParams[name];
+		else delete params[name];
+	}
+}
+/**
 * Performs a binary search to find the correct insertion index for a new matcher.
 *
 * Matchers are primarily sorted by their score. If scores are tied then we also consider parent/child relationships,
@@ -18846,95 +19022,6 @@ function getInsertionAncestor(matcher) {
 function isMatchable({ record }) {
 	return !!(record.name || record.components && Object.keys(record.components).length || record.redirect);
 }
-var RouterViewImpl = /*#__PURE__*/ defineComponent({
-	name: "RouterView",
-	inheritAttrs: false,
-	props: {
-		name: {
-			type: String,
-			default: "default"
-		},
-		route: Object
-	},
-	compatConfig: { MODE: 3 },
-	setup(props, { attrs, slots }) {
-		const injectedRoute = inject(routerViewLocationKey);
-		const routeToDisplay = computed(() => props.route || injectedRoute.value);
-		const injectedDepth = inject(viewDepthKey, 0);
-		const depth = computed(() => {
-			let initialDepth = unref(injectedDepth);
-			const { matched } = routeToDisplay.value;
-			let matchedRoute;
-			while ((matchedRoute = matched[initialDepth]) && !matchedRoute.components) initialDepth++;
-			return initialDepth;
-		});
-		const matchedRouteRef = computed(() => routeToDisplay.value.matched[depth.value]);
-		provide(viewDepthKey, computed(() => depth.value + 1));
-		provide(matchedRouteKey, matchedRouteRef);
-		provide(routerViewLocationKey, routeToDisplay);
-		provide(routeLocationKey, createReactiveRoute(routeToDisplay));
-		const onRouteRenderedCallbacks = /* @__PURE__ */ new Set();
-		provide(routerViewOnRouteRenderedKey, onRouteRenderedCallbacks);
-		const viewRef = /* @__PURE__ */ ref();
-		let settledRoute = START_LOCATION_NORMALIZED;
-		const { app } = getCurrentInstance().appContext;
-		watch(() => [
-			viewRef.value,
-			matchedRouteRef.value,
-			props.name
-		], ([instance, to, name], [oldInstance, from, _oldName]) => {
-			if (to) {
-				to.instances[name] = instance;
-				if (from && from !== to && instance && instance === oldInstance) {
-					if (!to.leaveGuards.size) to.leaveGuards = from.leaveGuards;
-					if (!to.updateGuards.size) to.updateGuards = from.updateGuards;
-				}
-			}
-			if (instance && to && (!from || !isSameRouteRecord(to, from) || !oldInstance)) (to.enterCallbacks[name] || []).forEach((callback) => callback(instance));
-		}, { flush: "post" });
-		return () => {
-			const route = routeToDisplay.value;
-			const currentName = props.name;
-			const matchedRoute = matchedRouteRef.value;
-			const ViewComponent = matchedRoute && matchedRoute.components[currentName];
-			if (!ViewComponent) return normalizeSlot(slots.default, {
-				Component: ViewComponent,
-				route
-			});
-			const routePropsOption = matchedRoute.props[currentName];
-			const routeProps = routePropsOption ? routePropsOption === true ? route.params : typeof routePropsOption === "function" ? routePropsOption(route) : routePropsOption : null;
-			const onVnodeUnmounted = (vnode) => {
-				if (vnode.component.isUnmounted) matchedRoute.instances[currentName] = null;
-			};
-			const onVnodeSettled = (vnode) => nextTick(() => {
-				while (!vnode.el && vnode.component) vnode = vnode.component.subTree;
-				if (settledRoute === route || routeToDisplay.value !== route || vnode.el?.getRootNode() !== app._container.getRootNode()) return;
-				const from = settledRoute;
-				settledRoute = route;
-				for (const callback of onRouteRenderedCallbacks) callback(route, from);
-			});
-			const component = h(ViewComponent, assign({}, routeProps, attrs, {
-				onVnodeUnmounted,
-				onVnodeMounted: onVnodeSettled,
-				onVnodeUpdated: onVnodeSettled,
-				ref: viewRef
-			}));
-			return normalizeSlot(slots.default, {
-				Component: component,
-				route
-			}) || component;
-		};
-	}
-});
-function normalizeSlot(slot, data) {
-	if (!slot) return null;
-	const slotContent = slot(data);
-	return slotContent.length === 1 ? slotContent[0] : slotContent;
-}
-/**
-* Component to display the current route the user is at.
-*/
-var RouterView = RouterViewImpl;
 /**
 * Creates a Router instance that can be used by a Vue app.
 *
@@ -18953,7 +19040,7 @@ function createRouter(options) {
 	let pendingLocation = START_LOCATION_NORMALIZED;
 	if (isBrowser && options.scrollBehavior && "scrollRestoration" in history) history.scrollRestoration = "manual";
 	const normalizeParams = applyToParams.bind(null, (paramValue) => "" + paramValue);
-	const encodeParams = applyToParams.bind(null, encodeParam);
+	const encodeParams = applyToParams.bind(null, (v) => v == null ? v : encodeParam(v));
 	const decodeParams = applyToParams.bind(null, decode);
 	function addRoute(parentOrRoute, route) {
 		let parent;
@@ -19003,9 +19090,7 @@ function createRouter(options) {
 		let matcherLocation;
 		if (rawLocation.path != null) matcherLocation = assign({}, rawLocation, { path: parseURL(parseQuery$1, rawLocation.path, currentLocation.path).path });
 		else {
-			const targetParams = assign({}, rawLocation.params);
-			for (const key in targetParams) if (targetParams[key] == null) delete targetParams[key];
-			matcherLocation = assign({}, rawLocation, { params: encodeParams(targetParams) });
+			matcherLocation = assign({}, rawLocation, { params: encodeParams(rawLocation.params) });
 			currentLocation.params = encodeParams(currentLocation.params);
 		}
 		const matchedRoute = matcher.resolve(matcherLocation, currentLocation);
@@ -19263,8 +19348,10 @@ function createRouter(options) {
 		onError: errorListeners.add,
 		isReady,
 		install(app) {
-			app.component("RouterLink", RouterLink);
-			app.component("RouterView", RouterView);
+			if (!app.vapor) {
+				app.component("RouterLink", RouterLink);
+				app.component("RouterView", RouterView);
+			}
 			app.config.globalProperties.$router = router;
 			Object.defineProperty(app.config.globalProperties, "$route", {
 				enumerable: true,
