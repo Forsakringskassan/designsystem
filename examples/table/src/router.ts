@@ -2,6 +2,7 @@ import FTableColumnLiveExample from "@fkui/table-docs-examples/FTableColumnLiveE
 import FInteractiveTableCrudSortFilterExample from "@fkui/table-tests-examples/FInteractiveTableCrudSortFilterExample.vue";
 import FInteractiveTableSortFilterExample from "@fkui/table-tests-examples/FInteractiveTableSortFilterExample.vue";
 import FTableCrudDatasetExample from "@fkui/table-tests-examples/FTableCrudDatasetExample.vue";
+import FTableCrudSortFilterExample from "@fkui/table-tests-examples/FTableCrudSortFilterExample.vue";
 import FTableDynamicContextmenuExample from "@fkui/table-tests-examples/FTableDynamicContextmenuExample.vue";
 import FTableInputFieldsExample from "@fkui/table-tests-examples/FTableInputFieldsExample.vue";
 import FTableNavigationExample from "@fkui/table-tests-examples/FTableNavigationExample.vue";
@@ -21,6 +22,11 @@ const router = createRouter({
             path: "/sortfilter",
             name: "FTableSortFilterExample",
             component: FTableSortFilterExample,
+        },
+        {
+            path: "/crudsortfilter",
+            name: "FTableCrudSortFilterExample",
+            component: FTableCrudSortFilterExample,
         },
         {
             path: "/interactivesortfilter",

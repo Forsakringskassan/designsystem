@@ -10,6 +10,9 @@
             <router-link class="anchor anchor--block" :to="{ name: 'FTableSortFilterExample' }"
                 >SortFilter</router-link
             >
+            <router-link class="anchor anchor--block" :to="{ name: 'FTableCrudSortFilterExample' }"
+                >Crud + SortFilter</router-link
+            >
             <router-link
                 class="anchor anchor--block"
                 :to="{ name: 'FInteractiveTableSortFilterExample' }"
