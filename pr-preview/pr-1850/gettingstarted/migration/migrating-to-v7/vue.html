@@ -26,7 +26,7 @@
     "@fkui/vue/selectors": "../../../assets/vendor-fkui-vue-selectors-8b05fd.js",
     "@fkui/logic": "../../../assets/vendor-fkui-logic-7866a8.js",
     "@fkui/date": "../../../assets/vendor-fkui-date-e69aa3.js",
-    "@fkui/vue": "../../../assets/vendor-fkui-vue-c33866.js",
+    "@fkui/vue": "../../../assets/vendor-fkui-vue-928534.js",
     "@fkui/vue-labs": "../../../assets/vendor-fkui-vue-labs-37a3e4.js",
     "@forsakringskassan/docs-live-example": "../../../assets/vendor-forsakringskassan-docs-live-example-397dc2.js"
   },
@@ -35,7 +35,7 @@
     "../../../assets/vendor-fkui-vue-selectors-8b05fd.js": "sha384-2mnkTHm7o+ZAcO/zNNF4QL71Iw2LhmAkVUK7+jnhoZ1o5YP4KO3kW5cPW5lEl+P9",
     "../../../assets/vendor-fkui-logic-7866a8.js": "sha384-eXsoTVUCSvvgA62uGrKZbhHoXqCpRXd2WnxidTe6ei5+SaNSL6q3l3M9UO+UyvQs",
     "../../../assets/vendor-fkui-date-e69aa3.js": "sha384-jnB2UL07zrp0tG0WvHrWGs8AwuSkGCNmCw+vyrs6LHSKH1uvPeuA1mHMcqgmKzdA",
-    "../../../assets/vendor-fkui-vue-c33866.js": "sha384-rxojP0FUTTMxDi4/XfhfRjLHkJJR+2aOZEkbzwcaFr0OSbOHYOjr+4AFDhrc2XLV",
+    "../../../assets/vendor-fkui-vue-928534.js": "sha384-8hVMTDyO5qUzCnUYss3WcOTkgXilaX0MTsJitZj5kQb4JpPAAs/CzYqq1xiHXHot",
     "../../../assets/vendor-fkui-vue-labs-37a3e4.js": "sha384-N/HfKkajpXjdrrHo9mjCSJYlF7njhDq86owwuIac3sUncnfL0s0jYFVrZdohsxm3",
     "../../../assets/vendor-forsakringskassan-docs-live-example-397dc2.js": "sha384-tV9GNfyo7hj3EgVS5G7SAzwdunjkG1A4IfBl69A2sM1edYoEeESy2IQ3Qw/MfRnJ"
   }
@@ -7213,10 +7213,37 @@ Behåll explicita <code>true</code>-värden och dynamiska värden.</p>
 Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.</p>
 
             </details>
+        <h3 id="ny_lista_med_befintliga_rader_raknas_som_redigering" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#ny_lista_med_befintliga_rader_raknas_som_redigering">Ny lista med befintliga rader räknas som redigering</a></h3><p class="docs-paragraph">Tidigare sorterades och filtrerades listan om varje gång <code>data</code> sattes till en ny lista.
+Nu räknas en ny lista som innehåller någon av de tidigare raderna som en redigering, på samma sätt som när raderna ändras direkt i listan:</p>
+<ul>
+<li>Nya rader läggs till sist i stället för att sorteras in.</li>
+<li>Raderna filtreras inte om.</li>
+<li>Sökningen och markerade rader i tabellen behålls, tidigare tömdes de.</li>
+<li>Sorteringslistan återställs till &quot;Välj&quot; eftersom listan inte längre är sorterad.</li>
+</ul>
+<p class="docs-paragraph">Det gäller till exempel uppdateringar från <a href="../../../components/table-and-list/fcruddataset.html">datamängdredigeraren</a>.</p>
+<p class="docs-paragraph">Om den nya listan inte innehåller någon av de tidigare raderna, till exempel när data hämtas på nytt från servern, sorteras och filtreras listan om som tidigare.</p>
+<p class="docs-paragraph">I de flesta fall behöver du inte ändra något.
+Användaren sorterar om genom att välja sortering igen och filtrerar om genom att ändra sökningen.
+Om applikationen ändå måste sortera om direkt kan du ersätta listan med nya objekt, till exempel <code>items.value = items.value.map((it) =&gt; ({ ...it }))</code>.
+Då töms även sökningen och de markerade raderna.</p>
+<p class="docs-paragraph">Läs mer om <a href="../../../components/table-and-list/fsortfilterdataset.html#redigering_av_innehall">redigering av innehåll</a>.</p>
+
+            <details class="docs-messagebox docs-messagebox--details">
+                <summary class="docs-messagebox__title">
+                    🤖 Prompt för AI Agenter
+                </summary>
+                <p class="docs-paragraph">Leta upp användningar av <code>FSortFilterDataset</code> där <code>data</code> sätts till en ny lista som innehåller befintliga rader, till exempel med spread, <code>filter()</code>, <code>map()</code> som returnerar samma objekt eller via <code>FCrudDataset</code>.
+Ändra ingenting om koden inte förutsätter att listan sorteras eller filtreras om, eller att sökningen töms, efter ändringen.
+Om koden förutsätter det, rapportera platsen till utvecklaren i stället för att ändra beteendet.</p>
+<p class="docs-paragraph">Verifiera resultatet genom att bygga projektet och köra enhetstester.
+Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.</p>
+
+            </details>
         <h2 id="getlegacyinternalkey" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#getlegacyinternalkey"><code>getLegacyInternalKey()</code></a></h2><p class="docs-paragraph">Använd <code>findItemIdentifier()</code> om objektet kan sakna en identifierare, eller <code>getItemIdentifier()</code> om identifieraren är garanterad att finnas, istället för att hämta ut nyckeln.</p>
 
                 <div
-                    id="example-893a43"
+                    id="example-2b495a"
                     class="code-preview code-preview--default"
                     
                     
@@ -7242,7 +7269,7 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
         <h2 id="tablescroll" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#tablescroll"><code>TableScroll</code></a></h2><p class="docs-paragraph"><code>FDataTable</code> och <code>FInteractiveTable</code> stödjer inte längre <code>TableScroll.VERTICAL</code> och <code>TableScroll.BOTH</code>.</p>
 
                 <div
-                    id="example-532d16"
+                    id="example-5f6ac8"
                     class="code-preview code-preview--default"
                     
                     
@@ -7278,7 +7305,7 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
 Om popup tidigare använde standardbeteendet, lägg till <code>focus</code> för att fortsätta flytta fokus till det första tabbningsbara elementet när popup öppnas och återställa fokus när den stängs:</p>
 
                 <div
-                    id="example-06742a"
+                    id="example-90438c"
                     class="code-preview code-preview--default"
                     
                     
@@ -7294,7 +7321,7 @@ Ta bort <code>:set-focus=&quot;false&quot;</code> eftersom avstängd fokushanter
 Ett dynamiskt värde för <code>set-focus</code> kan istället skickas till <code>focus</code>:</p>
 
                 <div
-                    id="example-0aa2e0"
+                    id="example-a90d8f"
                     class="code-preview code-preview--default"
                     
                     
@@ -7308,7 +7335,7 @@ Ett dynamiskt värde för <code>set-focus</code> kan istället skickas till <cod
             <p class="docs-paragraph">Om du använder <code>focus-element</code>, skicka funktionen till <code>focus</code> istället:</p>
 
                 <div
-                    id="example-7e8e48"
+                    id="example-9e7ab1"
                     class="code-preview code-preview--default"
                     
                     
@@ -7323,7 +7350,7 @@ Ett dynamiskt värde för <code>set-focus</code> kan istället skickas till <cod
 Exemplet utgår från att <code>shouldSetFocus</code> är en Vue-ref:</p>
 
                 <div
-                    id="example-18907c"
+                    id="example-b3cb76"
                     class="code-preview code-preview--default"
                     
                     
@@ -7337,7 +7364,7 @@ Exemplet utgår från att <code>shouldSetFocus</code> är en Vue-ref:</p>
                 </div>
             
                 <div
-                    id="example-ad66c1"
+                    id="example-259899"
                     class="code-preview code-preview--default"
                     
                     
@@ -7358,7 +7385,7 @@ Detta gäller även om du hade stängt av fokushanteringen med <code>:set-focus=
 Behåll dynamiska värden för <code>keyboard-trap</code> och låt den vara avstängd där den tidigare var <code>false</code>.</p>
 
                 <div
-                    id="example-e7a442"
+                    id="example-0ce234"
                     class="code-preview code-preview--default"
                     
                     
@@ -7371,7 +7398,7 @@ Behåll dynamiska värden för <code>keyboard-trap</code> och låt den vara avst
                 </div>
             
                 <div
-                    id="example-fdb9d7"
+                    id="example-80cf1f"
                     class="code-preview code-preview--default"
                     
                     
@@ -7407,7 +7434,7 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
 <p class="docs-paragraph">Om du vill att det första steget ska få fokus när guiden öppnas, lägg till <code>focus-initial-step</code>:</p>
 
                 <div
-                    id="example-336440"
+                    id="example-b3ef57"
                     class="code-preview code-preview--default"
                     
                     
@@ -7426,7 +7453,7 @@ Ta bort <code>disable-initial-focus</code> från befintlig kod om den används, 
 <p class="docs-paragraph">Om du vill behålla fellistan, lägg till propen explicit:</p>
 
                 <div
-                    id="example-e6481e"
+                    id="example-90ba48"
                     class="code-preview code-preview--default"
                     
                     
@@ -7442,7 +7469,7 @@ Ta bort <code>disable-initial-focus</code> från befintlig kod om den används, 
             <p class="docs-paragraph">Om du redan använder <code>:use-error-list=&quot;false&quot;</code> kan du ta bort det:</p>
 
                 <div
-                    id="example-f2dcc6"
+                    id="example-f80746"
                     class="code-preview code-preview--default"
                     
                     
@@ -7537,9 +7564,9 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
         <a class="docs-footer__anchor" href="../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">release/v7</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/cbc02d88472dc7df4961e486ab552f2c2613362b">cbc02d8</a>)<br />
+<div class="version"><span class="version-text-block">release/v7</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/0ff4e6d518a18fbd2ca4bbd1a015b57308826f56">0ff4e6d</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1850">PR 1850</a><br />
-       <span class="version-text-block">2026-11-30 12:25</span>
+       <span class="version-text-block">2026-11-30 13:51</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">

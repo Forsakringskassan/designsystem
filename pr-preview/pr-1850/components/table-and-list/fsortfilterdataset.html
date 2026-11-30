@@ -26,7 +26,7 @@
     "@fkui/vue/selectors": "../../assets/vendor-fkui-vue-selectors-8b05fd.js",
     "@fkui/logic": "../../assets/vendor-fkui-logic-7866a8.js",
     "@fkui/date": "../../assets/vendor-fkui-date-e69aa3.js",
-    "@fkui/vue": "../../assets/vendor-fkui-vue-c33866.js",
+    "@fkui/vue": "../../assets/vendor-fkui-vue-928534.js",
     "@fkui/vue-labs": "../../assets/vendor-fkui-vue-labs-37a3e4.js",
     "@forsakringskassan/docs-live-example": "../../assets/vendor-forsakringskassan-docs-live-example-397dc2.js"
   },
@@ -35,7 +35,7 @@
     "../../assets/vendor-fkui-vue-selectors-8b05fd.js": "sha384-2mnkTHm7o+ZAcO/zNNF4QL71Iw2LhmAkVUK7+jnhoZ1o5YP4KO3kW5cPW5lEl+P9",
     "../../assets/vendor-fkui-logic-7866a8.js": "sha384-eXsoTVUCSvvgA62uGrKZbhHoXqCpRXd2WnxidTe6ei5+SaNSL6q3l3M9UO+UyvQs",
     "../../assets/vendor-fkui-date-e69aa3.js": "sha384-jnB2UL07zrp0tG0WvHrWGs8AwuSkGCNmCw+vyrs6LHSKH1uvPeuA1mHMcqgmKzdA",
-    "../../assets/vendor-fkui-vue-c33866.js": "sha384-rxojP0FUTTMxDi4/XfhfRjLHkJJR+2aOZEkbzwcaFr0OSbOHYOjr+4AFDhrc2XLV",
+    "../../assets/vendor-fkui-vue-928534.js": "sha384-8hVMTDyO5qUzCnUYss3WcOTkgXilaX0MTsJitZj5kQb4JpPAAs/CzYqq1xiHXHot",
     "../../assets/vendor-fkui-vue-labs-37a3e4.js": "sha384-N/HfKkajpXjdrrHo9mjCSJYlF7njhDq86owwuIac3sUncnfL0s0jYFVrZdohsxm3",
     "../../assets/vendor-forsakringskassan-docs-live-example-397dc2.js": "sha384-tV9GNfyo7hj3EgVS5G7SAzwdunjkG1A4IfBl69A2sM1edYoEeESy2IQ3Qw/MfRnJ"
   }
@@ -7199,7 +7199,7 @@
         <div class="docs-badge-list">
             
             
-            <a class="docs-badge docs-badge--component docs-badge-link" href="https://github.com/Forsakringskassan/designsystem/blob/cbc02d88472dc7df4961e486ab552f2c2613362b/packages/vue/src/components/FSortFilterDataset/FSortFilterDataset.vue">
+            <a class="docs-badge docs-badge--component docs-badge-link" href="https://github.com/Forsakringskassan/designsystem/blob/0ff4e6d518a18fbd2ca4bbd1a015b57308826f56/packages/vue/src/components/FSortFilterDataset/FSortFilterDataset.vue">
                 FSortFilterDataset
             </a>
             
@@ -7622,14 +7622,22 @@ Om <code>filterAttributes</code> inte anges inkluderas alla attribut i filtrerin
 </code></pre>
                 </div>
             </div>
-        <h2 id="redigering_av_innehall" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#redigering_av_innehall">Redigering av innehåll</a></h2><p class="docs-paragraph">Om innehållet i en sorterad lista/tabell redigeras (exempelvis att användaren redigerar en rad) uppdateras inte sorteringsordningen i listan/tabellen.
-Användaren måste aktivt sortera om listan/tabellen .
-Nya rader läggs till sist oavsett sorteringsordning.
-Användaren behöver även här aktivt sortera om listan/tabellen.
-Om datamängden ersätts helt körs filter och sortering på nytt.</p>
+        <h2 id="redigering_av_innehall" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#redigering_av_innehall">Redigering av innehåll</a></h2><p class="docs-paragraph">När rader läggs till, ändras eller tas bort körs varken sortering eller filtrering om.
+Raderna ligger kvar där de är så att användaren inte tappar bort raden som just ändrats:</p>
+<ul>
+<li>Ändrade rader ligger kvar på samma plats.</li>
+<li>Nya rader läggs till sist.</li>
+<li>Borttagna rader försvinner.</li>
+<li>Sökningen och markerade rader behålls.</li>
+<li>Sorteringslistan återställs till &quot;Välj&quot; eftersom listan inte längre är sorterad.</li>
+</ul>
+<p class="docs-paragraph">Det gäller även om raden inte längre matchar sorteringen eller sökningen.
+Användaren sorterar om genom att välja sortering igen och filtrerar om genom att ändra sökningen.</p>
+<p class="docs-paragraph">Samma sak gäller när <code>data</code> sätts till en ny lista som innehåller någon av de tidigare raderna, till exempel med <a href="./fcruddataset.html">datamängdredigeraren</a>.
+Om datamängden ersätts helt, det vill säga den nya listan innehåller ingen av de tidigare raderna, töms sökningen och både filtrering och sortering körs på nytt.</p>
 <h2 id="datamangdsorterare_och_egen_presentation" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#datamangdsorterare_och_egen_presentation">Datamängdsorterare och egen presentation</a></h2>
             <div
-                id="example-14e1cf"
+                id="example-3b8107"
                 class="code-preview code-preview--default"
                 
                 
@@ -7720,7 +7728,7 @@ Om datamängden ersätts helt körs filter och sortering på nytt.</p>
         <h2 id="andra_rubrikniva" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#andra_rubrikniva">Ändra rubriknivå</a></h2><p class="docs-paragraph">Du kan variera storleken genom att inte använda den tillgängliga <code>slotClass</code> (som sätter den standardiserade storleken för rubriken).</p>
 
                 <div
-                    id="example-a352af"
+                    id="example-dceaeb"
                     class="code-preview code-preview--default"
                     
                     
@@ -7746,7 +7754,7 @@ Om datamängden ersätts helt körs filter och sortering på nytt.</p>
                 </div>
             
             <div
-                id="example-8bf58a"
+                id="example-da46a3"
                 class="code-preview code-preview--default"
                 
                 
@@ -7819,7 +7827,7 @@ Om datamängden ersätts helt körs filter och sortering på nytt.</p>
 Om det går att specificera träffar så är det bättre att göra det, till exempel &quot;Det finns inga frukter att visa&quot; istället för &quot;Det finns inga träffar att visa&quot;.</p>
 
                 <div
-                    id="example-2529d7"
+                    id="example-2bce20"
                     class="code-preview code-preview--default"
                     
                     
@@ -7839,7 +7847,7 @@ Om det går att specificera träffar så är det bättre att göra det, till exe
             <p class="docs-paragraph">Detta går också utnyttja i tabell för att presentera om tabellen är tom pga filtrering eller att inga rader fanns från första början:</p>
 
                 <div
-                    id="example-21bb7f"
+                    id="example-bf2f61"
                     class="code-preview code-preview--default"
                     
                     
@@ -7864,7 +7872,7 @@ Om det går att specificera träffar så är det bättre att göra det, till exe
                 </div>
             
                 <div
-                    id="example-cc5d84"
+                    id="example-8e6692"
                     class="code-preview code-preview--default"
                     
                     data-tags="nomarkup"
@@ -8196,9 +8204,9 @@ Default includes all attributes.</p>
         <a class="docs-footer__anchor" href="../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">release/v7</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/cbc02d88472dc7df4961e486ab552f2c2613362b">cbc02d8</a>)<br />
+<div class="version"><span class="version-text-block">release/v7</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/0ff4e6d518a18fbd2ca4bbd1a015b57308826f56">0ff4e6d</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1850">PR 1850</a><br />
-       <span class="version-text-block">2026-11-30 12:25</span>
+       <span class="version-text-block">2026-11-30 13:51</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">

@@ -31153,6 +31153,18 @@ function sortFilterData(data, filterAttributes, searchString, sortAttribute) {
 		ascending: sortAttribute.ascending
 	});
 }
+/**
+* Returns true if `newData` is an edited revision of `oldData` (rows added,
+* removed or modified) rather than a completely new dataset, i.e. at least one
+* row is kept. An empty dataset is always considered new.
+*
+* @internal
+*/
+function isEditedDataset(newData, oldData) {
+	if (!oldData || oldData.length === 0 || newData.length === 0) return false;
+	const previous = new Set(oldData.map(toRaw));
+	return newData.some((it) => previous.has(/* @__PURE__ */ toRaw(it)));
+}
 function noop$1() {}
 function useSortFilterDataset(data, sortableAttributes, filterAttributes, defaultSortAttribute, defaultSortAscending, callbacks = {}) {
 	const searchString = /* @__PURE__ */ ref("");
@@ -31238,7 +31250,8 @@ function useSortFilterDataset(data, sortableAttributes, filterAttributes, defaul
 		}
 	}
 	let datasetReplaced = false;
-	watch(() => toValue(data), () => {
+	watch(() => toValue(data), (newData, oldData) => {
+		if (isEditedDataset(newData, oldData)) return;
 		datasetReplaced = true;
 		handleFullRecompute();
 	}, {

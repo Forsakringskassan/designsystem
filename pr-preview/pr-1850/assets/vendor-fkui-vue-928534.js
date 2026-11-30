@@ -16283,6 +16283,11 @@ function sortFilterData(data, filterAttributes, searchString, sortAttribute) {
     ascending: sortAttribute.ascending
   });
 }
+function isEditedDataset(newData, oldData) {
+  if (!oldData || oldData.length === 0 || newData.length === 0) return false;
+  const previous = new Set(oldData.map(toRaw));
+  return newData.some((it) => previous.has(toRaw(it)));
+}
 function noop$1() {
 }
 function useSortFilterDataset(data, sortableAttributes, filterAttributes, defaultSortAttribute, defaultSortAscending, callbacks = {}) {
@@ -16357,7 +16362,8 @@ function useSortFilterDataset(data, sortableAttributes, filterAttributes, defaul
     }
   }
   let datasetReplaced = false;
-  watch(() => toValue(data), () => {
+  watch(() => toValue(data), (newData, oldData) => {
+    if (isEditedDataset(newData, oldData)) return;
     datasetReplaced = true;
     handleFullRecompute();
   }, {
