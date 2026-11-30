@@ -28,7 +28,7 @@ Det är ett komponentbibliotek framtaget för designverktyget Figma.
 
 ### Visuellt
 
-Designsystemet har en färgpalett som utgår från Försäkringskassans grafiska profil.
+På sidan {@link colors Färger} hittar du designsystemets färgpalett och råd om hur du använder färger i din applikation.
 Grid-systemet används för att designa responsiva användargränssnitt.
 Läs mer om {@link theme visuellt}.
 
