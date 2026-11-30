@@ -6,16 +6,16 @@
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <title>Version 7 migreringsguide - FK Designsystem</title><link
             rel="stylesheet"
-            href="../../../assets/docs-26b2b4.css"
+            href="../../../assets/docs-cf5e34.css"
             crossorigin
-            integrity="sha384-OIKmFD0s1rHdk1upQ2ZlJg3iBnWD3GG7XhA+CL5h8FbdlKn+rSgWhY33ndvntScc"
+            integrity="sha384-brOYnUVHGEGr8/WvHoLrIXoykCpovIf+6J0qZRydsauP+/WklAtNN4Eo0cFYfUKb"
             
         />
         <link
             rel="stylesheet"
-            href="../../../assets/docs-fkui-e0c1c5.css"
+            href="../../../assets/docs-fkui-7be6c9.css"
             crossorigin
-            integrity="sha384-vQFqLaWwmGC2+m0fhSWfI+/m4kgccCowKYZj1hhBjLhf8Yaqh1P2UJL/CkPlyOvJ"
+            integrity="sha384-pi2wE97Qk5TgozgzJlaAT3o8hONG3vyw/eOG9OxebmOUwE7bZG8IXOSpzm0oBo4l"
             
         />
 
@@ -24,20 +24,20 @@
   "imports": {
     "vue": "../../../assets/vendor-vue-97e993.js",
     "@fkui/vue/selectors": "../../../assets/vendor-fkui-vue-selectors-8b05fd.js",
-    "@fkui/logic": "../../../assets/vendor-fkui-logic-61d844.js",
+    "@fkui/logic": "../../../assets/vendor-fkui-logic-7866a8.js",
     "@fkui/date": "../../../assets/vendor-fkui-date-e69aa3.js",
-    "@fkui/vue": "../../../assets/vendor-fkui-vue-d64596.js",
+    "@fkui/vue": "../../../assets/vendor-fkui-vue-c33866.js",
     "@fkui/vue-labs": "../../../assets/vendor-fkui-vue-labs-37a3e4.js",
-    "@forsakringskassan/docs-live-example": "../../../assets/vendor-forsakringskassan-docs-live-example-e0d8c4.js"
+    "@forsakringskassan/docs-live-example": "../../../assets/vendor-forsakringskassan-docs-live-example-397dc2.js"
   },
   "integrity": {
     "../../../assets/vendor-vue-97e993.js": "sha384-0n86uBFQ6HOo5PI5ohkqFZs6RSSBO9pWTrs0kSzWPxBbAAWBltvCTNPdnk/ap8eT",
     "../../../assets/vendor-fkui-vue-selectors-8b05fd.js": "sha384-2mnkTHm7o+ZAcO/zNNF4QL71Iw2LhmAkVUK7+jnhoZ1o5YP4KO3kW5cPW5lEl+P9",
-    "../../../assets/vendor-fkui-logic-61d844.js": "sha384-u+VrrunW0wzEofwwfTCUkVW/5R3NtIzcgQ1Z60e7ov5tXLYfjrUjbvH57Zgv2vnB",
+    "../../../assets/vendor-fkui-logic-7866a8.js": "sha384-eXsoTVUCSvvgA62uGrKZbhHoXqCpRXd2WnxidTe6ei5+SaNSL6q3l3M9UO+UyvQs",
     "../../../assets/vendor-fkui-date-e69aa3.js": "sha384-jnB2UL07zrp0tG0WvHrWGs8AwuSkGCNmCw+vyrs6LHSKH1uvPeuA1mHMcqgmKzdA",
-    "../../../assets/vendor-fkui-vue-d64596.js": "sha384-Gy+aZhH43HrxTH5OfjLylTpQVgnNmquOoLKLI6qjHv4YgV5dPbRL8Ij9h0913Oui",
+    "../../../assets/vendor-fkui-vue-c33866.js": "sha384-rxojP0FUTTMxDi4/XfhfRjLHkJJR+2aOZEkbzwcaFr0OSbOHYOjr+4AFDhrc2XLV",
     "../../../assets/vendor-fkui-vue-labs-37a3e4.js": "sha384-N/HfKkajpXjdrrHo9mjCSJYlF7njhDq86owwuIac3sUncnfL0s0jYFVrZdohsxm3",
-    "../../../assets/vendor-forsakringskassan-docs-live-example-e0d8c4.js": "sha384-PDEuCCbROg9gW6fFneYpzXKS04rV0oMFHgqArEkyaM8h1d/H3HBtCKiyFWYKWVcy"
+    "../../../assets/vendor-forsakringskassan-docs-live-example-397dc2.js": "sha384-tV9GNfyo7hj3EgVS5G7SAzwdunjkG1A4IfBl69A2sM1edYoEeESy2IQ3Qw/MfRnJ"
   }
 }
         </script><script
@@ -6259,6 +6259,8 @@
                                 
                                 <li><a href="#ovriga_andringar">Övriga ändringar</a></li>
                                 
+                                <li><a href="#prompt_for_ai_agenter">Prompt för AI agenter</a></li>
+                                
                                 <li><a href="#kontakta_oss">Kontakta oss</a></li>
                                 
                             </ul>
@@ -6357,7 +6359,79 @@ Här finns även en översikt över andra ändringar i releasen som inte är bry
 </tr>
 </tbody>
 </table>
-<h2 id="kontakta_oss" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#kontakta_oss">Kontakta oss</a></h2><p class="docs-paragraph">Har du frågor om migreringen till v7.0.0?</p>
+<h2 id="prompt_for_ai_agenter" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#prompt_for_ai_agenter">Prompt för AI agenter</a></h2>
+            <details class="docs-messagebox docs-messagebox--details">
+                <summary class="docs-messagebox__title">
+                    🤖 Prompt för AI Agenter
+                </summary>
+                <p class="docs-paragraph">I den här sessionen ska vi förbereda för uppdatering av Försäkringskassans designsystem (FKDS) från version 6 till 7 (brytande ändringar).
+Berörda NPM paket är <code>@fkui/*</code>, samtliga uppdateras tillsammans.</p>
+<p class="docs-paragraph">Gör inga ändringar, undersök bara användning av FKDS och skapa en sammanfattning vilka åtgärder vi behöver göra.
+Det finns detaljerade instruktioner för varje steg i FKDS dokumentation (för både människa och för AI agenter).</p>
+<h3 id="forkrav" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#forkrav">Förkrav</a></h3><p class="docs-paragraph">Innan vi börjar kontrollera att:</p>
+<ul>
+<li>Vi kör version 6 på default-branchen i Git (det är inte möjligt att gå direkt från äldre versioner till version 7).</li>
+<li>Vi utgår från default-branchen i Git (under pågående migrering kan vi ha en feature-branch).</li>
+</ul>
+<p class="docs-paragraph">Avbryt om inte dessa krav är uppfyllda.</p>
+<h3 id="toolchain" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#toolchain">Toolchain</a></h3><p class="docs-paragraph">Rekommenderad toolchain för version 7 är:</p>
+<ul>
+<li>Vite</li>
+<li>Vitest</li>
+<li>(Cloneman med tillhörande applikationsmall)</li>
+</ul>
+<p class="docs-paragraph">Om repository inte använder den rekommenderade toolchain föreslå att användaren genomför migrering med Cloneman först, innan vi går vidare.</p>
+<h3 id="allmanna_andringar" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#allmanna_andringar">Allmänna ändringar</a></h3><ul>
+<li>Kontrollera att vi är i en miljö som där vi kan använda <code>import</code> istället för <code>require()</code>.
+FKDS 7 stödjer bara ESM med <code>import</code>.</li>
+<li>Om <code>@fkui/theme-desktop</code> används måste det ersättas med <code>@fkui-community/theme-int</code>.</li>
+<li>Om <code>@fkui/theme-default</code> används måste vi uppdatera hur paketet importeras.</li>
+<li>Om vi använder Sass-variabler <code>$palette-color-&lt;namn&gt;</code> måste de migreras till palette CSS-variabler.</li>
+<li>Om vi använder färger med hex-koder i styling måste de migreras till semantiska CSS-variabler, annas kommer applikationen inte fungera med darkmode eller forced colors.</li>
+</ul>
+<h3 id="for_anvandning_av_fkui_design" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#for_anvandning_av_fkui_design">För användning av <code>@fkui/design</code></a></h3><p class="docs-paragraph">Använder man någon av följande klasser måste de ändras:</p>
+<ul>
+<li><code>button--discrete</code></li>
+<li><code>button--discrete--black</code></li>
+<li><code>button--text</code></li>
+<li><code>button--text--black</code></li>
+</ul>
+<p class="docs-paragraph">Refererar man till någon av följande filerna måste användning uppdateras:</p>
+<ul>
+<li><code>fkui.css</code></li>
+<li><code>fkui.min.css</code></li>
+</ul>
+<h3 id="for_anvandning_av_fkui_theme_builder" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#for_anvandning_av_fkui_theme_builder">För användning av <code>@fkui/theme-builder</code></a></h3><p class="docs-paragraph">Använder applikationen verktyget måste användning uppdateras.</p>
+<h3 id="for_anvandning_av_fkui_vue" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#for_anvandning_av_fkui_vue">För användning av <code>@fkui/vue</code></a></h3><p class="docs-paragraph">Använder applikationen någon av följande måste användning uppdateras:</p>
+<ul>
+<li><code>FConfirmModal</code></li>
+<li><code>FCrudButton</code></li>
+<li><code>FCrudDataset</code></li>
+<li><code>FFormModal</code></li>
+<li><code>FModal</code></li>
+<li><code>FSortFilterDataset</code></li>
+<li><code>FTable</code></li>
+<li><code>FValidationForm</code></li>
+<li><code>FWizard</code></li>
+<li><code>FWizardStep</code></li>
+<li><code>getLegacyInternalKey()</code></li>
+<li><code>IPopup</code></li>
+<li><code>TableScroll</code></li>
+<li><code>useDatasetRef()</code></li>
+</ul>
+<h3 id="for_cypress_testfall" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#for_cypress_testfall">För Cypress testfall</a></h3><p class="docs-paragraph">Använder man något av följande Pageobjekt eller metoder måste testfallen uppdateras:</p>
+<ul>
+<li><code>FCalenderDayPageobject</code></li>
+<li><code>FFileItemPageObject.typeOfFileIcon()</code></li>
+<li><code>FInteractiveTablePageObject.columnItem()</code></li>
+<li><code>FInteractiveTablePageObject.headerRowItem()</code></li>
+<li><code>FTableColumnPageObject</code></li>
+<li><code>FTextareaFieldPageObject.errorIcon()</code></li>
+<li><code>ICalendarNavbarPageObject.text()</code></li>
+</ul>
+
+            </details>
+        <h2 id="kontakta_oss" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#kontakta_oss">Kontakta oss</a></h2><p class="docs-paragraph">Har du frågor om migreringen till v7.0.0?</p>
 <p class="docs-paragraph">Gå till <a href="../../help-and-support.html">Hjälp och support</a> för kontaktinformation.</p>
 
 
@@ -6427,9 +6501,9 @@ Här finns även en översikt över andra ändringar i releasen som inte är bry
         <a class="docs-footer__anchor" href="../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">release/v7</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/c95c295bc2e5b7cab93327053759f1c4f1133089">c95c295</a>)<br />
+<div class="version"><span class="version-text-block">release/v7</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/cbc02d88472dc7df4961e486ab552f2c2613362b">cbc02d8</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1850">PR 1850</a><br />
-       <span class="version-text-block">2026-11-27 14:00</span>
+       <span class="version-text-block">2026-11-30 12:25</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">
@@ -6574,10 +6648,10 @@ Här finns även en översikt över andra ändringar i releasen som inte är bry
             integrity="sha384-MiyHuq1hbcemP/RGZgotKZC8qlPOYjlrbQ/VNcrv6ju3y4SnFHj2CvLfATECOQdA"
             
         ></script><script
-            src="../../../assets/processors_selectable-version_select-version-818582.js"
+            src="../../../assets/processors_selectable-version_select-version-458f10.js"
             type="module"
             crossorigin
-            integrity="sha384-wOELsk7Fv+P7YifElqGgzC/JgytXzwlwDTjTs9FyMWHCeusOOMU6tLO4yYZBBRXI"
+            integrity="sha384-bi94v0hhP69VImCY3CLNDAfGqJm1P0NeJ891CT0RU8X0SSXcyUQ97uxN8kjOTy+k"
             
         ></script><script
             src="../../../assets/processors_cookie_cookie-efa23b.js"
