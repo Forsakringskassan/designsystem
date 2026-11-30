@@ -16,7 +16,7 @@ Du bygger då ett nytt ikonbibliotek.
 
 Använd skriptet i `@fkui/icon-lib-builder` för att bygga ett ikonbibliotek.
 
-Börja med att installera skriptet {@link contributing-developers#Kommandon kommando för installation}.
+Börja med att installera skriptet {@link contributing-developers#kommandon kommando för installation}.
 
 Lägg därefter till de ikoner du vill ska ingå i en katalog "icons".
 Strukturera ikonerna i underkataloger för varje önskat bibliotek, till exempel `./icons/f`.
@@ -29,7 +29,7 @@ fkui-icon-lib-build
 
 ## Använd i projekt
 
-{@link getting-started-application#importera-ikonbibliotek Läs mer om hur du använder ikoner i din applikation}
+{@link getting-started-application#importera_ikonbibliotek Läs mer om hur du använder ikoner i din applikation}
 
 ### Rendera ut ikon
 
