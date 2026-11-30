@@ -8,138 +8,92 @@ layout: article
 
 Den här guiden hjälper dig att migrera din applikation från v6 till v7.
 
-På den här sidan finns en sammanställning och över de brytande ändringar som du behöver hantera för din applikation.
+På den här sidan finns en sammanställning över de brytande ändringar som du behöver hantera för din applikation.
 Här finns även en översikt över andra ändringar i releasen som inte är brytande.
 
-## Brytande ändringar
+Observera att vi förutsätter att du redan har version 6 i din applikation innan du migrerar upp till version 7.
 
-### Generellt
-
-| Ändring i                                         | Beskrivning                                             |
-| :------------------------------------------------ | :------------------------------------------------------ |
-| {@link migrating-to-v7-general JavaScript-ingång} | FKUI-paketen stöder nu bara ESM, inte CommonJS (CJS).   |
-| {@link migrating-to-v7-general Cypress}           | Namnändringar och borttagna metoder i våra Pageobjects. |
-
-### @fkui/design
-
-| Ändring i                                                                                  | Beskrivning                        |
-| :----------------------------------------------------------------------------------------- | :--------------------------------- |
-| {@link migrating-to-v7-@fkui/design#ersattning_av_klasser_pa_knappar Knapp (@fkui/design)} | Vissa klasser på `button` ersätts. |
-
-### @fkui/vue
-
-| Ändring i                                           | Beskrivning                                              |
-| :-------------------------------------------------- | :------------------------------------------------------- |
-| {@link migrating-to-v7-vue#fmodal Modal (Fmodal)}   | Tagit bort template Api:et.                              |
-| {@link migrating-to-v7-vue#fwizard Guide (FWizard)} | Focushantering är opt in istället för opt out            |
-| {@link migrating-to-v7-vue#ftable Tabell (FTable)}  | Egenskapen `text` har bytt namn till `screenreaderText`. |
-
-### Övriga ändringar
-
-| Ändring i                                   | Beskrivning                                             |
-| :------------------------------------------ | :------------------------------------------------------ |
-| {@link migrating-to-v7-theme-builder Teman} | Flera uppdateringar för dig som bygger dina egna teman. |
-
-## Övriga ändringar
-
-Sammanfattning av övriga ändringar som inte är brytande.
-
-| Ändring i                    | Beskrivning                                      |
-| :--------------------------- | :----------------------------------------------- |
-| Länk till info om färgpalett | Ny färgpalett i fkui.                            |
-| Länk till info om stängknapp | Ny stängknapp i datumväljare, modal och tooltip. |
-
-## Prompt för AI agenter
-
-::: details 🤖 Prompt för AI Agenter
-
-I den här sessionen ska vi förbereda för uppdatering av Försäkringskassans designsystem (FKDS) från version 6 till 7 (brytande ändringar).
-Berörda NPM paket är `@fkui/*`, samtliga uppdateras tillsammans.
-
-Gör inga ändringar, undersök bara användning av FKDS och skapa en sammanfattning vilka åtgärder vi behöver göra.
-Det finns detaljerade instruktioner för varje steg i FKDS dokumentation (för både människa och för AI agenter).
-
-### Förkrav
-
-Innan vi börjar kontrollera att:
-
-- Vi kör version 6 på default-branchen i Git (det är inte möjligt att gå direkt från äldre versioner till version 7).
-- Vi utgår från default-branchen i Git (under pågående migrering kan vi ha en feature-branch).
-
-Avbryt om inte dessa krav är uppfyllda.
-
-### Toolchain
-
-Rekommenderad toolchain för version 7 är:
+Rekommenderad toolchain är:
 
 - Vite
 - Vitest
-- (Cloneman med tillhörande applikationsmall)
+- Cypress
+- Cloneman för livscykelhantering
 
-Om repository inte använder den rekommenderade toolchain föreslå att användaren genomför migrering med Cloneman först, innan vi går vidare.
+## Modal
 
-### Allmänna ändringar
+Modaler har ändrats från ett template-baserat till ett programmatiskt API.
+Varje modal måste numera ligga i en egen Vue-komponent.
 
-- Kontrollera att vi är i en miljö som där vi kan använda `import` istället för `require()`.
-  FKDS 7 stödjer bara ESM med `import`.
-- Om `@fkui/theme-desktop` används måste det ersättas med `@fkui-community/theme-int`.
-- Om `@fkui/theme-default` används måste vi uppdatera hur paketet importeras.
-- Om vi använder Sass-variabler `$palette-color-<namn>` måste de migreras till palette CSS-variabler.
-- Om vi använder färger med hex-koder i styling måste de migreras till semantiska CSS-variabler, annas kommer applikationen inte fungera med darkmode eller forced colors.
+Ändringen görs för att ge ett stabilare och enklare API.
 
-### För användning av `@fkui/design`
+Se hur du {@link migrating-to-v7-FModal#modaler_oppnas_programmatiskt öppnar modaler programmatiskt}.
 
-Använder man någon av följande klasser måste de ändras:
+## Valbar funktionalitet
 
-- `button--discrete`
-- `button--discrete--black`
-- `button--text`
-- `button--text--black`
+Tidigare har vissa funktioner som {@link migrating-to-v7-FValidationForm automatiska felmeddelandelistor i formulär}, {@link migrating-to-v7-FSortFilterDataset sorteringslistor} och {@link migrating-to-v7-IPopup fokusstyrning i popup-rutor} varit påslagna som standard.
 
-Refererar man till någon av följande filerna måste användning uppdateras:
+Till skillnad från tidigare, då vissa funktioner ingick som standard oavsett behov, måste utvecklare nu aktivt välja att slå på dem när det behövs.
 
-- `fkui.css`
-- `fkui.min.css`
+## Ny färgpalett
 
-### För användning av `@fkui/theme-builder`
+Vi inför en ny färgpalett med fler nyanser i färgskalorna.
+Paletten är anpassad för både ljust och mörkt tema och består av CSS-variabler i stället för Sass-variabler.
 
-Använder applikationen verktyget måste användning uppdateras.
+Om du använder Sass-variabler från den tidigare paletten behöver du {@link migrating-to-v7-theme-default#ny_fargpalett byta till CSS-variabler}.
+På sidan {@link migrating-to-v7-color-palette Mappning av palettfärger} finns förslag på ersättare.
 
-### För användning av `@fkui/vue`
+## ESM Only
 
-Använder applikationen någon av följande måste användning uppdateras:
+ESM (ECMAScript Modules) är JavaScripts standardformat för moduler och använder `import` och `export`.
+I version 7 exponerar FKUI-paketen sina JavaScript-ingångar som ESM.
+CommonJS-ingångar via `require()` stöds inte längre som ett publikt sätt att ladda paketen.
+Det gör att paketen följer det standardformat som verktyg som Vite och Vitest utgår från.
 
-- `FConfirmModal`
-- `FCrudButton`
-- `FCrudDataset`
-- `FFormModal`
-- `FModal`
-- `FSortFilterDataset`
-- `FTable`
-- `FValidationForm`
-- `FWizard`
-- `FWizardStep`
-- `getLegacyInternalKey()`
-- `IPopup`
-- `TableScroll`
-- `useDatasetRef()`
+Om applikationen använder Vite behöver du normalt inte ändra någon Vite-konfiguration.
+Importera FKUI-paketen med `import` i applikationskoden, precis som tidigare.
+Vite hanterar ESM-importerna när applikationen körs och byggs.
 
-### För Cypress testfall
+## Övriga ändringar
 
-Använder man något av följande Pageobjekt eller metoder måste testfallen uppdateras:
+För att se alla de ändringar som är gjorda i denna versionen, se undersidorna i menyn.
 
-- `FCalenderDayPageobject`
-- `FFileItemPageObject.typeOfFileIcon()`
-- `FInteractiveTablePageObject.columnItem()`
-- `FInteractiveTablePageObject.headerRowItem()`
-- `FTableColumnPageObject`
-- `FTextareaFieldPageObject.errorIcon()`
-- `ICalendarNavbarPageObject.text()`
+Nytt för denna release är att vi har även tagit fram AI-promptar som förhoppningsvis gör migreringen enklare.
+Vi tar gärna emot feedback på hur det går och vad som kan förbättras.
+
+Prompten nedan undersöker din applikation och sammanfattar vilka ändringar du behöver göra.
+Det finns fler proptar under respektive avsnitt i migreringsguiden.
+
+::: details 🤖 Prompt för AI Agenter
+
+Sök efter användning som behöver uppdateras för FKUI 7 i applikationen. Ändra inga filer; sammanfatta fynden med berörda filer och föreslagen åtgärd.
+
+Förutsättningar:
+
+- Applikationen använder FKUI 6; uppdatering från äldre versioner stöds inte.
+- Börja från Git-standardgrenen.
+  Avbryt om någon förutsättning inte är uppfylld.
+
+Kontrollera verktygskedjan.
+FKUI 7 rekommenderar Vite, Vitest och Cloneman med tillhörande applikationsmall.
+Rapportera om något saknas.
+
+Granska följande områden:
+
+- ESM: `import` stöds, `require()` gör det inte.
+- Teman och färger: `@fkui/theme-desktop`, import av `@fkui/theme-default`, Sass-variabler `$palette-color-<namn>` och hårdkodade hex-färger.
+- `@fkui/design`: klasserna `button--discrete`, `button--discrete--black`, `button--text`, `button--text--black` samt importer av `fkui.css` och `fkui.min.css`.
+- `@fkui/theme-builder`: användning som behöver uppdateras.
+- `@fkui/vue`: `FConfirmModal`, `FCrudButton`, `FCrudDataset`, `FFormModal`, `FModal`, `FSortFilterDataset`, `FTable`, `FValidationForm`, `FWizard`, `FWizardStep`, `getLegacyInternalKey()`, `IPopup`, `TableScroll` och `useDatasetRef()`.
+- Cypress: `FCalenderDayPageobject`, `FFileItemPageObject.typeOfFileIcon()`, `FInteractiveTablePageObject.columnItem()` och `headerRowItem()`, `FTableColumnPageObject`, `FTextareaFieldPageObject.errorIcon()` samt `ICalendarNavbarPageObject.text()`.
+
+Redovisa träffarna per område.
+Skilj på bekräftade fynd och sådant som kräver manuell bedömning. Ändra inga filer.
 
 :::
 
 ## Kontakta oss
 
-Har du frågor om migreringen till v7.0.0?
+Har du frågor om migreringen?
 
 Gå till {@link help-and-support Hjälp och support} för kontaktinformation.
