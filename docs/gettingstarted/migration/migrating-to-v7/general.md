@@ -14,11 +14,6 @@ search:
         - PageObject
 ---
 
-| Ändring i                                         | Beskrivning                                             |
-| :------------------------------------------------ | :------------------------------------------------------ |
-| {@link migrating-to-v7-general JavaScript-ingång} | FKUI-paketen stöder nu bara ESM, inte CommonJS (CJS).   |
-| {@link migrating-to-v7-general Cypress}           | Namnändringar och borttagna metoder i våra Pageobjects. |
-
 ## ESM Only
 
 ### Vad innebär ESM only?

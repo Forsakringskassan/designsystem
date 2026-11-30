@@ -28,11 +28,21 @@ Här finns även en översikt över andra ändringar i releasen som inte är bry
 
 ### @fkui/vue
 
-| Ändring i                                           | Beskrivning                                              |
-| :-------------------------------------------------- | :------------------------------------------------------- |
-| {@link migrating-to-v7-vue#fmodal Modal (Fmodal)}   | Tagit bort template Api:et.                              |
-| {@link migrating-to-v7-vue#fwizard Guide (FWizard)} | Focushantering är opt in istället för opt out            |
-| {@link migrating-to-v7-vue#ftable Tabell (FTable)}  | Egenskapen `text` har bytt namn till `screenreaderText`. |
+| Ändring i                                                                         | Beskrivning                                                                                                                   |
+| :-------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------- |
+| {@link migrating-to-v7-vue#fcrudbutton FCrudButton}                               | Komponenten är borttagen, använd `FButton` eller menyåtgärder.                                                                |
+| {@link migrating-to-v7-vue#ftable Tabell (FTable)}                                | Egenskapen `text` har bytt namn till `screenreaderText` och datamängds-API:et `useDatasetRef()` är borttaget.                 |
+| {@link migrating-to-v7-vue#fvalidationform Valideringsformulär (FValidationForm)} | Propen `useErrorList` är inte längre aktiv som standard.                                                                      |
+| {@link migrating-to-v7-vue#fmodal Modal (FModal)}                                 | Modaler kan endast öppnas programmatiskt, `is-open` och `size="fullscreen"` är borttagna.                                     |
+| {@link migrating-to-v7-vue#fconfirmmodal Bekräftelsemodal (FConfirmModal)}        | Öppnas programmatiskt med `confirmModal()`, `is-open` är borttagen.                                                           |
+| {@link migrating-to-v7-vue#fformmodal Formulärsmodal (FFormModal)}                | Öppnas programmatiskt med `formModal()`, `is-open` är borttagen, och propen `useErrorList` är inte längre aktiv som standard. |
+| {@link migrating-to-v7-vue#fcruddataset FCrudDataset}                             | Öppnar inte längre några modaler själv, applikationen öppnar dem via `onCreate`, `onUpdate` och `onDelete`.                   |
+| {@link migrating-to-v7-vue#fsortfilterdataset FSortFilterDataset}                 | `placeholderFilter` ersätts med `filterLabel` och sortering och sökfält är dolda som standard.                                |
+| {@link migrating-to-v7-vue#getlegacyinternalkey getLegacyInternalKey()}           | Ersätts med `findItemIdentifier()` eller `getItemIdentifier()`.                                                               |
+| {@link migrating-to-v7-vue#tablescroll TableScroll}                               | `TableScroll.VERTICAL` och `TableScroll.BOTH` stöds inte längre.                                                              |
+| {@link migrating-to-v7-vue#ipopup IPopup}                                         | Fokushantering är inte längre aktiv som standard.                                                                             |
+| {@link migrating-to-v7-vue#fwizard Guide (FWizard)}                               | Fokus på första steget är opt-in istället för opt-out.                                                                        |
+| {@link migrating-to-v7-vue#fwizardstep Guidesteg (FWizardStep)}                   | Propen `useErrorList` är inte längre aktiv som standard.                                                                      |
 
 ### Övriga ändringar
 
