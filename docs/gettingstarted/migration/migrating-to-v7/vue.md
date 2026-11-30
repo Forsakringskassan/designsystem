@@ -93,8 +93,6 @@ Se {@link FCrudDataset#tabell_med_lagg_till_knapp Tabell med redigering} för et
 I **FKUI v7** har egenskapen `text` bytt namn till `screenreaderText` för tabellkolumner av typen `"button"` och `"menu"` i `FTable`.
 Ändringen förtydligar att strängen som returneras endast används som tillgänglighetstext för skärmläsare och inte visas visuellt i cellen.
 
-### Sammanfattning av ändringar
-
 ### Migrering av kolumndefinitioner
 
 Uppdatera samtliga kolumner med `type: "button"` eller `type: "menu"` i `defineTableColumns` genom att byta ut `text` mot `screenreaderText`:
@@ -129,6 +127,9 @@ Uppdatera samtliga kolumner med `type: "button"` eller `type: "menu"` i `defineT
 Search the codebase for `defineTableColumns` and column objects containing `type: "button"` or `type: "menu"`.
 Rename `text` to `screenreaderText` on matching column objects.
 Run TypeScript type-checking (`tsc`) to verify no remaining type errors exist.
+
+Verifiera resultatet genom att bygga projektet och köra relevanta tester.
+Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.
 :::
 
 ### Datamängder `useDatasetRef`
@@ -174,6 +175,9 @@ Ta bort beroenden av datasetmetadata och uppdatera importer och typannoteringar.
 För nästlade rader i `FTable`, ange egenskapen med `expandable-attribute`.
 Ersätt `removeDatasetRows()` med `removeTableRows()` och ange egenskapen för nästlade rader när det behövs.
 Om befintlig funktionalitet använder metadata för att visa positioner, beräkna positionen utifrån applikationens data och bevara den avsedda presentationen.
+
+Verifiera resultatet genom att bygga projektet och köra relevanta tester.
+Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.
 
 :::
 
@@ -695,7 +699,8 @@ För varje användning av `FCrudDataset`:
     Flytta kod som grenar på `Operation.ADD`, `Operation.MODIFY` eller `Operation.DELETE` till `onCreate`, `onUpdate` respektive `onDelete`.
     Ta bort kod som använder `Operation.NONE`.
 
-Verifiera resultatet genom att bygga projektet och köra enhetstester.
+Verifiera resultatet genom att bygga projektet och köra relevanta tester.
+Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.
 
 :::
 
@@ -882,6 +887,7 @@ Behåll dynamiska värden och låt `keyboard-trap` vara avstängd där den tidig
 
 Kontrollera särskilt funktioner som kan returnera `null` eller popup-fönster utan tabbningsbara element.
 I version 7 återställs inte fokus i dessa fall; uppmärksamma användaren på beteendeförändringen och undersök om applikationen behöver egen fokushantering.
+
 Verifiera resultatet genom att bygga projektet och köra relevanta tester, inklusive tester för fokus när popup öppnas och stängs.
 Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.
 
