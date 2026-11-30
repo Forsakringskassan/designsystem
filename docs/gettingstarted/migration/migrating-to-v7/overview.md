@@ -11,6 +11,13 @@ Den här guiden hjälper dig att migrera din applikation från v6 till v7.
 På den här sidan finns en sammanställning och över de brytande ändringar som du behöver hantera för din applikation.
 Här finns även en översikt över andra ändringar i releasen som inte är brytande.
 
+::: info Tänk på att
+
+Den här migreringsguiden är för dig som redan kör v6.
+Kör du en äldre version måste du migrera till v6 först.
+
+:::
+
 ## Brytande ändringar
 
 ### Generellt
@@ -150,6 +157,6 @@ Använder man något av följande Pageobjekt eller metoder måste testfallen upp
 
 ## Kontakta oss
 
-Har du frågor om migreringen till v7.0.0?
+Har du frågor om migreringen till v7?
 
 Gå till {@link help-and-support Hjälp och support} för kontaktinformation.
