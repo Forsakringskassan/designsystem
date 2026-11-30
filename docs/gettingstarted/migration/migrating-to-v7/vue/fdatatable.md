@@ -1,0 +1,30 @@
+---
+title: "Version 7 migreringsguide: FDataTable"
+short-title: "FDatatable"
+name: migrating-to-v7-FDatatable
+layout: article
+---
+
+`FDataTable` stödjer inte längre `TableScroll.VERTICAL` och `TableScroll.BOTH`.
+
+```diff
+ <f-data-table
+   :rows
+-  :scroll="TableScroll.VERTICAL"
+ ></f-data-table>
+```
+
+Vi rekommenderar att undvika vertikal scroll, behöver du trots allt det så behöver det implementeras i applikationen.
+
+**Tänk på att** scrollbara ytor måste gå att tangentbordsnavigera för att vara tillgängliga.
+
+::: details 🤖 Prompt för AI Agenter
+
+Summera för användaren vilka förekomster av `TableScroll.VERTICAL` och `TableScroll.BOTH` som förekommer i applikationen.
+Per rekommendation från designsystemet föreslå att för `TableScroll.VERTICAL` ta bort användning och för `TableScroll.BOTH` ersätta med `TableScroll.HORIZONTAL`.
+Gör inga ändringar förrän användaren bekräftat vilka åtgärder som ska göras.
+
+Verifiera resultatet genom att bygga projektet och köra enhetstester.
+Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.
+
+:::

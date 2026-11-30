@@ -256,7 +256,6 @@ gettingstarted/contribute-to-fkds/testing.html
 gettingstarted/contribute-to-fkds/testverktyg.html
 gettingstarted/help-and-support.html
 gettingstarted/index.html
-gettingstarted/migration/migrating-crud-button.html -> gettingstarted/migration/migrating-to-v7/vue.html
 gettingstarted/migration/migrating-to-fieldset.html
 gettingstarted/migration/migrating-to-ftable.html
 gettingstarted/migration/migrating-to-v5.html
@@ -269,7 +268,20 @@ gettingstarted/migration/migrating-to-v7/design.html
 gettingstarted/migration/migrating-to-v7/general.html
 gettingstarted/migration/migrating-to-v7/overview.html
 gettingstarted/migration/migrating-to-v7/theme-builder.html
-gettingstarted/migration/migrating-to-v7/vue.html
+gettingstarted/migration/migrating-to-v7/vue/cypress.html
+gettingstarted/migration/migrating-to-v7/vue/fconfirmmodal.html
+gettingstarted/migration/migrating-to-v7/vue/fcrudbutton.html
+gettingstarted/migration/migrating-to-v7/vue/fcruddataset.html
+gettingstarted/migration/migrating-to-v7/vue/fdatatable.html
+gettingstarted/migration/migrating-to-v7/vue/fformmodal.html
+gettingstarted/migration/migrating-to-v7/vue/finteractivetable.html
+gettingstarted/migration/migrating-to-v7/vue/fmodal.html
+gettingstarted/migration/migrating-to-v7/vue/fsortfilterdataset.html
+gettingstarted/migration/migrating-to-v7/vue/ftable.html
+gettingstarted/migration/migrating-to-v7/vue/fvalidationform.html
+gettingstarted/migration/migrating-to-v7/vue/fwizard.html
+gettingstarted/migration/migrating-to-v7/vue/getlegacyinternalkey.html
+gettingstarted/migration/migrating-to-v7/vue/ipopup.html
 gettingstarted/use-design-system/getting-started-application.html
 gettingstarted/use-design-system/getting-started.html
 gettingstarted/use-design-system/icon-library.html
