@@ -133,6 +133,7 @@ const TestComponent = defineComponent({
 });
 
 function createWrapper(
+    /* eslint-disable-next-line unicorn/prefer-options-parameter -- technical debt */
     templates = new Array<string>(),
     { stubs = [] as string[], props = {} } = {},
 ): VueWrapper<InstanceType<typeof TestComponent>> {

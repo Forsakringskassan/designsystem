@@ -19,6 +19,7 @@ const defaultOptions: RenderSlotOptions = {
 export function hasSlot(
     vm: { $slots: Slots },
     name: string,
+    /* eslint-disable-next-line unicorn/prefer-options-parameter -- technical debt */
     props: Record<string, unknown> = {},
     options: Partial<Pick<RenderSlotOptions, "stripClasses">> = {},
 ): boolean {

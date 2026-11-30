@@ -163,6 +163,7 @@ export interface TranslateFunction<Key = ResolveTranslationKey> {
      */
     (
         key: Key,
+        /* eslint-disable-next-line unicorn/prefer-options-parameter -- technical debt */
         defaultValue?: string | Record<string, unknown>,
         args?: Record<string, unknown>,
     ): string;
@@ -182,6 +183,7 @@ export interface TranslationProviderInterface {
 
     translate(
         key: string,
+        /* eslint-disable-next-line unicorn/prefer-options-parameter -- technical debt */
         defaultValueOrArgs?: string | Record<string, unknown>,
         args?: Record<string, unknown>,
     ): string;
