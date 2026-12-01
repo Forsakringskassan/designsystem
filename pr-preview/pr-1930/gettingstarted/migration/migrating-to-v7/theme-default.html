@@ -6864,7 +6864,7 @@
                     </div>
                     
 
-                    <div id="docs-content"><h2 id="ny_fargpalett" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#ny_fargpalett">Ny färgpalett</a></h2><p class="docs-paragraph">Vi har ersatt den tidigare färgpaletten med en ny palett som har fler nyanser i färgskalorna.
+                    <div id="docs-content"><h2 id="ny_fargpalett" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#ny_fargpalett">Ny färgpalett</a></h2><p class="docs-paragraph">Vi har ersatt den tidigare färgpaletten med en ny palett som har andra nyanser i färgskalorna.
 Paletten är anpassad för både ljust och mörkt tema och består av CSS-variabler i stället för Sass-variabler.</p>
 <p class="docs-paragraph">Om du använder Sass-variabler från den tidigare färgpaletten i <code>@fkui/theme-default</code> behöver du byta till CSS-variabler.</p>
 <p class="docs-paragraph">De tidigare Sass-variablerna hade prefixet <code>$palette-color-</code>.
@@ -6909,31 +6909,7 @@ Använd till exempel en textvariabel för <code>color</code> och en bakgrundsvar
             <p class="docs-paragraph">I det ljusa temat blir texten mörk och i det mörka temat blir den ljus.
 Om temat senare byter nyans för vanlig text kan du fortsätta använda samma variabel.</p>
 <p class="docs-paragraph">I <a href="../../../styles/colors.html#semantiska_farger">Semantiska färger</a> kan du söka efter en färgvariabel och se vilken färg den har i ljust och mörkt tema.</p>
-
-            <details class="docs-messagebox docs-messagebox--details">
-                <summary class="docs-messagebox__title">
-                    🤖 Prompt för AI Agenter
-                </summary>
-                <p class="docs-paragraph">Det här gäller Sass-variabler med prefixet <code>$palette-color-</code> från <code>@fkui/theme-default</code>.</p>
-<ol>
-<li>Sök efter <code>$palette-color-</code> och <code>@fkui/theme-default/src/palette-variables</code> i Sass-filer och Vue-filer med <code>&lt;style lang=&quot;scss&quot;&gt;</code>.</li>
-<li>Om inga träffar finns, ändra ingenting.</li>
-<li>Slå upp varje variabel i tabellerna på sidan &quot;Mappning av palettfärger&quot;.
-Använd bara de mappningar som finns i tabellerna.
-Hitta inte på egna namn.</li>
-<li>Ersätt <code>$palette-color-&lt;namn&gt;</code> med <code>var(--fkds-palette-color-&lt;ny-färg&gt;)</code>.</li>
-<li>Ta bort raden <code>@use &quot;@fkui/theme-default/src/palette-variables&quot; as *;</code> när inga <code>$palette-color-</code> finns kvar i filen.</li>
-<li>Om variabeln inte finns i tabellerna (till exempel Orange, Hav, Plommon, Tegel eller Senap), ändra inte raden.
-Rapportera filen och raden till användaren.</li>
-<li>Om färgen är hårdkodad som hex-kod, ändra inte den.
-Rapportera träffen till användaren och föreslå en semantisk variabel som <code>--fkds-color-text-primary</code> om användningen är tydlig.</li>
-<li>Berätta för användaren att nyanserna kan skilja sig åt och att kontrasten behöver granskas visuellt.</li>
-</ol>
-<p class="docs-paragraph">Verifiera resultatet genom att bygga projektet och köra relevanta tester.
-Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.</p>
-
-            </details>
-        <h2 id="fkui_theme_default" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#fkui_theme_default">@fkui/theme-default</a></h2><p class="docs-paragraph">Temat läses inte längre in automatiskt när du importerar <code>@fkui/theme-default</code>.
+<h2 id="fkui_theme_default" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#fkui_theme_default">@fkui/theme-default</a></h2><p class="docs-paragraph">Temat läses inte längre in automatiskt när du importerar <code>@fkui/theme-default</code>.
 Du väljer själv var och hur temat används.
 Det gör att applikationen kan styra vilket tema som gäller, till exempel för både ljust och mörkt läge.</p>
 <p class="docs-paragraph">Tidigare räckte det att använda <code>@use &quot;@fkui/theme-default&quot;</code> i Sass för att indirekt lägga det ljusa temats CSS-variabler globalt i din applikation.
@@ -6941,7 +6917,7 @@ Det sker inte längre.</p>
 <p class="docs-paragraph">För att använda det ljusa temat på hela sidan med Sass, använd mixinen <code>theme.light</code>:</p>
 
                 <div
-                    id="example-53b770"
+                    id="example-e52a4b"
                     class="code-preview code-preview--default"
                     
                     
@@ -6963,7 +6939,7 @@ Det sker inte längre.</p>
             <p class="docs-paragraph">Du kan också importera CSS-filen från applikationens JavaScript:</p>
 
                 <div
-                    id="example-296e0b"
+                    id="example-a00bdf"
                     class="code-preview code-preview--default"
                     
                     
@@ -6975,27 +6951,6 @@ Det sker inte längre.</p>
                 </div>
             <p class="docs-paragraph">Läs mer om hur du använder standardtemat i <a href="https://github.com/Forsakringskassan/designsystem/tree/main/packages/theme-default">dokumentationen för <code>@fkui/theme-default</code></a>.</p>
 
-            <details class="docs-messagebox docs-messagebox--details">
-                <summary class="docs-messagebox__title">
-                    🤖 Prompt för AI Agenter
-                </summary>
-                <p class="docs-paragraph">Det här gäller användning av <code>@use &quot;@fkui/theme-default&quot;</code> i Sass.</p>
-<ol>
-<li>Sök efter <code>@fkui/theme-default</code> i Sass-filer, JavaScript och TypeScript.</li>
-<li>Om en Sass-fil bara har <code>@use &quot;@fkui/theme-default&quot;;</code> utan <code>as theme</code> och utan <code>theme.light</code>, läggs inte längre det ljusa temat in automatiskt.</li>
-<li>Ändra importen till <code>@use &quot;@fkui/theme-default&quot; as theme;</code>.</li>
-<li>Lägg till <code>:root { @include theme.light; }</code> om temat ska gälla hela sidan.</li>
-<li>Om temat bara ska gälla en del av sidan, använd <code>@include theme.light;</code> i den väljaren i stället.</li>
-<li>Alternativt kan JavaScript-koden importera CSS-filen med <code>import &quot;@fkui/theme-default/theme-light&quot;;</code>.
-Använd bara ett av sätten.</li>
-<li>Om applikationen redan använder <code>theme.light</code> eller <code>theme-auto</code>, ändra ingenting.</li>
-<li>Om du är osäker på vilket tema applikationen ska ha, fråga användaren.</li>
-</ol>
-<p class="docs-paragraph">Verifiera resultatet genom att bygga projektet och köra relevanta tester.
-Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.</p>
-
-            </details>
-        
 
                     </div>
                 </main>
@@ -7063,9 +7018,9 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
         <a class="docs-footer__anchor" href="../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">v7-doc-ai</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/8a15758c91e3b04a05a415fef520a25d9750c7b7">8a15758</a>)<br />
+<div class="version"><span class="version-text-block">v7-doc-ai</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/01bac19a25f4095e9459d571b2f2e652b448d27d">01bac19</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1930">PR 1930</a><br />
-       <span class="version-text-block">2026-12-01 12:49</span>
+       <span class="version-text-block">2026-12-01 15:19</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">

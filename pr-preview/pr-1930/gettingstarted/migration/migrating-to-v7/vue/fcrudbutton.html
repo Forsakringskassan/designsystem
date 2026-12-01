@@ -6916,33 +6916,6 @@ Utanför tabeller får du samma funktioner som slot-props i defaultslotten.</p>
 </code></pre>
                 </div>
             
-            <details class="docs-messagebox docs-messagebox--details">
-                <summary class="docs-messagebox__title">
-                    🤖 Prompt för AI Agenter
-                </summary>
-                <p class="docs-paragraph">Sök igenom applikationen efter <code>FCrudButton</code> och <code>&lt;f-crud-button&gt;</code> i templates, renderfunktioner och JSX.</p>
-<p class="docs-paragraph">För varje användning:</p>
-<ol>
-<li>Ta reda på vilken <code>action</code> som används.
-<code>action=&quot;modify&quot;</code> motsvarar <code>updateItem(item)</code> och <code>action=&quot;delete&quot;</code> motsvarar <code>deleteItem(item)</code>.</li>
-<li>Om knappen ligger i en tabell med <code>FCrudDataset</code>, ta bort <code>FCrudButton</code> och lägg i stället till en <code>menu</code>-kolumn där varje åtgärd har <code>label</code>, <code>icon</code> och <code>onClick</code>.
-<code>onClick</code> anropar <code>updateItem(item)</code> eller <code>deleteItem(item)</code>, som du når via en template ref på <code>FCrudDataset</code>.</li>
-<li>Om knappen ligger utanför en tabell, byt <code>&lt;f-crud-button&gt;</code> mot <code>&lt;f-button&gt;</code>.
-<ul>
-<li>Hämta <code>updateItem</code> och <code>deleteItem</code> från defaultslotten: <code>&lt;template #default=&quot;{ updateItem, deleteItem }&quot;&gt;</code>.</li>
-<li>Sätt <code>@click=&quot;updateItem(item)&quot;</code> eller <code>@click=&quot;deleteItem(item)&quot;</code>.</li>
-<li>Sätt <code>variant=&quot;tertiary&quot;</code> och <code>size=&quot;small&quot;</code> om inget annat anges.</li>
-<li>Flytta <code>icon</code> till <code>icon-left</code>, till exempel <code>icon-left=&quot;pen&quot;</code> för ändra och <code>icon-left=&quot;trashcan&quot;</code> för ta bort.</li>
-<li>Behåll knappens text.</li>
-</ul>
-</li>
-<li>Ta bort importer av <code>FCrudButton</code> som inte längre används.</li>
-</ol>
-<p class="docs-paragraph">Verifiera resultatet genom att bygga projektet och köra relevanta tester.
-Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.</p>
-
-            </details>
-        
 
                     </div>
                 </main>
@@ -7010,9 +6983,9 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
         <a class="docs-footer__anchor" href="../../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">v7-doc-ai</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/8a15758c91e3b04a05a415fef520a25d9750c7b7">8a15758</a>)<br />
+<div class="version"><span class="version-text-block">v7-doc-ai</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/01bac19a25f4095e9459d571b2f2e652b448d27d">01bac19</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1930">PR 1930</a><br />
-       <span class="version-text-block">2026-12-01 12:49</span>
+       <span class="version-text-block">2026-12-01 15:19</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">

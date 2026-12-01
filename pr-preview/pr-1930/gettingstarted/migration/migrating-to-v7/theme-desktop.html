@@ -6889,12 +6889,10 @@ Information om hur du konfigurerar ljust och mörkt läge finns i dokumentatione
                 </summary>
                 <p class="docs-paragraph">Det här gäller bara om applikationen använder <code>@fkui/theme-desktop</code>.</p>
 <ol>
-<li>Sök efter <code>@fkui/theme-desktop</code> i <code>package.json</code>, Sass, CSS, JavaScript och TypeScript.</li>
+<li>Sök efter <code>@fkui/theme-desktop</code>.</li>
 <li>Om inga träffar finns, ändra ingenting.</li>
-<li>Ta bort <code>@fkui/theme-desktop</code> ur <code>package.json</code> och lägg till <code>@fkui-community/theme-int</code>.
-Kör pakethanterarens kommandon om du har tillåtelse, annars redigera <code>package.json</code> och be användaren installera.</li>
-<li>Ersätt varje <code>@use &quot;@fkui/theme-desktop&quot;</code> med <code>@use &quot;@fkui-community/theme-int&quot;</code>.
-Ersätt motsvarande importer i JavaScript och TypeScript på samma sätt.</li>
+<li>Ta bort <code>@fkui/theme-desktop</code> ur <code>package.json</code> och lägg till <code>@fkui-community/theme-int</code>.</li>
+<li>Ersätt varje <code>@use &quot;@fkui/theme-desktop&quot;</code> med <code>@use &quot;@fkui-community/theme-int&quot;</code>.</li>
 <li>Berätta för användaren att importen läser in det ljusa färgschemat som standard och att dokumentationen för <code>@fkui-community/theme-int</code> beskriver hur ljust och mörkt läge konfigureras.</li>
 </ol>
 <p class="docs-paragraph">Verifiera resultatet genom att bygga projektet och köra relevanta tester.
@@ -6969,9 +6967,9 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
         <a class="docs-footer__anchor" href="../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">v7-doc-ai</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/8a15758c91e3b04a05a415fef520a25d9750c7b7">8a15758</a>)<br />
+<div class="version"><span class="version-text-block">v7-doc-ai</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/01bac19a25f4095e9459d571b2f2e652b448d27d">01bac19</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1930">PR 1930</a><br />
-       <span class="version-text-block">2026-12-01 12:49</span>
+       <span class="version-text-block">2026-12-01 15:19</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">

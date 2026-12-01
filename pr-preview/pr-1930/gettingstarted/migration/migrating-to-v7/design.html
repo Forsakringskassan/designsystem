@@ -6864,10 +6864,10 @@
                     </div>
                     
 
-                    <div id="docs-content"><h2 id="diskret_knapp" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#diskret_knapp">Diskret knapp</a></h2><p class="docs-paragraph">Klasserna <code>button--text</code>, <code>button--text--black</code>, <code>button--discrete</code> och <code>button--discrete--black</code> är borttagna.
+                    <div id="docs-content"><h2 id="diskret_knapp" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#diskret_knapp">Diskret knapp</a></h2><p class="docs-paragraph">Om du redan använder <code>FButton</code> påverkas du inte av ändringen.</p>
+<p class="docs-paragraph">Klasserna <code>button--text</code>, <code>button--text--black</code>, <code>button--discrete</code> och <code>button--discrete--black</code> är borttagna.
 De var redan deprekerade och har ersatts av klasserna för tertiär knapp.
 Då finns det bara en variant av tertiär knapp.</p>
-<p class="docs-paragraph">Om du redan använder <code>FButton</code> påverkas du inte av ändringen.</p>
 <p class="docs-paragraph">Byt ut klasserna mot den ersättande klassen.
 Om möjligt rekommenderar vi att du använder <code>FButton</code> istället för egna knappar med dessa klasser.</p>
 <ul>
@@ -6883,10 +6883,9 @@ Kontrollera om detta behöver överskrivas i din applikation.</p>
                 <summary class="docs-messagebox__title">
                     🤖 Prompt för AI Agenter
                 </summary>
-                <p class="docs-paragraph">Sök igenom applikationen efter de gamla knappklasserna i HTML, Vue-templates, JSX, Sass och CSS.</p>
+                <p class="docs-paragraph">Sök igenom applikationen efter de gamla knappklasserna.</p>
 <ol>
-<li>Sök efter <code>button--discrete--black</code>, <code>button--discrete</code>, <code>button--text--black</code> och <code>button--text</code>.
-Sök efter de längre namnen först så att du inte ersätter en del av ett längre klassnamn.</li>
+<li>Sök efter <code>button--discrete--black</code>, <code>button--discrete</code>, <code>button--text--black</code> och <code>button--text</code>.</li>
 <li>Ersätt enligt tabellen:
 <ul>
 <li><code>button--discrete--black</code> ersätts med <code>button--tertiary--muted</code>.</li>
@@ -6895,42 +6894,22 @@ Sök efter de längre namnen först så att du inte ersätter en del av ett län
 <li><code>button--text</code> ersätts med <code>button--tertiary</code>.</li>
 </ul>
 </li>
-<li>Ändra inte användningar av komponenten <code>FButton</code>, de påverkas inte.</li>
 <li>Om du hittar en egen knapp som kan bytas mot <code>FButton</code>, föreslå det för användaren men gör ingen ändring.</li>
-<li>Berätta för användaren att knapparna efter ändringen har lite rundade kanter och en <code>min-width</code>, och att utseendet behöver granskas visuellt.</li>
+<li>Be användaren göra en okulär granskning av ändringarna.</li>
 </ol>
 <p class="docs-paragraph">Verifiera resultatet genom att bygga projektet och köra relevanta tester.
 Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.</p>
 
             </details>
-        <h2 id="forkompilerad_css" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#forkompilerad_css">Förkompilerad CSS</a></h2><p class="docs-paragraph">I version 7 innehåller den förkompilerade CSS-filen från <code>@fkui/design</code> inte längre något standardtema.
+        <h2 id="forkompilerad_css" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#forkompilerad_css">Förkompilerad CSS</a></h2><p class="docs-paragraph">Ändringen gäller dig som använder FKUI:s förkompilerade CSS-fil (<code>fkui.min.css</code>).
+Om du däremot använder Sass och importerar temat före <code>@fkui/design</code> påverkas du inte av ändringen.</p>
+<p class="docs-paragraph">I version 7 innehåller den förkompilerade CSS-filen från <code>@fkui/design</code> inte längre något standardtema.
 Tidigare räckte det att ladda in filen för att använda FKUI:s ramverk.
 Nu behöver du även ladda in ett tema för att komponenterna ska få korrekt utseende.</p>
-<p class="docs-paragraph">Ändringen görs eftersom den förkompilerade CSS-filen tidigare bara utgick från det ljusa temat.
-Nu används i stället det tema som applikationen explicit har laddat.</p>
-<p class="docs-paragraph">Ändringen gäller dig som använder FKUI:s förkompilerade CSS-fil (<code>fkui.min.css</code>).
-Om du däremot använder Sass och importerar temat före <code>@fkui/design</code> påverkas du inte av ändringen.</p>
-<h3 id="migrering" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#migrering">Migrering</a></h3><p class="docs-paragraph">Instruktioner för hur du laddar in FKUI:s CSS och tema finns på sidan <a href="../../use-design-system/getting-started-application.html">Ta fram applikation</a>.</p>
+<p class="docs-paragraph">Ändringen görs eftersom den förkompilerade CSS-filen tidigare bara utgick från det ljusa temat.</p>
+<p class="docs-paragraph">Nu används i stället det tema som applikationen explicit har laddat.</p>
+<p class="docs-paragraph">Instruktioner för hur du laddar in FKUI:s CSS och tema finns på sidan <a href="../../use-design-system/getting-started-application.html">Ta fram applikation</a>.</p>
 
-            <details class="docs-messagebox docs-messagebox--details">
-                <summary class="docs-messagebox__title">
-                    🤖 Prompt för AI Agenter
-                </summary>
-                <p class="docs-paragraph">Det här gäller bara om applikationen använder den förkompilerade CSS-filen <code>fkui.css</code> eller <code>fkui.min.css</code> från <code>@fkui/design</code>.</p>
-<ol>
-<li>Sök efter <code>fkui.css</code> och <code>fkui.min.css</code> i HTML, konfigurationsfiler och källkod.</li>
-<li>Om inga träffar finns, ändra ingenting.</li>
-<li>Om applikationen i stället använder Sass och importerar ett tema före <code>@fkui/design</code>, ändra ingenting.</li>
-<li>Om det finns träffar, kontrollera om applikationen också laddar ett FKUI-tema (till exempel <code>theme-light</code> eller <code>theme-auto</code> från <code>@fkui/theme-default</code>).</li>
-<li>Om inget tema laddas, berätta för användaren att ett tema måste laddas in.
-Instruktioner finns på sidan &quot;Ta fram applikation&quot; i FKUI:s dokumentation.
-Gör inga ändringar förrän användaren har valt tema.</li>
-</ol>
-<p class="docs-paragraph">Verifiera resultatet genom att bygga projektet och köra relevanta tester.
-Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.</p>
-
-            </details>
-        
 
                     </div>
                 </main>
@@ -6998,9 +6977,9 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
         <a class="docs-footer__anchor" href="../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">v7-doc-ai</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/8a15758c91e3b04a05a415fef520a25d9750c7b7">8a15758</a>)<br />
+<div class="version"><span class="version-text-block">v7-doc-ai</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/01bac19a25f4095e9459d571b2f2e652b448d27d">01bac19</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1930">PR 1930</a><br />
-       <span class="version-text-block">2026-12-01 12:49</span>
+       <span class="version-text-block">2026-12-01 15:19</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">

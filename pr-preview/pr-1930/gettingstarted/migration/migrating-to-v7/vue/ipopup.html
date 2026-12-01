@@ -6847,65 +6847,14 @@
 
 
                         
-                        <details id="docs-outline">
-                            <summary class="outline__heading">
-                                Innehåll
-                                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
-                            </summary>
-                            <ul>
-                                
-                                <li><a href="#migrera_steg_for_steg">Migrera steg för steg</a></li>
-                                
-                            </ul>
-                        </details>
-                        
                     </div>
                     
 
-                    <div id="docs-content"><p class="docs-paragraph">Fokushantering och tangentbordsfälla är inte längre aktiva som standard i <code>IPopup</code>.
-Du väljer själv om fokus ska flyttas när popup öppnas och stängs, och om tabbfokus ska hållas inom popupen.
-Proparna <code>set-focus</code> och <code>focus-element</code> är dessutom ersatta av en gemensam <code>focus</code>-prop.</p>
-<h2 id="migrera_steg_for_steg" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#migrera_steg_for_steg">Migrera steg för steg</a></h2><p class="docs-paragraph">Följ stegen i ordning för varje användning av <code>IPopup</code>.</p>
-<h3 id="steg_1_byt_ut_set_focus_och_focus_element_mot_focus" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#steg_1_byt_ut_set_focus_och_focus_element_mot_focus">Steg 1: Byt ut <code>set-focus</code> och <code>focus-element</code> mot <code>focus</code></a></h3><p class="docs-paragraph">Använd tabellen för att välja rätt ersättning:</p>
-<table class="table">
-<thead>
-<tr class="table__row">
-<th class="table__column table__column--text" scope="col">Du använder idag</th>
-<th class="table__column table__column--text" scope="col">Gör så här</th>
-</tr>
-</thead>
-<tbody>
-<tr class="table__row">
-<td class="table__column table__column--text">Varken <code>set-focus</code> eller <code>focus-element</code></td>
-<td class="table__column table__column--text">Lägg till <code>focus</code>.</td>
-</tr>
-<tr class="table__row">
-<td class="table__column table__column--text"><code>:set-focus=&quot;false&quot;</code></td>
-<td class="table__column table__column--text">Ta bort propen. Avstängd fokushantering är nu standard.</td>
-</tr>
-<tr class="table__row">
-<td class="table__column table__column--text"><code>:set-focus=&quot;true&quot;</code></td>
-<td class="table__column table__column--text">Ersätt med <code>focus</code>.</td>
-</tr>
-<tr class="table__row">
-<td class="table__column table__column--text"><code>:set-focus=&quot;villkor&quot;</code></td>
-<td class="table__column table__column--text">Ersätt med <code>:focus=&quot;villkor&quot;</code>.</td>
-</tr>
-<tr class="table__row">
-<td class="table__column table__column--text"><code>:focus-element=&quot;funktion&quot;</code></td>
-<td class="table__column table__column--text">Ersätt med <code>:focus=&quot;funktion&quot;</code>.</td>
-</tr>
-<tr class="table__row">
-<td class="table__column table__column--text"><code>set-focus</code> och <code>focus-element</code> tillsammans</td>
-<td class="table__column table__column--text">Flytta villkoret till en funktion som returnerar elementet eller <code>null</code> (se nedan).</td>
-</tr>
-</tbody>
-</table>
-<p class="docs-paragraph">Om popup tidigare använde standardbeteendet lägger du till <code>focus</code>.
-Då fortsätter fokus att flyttas till det första tabbningsbara elementet när popup öppnas och återställas när den stängs:</p>
+                    <div id="docs-content"><p class="docs-paragraph">Fokushantering är inte längre aktiv som standard i <code>IPopup</code>.
+Om popup tidigare använde standardbeteendet, lägg till <code>focus</code> för att fortsätta flytta fokus till det första tabbningsbara elementet när popup öppnas och återställa fokus när den stängs:</p>
 
                 <div
-                    id="example-54c2ff"
+                    id="example-964ef9"
                     class="code-preview code-preview--default"
                     
                     
@@ -6916,10 +6865,12 @@ Då fortsätter fokus att flyttas till det första tabbningsbara elementet när 
 <span class="hljs-addition">+&lt;i-popup :is-open :anchor focus&gt;</span>
 </code></pre>
                 </div>
-            <p class="docs-paragraph">Ett dynamiskt värde för <code>set-focus</code> skickar du i stället till <code>focus</code>:</p>
+            <p class="docs-paragraph"><code>set-focus</code>- och <code>focus-element</code>-proparna är borttagna och ersätts av en gemensam <code>focus</code>-prop.
+Ta bort <code>:set-focus=&quot;false&quot;</code> eftersom avstängd fokushantering nu är standard, och ersätt <code>:set-focus=&quot;true&quot;</code> med <code>focus</code>.
+Ett dynamiskt värde för <code>set-focus</code> kan istället skickas till <code>focus</code>:</p>
 
                 <div
-                    id="example-5c21ea"
+                    id="example-ad5289"
                     class="code-preview code-preview--default"
                     
                     
@@ -6930,10 +6881,10 @@ Då fortsätter fokus att flyttas till det första tabbningsbara elementet när 
 <span class="hljs-addition">+&lt;i-popup :is-open :anchor :focus=&quot;shouldSetFocus&quot;&gt;</span>
 </code></pre>
                 </div>
-            <p class="docs-paragraph">Om du använder <code>focus-element</code> skickar du funktionen till <code>focus</code>:</p>
+            <p class="docs-paragraph">Om du använder <code>focus-element</code>, skicka funktionen till <code>focus</code> istället:</p>
 
                 <div
-                    id="example-04d621"
+                    id="example-a048e6"
                     class="code-preview code-preview--default"
                     
                     
@@ -6944,11 +6895,11 @@ Då fortsätter fokus att flyttas till det första tabbningsbara elementet när 
 <span class="hljs-addition">+&lt;i-popup :is-open :anchor :focus=&quot;getFocusElement&quot;&gt;</span>
 </code></pre>
                 </div>
-            <h4 id="bade_set_focus_och_focus_element" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#bade_set_focus_och_focus_element">Både <code>set-focus</code> och <code>focus-element</code></a></h4><p class="docs-paragraph">Flytta villkoret till en funktion som returnerar <code>null</code> när fokus inte ska flyttas.
+            <p class="docs-paragraph">Om båda propar används kan du flytta villkoret till en funktion som returnerar <code>null</code> när fokus inte ska flyttas.
 Exemplet utgår från att <code>shouldSetFocus</code> är en Vue-ref:</p>
 
                 <div
-                    id="example-7d8689"
+                    id="example-b2a759"
                     class="code-preview code-preview--default"
                     
                     
@@ -6962,7 +6913,7 @@ Exemplet utgår från att <code>shouldSetFocus</code> är en Vue-ref:</p>
                 </div>
             
                 <div
-                    id="example-dd2e2d"
+                    id="example-d0971a"
                     class="code-preview code-preview--default"
                     
                     
@@ -6975,18 +6926,15 @@ Exemplet utgår från att <code>shouldSetFocus</code> är en Vue-ref:</p>
                 </div>
             <p class="docs-paragraph">Du kan också använda ett beräknat värde som returnerar elementet eller <code>null</code> och skicka en funktion som returnerar det värdet till <code>focus</code>.
 Se då till att det beräknade värdets beroenden är reaktiva.</p>
-<h3 id="steg_2_kontrollera_nar_fokus_inte_flyttas" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#steg_2_kontrollera_nar_fokus_inte_flyttas">Steg 2: Kontrollera när fokus inte flyttas</a></h3><p class="docs-paragraph">Det här gäller när <code>focus</code> är en funktion.</p>
-<ul>
-<li>Om funktionen returnerar <code>null</code> flyttas inte fokus och det återställs inte heller när popup stängs.</li>
-<li>Om funktionen returnerar ett element flyttas fokus dit och återställs när popup stängs.</li>
-</ul>
-<p class="docs-paragraph">Kontrollera att det blir rätt för de funktioner som kan returnera <code>null</code>.
-Om applikationen behöver egen fokushantering i de fallen får du lägga till den själv.</p>
-<h3 id="steg_3_lagg_till_keyboard_trap_dar_du_vill_behalla_tangentbordsfallan" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#steg_3_lagg_till_keyboard_trap_dar_du_vill_behalla_tangentbordsfallan">Steg 3: Lägg till <code>keyboard-trap</code> där du vill behålla tangentbordsfällan</a></h3><p class="docs-paragraph">Om du tidigare använde standardvärdet lägger du till <code>keyboard-trap</code> för att fortsätta hålla tabbfokus inom popupen.
-Det gäller även om du hade stängt av fokushanteringen med <code>:set-focus=&quot;false&quot;</code>.</p>
+<p class="docs-paragraph">Om funktionen returnerar <code>null</code> flyttas inte fokus och det återställs inte heller när popup stängs.
+Om funktionen returnerar ett element flyttas fokus dit och återställs när popup stängs.</p>
+<p class="docs-paragraph"><code>keyboard-trap</code>-propen är inte aktiv som standard längre.
+Om du tidigare använde standardvärdet, lägg till <code>keyboard-trap</code> för att fortsätta hålla tabbfokus inom popupen.
+Detta gäller även om du hade stängt av fokushanteringen med <code>:set-focus=&quot;false&quot;</code>.
+Behåll dynamiska värden för <code>keyboard-trap</code> och låt den vara avstängd där den tidigare var <code>false</code>.</p>
 
                 <div
-                    id="example-e58a87"
+                    id="example-8fb1d4"
                     class="code-preview code-preview--default"
                     
                     
@@ -6997,10 +6945,9 @@ Det gäller även om du hade stängt av fokushanteringen med <code>:set-focus=&q
 <span class="hljs-addition">+&lt;i-popup :is-open :anchor keyboard-trap&gt;</span>
 </code></pre>
                 </div>
-            <p class="docs-paragraph">Ta bort <code>:keyboard-trap=&quot;false&quot;</code> eftersom tangentbordsfällan nu är avstängd som standard:</p>
-
+            
                 <div
-                    id="example-0482d1"
+                    id="example-1c90b5"
                     class="code-preview code-preview--default"
                     
                     
@@ -7011,9 +6958,7 @@ Det gäller även om du hade stängt av fokushanteringen med <code>:set-focus=&q
 <span class="hljs-addition">+&lt;i-popup :is-open :anchor&gt;</span>
 </code></pre>
                 </div>
-            <p class="docs-paragraph">Behåll dynamiska värden för <code>keyboard-trap</code>.</p>
-<h3 id="steg_4_testa" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#steg_4_testa">Steg 4: Testa</a></h3><p class="docs-paragraph">Kör testerna och kontrollera att fokus fungerar när popup öppnas och stängs.</p>
-
+            
             <details class="docs-messagebox docs-messagebox--details">
                 <summary class="docs-messagebox__title">
                     🤖 Prompt för AI Agenter
@@ -7102,9 +7047,9 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
         <a class="docs-footer__anchor" href="../../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">v7-doc-ai</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/8a15758c91e3b04a05a415fef520a25d9750c7b7">8a15758</a>)<br />
+<div class="version"><span class="version-text-block">v7-doc-ai</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/01bac19a25f4095e9459d571b2f2e652b448d27d">01bac19</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1930">PR 1930</a><br />
-       <span class="version-text-block">2026-12-01 12:49</span>
+       <span class="version-text-block">2026-12-01 15:19</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">

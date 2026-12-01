@@ -6883,13 +6883,12 @@ Här finns även en översikt över andra ändringar i releasen som inte är bry
 <li>Cypress</li>
 <li>Cloneman för livscykelhantering</li>
 </ul>
-<h2 id="modal" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#modal">Modal</a></h2><p class="docs-paragraph">Modaler har ändrats från ett template-baserat API till ett enbart programmatiskt API.
+<h2 id="modal" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#modal">Modal</a></h2><p class="docs-paragraph">Modaler har ändrats från ett template-baserat till ett programmatiskt API.
 Varje modal måste numera ligga i en egen Vue-komponent.</p>
 <p class="docs-paragraph">Ändringen görs för att ge ett stabilare och enklare API.</p>
 <p class="docs-paragraph">Se hur du <a href="vue/fmodal.html#modaler_oppnas_programmatiskt">öppnar modaler programmatiskt</a>.</p>
 <h2 id="valbar_funktionalitet" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#valbar_funktionalitet">Valbar funktionalitet</a></h2><p class="docs-paragraph">Tidigare har vissa funktioner som <a href="vue/fvalidationform.html">automatiska felmeddelandelistor i formulär</a>, <a href="vue/fsortfilterdataset.html">sorteringslistor</a> och <a href="vue/ipopup.html">fokusstyrning i popup-rutor</a> varit påslagna som standard.</p>
-<p class="docs-paragraph">Nu måste du som utvecklare aktivt välja att slå på funktionerna när de behövs.
-Ändringen gör att komponenterna bara har det beteende som applikationen har valt.</p>
+<p class="docs-paragraph">Till skillnad från tidigare, då vissa funktioner ingick som standard oavsett behov, måste utvecklare nu aktivt välja att slå på dem när det behövs.</p>
 <h2 id="ny_fargpalett" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#ny_fargpalett">Ny färgpalett</a></h2><p class="docs-paragraph">Vi inför en ny färgpalett med fler nyanser i färgskalorna.
 Paletten är anpassad för både ljust och mörkt tema och består av CSS-variabler i stället för Sass-variabler.</p>
 <p class="docs-paragraph">Om du använder Sass-variabler från den tidigare paletten behöver du <a href="./theme-default.html#ny_fargpalett">byta till CSS-variabler</a>.
@@ -6902,8 +6901,9 @@ Det gör att paketen följer det standardformat som verktyg som Vite och Vitest 
 Importera FKUI-paketen med <code>import</code> i applikationskoden, precis som tidigare.
 Vite hanterar ESM-importerna när applikationen körs och byggs.</p>
 <h2 id="ovriga_andringar" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#ovriga_andringar">Övriga ändringar</a></h2><p class="docs-paragraph">För att se alla de ändringar som är gjorda i denna versionen, se undersidorna i menyn.</p>
-<p class="docs-paragraph">Vi har även tagit fram AI-promptar som gör migreringen enklare.
-Prompten undersöker din applikation och sammanfattar vilka ändringar du behöver göra.</p>
+<p class="docs-paragraph">Nytt för denna release är att vi har även tagit fram AI-promptar som förhoppningsvis gör migreringen enklare. Vi tar gärna emot feedback på hur det går och vad som kan förbättras.</p>
+<p class="docs-paragraph">Prompten nedan undersöker din applikation och sammanfattar vilka ändringar du behöver göra.
+Det finns fler proptar under respektive avsnitt i migreringsguiden.</p>
 
             <details class="docs-messagebox docs-messagebox--details">
                 <summary class="docs-messagebox__title">
@@ -7046,9 +7046,9 @@ FKDS 7 stödjer bara ESM med <code>import</code>.</li>
         <a class="docs-footer__anchor" href="../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">v7-doc-ai</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/8a15758c91e3b04a05a415fef520a25d9750c7b7">8a15758</a>)<br />
+<div class="version"><span class="version-text-block">v7-doc-ai</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/01bac19a25f4095e9459d571b2f2e652b448d27d">01bac19</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1930">PR 1930</a><br />
-       <span class="version-text-block">2026-12-01 12:49</span>
+       <span class="version-text-block">2026-12-01 15:19</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">
