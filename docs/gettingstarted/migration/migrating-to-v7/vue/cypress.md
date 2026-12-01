@@ -11,7 +11,9 @@ search:
 
 ## `FCalenderDayPageobject`
 
-Aliaset `FCalenderDayPageobject` (felstavning) är borttaget och ersatt med `FCalendarDayPageObject` (rättstavat).
+Aliaset `FCalenderDayPageobject` är borttaget och ersatt med `FCalendarDayPageObject`.
+Aliaset var en deprekerad variant med felstavat namn.
+Byt namn på pageobjektet, inga övriga åtgärder behöver göras.
 
 ::: details 🤖 Prompt för AI Agenter
 
@@ -23,7 +25,8 @@ Verify the result by running each affected Cypress test.
 
 ## `FFileItemPageObject`
 
-Aliaset `typeOfFileIcon()` är borttaget och ersatt med `typeOfFile()`.
+Metoden `typeOfFileIcon()` är borttagen och ersatt med `typeOfFile()`.
+`typeOfFileIcon()` var ett deprekerat alias.
 Båda är funktionellt ekvivalenta och inga övriga åtgärder behöver göras.
 
 ::: details 🤖 Prompt för AI Agenter
@@ -37,7 +40,10 @@ Verify the result by running each affected Cypress test.
 
 ## `FTableColumnPageObject`
 
-Pageobjektet `FTableColumnPageObject` är borttaget och ersatt med att anropa {@link FInteractiveTablePageObject.cell `cell()`} (och i vissa fall {@link FInteractiveTablePageObject.header `header()`}) på `FInteractiveTablePageObject()`.
+Pageobjektet `FTableColumnPageObject` var redan deprekerat och är nu borttaget.
+Trots namnet representerade det en rad i tabellen, vilket var missvisande.
+Du anropar i stället {@link FInteractiveTablePageObject.cell `cell()`} (och i vissa fall {@link FInteractiveTablePageObject.header `header()`}) på `FInteractiveTablePageObject()`.
+Då pekar du ut en specifik cell i stället för en hel rad.
 
 ::: details 🤖 Prompt för AI Agenter
 
@@ -52,6 +58,11 @@ Verify the result by running each affected Cypress test.
 :::
 
 ## `FInteractiveTablePageObject`
+
+Metoderna `columnItem()`, `headerRowItem()` och `checkbox()` var redan deprekerade och är nu borttagna.
+Ersättarna är mer precisa: de pekar ut en specifik cell, kolumnrubrik eller kryssruta i stället för en hel rad.
+
+### `columnItem()`
 
 Metoden `columnItem()` är borttagen och ersatt med {@link FInteractiveTablePageObject.cell `cell()`} (och i vissa fall {@link FInteractiveTablePageObject.header `header()`}).
 
@@ -107,7 +118,9 @@ Verify the result by running each affected Cypress test.
 
 :::
 
-Metoden `headerRowItem()` är borttagen och ersatt med {@link FInteractiveTablePageObject.header `header()`}).
+### `headerRowItem()`
+
+Metoden `headerRowItem()` är borttagen och ersatt med {@link FInteractiveTablePageObject.header `header()`}.
 
 Notera att `header()` refererar till en specifik kolumnrubrik (`<th>` element) och inte hela tabellhuvudet (`<thead>` element) samt att `tableRowHeaderContent().eq()` är 0-indexerat (första kolumnen är 0, andra är 1, osv) medans `header()` är 1-indexerat.
 
@@ -147,6 +160,8 @@ Verify the result by running each affected Cypress test.
 
 :::
 
+### `checkbox()`
+
 Metoden `checkbox()` är borttagen och ersatt med `FInteractiveTablePageObject.selectable()`.
 
 ::: details 🤖 Prompt för AI Agenter
@@ -160,11 +175,13 @@ Verify the result by running each affected Cypress test.
 
 ## `FTextareaFieldPageObject`
 
-Metoden `errorIcon()` är borttagen och har ingen ersättare.
+Metoden `errorIcon()` var redan deprekerad och är nu borttagen.
+Den har ingen ersättare.
 
 ## `ICalendarNavbarPageObject`
 
-Aliaset `text()` är borttaget och ersatt med `title()` metoden.
+Metoden `text()` är borttagen och ersatt med `title()`.
+`text()` var ett deprekerat alias.
 Båda är funktionellt ekvivalenta och inga övriga åtgärder behöver göras.
 
 ```diff
@@ -178,7 +195,7 @@ Båda är funktionellt ekvivalenta och inga övriga åtgärder behöver göras.
 Ersätt alla anrop till `text()` på Cypress-pageobjeket `ICalendarNavbarPageObject` med `title()`.
 
 Metoden `text()` tas bort i FKUI 7.
-Den är ett föråldrat alias för `title()`, som redan finns.
+Den är ett deprekerat alias för `title()`, som redan finns.
 Metoderna är funktionellt likvärdiga, så endast metodnamnet behöver ändras.
 Behåll övrig kod och testernas förväntade resultat.
 

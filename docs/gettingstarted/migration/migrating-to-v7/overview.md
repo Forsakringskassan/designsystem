@@ -8,7 +8,7 @@ layout: article
 
 Den här guiden hjälper dig att migrera din applikation från v6 till v7.
 
-På den här sidan finns en sammanställning och över de brytande ändringar som du behöver hantera för din applikation.
+På den här sidan finns en sammanställning över de brytande ändringar som du behöver hantera för din applikation.
 Här finns även en översikt över andra ändringar i releasen som inte är brytande.
 
 Observera att vi förutsätter att du redan har version 6 i din applikation innan du migrerar upp till version 7.
@@ -22,9 +22,10 @@ Rekommenderad toolchain är:
 
 ## Modal
 
-Modaler har ändrats ifrån ett template-baserat api till ett enbart ett programatiskt API. Varje modal måste numer mountas som sin egna vue-komponent.
+Modaler har ändrats från ett template-baserat till ett programmatiskt API.
+Varje modal måste numera ligga i en egen Vue-komponent.
 
-Detta görs för att ha ett stabilare och enklare API.
+Ändringen görs för att ge ett stabilare och enklare API.
 
 Se hur du {@link migrating-to-v7-FModal#modaler_oppnas_programmatiskt öppnar modaler programmatiskt}.
 
@@ -32,12 +33,12 @@ Se hur du {@link migrating-to-v7-FModal#modaler_oppnas_programmatiskt öppnar mo
 
 Tidigare har vissa funktioner som {@link migrating-to-v7-FValidationForm automatiska felmeddelandelistor i formulär}, {@link migrating-to-v7-FSortFilterDataset sorteringslistor} och {@link migrating-to-v7-IPopup fokusstyrning i popup-rutor} varit påslagna som standard.
 
-Nu måste utvecklare aktivt välja att slå på dessa funktioner när de behövs.
+Till skillnad från tidigare, då vissa funktioner ingick som standard oavsett behov, måste utvecklare nu aktivt välja att slå på dem när det behövs.
 
 ## Ny färgpalett
 
 Vi inför en ny färgpalett med fler nyanser i färgskalorna.
-Paletten är anpassad för både ljust och mörkt tema.
+Paletten är anpassad för både ljust och mörkt tema och består av CSS-variabler i stället för Sass-variabler.
 
 Om du använder Sass-variabler från den tidigare paletten behöver du {@link migrating-to-v7-theme-default#ny_fargpalett byta till CSS-variabler}.
 På sidan {@link migrating-to-v7-color-palette Mappning av palettfärger} finns förslag på ersättare.
@@ -47,6 +48,7 @@ På sidan {@link migrating-to-v7-color-palette Mappning av palettfärger} finns 
 ESM (ECMAScript Modules) är JavaScripts standardformat för moduler och använder `import` och `export`.
 I version 7 exponerar FKUI-paketen sina JavaScript-ingångar som ESM.
 CommonJS-ingångar via `require()` stöds inte längre som ett publikt sätt att ladda paketen.
+Det gör att paketen följer det standardformat som verktyg som Vite och Vitest utgår från.
 
 Om applikationen använder Vite behöver du normalt inte ändra någon Vite-konfiguration.
 Importera FKUI-paketen med `import` i applikationskoden, precis som tidigare.
@@ -56,7 +58,10 @@ Vite hanterar ESM-importerna när applikationen körs och byggs.
 
 För att se alla de ändringar som är gjorda i denna versionen, se undersidorna i menyn.
 
-Vi har även i denna versionen också tillhandahållit AI-promptar för att göra er migrering enklare. Det prompten kommer göra är att tala om vad för ändringar du behöver göra.
+Nytt för denna release är att vi har även tagit fram AI-promptar som förhoppningsvis gör migreringen enklare. Vi tar gärna emot feedback på hur det går och vad som kan förbättras.
+
+Prompten nedan undersöker din applikation och sammanfattar vilka ändringar du behöver göra.
+Det finns fler proptar under respektive avsnitt i migreringsguiden.
 
 ::: details 🤖 Prompt för AI Agenter
 

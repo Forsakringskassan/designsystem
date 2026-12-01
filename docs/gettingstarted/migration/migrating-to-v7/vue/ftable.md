@@ -5,10 +5,10 @@ name: migrating-to-v7-FTable
 layout: article
 ---
 
-Egenskapen `text` bytt namn till `screenreaderText` för tabellkolumner av typen `"button"` och `"menu"` i `FTable`.
-Ändringen förtydligar att strängen som returneras endast används som tillgänglighetstext för skärmläsare och inte visas visuellt i cellen.
+## `text` har bytt namn till `screenreaderText`
 
-## Migrering av kolumndefinitioner
+Egenskapen `text` heter nu `screenreaderText` för tabellkolumner av typen `"button"` och `"menu"` i `FTable`.
+Namnet förtydligar att strängen endast används som text för skärmläsare och inte visas i cellen.
 
 Uppdatera samtliga kolumner med `type: "button"` eller `type: "menu"` i `defineTableColumns` genom att byta ut `text` mot `screenreaderText`:
 
@@ -40,10 +40,12 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
 
 ## Datamängder `useDatasetRef`
 
-Det metadata-baserade datamängds-API:et är borttaget.
-Det omfattar typen `Dataset<T>`, typerna `DatasetArrayMetadata` och `DatasetElementMetadata` samt funktionerna `useDatasetRef()`, `datasetIterator()` och `getDatasetMetadata()`.
+Det metadatabaserade datamängds-API:et var redan deprekerat och är nu borttaget.
+Tabellen kan ta emot rader direkt från vanliga arrayer och Vue-refar, så du behöver inte längre `useDatasetRef()`.
 
-Använd vanliga arrayer eller Vue-refar i stället för `useDatasetRef()`.
+Borttaget är typen `Dataset<T>`, typerna `DatasetArrayMetadata` och `DatasetElementMetadata` samt funktionerna `useDatasetRef()`, `datasetIterator()` och `getDatasetMetadata()`.
+
+Använd vanliga arrayer eller Vue-refar i stället för `useDatasetRef()`:
 
 ```diff
 -const rows = useDatasetRef<Row>(initialRows);

@@ -6,53 +6,48 @@ layout: article
 ---
 
 {@link FCrudDataset `FCrudDataset`} öppnar inte längre några modaler själv.
-Istället anropas `onCreate`, `onUpdate` och `onDelete` med en callback `commit` som applikationen anropar när åtgärden ska genomföras.
-Applikationen ansvarar för att öppna modaler, till exempel med {@link useModal `formModal()` och `confirmModal()`}.
+Applikationen ansvarar i stället för att öppna modaler, till exempel med {@link useModal `formModal()` och `confirmModal()`}.
+Ändringen följer att modaler nu {@link migrating-to-v7-FModal#modaler_oppnas_programmatiskt öppnas programmatiskt}.
+Applikationen styr då själv hur modalerna ser ut och beter sig.
 
-Följande har tagits bort:
+Komponenten anropar i stället `onCreate`, `onUpdate` och `onDelete` med en callback `commit`.
+Applikationen anropar `commit` när åtgärden ska genomföras.
 
-- Slottarna `#add`, `#modify` och `#delete`.
-- Propparna `beforeCreate`, `beforeSubmit`, `beforeValidation`, `onCancel`, `addNewModalHeader`, `modifyModalHeader`, `deleteModalHeader` och `formModalSize`.
-  Motsvarande värden skickas istället direkt till modalerna.
-- Eventen `created`, `updated` och `deleted`.
-  Applikationen vet själv när den anropar `commit`.
-- Enumen `Operation` (`ADD`, `DELETE`, `MODIFY`, `NONE`).
-  Använd istället de åtgärdsspecifika callbackarna `onCreate`, `onUpdate` och `onDelete`, eftersom varje callback redan motsvarar en åtgärd.
-- Textnycklarna för modalernas rubriker och knappar (`fkui.crud-dataset.modal.*`).
-  Det finns inga standardtexter längre, så applikationen behöver själv ange knapptexterna.
-  För samma beteende som tidigare: "Lägg till" och "Avbryt" när en rad läggs till, "Spara" och "Avbryt" när en rad ändras samt "Ja, ta bort" och "Nej, avbryt" när en rad tas bort.
-- Metoderna `cancelButton()`, `confirmButton()` och egenskapen `form` från `FCrudDatasetPageObject` samt `cancelButton()` och `confirmButton()` från `FCrudDatasetSelectors`.
-  Använd `FModalPageObject` eller `FModalSelectors` istället.
-- `ActivateItemInjected()` och typerna `ActivateItemInterface` och `ActivateItemCallback`.
-  En egen komponent som presenterar raderna använder istället `useCrudDatasetPresenter()` med `afterCreate`, `handleDelete` och `nestedKey`.
-  `handleDelete(item, commit)` ersätter `registerCallbackBeforeItemDelete` och måste anropa `commit()` synkront.
+## Migrera steg för steg
+
+Följ stegen i ordning för varje användning av `FCrudDataset`.
+
+### Steg 1: Flytta modalens innehåll till en egen komponent
+
+Skapa en ny komponent baserad på `FFormModal` och flytta innehållet från slottarna `#add` och `#modify` dit.
+Se {@link migrating-to-v7-FFormModal#formularsmodaler_oppnas_programmatiskt Formulärsmodaler öppnas programmatiskt} för hur komponenten ska se ut.
+
+Flytta även dessa props från `FCrudDataset` till den nya komponenten:
+
+- `beforeSubmit`
+- `beforeValidation`
+- `formModalSize`
+- `addNewModalHeader` och `modifyModalHeader` (används som rubrik i modalen).
+
+Modalkomponenten renderas i en separat Vue-applikation, precis som alla modaler som öppnas med `openModal()`, `formModal()` och `confirmModal()`.
+Om komponenten använder `inject()` för värden som en komponent ovanför `FCrudDataset` tillhandahåller med `provide()` måste du skicka värdena som props i stället.
+
+### Steg 2: Lägg till `onCreate`
+
+Öppna modalen med `formModal()` och anropa `commit` med resultatet.
+Om användaren avbryter avvisas promiset, så fånga det.
+
+Objektet som du tidigare returnerade från `beforeCreate` skickar du som props till modalen.
+Logik från eventet `created` flyttar du till `onCreate`, före `commit`.
+
+Du kan skicka med ett meddelande för skärmläsare som andra argument till `commit`, till exempel ``commit(row, `${row.name} har lagts till`)``.
+Använd ett namn eller en annan egenskap som identifierar raden för användaren.
 
 Knappen "Lägg till ny" visas när `onCreate` är satt (tidigare när slotten `#add` fanns).
 
-Innehållet kan läggas direkt i `FCrudDataset`, `<template #default>` behövs inte längre.
-
-`onCreate`, `onUpdate` och `onDelete` kan vara asynkrona.
-Om en callback returnerar ett promise som avvisas rapporteras felet till `app.config.errorHandler`.
-
-```diff
--<f-crud-dataset v-model="rows" :before-create @created="save">
--    <template #default> ... </template>
--    <template #add="{ item }">
--        <f-text-field v-model="item.name"> Namn </f-text-field>
--    </template>
--    <template #delete="{ item }"> Vill du ta bort {{ item.name }}? </template>
--</f-crud-dataset>
-+<f-crud-dataset v-model="rows" :on-create :on-delete>
-+    ...
-+</f-crud-dataset>
-```
-
 ```ts static
 import { useModal } from "@fkui/vue";
-import {
-    type FCrudDatasetCommitCreate,
-    type FCrudDatasetCommitDelete,
-} from "@fkui/vue";
+import { type FCrudDatasetCommitCreate } from "@fkui/vue";
 
 interface Row {
     name: string;
@@ -60,13 +55,13 @@ interface Row {
 
 const MyRowModal = { template: "<div></div>" };
 
-const { formModal, confirmModal } = useModal();
+const { formModal } = useModal();
 
-/* --- cut above --- */
 function save(row: Row): void {
     // save implementation
 }
 
+/* --- cut above --- */
 async function onCreate(commit: FCrudDatasetCommitCreate<Row>): Promise<void> {
     try {
         const row = await formModal<Row>(MyRowModal, {
@@ -78,7 +73,66 @@ async function onCreate(commit: FCrudDatasetCommitCreate<Row>): Promise<void> {
         /* användaren avbröt */
     }
 }
+```
 
+### Steg 3: Lägg till `onUpdate`
+
+Gör på samma sätt som för `onCreate`.
+`onUpdate` får en kopia av raden, så originalet lämnas orört om användaren avbryter.
+Du behöver därför inte klona objektet.
+Skicka det ändrade objektet till `commit`.
+Logik från eventet `updated` flyttar du hit, före `commit`.
+
+```ts static
+import { useModal } from "@fkui/vue";
+import { type FCrudDatasetCommitUpdate } from "@fkui/vue";
+
+interface Row {
+    name: string;
+}
+
+const MyRowModal = { template: "<div></div>" };
+
+const { formModal } = useModal();
+
+function save(row: Row): void {
+    // save implementation
+}
+
+/* --- cut above --- */
+async function onUpdate(
+    row: Row,
+    commit: FCrudDatasetCommitUpdate<Row>,
+): Promise<void> {
+    try {
+        const modified = await formModal<Row>(MyRowModal, {
+            props: { row },
+        });
+        save(modified);
+        commit(modified);
+    } catch {
+        /* användaren avbröt */
+    }
+}
+```
+
+### Steg 4: Ersätt slotten `#delete` med `onDelete`
+
+Öppna en bekräftelsemodal med `confirmModal()` och anropa `commit()` om användaren bekräftar.
+Använd tidigare `deleteModalHeader` som rubrik.
+Logik från eventet `deleted` flyttar du hit, före `commit`.
+
+```ts static
+import { useModal } from "@fkui/vue";
+import { type FCrudDatasetCommitDelete } from "@fkui/vue";
+
+interface Row {
+    name: string;
+}
+
+const { confirmModal } = useModal();
+
+/* --- cut above --- */
 async function onDelete(
     row: Row,
     commit: FCrudDatasetCommitDelete,
@@ -95,12 +149,74 @@ async function onDelete(
 }
 ```
 
-Innehållet från slottarna `#add` och `#modify` flyttas till en egen modalkomponent baserad på `FFormModal` (se {@link migrating-to-v7-FFormModal#formularsmodaler_oppnas_programmatiskt Formulärsmodaler öppnas programmatiskt}).
-`onUpdate` får en kopia av objektet, så originalet lämnas orört om användaren avbryter.
-Skicka det ändrade objektet till `commit()`.
+### Steg 5: Ange knapptexter
 
-Modalkomponenten renderas i en separat Vue-applikation (som alla modaler som öppnas med `openModal()`, `formModal()` och `confirmModal()`).
-Komponenter som tidigare låg i slottarna och använder `inject()` för att hämta värden som tillhandahålls (`provide()`) av en komponent ovanför `FCrudDataset` behöver istället få värdena som props.
+Det finns inga standardtexter längre, så du måste själv ange knapptexterna i modalerna.
+För samma beteende som tidigare använder du dessa texter:
+
+- Lägg till: "Lägg till" och "Avbryt".
+- Ändra: "Spara" och "Avbryt".
+- Ta bort: "Ja, ta bort" och "Nej, avbryt".
+
+Om du har egna översättningar av textnycklarna `fkui.crud-dataset.modal.*` använder du dem i stället.
+Du kan sedan ta bort nycklarna.
+
+### Steg 6: Uppdatera `FCrudDataset` i templaten
+
+Skicka callbackarna som `on-create`, `on-update` och `on-delete`.
+Ta bort slottarna `#add`, `#modify` och `#delete`, de props och event som tagits bort (se Borttaget nedan) samt `<template #default>`.
+Innehållet kan läggas direkt i `FCrudDataset`.
+
+`onCreate`, `onUpdate` och `onDelete` kan vara asynkrona.
+Om en callback returnerar ett promise som avvisas rapporteras felet till `app.config.errorHandler`.
+
+```diff
+-<f-crud-dataset v-model="rows" :before-create @created="save">
+-    <template #default> ... </template>
+-    <template #add="{ item }">
+-        <f-text-field v-model="item.name"> Namn </f-text-field>
+-    </template>
+-    <template #delete="{ item }"> Vill du ta bort {{ item.name }}? </template>
+-</f-crud-dataset>
++<f-crud-dataset v-model="rows" :on-create :on-update :on-delete>
++    ...
++</f-crud-dataset>
+```
+
+### Steg 7: Uppdatera tester
+
+Ersätt `confirmButton()` och `cancelButton()` på `FCrudDatasetPageObject` med `FModalPageObject`.
+För `FCrudDatasetSelectors` använder du `FModalSelectors` i stället.
+
+```diff
+-new FCrudDatasetPageObject(".crud").confirmButton();
++new FModalPageObject(".modal").primaryButton();
+```
+
+### Steg 8: Ersätt `Operation` och `ActivateItemInjected()`
+
+Gör bara det här steget om applikationen använder dem.
+
+Enumen `Operation` (`ADD`, `DELETE`, `MODIFY`, `NONE`) är borttagen.
+Flytta kod som grenar på värdena till `onCreate`, `onUpdate` respektive `onDelete`, eftersom varje callback redan motsvarar en åtgärd.
+Ta bort kod som använder `Operation.NONE`.
+
+Om du har en egen komponent som presenterar raderna använder du `useCrudDatasetPresenter()` med `afterCreate`, `handleDelete` och `nestedKey` i stället för `ActivateItemInjected()`.
+`handleDelete(item, commit)` ersätter `registerCallbackBeforeItemDelete` och måste anropa `commit()` synkront.
+
+## Borttaget
+
+Följande har tagits bort:
+
+- Slottarna `#add`, `#modify` och `#delete`.
+- Propparna `beforeCreate`, `beforeSubmit`, `beforeValidation`, `onCancel`, `addNewModalHeader`, `modifyModalHeader`, `deleteModalHeader` och `formModalSize`.
+  Motsvarande värden skickas i stället direkt till modalerna.
+- Eventen `created`, `updated` och `deleted`.
+  Applikationen vet själv när den anropar `commit`.
+- Enumen `Operation`.
+- Textnycklarna `fkui.crud-dataset.modal.*`.
+- Metoderna `cancelButton()`, `confirmButton()` och egenskapen `form` från `FCrudDatasetPageObject` samt `cancelButton()` och `confirmButton()` från `FCrudDatasetSelectors`.
+- `ActivateItemInjected()` och typerna `ActivateItemInterface` och `ActivateItemCallback`.
 
 ::: details 🤖 Prompt för AI Agenter
 

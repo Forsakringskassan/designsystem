@@ -6,6 +6,8 @@ layout: article
 ---
 
 `FDataTable` stödjer inte längre `TableScroll.VERTICAL` och `TableScroll.BOTH`.
+Vertikal scroll i tabeller var redan deprekerad och är nu borttagen.
+Anledningen är att scrollbara ytor är svåra att göra tillgängliga för alla användare.
 
 ```diff
  <f-data-table

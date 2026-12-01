@@ -5,7 +5,10 @@ name: migrating-to-v7-FSortFilterDataset
 layout: article
 ---
 
-Propen `placeholderFilter` är borttagen och ersatt med `filterLabel`.
+## `placeholderFilter` har ersatts av `filterLabel`
+
+Propen `placeholderFilter` var redan deprekerad och är nu borttagen.
+Den ersätts av `filterLabel`, som är identisk i funktion.
 
 ```diff
  <f-sort-filter-dataset
@@ -24,7 +27,11 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
 
 :::
 
-Sorteringslistan och sökfältet är nu dolda som standard.
+## Sortering och filtrering är dolda som standard
+
+Sorteringslistan och sökfältet visas inte längre som standard.
+Du väljer själv vilka kontroller som ska visas, så att användaren bara ser de som behövs.
+
 Ange `showSort` och `showFilter` för att visa dem, om du tidigare förlitade dig på standardvärdena.
 Du kan ange dem oberoende av varandra.
 
@@ -54,14 +61,14 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
 ## Ny lista med befintliga rader räknas som redigering
 
 Tidigare sorterades och filtrerades listan om varje gång `data` sattes till en ny lista.
+Det gjorde att uppdateringar som ersätter listan, till exempel från {@link FCrudDataset datamängdredigeraren}, tömde sökningen och markerade rader.
+
 Nu räknas en ny lista som innehåller någon av de tidigare raderna som en redigering, på samma sätt som när raderna ändras direkt i listan:
 
 - Nya rader läggs till sist i stället för att sorteras in.
 - Raderna filtreras inte om.
 - Sökningen och markerade rader i tabellen behålls, tidigare tömdes de.
 - Sorteringslistan återställs till "Välj" eftersom listan inte längre är sorterad.
-
-Det gäller till exempel uppdateringar från {@link FCrudDataset datamängdredigeraren}.
 
 Om den nya listan inte innehåller någon av de tidigare raderna, till exempel när data hämtas på nytt från servern, sorteras och filtreras listan om som tidigare.
 

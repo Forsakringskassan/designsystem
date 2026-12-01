@@ -6,6 +6,7 @@ layout: article
 ---
 
 Komponenten `FCrudButton` är borttagen.
+Den var redan deprekerad och gjorde samma sak som en vanlig knapp kopplad till en funktion.
 
 För enskilda knappar använder du {@link component:FButton FButton}.
 När du placerar tabellen i `FCrudDataset` kopplar du menyåtgärdernas `onClick` till `updateItem(item)` och `deleteItem(item)`, som du når via en template ref på `FCrudDataset`.

@@ -7,6 +7,9 @@ layout: article
 
 ## Ny färgpalett
 
+Vi har ersatt den tidigare färgpaletten med en ny palett som har andra nyanser i färgskalorna.
+Paletten är anpassad för både ljust och mörkt tema och består av CSS-variabler i stället för Sass-variabler.
+
 Om du använder Sass-variabler från den tidigare färgpaletten i `@fkui/theme-default` behöver du byta till CSS-variabler.
 
 De tidigare Sass-variablerna hade prefixet `$palette-color-`.
@@ -46,9 +49,12 @@ I {@link colors#semantiska_farger Semantiska färger} kan du söka efter en fär
 
 ## @fkui/theme-default
 
-Tidigare räckte det att använda `@use "@fkui/theme-default"` i Sass för att indirekt lägga det ljusa temats CSS-variabler globalt i din applikation.
+Temat läses inte längre in automatiskt när du importerar `@fkui/theme-default`.
+Du väljer själv var och hur temat används.
+Det gör att applikationen kan styra vilket tema som gäller, till exempel för både ljust och mörkt läge.
 
-Det sker inte längre automatiskt.
+Tidigare räckte det att använda `@use "@fkui/theme-default"` i Sass för att indirekt lägga det ljusa temats CSS-variabler globalt i din applikation.
+Det sker inte längre.
 
 För att använda det ljusa temat på hela sidan med Sass, använd mixinen `theme.light`:
 

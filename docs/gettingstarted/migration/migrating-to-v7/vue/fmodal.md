@@ -7,7 +7,9 @@ layout: article
 
 ## Modaler öppnas programmatiskt
 
-Nu finns enbart stöd för att öppna modaler programmatiskt.
+Modaler kan inte längre ligga inbäddade i en template och styras med `is-open`.
+Du öppnar dem i stället programmatiskt med `openModal()`, och varje modal är en egen Vue-komponent.
+Ändringen ger ett enklare och stabilare API.
 
 Tidigare kunde en applikation ha en modal inbäddad i sin template och styra den med `is-open`:
 
@@ -66,9 +68,33 @@ MyAwesomeModal.vue
 FModalUsage.vue
 ```
 
+::: details 🤖 Prompt för AI Agenter
+
+Sök igenom applikationen efter `FModal` och `<f-modal>` i templates, renderfunktioner och JSX där modalen ligger direkt i en template.
+
+För varje användning:
+
+1. Skapa en ny komponent, till exempel `MyModal.vue`, och flytta hela `<f-modal>` med dess slottar dit.
+2. I den nya komponenten:
+    - Ta bort propen `is-open`.
+    - Deklarera eventet `close` med `defineEmits` och skicka vidare `@close` från `FModal`.
+    - Om modalen behöver data, ta emot den som props.
+3. Ta bort `<f-modal>` och state som styr `is-open` från den ursprungliga komponenten.
+4. Där `is-open` tidigare sattes till `true`, öppna modalen med `openModal(MyModal, { props })` från `useModal()`.
+5. Där `is-open` tidigare sattes till `false`, behövs inget längre.
+   Modalen stängs när komponenten skickar `close`.
+6. Använder modalen `inject()` för värden från en komponent ovanför, skicka värdena som props i stället.
+   Modalen renderas i en separat Vue-applikation.
+7. Om komponenten redan öppnas med `openModal()`, ändra ingenting.
+
+Verifiera resultatet genom att bygga projektet och köra relevanta tester.
+Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.
+
+:::
+
 ## `is-open` har tagits bort
 
-Propen `is-open` har tagits bort från `FModal` (se även {@link migrating-to-v7-FConfirmModal#bekraftelsemodaler_oppnas_programmatiskt `FConfirmModal`} och {@link migrating-to-v7-FFormModal#formularsmodaler_oppnas_programmatiskt `FFormModal`}).
+Propen `is-open` är borttagen från `FModal`, eftersom modaler nu öppnas programmatiskt (se även {@link migrating-to-v7-FConfirmModal#bekraftelsemodaler_oppnas_programmatiskt `FConfirmModal`} och {@link migrating-to-v7-FFormModal#formularsmodaler_oppnas_programmatiskt `FFormModal`}).
 En modal är alltid öppen när den renderas och stängs genom att den tas bort (vilket `openModal()` gör när `close`-eventet skickas).
 
 ```diff
@@ -87,7 +113,8 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
 
 ### `size="fullscreen"` har tagits bort
 
-Propen `size` stödjer inte längre aliaset `fullscreen` och är ersatt med `fullwidth`.
+Värdet `fullscreen` för propen `size` är borttaget.
+Det var ett deprekerat alias för `fullwidth`, som gör samma sak.
 
 ```diff
  const { openModal } = useModal();

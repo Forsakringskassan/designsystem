@@ -8,6 +8,8 @@ layout: article
 ## Fellistan visas inte som standard
 
 Propen `useErrorList` är inte längre aktiv som standard.
+Du väljer själv om fellistan ska visas.
+Samma ändring gäller för {@link migrating-to-v7-FValidationForm FValidationForm} och {@link migrating-to-v7-FWizard#fwizardstep FWizardStep}.
 
 Om du vill behålla fellistan, lägg till propen explicit:
 
@@ -38,6 +40,10 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
 :::
 
 ## Formulärsmodaler öppnas programmatiskt
+
+Formulärsmodaler kan inte längre ligga inbäddade i en template och styras med `is-open`.
+Du öppnar dem i stället programmatiskt med `formModal()`.
+Det är samma ändring som för {@link migrating-to-v7-FModal#modaler_oppnas_programmatiskt alla andra modaler} och ger ett enklare och stabilare API.
 
 Tidigare kunde en formulärsmodal ligga inbäddad i applikationens template och styras med `is-open`:
 

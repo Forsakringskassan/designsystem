@@ -5,7 +5,11 @@ name: migrating-to-v7-FValidationForm
 layout: article
 ---
 
+## Fellistan visas inte som standard
+
 Propen `useErrorList` är inte längre aktiv som standard.
+Du väljer själv om fellistan ska visas.
+Samma ändring gäller för {@link migrating-to-v7-FFormModal#fellistan_visas_inte_som_standard FFormModal} och {@link migrating-to-v7-FWizard#fwizardstep FWizardStep}.
 
 Om du vill behålla fellistan, lägg till propen explicit:
 

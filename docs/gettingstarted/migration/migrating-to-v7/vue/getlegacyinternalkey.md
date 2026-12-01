@@ -5,6 +5,10 @@ name: migrating-to-v7-getlegacyinternalkey
 layout: article
 ---
 
+Funktionen `getLegacyInternalKey()` var redan deprekerad och är nu borttagen.
+Den returnerade en nyckel som du använde för att slå upp ett objekts identifierare.
+Med `findItemIdentifier()` och `getItemIdentifier()` hämtar du identifieraren direkt.
+
 Använd `findItemIdentifier()` om objektet kan sakna en identifierare, eller `getItemIdentifier()` om identifieraren är garanterad att finnas, istället för att hämta ut nyckeln.
 
 ```diff
