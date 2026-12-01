@@ -28,12 +28,12 @@ function setup(options) {
   app.mount(selector);
 }
 
-// virtual-entry:virtual:docs/gettingstarted/migration/migrating-to-v7/vue.md:vue-561409.js
+// virtual-entry:virtual:docs/gettingstarted/migration/migrating-to-v7/vue/fconfirmmodal.md:fconfirmmodal-c2d077.js
 import { defineComponent as _defineComponent } from "vue";
 import { FButton, useModal } from "@fkui/vue";
 import { createTextVNode as _createTextVNode, withCtx as _withCtx, openBlock as _openBlock, createBlock as _createBlock } from "vue";
 var exampleComponent = /* @__PURE__ */ _defineComponent({
-  __name: "vue",
+  __name: "fconfirmmodal",
   setup(__props, { expose: __expose }) {
     __expose();
     const { confirmModal } = useModal();
@@ -73,7 +73,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
 exampleComponent.render = render;
 setup({
   rootComponent: exampleComponent,
-  selector: "#example-561409"
+  selector: "#example-c2d077"
 });
 export {
   render
