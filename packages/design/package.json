@@ -50,7 +50,7 @@
   "devDependencies": {
     "@fkui/icon-lib-default": "6.66.1",
     "@fkui/theme-default": "6.66.1",
-    "autoprefixer": "10.7.0",
+    "autoprefixer": "10.7.1",
     "cssnano": "9.9.0",
     "postcss": "8.5.34",
     "postcss-var-func-fallback": "3.0.1"
