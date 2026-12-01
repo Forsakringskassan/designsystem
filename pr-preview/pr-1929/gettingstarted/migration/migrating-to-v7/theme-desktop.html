@@ -4,7 +4,7 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-        <title>Version 7 migreringsguide: Generellt - FK Designsystem</title><link
+        <title>Version 7 migreringsguide: @fkui/theme-desktop - FK Designsystem</title><link
             rel="stylesheet"
             href="../../../assets/docs-49368c.css"
             crossorigin
@@ -48,10 +48,10 @@
             
         ></script><link
     rel="preload"
-    href="../../../search-data-637339.json"
+    href="../../../search-data-d8ff48.json"
     as="fetch"
     crossorigin
-    integrity="sha384-5Ke1YanABrVhVaEIEnzrXHj4Dl48XtxUHhpzGIVPgw6RWXbBTnngpzCqW+ZPnSNC"
+    integrity="sha384-6EiUqhaED+G/zySlo72HeAPANF3HX5/Ly3jUM+Lok7rmIWSigAbj72RlMZ+J01Rf"
     id="search-data"
 />
 <script>
@@ -749,6 +749,8 @@
                     
                 
                     
+                
+                    
                         
                     
                 
@@ -775,19 +777,6 @@
         </a>
     </li>
 
-<li class="link highlight">
-        <a
-            href="./general.html"
-            
-            
-            
-            data-path="gettingstarted/migration/migrating-to-v7/general.html"
-            
-        >
-            Generellt
-        </a>
-    </li>
-
 <li class="link ">
         <a
             href="./design.html"
@@ -811,6 +800,32 @@
             
         >
             @fkui/theme-builder
+        </a>
+    </li>
+
+<li class="link ">
+        <a
+            href="./theme-default.html"
+            
+            
+            
+            data-path="gettingstarted/migration/migrating-to-v7/theme-default.html"
+            
+        >
+            @fkui/theme-default
+        </a>
+    </li>
+
+<li class="link highlight">
+        <a
+            href="./theme-desktop.html"
+            
+            
+            
+            data-path="gettingstarted/migration/migrating-to-v7/theme-desktop.html"
+            
+        >
+            @fkui/theme-desktop
         </a>
     </li>
 
@@ -6591,17 +6606,6 @@
         >
             Sammanfattning
         </a>
-    </li><li class="link active">
-        <a
-            href="./general.html"
-            
-            
-            
-            data-path="gettingstarted/migration/migrating-to-v7/general.html"
-            
-        >
-            Generellt
-        </a>
     </li><li class="link ">
         <a
             href="./design.html"
@@ -6623,6 +6627,28 @@
             
         >
             @fkui/theme-builder
+        </a>
+    </li><li class="link ">
+        <a
+            href="./theme-default.html"
+            
+            
+            
+            data-path="gettingstarted/migration/migrating-to-v7/theme-default.html"
+            
+        >
+            @fkui/theme-default
+        </a>
+    </li><li class="link active">
+        <a
+            href="./theme-desktop.html"
+            
+            
+            
+            data-path="gettingstarted/migration/migrating-to-v7/theme-desktop.html"
+            
+        >
+            @fkui/theme-desktop
         </a>
     </li><li class="expandable ">
         <details >
@@ -6814,83 +6840,22 @@
 </nav>
 </div><main>
                     <!-- [html-validate-disable-next heading-level, no-unused-disable -- allowed sectioning root] -->
-                    <h1 class="docs-heading docs-heading--h1" id="docs-title">Version 7 migreringsguide: Generellt</h1>
+                    <h1 class="docs-heading docs-heading--h1" id="docs-title">Version 7 migreringsguide: @fkui/theme-desktop</h1>
 
                     
                     <div id="docs-aside"><dl></dl>
 
 
                         
-                        <details id="docs-outline">
-                            <summary class="outline__heading">
-                                Innehåll
-                                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
-                            </summary>
-                            <ul>
-                                
-                                <li><a href="#ny_fargpalett">Ny färgpalett</a></li>
-                                
-                                <li><a href="#fkui_theme_desktop">@fkui/theme-desktop</a></li>
-                                
-                                <li><a href="#fkui_theme_default">@fkui/theme-default</a></li>
-                                
-                                <li><a href="#esm_only">ESM Only</a></li>
-                                
-                            </ul>
-                        </details>
-                        
                     </div>
                     
 
-                    <div id="docs-content"><h2 id="ny_fargpalett" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#ny_fargpalett">Ny färgpalett</a></h2><p class="docs-paragraph">Om du använder Sass-variabler från den tidigare färgpaletten i <code>@fkui/theme-default</code> behöver du byta till CSS-variabler.</p>
-<p class="docs-paragraph">De tidigare Sass-variablerna hade prefixet <code>$palette-color-</code>.
-Palettens CSS-variabler har prefixet <code>--fkds-palette-color-</code>.</p>
-<p class="docs-paragraph">Om du använder en palettfärg direkt i en CSS-egenskap kan du byta ut Sass-variabeln mot en referens till den nya paletten.
-Här ersätts FK-Black 100 med Neutral 900.</p>
-
-                <div
-                    id="example-41ee13"
-                    class="code-preview code-preview--default"
-                    
-                    
-                    data-language="diff"
-                >
-                    
-                    <pre class="code-preview__markup"><code class="hljs lang-diff" tabindex="0"><span class="hljs-deletion">-@use &quot;@fkui/theme-default/src/palette-variables&quot; as *;</span>
-<span class="hljs-deletion">-</span>
- .my-component {
-<span class="hljs-deletion">-    color: $palette-color-fk-black-100;</span>
-<span class="hljs-addition">+    color: var(--fkds-palette-color-neutral-900);</span>
- }
-</code></pre>
-                </div>
-            <p class="docs-paragraph">Se fler förslag i <a href="./color-palette.html">Mappning av palettfärger</a>.</p>
-<h3 id="byt_till_semantiska_fargvariabler_nar_det_ar_mojligt" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#byt_till_semantiska_fargvariabler_nar_det_ar_mojligt">Byt till semantiska färgvariabler när det är möjligt</a></h3><p class="docs-paragraph">Välj en variabel som beskriver hur färgen används i din applikation.
-Använd till exempel en textvariabel för <code>color</code> och en bakgrundsvariabel för <code>background-color</code>.</p>
-<p class="docs-paragraph">Om du använder FK-Black 100 för vanlig text kan du byta till <code>--fkds-color-text-primary</code>.</p>
-
-                <div
-                    id="example-e9df31"
-                    class="code-preview code-preview--default"
-                    
-                    
-                    data-language="css"
-                >
-                    
-                    <pre class="code-preview__markup"><code class="hljs lang-css" tabindex="0"><span class="hljs-selector-class">.my-component</span> {
-    <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--fkds-color-text-primary);
-}
-</code></pre>
-                </div>
-            <p class="docs-paragraph">I det ljusa temat blir texten mörk och i det mörka temat blir den ljus.
-Om temat senare byter nyans för vanlig text kan du fortsätta använda samma variabel.</p>
-<p class="docs-paragraph">I <a href="../../../styles/colors.html#semantiska_farger">Semantiska färger</a> kan du söka efter en färgvariabel och se vilken färg den har i ljust och mörkt tema.</p>
-<h2 id="fkui_theme_desktop" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#fkui_theme_desktop">@fkui/theme-desktop</a></h2><p class="docs-paragraph"><code>@fkui/theme-desktop</code> kommer inte längre att underhållas eller få uppdateringar.
+                    <div id="docs-content"><p class="docs-paragraph"><code>@fkui/theme-desktop</code> kommer inte längre att underhållas eller få uppdateringar.
 Ersätt det med <a href="https://www.npmjs.com/package/@fkui-community/theme-int"><code>@fkui-community/theme-int</code></a>.</p>
 <p class="docs-paragraph">Avinstallera <code>@fkui/theme-desktop</code> och installera sedan ersättaren:</p>
 
                 <div
-                    id="example-5c2270"
+                    id="example-fa75e0"
                     class="code-preview code-preview--default"
                     
                     
@@ -6905,7 +6870,7 @@ npm install @fkui-community/theme-int
 Gör ändringen i den Sass-fil där temat importeras, till exempel <code>src/main.scss</code>:</p>
 
                 <div
-                    id="example-65b4a5"
+                    id="example-a9d06d"
                     class="code-preview code-preview--default"
                     
                     
@@ -6917,68 +6882,6 @@ Gör ändringen i den Sass-fil där temat importeras, till exempel <code>src/mai
                 </div>
             <p class="docs-paragraph">Importen läser in det ljusa färgschemat som standard.
 Information om hur du konfigurerar ljust och mörkt läge finns i dokumentationen för <a href="https://www.npmjs.com/package/@fkui-community/theme-int"><code>@fkui-community/theme-int</code></a>.</p>
-<h2 id="fkui_theme_default" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#fkui_theme_default">@fkui/theme-default</a></h2><p class="docs-paragraph">Tidigare räckte det att använda <code>@use &quot;@fkui/theme-default&quot;</code> i Sass för att indirekt lägga det ljusa temats CSS-variabler globalt i din applikation.</p>
-<p class="docs-paragraph">Det sker inte längre automatiskt.</p>
-<p class="docs-paragraph">För att använda det ljusa temat på hela sidan med Sass, använd mixinen <code>theme.light</code>:</p>
-
-                <div
-                    id="example-00d005"
-                    class="code-preview code-preview--default"
-                    
-                    
-                    data-language="scss"
-                >
-                    
-                    <pre class="code-preview__markup"><code class="hljs lang-scss" tabindex="0"><span class="hljs-keyword">@use</span> <span class="hljs-string">&quot;@fkui/theme-default&quot;</span> as theme;
-
-<span class="hljs-selector-pseudo">:root</span> {
-    <span class="hljs-keyword">@include</span> theme.light;
-}
-
-<span class="hljs-comment">/* Begränsa temats CSS-variabler till den här delen av sidan */</span>
-<span class="hljs-selector-class">.my-scope</span> {
-    <span class="hljs-keyword">@include</span> theme.light;
-}
-</code></pre>
-                </div>
-            <p class="docs-paragraph">Du kan också importera CSS-filen från applikationens JavaScript:</p>
-
-                <div
-                    id="example-8e6143"
-                    class="code-preview code-preview--default"
-                    
-                    
-                    data-language="javascript"
-                >
-                    
-                    <pre class="code-preview__markup"><code class="hljs lang-javascript" tabindex="0"><span class="hljs-keyword">import</span> <span class="hljs-string">&quot;@fkui/theme-default/theme-light&quot;</span>;
-</code></pre>
-                </div>
-            <p class="docs-paragraph">Läs mer om hur du använder standardtemat i <a href="https://github.com/Forsakringskassan/designsystem/tree/main/packages/theme-default">dokumentationen för <code>@fkui/theme-default</code></a>.</p>
-<h2 id="esm_only" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#esm_only">ESM Only</a></h2><p class="docs-paragraph">ESM (ECMAScript Modules) är JavaScripts standardformat för moduler och använder <code>import</code> och <code>export</code>.
-I version 7 exponerar FKUI-paketen sina JavaScript-ingångar som ESM.
-CommonJS-ingångar via <code>require()</code> stöds inte längre som ett publikt sätt att ladda paketen.</p>
-<p class="docs-paragraph">Om du använder <code>require()</code> för att importera ett FKUI-paket behöver du ändra koden till ESM-import:</p>
-
-                <div
-                    id="example-86fe4a"
-                    class="code-preview code-preview--default"
-                    
-                    
-                    data-language="diff"
-                >
-                    
-                    <pre class="code-preview__markup"><code class="hljs lang-diff" tabindex="0"><span class="hljs-deletion">-const { FDate } from require(&quot;@fkui/date&quot;);</span>
-<span class="hljs-addition">+import { FDate } from &quot;@fkui/date&quot;;</span>
-</code></pre>
-                </div>
-            <h3 id="vite_anvandare" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#vite_anvandare">Vite-användare</a></h3><p class="docs-paragraph">Om applikationen använder Vite behöver du normalt inte ändra någon Vite-konfiguration.
-Importera FKUI-paketen med <code>import</code> i applikationskoden, precis som tidigare.
-Vite hanterar ESM-importerna när applikationen körs och byggs.</p>
-<p class="docs-paragraph">Om du däremot kör JavaScript direkt i Node.js behöver filen vara en ES-modul.
-Ange då <code>&quot;type&quot;: &quot;module&quot;</code> i projektets <code>package.json</code>, eller använd filändelsen <code>.mjs</code>.</p>
-<h3 id="test_och_andra_byggverktyg" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#test_och_andra_byggverktyg">Test och andra byggverktyg</a></h3><p class="docs-paragraph">Kontrollera även test och byggverktyg samt konfigurationsfiler som laddar FKUI-paketen.
-De måste kunna hantera ESM, direkt eller genom ett byggsteg.</p>
 
 
                     </div>
@@ -7047,9 +6950,9 @@ De måste kunna hantera ESM, direkt eller genom ett byggsteg.</p>
         <a class="docs-footer__anchor" href="../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/6708dc5609a9d3eb92207b5030abde9ffda8ffd5">6708dc5</a>)<br />
+<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/a2752c159a442ef23ae0f850f95bd4f85967c44f">a2752c1</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1929">PR 1929</a><br />
-       <span class="version-text-block">2026-12-01 09:22</span>
+       <span class="version-text-block">2026-12-01 09:53</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">
@@ -7218,9 +7121,9 @@ De måste kunna hantera ESM, direkt eller genom ett byggsteg.</p>
 
     <!--
 
-         Source file: docs/gettingstarted/migration/migrating-to-v7/general.md
-         Document ID: fs:docs/gettingstarted/migration/migrating-to-v7/general.md
-         Document name: migrating-to-v7-general
+         Source file: docs/gettingstarted/migration/migrating-to-v7/theme-desktop.md
+         Document ID: fs:docs/gettingstarted/migration/migrating-to-v7/theme-desktop.md
+         Document name: migrating-to-v7-theme-desktop
          Document alias: 
 
     -->
