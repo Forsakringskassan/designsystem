@@ -28,13 +28,13 @@ function setup(options) {
   app.mount(selector);
 }
 
-// virtual-entry:virtual:docs/gettingstarted/migration/migrating-to-v7/vue.md:vue-2f9d7c.js
+// virtual-entry:virtual:docs/gettingstarted/migration/migrating-to-v7/vue/fformmodal.md:fformmodal-0f9340.js
 import { defineComponent as _defineComponent } from "vue";
 import { ref } from "vue";
 import { FButton, FFormModal, FTextField } from "@fkui/vue";
 import { createTextVNode as _createTextVNode, withCtx as _withCtx, createVNode as _createVNode, Fragment as _Fragment, openBlock as _openBlock, createElementBlock as _createElementBlock } from "vue";
 var exampleComponent = /* @__PURE__ */ _defineComponent({
-  __name: "vue",
+  __name: "fformmodal",
   setup(__props, { expose: __expose }) {
     __expose();
     const isOpen = ref(false);
@@ -111,7 +111,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
 exampleComponent.render = render;
 setup({
   rootComponent: exampleComponent,
-  selector: "#example-2f9d7c"
+  selector: "#example-0f9340"
 });
 export {
   render

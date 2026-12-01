@@ -28,13 +28,13 @@ function setup(options) {
   app.mount(selector);
 }
 
-// virtual-entry:virtual:docs/gettingstarted/migration/migrating-to-v7/vue.md:vue-ebf98d.js
+// virtual-entry:virtual:docs/gettingstarted/migration/migrating-to-v7/vue/fconfirmmodal.md:fconfirmmodal-048b59.js
 import { defineComponent as _defineComponent } from "vue";
 import { ref } from "vue";
 import { FButton, FConfirmModal } from "@fkui/vue";
 import { createTextVNode as _createTextVNode, withCtx as _withCtx, createVNode as _createVNode, Fragment as _Fragment, openBlock as _openBlock, createElementBlock as _createElementBlock } from "vue";
 var exampleComponent = /* @__PURE__ */ _defineComponent({
-  __name: "vue",
+  __name: "fconfirmmodal",
   setup(__props, { expose: __expose }) {
     __expose();
     const isOpen = ref(false);
@@ -88,7 +88,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
 exampleComponent.render = render;
 setup({
   rootComponent: exampleComponent,
-  selector: "#example-ebf98d"
+  selector: "#example-048b59"
 });
 export {
   render
