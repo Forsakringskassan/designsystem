@@ -45,12 +45,10 @@
       "default": "./dist/esm/vue.js"
     }
   },
-  "main": "dist/esm/vue.js",
+  "main": "dist/esm/lib.js",
   "types": "dist/types/lib.d.ts",
   "files": [
-    "dist",
-    "jest.d.ts",
-    "vue.d.ts"
+    "dist"
   ],
   "scripts": {
     "prebuild": "rimraf dist temp && tsc",
