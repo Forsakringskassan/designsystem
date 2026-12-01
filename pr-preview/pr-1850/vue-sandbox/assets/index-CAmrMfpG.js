@@ -161,7 +161,9 @@ function normalizeProps(props) {
 	if (style) props.style = normalizeStyle(style);
 	return props;
 }
-var isSpecialBooleanAttr = /* @__PURE__ */ makeMap(`itemscope,allowfullscreen,disablepictureinpicture,disableremoteplayback,formnovalidate,ismap,nomodule,novalidate,playsinline,readonly`);
+var specialBooleanAttrs = `itemscope,allowfullscreen,disablepictureinpicture,disableremoteplayback,formnovalidate,ismap,nomodule,novalidate,playsinline,readonly`;
+var isSpecialBooleanAttr = /* @__PURE__ */ makeMap(specialBooleanAttrs);
+specialBooleanAttrs + "";
 function includeBooleanAttr(value) {
 	return !!value || value === "";
 }
@@ -1555,7 +1557,7 @@ function watch$1(source, cb, options = EMPTY_OBJ) {
 	} else getter = NOOP;
 	if (cb && deep) {
 		const baseGetter = getter;
-		const depth = deep === true ? Infinity : deep;
+		const depth = deep === true ? 1e400 : deep;
 		getter = () => traverse(baseGetter(), depth);
 	}
 	const scope = getCurrentScope();
@@ -1620,7 +1622,7 @@ function watch$1(source, cb, options = EMPTY_OBJ) {
 	watchHandle.stop = watchHandle;
 	return watchHandle;
 }
-function traverse(value, depth = Infinity, seen) {
+function traverse(value, depth = 1e400, seen) {
 	if (depth <= 0 || !isObject(value) || value["__v_skip"]) return value;
 	seen = seen || /* @__PURE__ */ new Map();
 	if ((seen.get(value) || 0) >= depth) return value;
@@ -1799,7 +1801,7 @@ function flushOnAppMount(fn, minUid) {
 		isFlushing = false;
 	}
 }
-var getId = (job) => job.id == null ? job.flags & 2 ? -1 : Infinity : job.id;
+var getId = (job) => job.id == null ? job.flags & 2 ? -1 : 1e400 : job.id;
 function flushJobs(seen) {
 	try {
 		for (flushIndex = 0; flushIndex < queue.length; flushIndex++) {
@@ -5273,7 +5275,7 @@ function requireLodash_clonedeep() {
 		/** Used to stand-in for `undefined` hash values. */
 		var HASH_UNDEFINED = "__lodash_hash_undefined__";
 		/** Used as references for various `Number` constants. */
-		var MAX_SAFE_INTEGER = 9007199254740991;
+		var MAX_SAFE_INTEGER = 0x1fffffffffffff;
 		/** `Object#toString` result references. */
 		var argsTag = "[object Arguments]", arrayTag = "[object Array]", boolTag = "[object Boolean]", dateTag = "[object Date]", errorTag = "[object Error]", funcTag = "[object Function]", genTag = "[object GeneratorFunction]", mapTag = "[object Map]", numberTag = "[object Number]", objectTag = "[object Object]", promiseTag = "[object Promise]", regexpTag = "[object RegExp]", setTag = "[object Set]", stringTag = "[object String]", symbolTag = "[object Symbol]", weakMapTag = "[object WeakMap]";
 		var arrayBufferTag = "[object ArrayBuffer]", dataViewTag = "[object DataView]", float32Tag = "[object Float32Array]", float64Tag = "[object Float64Array]", int8Tag = "[object Int8Array]", int16Tag = "[object Int16Array]", int32Tag = "[object Int32Array]", uint8Tag = "[object Uint8Array]", uint8ClampedTag = "[object Uint8ClampedArray]", uint16Tag = "[object Uint16Array]", uint32Tag = "[object Uint32Array]";
@@ -8489,8 +8491,7 @@ var emailValidator = {
 */
 function numberValidator$1(value, config, name, compare) {
 	if (value === "") return true;
-	const limit = config[name];
-	if (!isSet(limit)) return false;
+	if (!isSet(config[name])) return false;
 	const limitAsNumber = parseNumber(String(config[name]));
 	if (limitAsNumber === void 0) throw new Error(`config.${String(name)} must be a number`);
 	const valueAsNumber = parseNumber(value);
@@ -9271,12 +9272,14 @@ var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 var __copyProps = (to, from, except, desc) => {
-	if (from && typeof from === "object" || typeof from === "function") for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-		key = keys[i];
-		if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
-			get: ((k) => from[k]).bind(null, key),
-			enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
-		});
+	if (from && typeof from === "object" || typeof from === "function") {
+		for (let key of __getOwnPropNames(from)) if (!__hasOwnProp.call(to, key) && key !== except) {
+			desc = __getOwnPropDesc(from, key);
+			__defProp(to, key, {
+				get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+				enumerable: !desc || desc.enumerable
+			});
+		}
 	}
 	return to;
 };
@@ -9935,7 +9938,7 @@ var require_to_length = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var min = Math.min;
 	module.exports = function(argument) {
 		var len = toIntegerOrInfinity(argument);
-		return len > 0 ? min(len, 9007199254740991) : 0;
+		return len > 0 ? min(len, 0x1fffffffffffff) : 0;
 	};
 }));
 var require_length_of_array_like = /* @__PURE__ */ __commonJSMin(((exports, module) => {
@@ -10230,7 +10233,7 @@ var require_array_set_length = /* @__PURE__ */ __commonJSMin(((exports, module) 
 }));
 var require_does_not_exceed_safe_integer = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var $TypeError = TypeError;
-	var MAX_SAFE_INTEGER = 9007199254740991;
+	var MAX_SAFE_INTEGER = 0x1fffffffffffff;
 	module.exports = function(it) {
 		if (it > MAX_SAFE_INTEGER) throw new $TypeError("Maximum allowed index exceeded");
 		return it;
@@ -10444,10 +10447,10 @@ var require_set_method_accept_set_like = /* @__PURE__ */ __commonJSMin(((exports
 			} catch (error2) {
 				if (!callback) return true;
 				try {
-					new Set()[name](createSetLikeWithInfinitySize(-Infinity));
+					new Set()[name](createSetLikeWithInfinitySize(-1e400));
 					return false;
 				} catch (error) {
-					return callback(new Set([1, 2])[name](createSetLikeWithInfinitySize(Infinity)));
+					return callback(new Set([1, 2])[name](createSetLikeWithInfinitySize(1e400)));
 				}
 			}
 		} catch (error) {
@@ -12674,7 +12677,7 @@ var require_isBuffer = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 var require__isIndex = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	/** Used as references for various `Number` constants. */
-	var MAX_SAFE_INTEGER = 9007199254740991;
+	var MAX_SAFE_INTEGER = 0x1fffffffffffff;
 	/** Used to detect unsigned integer values. */
 	var reIsUint = /^(?:0|[1-9]\d*)$/;
 	/**
@@ -12694,7 +12697,7 @@ var require__isIndex = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 var require_isLength = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	/** Used as references for various `Number` constants. */
-	var MAX_SAFE_INTEGER = 9007199254740991;
+	var MAX_SAFE_INTEGER = 0x1fffffffffffff;
 	/**
 	* Checks if `value` is a valid array-like length.
 	*
@@ -13529,7 +13532,7 @@ var require_es_map_get_or_insert_computed = /* @__PURE__ */ __commonJSMin((() =>
 		var hasKey = has(this, key);
 		aCallable(callbackfn);
 		if (hasKey) return get(this, key);
-		if (key === 0 && 1 / key === -Infinity) key = 0;
+		if (key === 0 && 1 / key === -1e400) key = 0;
 		var value = callbackfn(key);
 		set(this, key, value);
 		return value;
@@ -14322,7 +14325,7 @@ var require_es_json_parse = /* @__PURE__ */ __commonJSMin((() => {
 		return source !== unsafeInt;
 	});
 	var PROPER_BASE_PARSE = NATIVE_SYMBOL && !fails(function() {
-		return 1 / nativeParse("-0 	") !== -Infinity;
+		return 1 / nativeParse("-0 	") !== -1e400;
 	});
 	$({
 		target: "JSON",
@@ -15069,7 +15072,8 @@ var require_es_uint8_array_set_from_hex = /* @__PURE__ */ __commonJSMin((() => {
 	var $fromHex = require_uint8_from_hex();
 	function throwsOnLengthTrackingView() {
 		try {
-			new Uint8Array(new ArrayBuffer(16, { maxByteLength: 1024 })).setFromHex("cafed00d");
+			var rab = new ArrayBuffer(16, { maxByteLength: 1024 });
+			new Uint8Array(rab).setFromHex("cafed00d");
 		} catch (error) {
 			return true;
 		}

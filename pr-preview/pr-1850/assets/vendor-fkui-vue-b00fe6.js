@@ -1,7 +1,7 @@
 // packages/vue/dist/esm/index.esm.js
 import { Comment, Fragment, Teleport, Transition, capitalize, computed, createApp, createBlock, createCommentVNode, createElementBlock, createElementVNode, createSlots, createTextVNode, createVNode, defineComponent, defineCustomElement, effectScope, getCurrentInstance, getCurrentScope, guardReactiveProps, hasInjectionContext, inject, isRef, isVNode, mergeModels, mergeProps, nextTick, normalizeClass, normalizeProps, normalizeStyle, onBeforeUnmount, onMounted, onScopeDispose, onUnmounted, onUpdated, openBlock, provide, readonly, ref, renderList, renderSlot, resolveComponent, resolveDynamicComponent, shallowRef, toDisplayString, toHandlers, toRaw, toRef, toRefs, toValue, unref, useAttrs, useModel, useSlots, useTemplateRef, vModelDynamic, vModelSelect, vModelText, vShow, watch, watchEffect, withCtx, withDirectives, withKeys, withModifiers } from "vue";
-import { DomUtils, ElementIdService, TranslationService, ValidationService, addFocusListener, alertScreenReader, assertRef, assertSet, availableValidators, configLogic, debounce, deepClone, documentOrderComparator, findTabbableElements, focus as focus$1, focusFirst, formatNumber, formatPercent, formatPersonnummer, formatPostalCode, handleTab, isEmpty, isInvalidDatesConfig, isInvalidWeekdaysConfig, isSet, isValidatableHTMLElement, isVisible, parseBankAccountNumber, parseBankgiro, parseClearingNumber, parseDate, parseNumber, parseOrganisationsnummer, parsePercent, parsePersonnummer, parsePlusgiro, parsePostalCode, popFocus, pushFocus, removeFocusListener, restoreFocus, saveFocus, scrollTo, waitForScreenReader } from "@fkui/logic";
-import { DateFormat, FDate, FYear, clamp, getWeekdayNamings, groupByWeek, range } from "@fkui/date";
+import { DomUtils, ElementIdService, TranslationService, ValidationService, addFocusListener, alertScreenReader, assertRef, assertSet, availableValidators, configLogic, debounce, deepClone, documentOrderComparator, findTabbableElements, focus as focus$1, focusFirst, formatNumber as formatNumber$1, formatPercent, formatPersonnummer as formatPersonnummer$1, formatPostalCode, handleTab, isEmpty, isInvalidDatesConfig, isInvalidWeekdaysConfig, isSet, isValidatableHTMLElement, isVisible as isVisible$1, parseBankAccountNumber, parseBankgiro, parseClearingNumber, parseDate, parseNumber, parseOrganisationsnummer, parsePercent, parsePersonnummer, parsePlusgiro, parsePostalCode, popFocus, pushFocus, removeFocusListener, restoreFocus, saveFocus, scrollTo, waitForScreenReader } from "@fkui/logic";
+import { DateFormat, FDate, FYear, clamp as clamp$1, getWeekdayNamings, groupByWeek, range } from "@fkui/date";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -10,12 +10,14 @@ var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 var __copyProps = (to, from, except, desc) => {
-  if (from && typeof from === "object" || typeof from === "function") for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-    key = keys[i];
-    if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
-      get: ((k) => from[k]).bind(null, key),
-      enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
-    });
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from)) if (!__hasOwnProp.call(to, key) && key !== except) {
+      desc = __getOwnPropDesc(from, key);
+      __defProp(to, key, {
+        get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+        enumerable: !desc || desc.enumerable
+      });
+    }
   }
   return to;
 };
@@ -4161,8 +4163,7 @@ var FModal_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
       focusElement(findTabbableElements(this.$refs.modalDialogContainer).at(-2), this.$el);
     },
     onFocusLast() {
-      const firstTabbableElement = findTabbableElements(this.$refs.modalDialogContainer)[1];
-      focusElement(firstTabbableElement, this.$el);
+      focusElement(findTabbableElements(this.$refs.modalDialogContainer)[1], this.$el);
     }
   }
 });
@@ -5679,15 +5680,15 @@ function isNumberFormat(value) {
   if (typeof maybeNumberformat.decimals !== "number") return false;
   return ["number", "string"].includes(typeof maybeNumberformat.number);
 }
-function formatNumber$1(el, number) {
+function formatNumber(el, number) {
   el.classList.add("formatter--number");
   el.textContent = "";
   if (typeof number === "string" || typeof number === "number") {
     var _numberFormater;
-    el.textContent = (_numberFormater = formatNumber(number)) !== null && _numberFormater !== void 0 ? _numberFormater : "";
+    el.textContent = (_numberFormater = formatNumber$1(number)) !== null && _numberFormater !== void 0 ? _numberFormater : "";
   } else if (isNumberFormat(number)) {
     var _numberFormater2;
-    el.textContent = (_numberFormater2 = formatNumber(number.number, number.decimals)) !== null && _numberFormater2 !== void 0 ? _numberFormater2 : "";
+    el.textContent = (_numberFormater2 = formatNumber$1(number.number, number.decimals)) !== null && _numberFormater2 !== void 0 ? _numberFormater2 : "";
   }
 }
 function formatDate(el, date) {
@@ -5740,7 +5741,7 @@ function formatBankgiro(el, bankgiro) {
     el.textContent = (_parseBankgiro = parseBankgiro(bankgiro)) !== null && _parseBankgiro !== void 0 ? _parseBankgiro : "";
   }
 }
-function formatPersonnummer$1(el, pnr) {
+function formatPersonnummer(el, pnr) {
   el.classList.add("formatter--pnr");
   el.textContent = "";
   if (typeof pnr === "string") {
@@ -5782,9 +5783,9 @@ var formatters = {
   "date-long": formatDateLong,
   "date-range": formatDateRange,
   date: formatDate,
-  number: formatNumber$1,
+  number: formatNumber,
   orgnr: formatOrganisationsnummer,
-  pnr: formatPersonnummer$1,
+  pnr: formatPersonnummer,
   plusgiro: formatPlusgiro,
   postnummer: formatPostnummer,
   text: formatText
@@ -7571,7 +7572,8 @@ var require_es_uint8_array_set_from_hex = /* @__PURE__ */ __commonJSMin((() => {
   var $fromHex = require_uint8_from_hex();
   function throwsOnLengthTrackingView() {
     try {
-      new Uint8Array(new ArrayBuffer(16, { maxByteLength: 1024 })).setFromHex("cafed00d");
+      var rab = new ArrayBuffer(16, { maxByteLength: 1024 });
+      new Uint8Array(rab).setFromHex("cafed00d");
     } catch (error) {
       return true;
     }
@@ -8550,7 +8552,7 @@ function useYearSelector(options) {
   function selectYear(year) {
     const offset2 = year.value - currentYear.value.value;
     const updatedDate = modelValue.value.addYears(offset2);
-    options.onChangeDate(clamp(updatedDate, minDate.value, maxDate.value));
+    options.onChangeDate(clamp$1(updatedDate, minDate.value, maxDate.value));
   }
   function closeYearSelector() {
     yearSelectorOpen.value = false;
@@ -9370,13 +9372,11 @@ var IPopup_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
       const anchor = getElement(this.anchor);
       if (!anchor) throw new Error("No anchor element found");
       if (this.forceOverlay || !(this.isMobileSize() || this.forceInline)) {
-        const area = getContainer(popup, this.container);
-        const viewport = this.viewport;
         const result = fitInsideArea({
-          area,
+          area: getContainer(popup, this.container),
           anchor,
           target: wrapper,
-          viewport,
+          viewport: this.viewport,
           spacing: 20,
           candidateOrder: CandidateOrder.Default,
           allowAnchorOverlap: this.anchorOverlap === "allow"
@@ -9894,8 +9894,7 @@ function getNewItemIndexFromMenuAction$2(action, index, n) {
 }
 async function doMenuAction$1(action, target) {
   const itemsLength = target.items.length;
-  const currentIndex = target.currentFocusedItemIndex;
-  const newFocusedItemIndex = getNewItemIndexFromMenuAction$2(action, currentIndex, itemsLength);
+  const newFocusedItemIndex = getNewItemIndexFromMenuAction$2(action, target.currentFocusedItemIndex, itemsLength);
   switch (action) {
     case MenuAction.MOVE_NEXT:
     case MenuAction.MOVE_PREV:
@@ -12335,7 +12334,7 @@ function isInputTypeText(value) {
 var inputFieldConfig = {
   "text:personnummer": {
     formatter(value) {
-      return formatPersonnummer(parsePersonnummer(value));
+      return formatPersonnummer$1(parsePersonnummer(value));
     },
     parser(value) {
       return parsePersonnummer(value);
@@ -12402,7 +12401,7 @@ var inputFieldConfig = {
   },
   "text:currency": {
     formatter(value) {
-      return formatNumber(value);
+      return formatNumber$1(value);
     },
     parser(value) {
       return parseNumber(value);
@@ -12451,7 +12450,7 @@ var inputFieldConfig = {
   "text:number": {
     formatter(value) {
       var _this$decimals;
-      return formatNumber(value, (_this$decimals = this.decimals) !== null && _this$decimals !== void 0 ? _this$decimals : 2);
+      return formatNumber$1(value, (_this$decimals = this.decimals) !== null && _this$decimals !== void 0 ? _this$decimals : 2);
     },
     parser(value) {
       var _this$decimals2;
@@ -12486,7 +12485,7 @@ var inputFieldConfig = {
   "text:percent": {
     formatter(value) {
       var _this$decimals3;
-      return formatNumber(value, (_this$decimals3 = this.decimals) !== null && _this$decimals3 !== void 0 ? _this$decimals3 : 2);
+      return formatNumber$1(value, (_this$decimals3 = this.decimals) !== null && _this$decimals3 !== void 0 ? _this$decimals3 : 2);
     },
     parser(value) {
       var _this$decimals4;
@@ -12735,7 +12734,7 @@ var ITableHeaderSelectable_default = /* @__PURE__ */ defineComponent({
     };
   }
 });
-function isVisible$1(visible, row) {
+function isVisible(visible, row) {
   return visible(row);
 }
 var _hoisted_1$49 = { class: "table-ng__cell table-ng__cell--checkbox" };
@@ -12752,7 +12751,7 @@ var ITableCheckbox_default = /* @__PURE__ */ defineComponent({
       const value = __props.column.label(__props.row);
       return value.length > 0 ? value : void 0;
     });
-    const visible = computed(() => isVisible$1(__props.column.visible, __props.row));
+    const visible = computed(() => isVisible(__props.column.visible, __props.row));
     function onChange(e) {
       const checked = e.target.checked;
       __props.column.update(__props.row, checked, !checked);
@@ -12785,7 +12784,7 @@ var ITableRadio_default = /* @__PURE__ */ defineComponent({
       const value = __props.column.label(__props.row);
       return value.length > 0 ? value : void 0;
     });
-    const visible = computed(() => isVisible$1(__props.column.visible, __props.row));
+    const visible = computed(() => isVisible(__props.column.visible, __props.row));
     function onChange(_e) {
       assertRef(inputElement);
       __props.column.update(__props.row, inputElement.value.checked, !inputElement.value.checked);
@@ -13183,7 +13182,7 @@ var ITableAnchor_default = /* @__PURE__ */ defineComponent({
   },
   setup(__props, { expose: __expose }) {
     const targetElement = useTemplateRef("target");
-    const visible = computed(() => isVisible$1(__props.column.visible, __props.row));
+    const visible = computed(() => isVisible(__props.column.visible, __props.row));
     __expose({ tabstopEl: targetElement });
     return (_ctx, _cache) => {
       return __props.column.text(__props.row) ? (openBlock(), createElementBlock("td", {
@@ -13222,7 +13221,7 @@ var ITableButton_default = /* @__PURE__ */ defineComponent({
   },
   setup(__props, { expose: __expose }) {
     const buttonElement = useTemplateRef("button");
-    const visible = computed(() => isVisible$1(__props.column.visible, __props.row));
+    const visible = computed(() => isVisible(__props.column.visible, __props.row));
     function onClickButton() {
       assertRef(buttonElement);
       buttonElement.value.tabIndex = 0;
@@ -13284,7 +13283,7 @@ var ITableMenu_default = /* @__PURE__ */ defineComponent({
         };
       });
     });
-    const visible = computed(() => isVisible$1(__props.column.visible, __props.row));
+    const visible = computed(() => isVisible(__props.column.visible, __props.row));
     function onToggle(event) {
       event.stopPropagation();
       isOpen.value = !isOpen.value;
@@ -13350,7 +13349,7 @@ var ITableRowheader_default = /* @__PURE__ */ defineComponent({
     column: {}
   },
   setup(__props) {
-    const visible = computed(() => isVisible$1(__props.column.visible, __props.row));
+    const visible = computed(() => isVisible(__props.column.visible, __props.row));
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock("th", _hoisted_1$43, [visible.value ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [createTextVNode(toDisplayString(__props.column.text(__props.row)), 1)], 64)) : createCommentVNode("v-if", true)], 512);
     };
@@ -13434,7 +13433,7 @@ var ITableSelect_default = /* @__PURE__ */ defineComponent({
     const dropdownIsOpen = ref(false);
     const activeOptionId = ElementIdService.generateElementId();
     const activeOption = ref(null);
-    const visible = computed(() => isVisible$1(__props.column.visible, __props.row));
+    const visible = computed(() => isVisible(__props.column.visible, __props.row));
     const options = computed(() => __props.column.options(__props.row));
     async function onCellKeyDown(e) {
       if (e.code === "Enter" || e.code === "NumpadEnter" || e.code === "Space") await startEditing(e);
@@ -13821,7 +13820,7 @@ var ITableText_default = /* @__PURE__ */ defineComponent({
       if (isColumnTypeNumber(__props.column)) decimals = __props.column.decimals;
       return inputFieldConfig[__props.column.type].attributes({ decimals });
     });
-    const visible = computed(() => isVisible$1(__props.column.visible, __props.row));
+    const visible = computed(() => isVisible(__props.column.visible, __props.row));
     const tdElement = useTemplateRef("td");
     const inputElement = useTemplateRef("input");
     const arrowAnchorElement = useTemplateRef("arrowAnchor");
@@ -15712,7 +15711,7 @@ var FCurrencyTextField_default = /* @__PURE__ */ defineComponent({
     formatter: {
       type: Function,
       required: false,
-      default: formatNumber
+      default: formatNumber$1
     },
     parser: {
       type: Function,
@@ -15936,7 +15935,7 @@ var FClearingnumberTextField_default = /* @__PURE__ */ defineComponent({
   }
 });
 function defaultFormatter$1(modelValue) {
-  return formatNumber(modelValue, this.decimals);
+  return formatNumber$1(modelValue, this.decimals);
 }
 var FNumericTextField_default = /* @__PURE__ */ defineComponent({
   name: "FNumericTextField",
@@ -15980,7 +15979,7 @@ var FPersonnummerTextField_default = /* @__PURE__ */ defineComponent({
     formatter: {
       type: Function,
       required: false,
-      default: formatPersonnummer
+      default: formatPersonnummer$1
     },
     parser: {
       type: Function,
@@ -17730,7 +17729,7 @@ function aggregateCssValue(raw, total, auto, take) {
   if (raw === "auto") return auto;
   return take(...raw.split(/\s+/).map((it) => it.trim()).map((it) => computeCssValue(it, total, auto)));
 }
-function clamp$1(value, min, max) {
+function clamp(value, min, max) {
   return Math.min(Math.max(value, min), max);
 }
 var keymap = {
@@ -17805,7 +17804,7 @@ function usePointerHandler(options) {
   function createResizer() {
     const { min, max, current: value } = options.state.value;
     return (amount) => {
-      options.movement(clamp$1(value + amount * invert.value, min, max));
+      options.movement(clamp(value + amount * invert.value, min, max));
     };
   }
 }
@@ -17826,7 +17825,7 @@ function useStorage(options) {
     const json = window.localStorage.getItem(storageKey.value);
     if (json) {
       const value = JSON.parse(json);
-      state.value.current = clamp$1(value, state.value.min, state.value.max);
+      state.value.current = clamp(value, state.value.min, state.value.max);
       last = value;
     }
     loaded.value = true;
@@ -17957,7 +17956,7 @@ var FResizePane_ce_default = /* @__PURE__ */ _plugin_vue_export_helper_default(/
       state.value = {
         min: minSize.value,
         max: maxSize.value,
-        current: clamp$1(initialSize.value, minSize.value, maxSize.value)
+        current: clamp(initialSize.value, minSize.value, maxSize.value)
       };
     });
     useEventListener(window, "resize", debounce(onResize, 20));
@@ -19386,8 +19385,7 @@ var FInteractiveTable_default = /* @__PURE__ */ defineComponent({
     function onClick(event, row) {
       const { target } = event;
       if (!["TD", "TH"].includes(target.nodeName)) return;
-      const parent = target.parentElement;
-      activate(row, parent);
+      activate(row, target.parentElement);
     }
     function activate(row, tr2) {
       emit("click", row);
@@ -19398,8 +19396,7 @@ var FInteractiveTable_default = /* @__PURE__ */ defineComponent({
       if (tr2) tr2.focus();
     }
     function rowDescription(row) {
-      const slot = slots["row-description"];
-      return renderSlotText(slot, { row });
+      return renderSlotText(slots["row-description"], { row });
     }
     function onSelect(row) {
       if (__props.selectable === "single") {
@@ -19500,7 +19497,7 @@ var FInteractiveTable_default = /* @__PURE__ */ defineComponent({
       for (let index = 0; index <= previousIndex; index++) {
         const targetIndex = previousIndex - index;
         targetRow = trAll.value[targetIndex];
-        if (!isVisible(targetRow)) continue;
+        if (!isVisible$1(targetRow)) continue;
         const tabbables = findTabbableElements(targetRow);
         if (tabbables.length > 0) return tabbables.at(-1);
       }
@@ -21256,8 +21253,7 @@ var FNavigationMenu_vue_vue_type_script_lang_default = /* @__PURE__ */ defineCom
       if (!this.isMounted || this.vertical) return;
       const menu = getHTMLElementFromVueRef(this.$refs.menu);
       const itemElements = getSortedHTMLElementsFromVueRef(this.$refs.items);
-      const menuWidth = menu.offsetWidth;
-      const foundOverflowIndex = findOverflowIndex(menuWidth, itemElements);
+      const foundOverflowIndex = findOverflowIndex(menu.offsetWidth, itemElements);
       if (this.overflowIndex === foundOverflowIndex) return;
       this.overflowIndex = foundOverflowIndex;
       if (!this.hasOverflow) {
@@ -21269,8 +21265,7 @@ var FNavigationMenu_vue_vue_type_script_lang_default = /* @__PURE__ */ defineCom
       await this.$nextTick();
       const wrapper = getHTMLElementFromVueRef(this.$refs["popup-item"]);
       wrapper.style.left = "0";
-      const firstHiddenItem = itemElements[this.overflowIndex];
-      const firstHiddenItemRect = getAbsolutePosition(firstHiddenItem);
+      const firstHiddenItemRect = getAbsolutePosition(itemElements[this.overflowIndex]);
       const offset2 = getAbsolutePosition(wrapper).x - firstHiddenItemRect.x;
       wrapper.style.left = `-${String(offset2)}px`;
       this.popupOpen = popupWasOpen;
