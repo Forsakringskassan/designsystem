@@ -6963,20 +6963,23 @@ Behåll dynamiska värden för <code>keyboard-trap</code> och låt den vara avst
                 <summary class="docs-messagebox__title">
                     🤖 Prompt för AI Agenter
                 </summary>
-                <p class="docs-paragraph">Sök igenom applikationens användningar av <code>IPopup</code> och <code>&lt;i-popup&gt;</code>, inklusive renderfunktioner och JSX.
-Migrera <code>setFocus</code>/<code>set-focus</code> och <code>focusElement</code>/<code>focus-element</code> till den nya propen <code>focus</code> utan att ändra komponentimplementationen.</p>
-<p class="docs-paragraph">För användningar utan någon av de gamla fokuspropsen, lägg till <code>focus</code> för att behålla det tidigare standardbeteendet.
-Ta bort statiska <code>:set-focus=&quot;false&quot;</code>-bindningar och eventuell <code>focus-element</code> på samma användning eftersom fokus då inte ska hanteras.
-Ersätt ett aktivt <code>set-focus</code> utan <code>focus-element</code> med <code>focus</code> och överför dynamiska booleska värden till <code>focus</code>.
-Ersätt <code>focus-element</code> med <code>focus</code> när fokushantering är aktiv.
-Om <code>set-focus</code> är dynamisk och <code>focus-element</code> används, använd en funktion som returnerar fokusmålet när fokus ska hanteras och annars <code>null</code>, eller ett reaktivt beräknat värde som funktionen returnerar.
-Kontrollera även om en dynamisk <code>focus-element</code> kan saknas och bevara i så fall tidigare fallback till det första tabbningsbara elementet när fokushantering är aktiv.
-Lägg till <code>keyboard-trap</code> där den tidigare var utelämnad, även när <code>set-focus</code> var <code>false</code>.
-Behåll dynamiska värden och låt <code>keyboard-trap</code> vara avstängd där den tidigare var <code>false</code>.</p>
-<p class="docs-paragraph">Kontrollera särskilt funktioner som kan returnera <code>null</code> eller popup-fönster utan tabbningsbara element.
-I version 7 återställs inte fokus i dessa fall; uppmärksamma användaren på beteendeförändringen och undersök om applikationen behöver egen fokushantering.</p>
-<p class="docs-paragraph">Verifiera resultatet genom att bygga projektet och köra relevanta tester, inklusive tester för fokus när popup öppnas och stängs.
-Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.</p>
+                <p class="docs-paragraph">Sök efter <code>IPopup</code> och <code>&lt;i-popup&gt;</code> i applikationen.
+Uppdatera användningarna utan att ändra komponentimplementationen:</p>
+<ul>
+<li>Ersätt <code>setFocus</code>/<code>set-focus</code> och <code>focusElement</code>/<code>focus-element</code> med <code>focus</code>.
+Bevara dynamiska värden.
+Om båda gamla props används, låt <code>focus</code> returnera fokusmålet när fokus ska flyttas och annars <code>null</code>.</li>
+<li>Om inga gamla fokusprops finns, lägg till <code>focus</code>.
+Ta bort statisk <code>:set-focus=&quot;false&quot;</code> och tillhörande <code>focus-element</code>.</li>
+<li>Bevara fallbacken till första tabbfokuserbara elementet om ett dynamiskt fokusmål saknas.</li>
+<li>Lägg till <code>keyboard-trap</code> där den tidigare utelämnades.
+Bevara dynamiska värden och tidigare <code>false</code>-värden.</li>
+<li>Rapportera funktioner som kan returnera <code>null</code> och popup-fönster utan tabbfokuserbara element.
+I de fallen återställs inte fokus i version 7; föreslå egen fokushantering vid behov.</li>
+</ul>
+<p class="docs-paragraph">Be användaren kontrollera fokus och tangentbordsfälla visuellt och med tangentbordet.
+Verifiera ändringen med relevanta tester och bygg projektet.
+Ignorera orelaterade fel; övriga delar av migreringen hanteras separat.</p>
 
             </details>
         
@@ -7047,9 +7050,9 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
         <a class="docs-footer__anchor" href="../../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/a2752c159a442ef23ae0f850f95bd4f85967c44f">a2752c1</a>)<br />
+<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/150be89f4fc4b4831a21b4181a922f3e3ea343d7">150be89</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1929">PR 1929</a><br />
-       <span class="version-text-block">2026-12-01 09:53</span>
+       <span class="version-text-block">2026-12-01 17:43</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">

@@ -6864,11 +6864,13 @@
                     </div>
                     
 
-                    <div id="docs-content"><h2 id="fellistan_visas_inte_som_standard" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#fellistan_visas_inte_som_standard">Fellistan visas inte som standard</a></h2><p class="docs-paragraph">Propen <code>useErrorList</code> är inte längre aktiv som standard.</p>
+                    <div id="docs-content"><h2 id="fellistan_visas_inte_som_standard" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#fellistan_visas_inte_som_standard">Fellistan visas inte som standard</a></h2><p class="docs-paragraph">Propen <code>useErrorList</code> är inte längre aktiv som standard.
+Du väljer själv om fellistan ska visas.
+Samma ändring gäller för <a href="./fvalidationform.html">FValidationForm</a> och <a href="./fwizard.html#fwizardstep">FWizardStep</a>.</p>
 <p class="docs-paragraph">Om du vill behålla fellistan, lägg till propen explicit:</p>
 
                 <div
-                    id="example-b316b0"
+                    id="example-1c2b8b"
                     class="code-preview code-preview--default"
                     
                     
@@ -6882,7 +6884,7 @@
             <p class="docs-paragraph">Om du redan använder <code>:use-error-list=&quot;false&quot;</code> kan du ta bort det:</p>
 
                 <div
-                    id="example-02ac5f"
+                    id="example-0d63c8"
                     class="code-preview code-preview--default"
                     
                     
@@ -6899,18 +6901,20 @@
                 <summary class="docs-messagebox__title">
                     🤖 Prompt för AI Agenter
                 </summary>
-                <p class="docs-paragraph">Sök igenom applikationen efter användningar av <code>FFormModal</code> och <code>&lt;f-form-modal&gt;</code>.
-För varje användning där <code>useErrorList</code>/<code>use-error-list</code> saknas, lägg till <code>use-error-list</code> för att behålla det tidigare standardbeteendet där fellistan visas.
-Ta bort statiska <code>:use-error-list=&quot;false&quot;</code> eftersom det nu är standardbeteendet.
-Behåll dynamiska värden.</p>
-<p class="docs-paragraph">Verifiera resultatet genom att bygga projektet och köra relevanta tester.
-Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.</p>
+                <p class="docs-paragraph">Sök efter <code>FFormModal</code> och <code>&lt;f-form-modal&gt;</code> i applikationen.
+Lägg till <code>use-error-list</code> där propen saknas, ta bort statisk <code>:use-error-list=&quot;false&quot;</code> och behåll dynamiska värden.</p>
+<p class="docs-paragraph">Be användaren kontrollera fellistans utseende i formulären.
+Verifiera ändringen med relevanta tester och bygg projektet.
+Ignorera orelaterade fel; övriga delar av migreringen hanteras separat.</p>
 
             </details>
-        <h2 id="formularsmodaler_oppnas_programmatiskt" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#formularsmodaler_oppnas_programmatiskt">Formulärsmodaler öppnas programmatiskt</a></h2><p class="docs-paragraph">Tidigare kunde en formulärsmodal ligga inbäddad i applikationens template och styras med <code>is-open</code>:</p>
+        <h2 id="formularsmodaler_oppnas_programmatiskt" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#formularsmodaler_oppnas_programmatiskt">Formulärsmodaler öppnas programmatiskt</a></h2><p class="docs-paragraph">Formulärsmodaler kan inte längre ligga inbäddade i en template och styras med <code>is-open</code>.
+Du öppnar dem i stället programmatiskt med <code>formModal()</code>.
+Det är samma ändring som för <a href="./fmodal.html#modaler_oppnas_programmatiskt">alla andra modaler</a> och ger ett enklare och stabilare API.</p>
+<p class="docs-paragraph">Tidigare kunde en formulärsmodal ligga inbäddad i applikationens template och styras med <code>is-open</code>:</p>
 
                 <div
-                    id="example-46c2f7"
+                    id="example-97bce2"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -6957,7 +6961,7 @@ interface <span class="hljs-title class_">Person</span> {
 Komponenten tar emot objektet som propen <code>value</code> och skickar <code>close</code>-eventet vidare:</p>
 
                 <div
-                    id="example-0c8483"
+                    id="example-ad41fe"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -6993,7 +6997,7 @@ interface <span class="hljs-title class_">Person</span> {
 Promiset löses ut med objektet när användaren skickar formuläret och avvisas om användaren avbryter:</p>
 
                 <div
-                    id="example-ecee99"
+                    id="example-ff20d7"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -7023,19 +7027,19 @@ Logik från eventen <code>submit</code> och <code>cancel</code> flyttas till pla
                 <summary class="docs-messagebox__title">
                     🤖 Prompt för AI Agenter
                 </summary>
-                <p class="docs-paragraph">Sök igenom applikationen efter användningar av <code>FFormModal</code> och <code>&lt;f-form-modal&gt;</code> i templates, renderfunktioner och JSX där modalen styrs med <code>is-open</code>.
-För varje användning:</p>
-<ol>
-<li>Flytta <code>&lt;f-form-modal&gt;</code> med slottar till en ny komponent som tar emot propen <code>value</code> och vidarebefordrar <code>close</code>-eventet.
-Ta bort <code>is-open</code>.
-Flytta övriga props (till exempel <code>buttons</code>, <code>size</code>, <code>before-submit</code> och <code>before-validation</code>) till den nya komponenten eller skicka dem som props.</li>
-<li>Ta bort state som styr <code>is-open</code> och öppna istället den nya komponenten med <code>formModal()</code> från <code>useModal()</code> där <code>is-open</code> tidigare sattes till <code>true</code>.
-Skicka objektet som tidigare bands till <code>value</code> som <code>props.value</code>.</li>
-<li>Flytta logik från <code>@submit</code> till efter <code>await formModal()</code> och logik från <code>@cancel</code> till ett <code>catch</code>-block.</li>
-</ol>
-<p class="docs-paragraph">Om komponenten redan öppnas med <code>formModal()</code> eller <code>openModal()</code>, ta endast bort <code>is-open</code>.</p>
-<p class="docs-paragraph">Verifiera resultatet genom att bygga projektet och köra relevanta tester.
-Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.</p>
+                <p class="docs-paragraph">Sök efter <code>FFormModal</code> och <code>&lt;f-form-modal&gt;</code> i applikationen.
+Migrera användningarna som ligger i en template och styrs med <code>is-open</code>:</p>
+<ul>
+<li>Flytta modalen och dess slotinnehåll till en egen komponent.
+Ta bort <code>is-open</code>, ta emot formulärvärdet som <code>value</code> och skicka vidare <code>close</code>-eventet.</li>
+<li>Flytta övriga modalinställningar, till exempel <code>buttons</code>, <code>size</code>, <code>before-submit</code> och <code>before-validation</code>, till komponenten eller dess props.</li>
+<li>Ersätt state som styr <code>is-open</code> med <code>formModal()</code> från <code>useModal()</code> och skicka det tidigare formulärvärdet som <code>props.value</code>.</li>
+<li>Flytta submit-logik till efter <code>await formModal()</code> och avbrytningslogik till <code>catch</code>.</li>
+</ul>
+<p class="docs-paragraph">Om modalen redan öppnas med <code>formModal()</code> eller <code>openModal()</code>, ta bara bort <code>is-open</code>.
+Be användaren granska den migrerade modalen visuellt.
+Verifiera ändringen med relevanta tester och bygg projektet.
+Ignorera orelaterade fel; övriga delar av migreringen hanteras separat.</p>
 
             </details>
         
@@ -7106,9 +7110,9 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
         <a class="docs-footer__anchor" href="../../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/a2752c159a442ef23ae0f850f95bd4f85967c44f">a2752c1</a>)<br />
+<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/150be89f4fc4b4831a21b4181a922f3e3ea343d7">150be89</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1929">PR 1929</a><br />
-       <span class="version-text-block">2026-12-01 09:53</span>
+       <span class="version-text-block">2026-12-01 17:43</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">

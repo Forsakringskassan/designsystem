@@ -6863,12 +6863,14 @@
                     
 
                     <div id="docs-content"><h2 id="andringar_i_fkui_theme_builder" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#andringar_i_fkui_theme_builder">Ändringar i <code>@fkui/theme-builder</code></a></h2><p class="docs-paragraph">Den här sektionen gäller enbart dig som bygger egna teman.</p>
-<h3 id="palette_json_genereras_inte_langre" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#palette_json_genereras_inte_langre"><code>palette.json</code> genereras inte längre</a></h3><p class="docs-paragraph"><code>palette.json</code> genereras inte längre.
-Palette-information finns i stället i <code>metadata.mjs</code> under nyckeln <code>palette</code>.</p>
+<h3 id="palette_json_genereras_inte_langre" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#palette_json_genereras_inte_langre"><code>palette.json</code> genereras inte längre</a></h3><p class="docs-paragraph">Theme-builder genererar inte längre filen <code>palette.json</code>.
+Informationen om paletten finns i stället i <code>metadata.mjs</code> under nyckeln <code>palette</code>.
+Då hittar du både paletten och temats variabler på samma ställe.</p>
+<p class="docs-paragraph">Om du läser <code>palette.json</code> i din kod behöver du byta till <code>metadata.mjs</code>.</p>
 <p class="docs-paragraph">Exempel <code>dist/metadata.mjs</code>:</p>
 
                 <div
-                    id="example-1f5ef0"
+                    id="example-6a89df"
                     class="code-preview code-preview--default"
                     
                     
@@ -6905,21 +6907,19 @@ Palette-information finns i stället i <code>metadata.mjs</code> under nyckeln <
                 </div>
             <h3 id="paletten_har_stod_for_css_variabler" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#paletten_har_stod_for_css_variabler">Paletten har stöd för CSS-variabler</a></h3><p class="docs-paragraph">Theme-builder läser nu CSS-variabler med palettprefixet
 <code>--&lt;prefix&gt;-palette-color-</code>.</p>
-<p class="docs-paragraph">Med standardprefixet är ett giltigt namn exempelvis
-<code>--fkds-palette-color-neutral-900</code>.
+<p class="docs-paragraph">Med standardprefixet är ett giltigt namn exempelvis <code>--fkds-palette-color-neutral-900</code>.
 Andra CSS-variabler i palettkällan stoppar bygget.</p>
-<p class="docs-paragraph">CSS-variabler kan finnas på rotnivå eller i en Sass-container och extraheras
-med hela namnet.</p>
-<h4 id="sass_variabler_stods_fortfarande" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#sass_variabler_stods_fortfarande">Sass-variabler stöds fortfarande</a></h4><p class="docs-paragraph">Sass-variabler läses fortfarande från palettkällans rotnivå med sitt
-fullständiga namn, till exempel <code>$palette-color-neutral-900</code>.
-Vår rekommendation är dock att du migrerar över befintliga SASS-variabler till CSS.</p>
+<p class="docs-paragraph">CSS-variabler kan finnas på rotnivå eller i en Sass-container och extraheras med hela namnet.</p>
+<h4 id="sass_variabler_stods_fortfarande" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#sass_variabler_stods_fortfarande">Sass-variabler stöds fortfarande</a></h4><p class="docs-paragraph">Sass-variabler läses fortfarande från palettkällans rotnivå med sitt fullständiga namn, till exempel <code>$palette-color-neutral-900</code>.
+Vi rekommenderar dock att du migrerar dina befintliga Sass-variabler till CSS-variabler.</p>
 <p class="docs-paragraph">Sass- och CSS-variabler grupperas med <code>@group</code>, precis som tidigare.</p>
-<h3 id="temavariabler_har_flyttats_i_metadata" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#temavariabler_har_flyttats_i_metadata">Temavariabler har flyttats i metadata</a></h3><p class="docs-paragraph"><code>@fkui/theme-default</code> exporterar inte längre temavariabler som separata JavaScript-objekt.</p>
-<p class="docs-paragraph">Semantiska temavariabler finns fortfarande i metadata.
+<h3 id="temavariabler_har_flyttats_i_metadata" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#temavariabler_har_flyttats_i_metadata">Temavariabler har flyttats i metadata</a></h3><p class="docs-paragraph"><code>@fkui/theme-default</code> exporterar inte längre temavariabler som separata JavaScript-objekt.
+Temats värden finns i stället samlade i metadata, för både ljust och mörkt tema.</p>
+<p class="docs-paragraph">Om du importerar temavariablerna som JavaScript-objekt behöver du hämta dem från metadata i stället.
 Exemplet hämtar värdet för varje variabel i det ljusa temat:</p>
 
                 <div
-                    id="example-703af0"
+                    id="example-9224a4"
                     class="code-preview code-preview--default"
                     
                     
@@ -7003,9 +7003,9 @@ Exemplet hämtar värdet för varje variabel i det ljusa temat:</p>
         <a class="docs-footer__anchor" href="../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/a2752c159a442ef23ae0f850f95bd4f85967c44f">a2752c1</a>)<br />
+<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/150be89f4fc4b4831a21b4181a922f3e3ea343d7">150be89</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1929">PR 1929</a><br />
-       <span class="version-text-block">2026-12-01 09:53</span>
+       <span class="version-text-block">2026-12-01 17:43</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">

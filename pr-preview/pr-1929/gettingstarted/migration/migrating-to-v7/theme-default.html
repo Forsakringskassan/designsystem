@@ -6864,14 +6864,16 @@
                     </div>
                     
 
-                    <div id="docs-content"><h2 id="ny_fargpalett" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#ny_fargpalett">Ny färgpalett</a></h2><p class="docs-paragraph">Om du använder Sass-variabler från den tidigare färgpaletten i <code>@fkui/theme-default</code> behöver du byta till CSS-variabler.</p>
+                    <div id="docs-content"><h2 id="ny_fargpalett" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#ny_fargpalett">Ny färgpalett</a></h2><p class="docs-paragraph">Vi har ersatt den tidigare färgpaletten med en ny palett som har andra nyanser i färgskalorna.
+Paletten är anpassad för både ljust och mörkt tema och består av CSS-variabler i stället för Sass-variabler.</p>
+<p class="docs-paragraph">Om du använder Sass-variabler från den tidigare färgpaletten i <code>@fkui/theme-default</code> behöver du byta till CSS-variabler.</p>
 <p class="docs-paragraph">De tidigare Sass-variablerna hade prefixet <code>$palette-color-</code>.
 Palettens CSS-variabler har prefixet <code>--fkds-palette-color-</code>.</p>
 <p class="docs-paragraph">Om du använder en palettfärg direkt i en CSS-egenskap kan du byta ut Sass-variabeln mot en referens till den nya paletten.
 Här ersätts FK-Black 100 med Neutral 900.</p>
 
                 <div
-                    id="example-41ee13"
+                    id="example-cad16e"
                     class="code-preview code-preview--default"
                     
                     
@@ -6892,7 +6894,7 @@ Använd till exempel en textvariabel för <code>color</code> och en bakgrundsvar
 <p class="docs-paragraph">Om du använder FK-Black 100 för vanlig text kan du byta till <code>--fkds-color-text-primary</code>.</p>
 
                 <div
-                    id="example-e9df31"
+                    id="example-be709f"
                     class="code-preview code-preview--default"
                     
                     
@@ -6907,12 +6909,16 @@ Använd till exempel en textvariabel för <code>color</code> och en bakgrundsvar
             <p class="docs-paragraph">I det ljusa temat blir texten mörk och i det mörka temat blir den ljus.
 Om temat senare byter nyans för vanlig text kan du fortsätta använda samma variabel.</p>
 <p class="docs-paragraph">I <a href="../../../styles/colors.html#semantiska_farger">Semantiska färger</a> kan du söka efter en färgvariabel och se vilken färg den har i ljust och mörkt tema.</p>
-<h2 id="fkui_theme_default" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#fkui_theme_default">@fkui/theme-default</a></h2><p class="docs-paragraph">Tidigare räckte det att använda <code>@use &quot;@fkui/theme-default&quot;</code> i Sass för att indirekt lägga det ljusa temats CSS-variabler globalt i din applikation.</p>
-<p class="docs-paragraph">Det sker inte längre automatiskt.</p>
+<h2 id="fkui_theme_default" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#fkui_theme_default">@fkui/theme-default</a></h2><p class="docs-paragraph">Det här påverkar dig som använder <code>@fkui/theme-default</code> direkt.</p>
+<p class="docs-paragraph">Temat läses inte längre in automatiskt när du importerar <code>@fkui/theme-default</code>.
+Du väljer själv var och hur temat används.
+Det gör att applikationen kan styra vilket tema som gäller, till exempel för både ljust och mörkt läge.</p>
+<p class="docs-paragraph">Tidigare räckte det att använda <code>@use &quot;@fkui/theme-default&quot;</code> i Sass för att indirekt lägga det ljusa temats CSS-variabler globalt i din applikation.
+Det sker inte längre.</p>
 <p class="docs-paragraph">För att använda det ljusa temat på hela sidan med Sass, använd mixinen <code>theme.light</code>:</p>
 
                 <div
-                    id="example-06cf50"
+                    id="example-f9f931"
                     class="code-preview code-preview--default"
                     
                     
@@ -6934,7 +6940,7 @@ Om temat senare byter nyans för vanlig text kan du fortsätta använda samma va
             <p class="docs-paragraph">Du kan också importera CSS-filen från applikationens JavaScript:</p>
 
                 <div
-                    id="example-affff1"
+                    id="example-139f51"
                     class="code-preview code-preview--default"
                     
                     
@@ -7013,9 +7019,9 @@ Om temat senare byter nyans för vanlig text kan du fortsätta använda samma va
         <a class="docs-footer__anchor" href="../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/a2752c159a442ef23ae0f850f95bd4f85967c44f">a2752c1</a>)<br />
+<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/150be89f4fc4b4831a21b4181a922f3e3ea343d7">150be89</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1929">PR 1929</a><br />
-       <span class="version-text-block">2026-12-01 09:53</span>
+       <span class="version-text-block">2026-12-01 17:43</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">

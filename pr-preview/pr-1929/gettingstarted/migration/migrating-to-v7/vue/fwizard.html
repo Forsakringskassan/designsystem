@@ -6854,6 +6854,8 @@
                             </summary>
                             <ul>
                                 
+                                <li><a href="#initialt_fokus_ar_avstangt_som_standard">Initialt fokus är avstängt som standard</a></li>
+                                
                                 <li><a href="#fwizardstep">FWizardStep</a></li>
                                 
                             </ul>
@@ -6862,11 +6864,13 @@
                     </div>
                     
 
-                    <div id="docs-content"><p class="docs-paragraph">I version 7 är initialt fokus på det första steget avstängt som standard.</p>
+                    <div id="docs-content"><h2 id="initialt_fokus_ar_avstangt_som_standard" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#initialt_fokus_ar_avstangt_som_standard">Initialt fokus är avstängt som standard</a></h2><p class="docs-paragraph">Det första steget får inte längre fokus när guiden öppnas.
+Du väljer själv om fokus ska flyttas dit.
+Propen <code>disable-initial-focus</code> är borttagen och ersatt av <code>focus-initial-step</code>.</p>
 <p class="docs-paragraph">Om du vill att det första steget ska få fokus när guiden öppnas, lägg till <code>focus-initial-step</code>:</p>
 
                 <div
-                    id="example-d227d8"
+                    id="example-20b2be"
                     class="code-preview code-preview--default"
                     
                     
@@ -6881,11 +6885,30 @@
                 </div>
             <p class="docs-paragraph">Om du inte vill att det första steget ska få fokus när guiden öppnas behöver du inte längre lägga till någon fokusprop.
 Ta bort <code>disable-initial-focus</code> från befintlig kod om den används, den finns inte längre i version 7.</p>
-<h2 id="fwizardstep" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#fwizardstep"><code>FWizardStep</code></a></h2><p class="docs-paragraph">Propen <code>useErrorList</code> är inte längre aktiv som standard.</p>
+
+            <details class="docs-messagebox docs-messagebox--details">
+                <summary class="docs-messagebox__title">
+                    🤖 Prompt för AI Agenter
+                </summary>
+                <p class="docs-paragraph">Sök efter <code>FWizard</code> och <code>&lt;f-wizard&gt;</code> i applikationen.
+Uppdatera användningarna enligt följande:</p>
+<ul>
+<li>Om <code>disable-initial-focus</code> är dynamisk, ersätt den med <code>focus-initial-step</code> och invertera villkoret.</li>
+<li>Annars tar du bort statisk <code>disable-initial-focus</code>.</li>
+<li>Om ingen av propparna fanns från början, lägg till <code>focus-initial-step</code> för att bevara tidigare standardbeteende.</li>
+</ul>
+<p class="docs-paragraph">Redovisa ändringen och be användaren kontrollera fokusförflyttningen med tangentbordet.
+Verifiera ändringen med relevanta tester och bygg projektet.
+Ignorera orelaterade fel; övriga delar av migreringen hanteras separat.</p>
+
+            </details>
+        <h2 id="fwizardstep" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#fwizardstep"><code>FWizardStep</code></a></h2><p class="docs-paragraph">Fellistan i <code>FWizardStep</code> visas inte längre som standard.
+Propen <code>useErrorList</code> är inte längre aktiv och du väljer själv om fellistan ska visas.
+Samma ändring gäller för <a href="./fvalidationform.html">FValidationForm</a> och <a href="./fformmodal.html#fellistan_visas_inte_som_standard">FFormModal</a>.</p>
 <p class="docs-paragraph">Om du vill behålla fellistan, lägg till propen explicit:</p>
 
                 <div
-                    id="example-57b1a1"
+                    id="example-9dde30"
                     class="code-preview code-preview--default"
                     
                     
@@ -6901,7 +6924,7 @@ Ta bort <code>disable-initial-focus</code> från befintlig kod om den används, 
             <p class="docs-paragraph">Om du redan använder <code>:use-error-list=&quot;false&quot;</code> kan du ta bort det:</p>
 
                 <div
-                    id="example-edae61"
+                    id="example-fe9f35"
                     class="code-preview code-preview--default"
                     
                     
@@ -6920,12 +6943,12 @@ Ta bort <code>disable-initial-focus</code> från befintlig kod om den används, 
                 <summary class="docs-messagebox__title">
                     🤖 Prompt för AI Agenter
                 </summary>
-                <p class="docs-paragraph">Sök igenom applikationen efter användningar av <code>FWizardStep</code> och <code>&lt;f-wizard-step&gt;</code>.
-För varje användning där <code>useErrorList</code>/<code>use-error-list</code> saknas, lägg till <code>use-error-list</code> för att behålla det tidigare standardbeteendet där fellistan visas.
-Ta bort statiska <code>:use-error-list=&quot;false&quot;</code> eftersom det nu är standardbeteendet.
-Behåll dynamiska värden.</p>
-<p class="docs-paragraph">Verifiera resultatet genom att bygga projektet och köra relevanta tester.
-Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.</p>
+                <p class="docs-paragraph">Sök efter <code>FWizardStep</code> och <code>&lt;f-wizard-step&gt;</code> i applikationen.
+Lägg till <code>use-error-list</code> där propen saknas.
+Ta bort statisk <code>:use-error-list=&quot;false&quot;</code> och behåll dynamiska värden.</p>
+<p class="docs-paragraph">Be användaren kontrollera fellistans utseende visuellt.
+Verifiera ändringen med relevanta tester och bygg projektet.
+Ignorera orelaterade fel; övriga delar av migreringen hanteras separat.</p>
 
             </details>
         
@@ -6996,9 +7019,9 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
         <a class="docs-footer__anchor" href="../../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/a2752c159a442ef23ae0f850f95bd4f85967c44f">a2752c1</a>)<br />
+<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/150be89f4fc4b4831a21b4181a922f3e3ea343d7">150be89</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1929">PR 1929</a><br />
-       <span class="version-text-block">2026-12-01 09:53</span>
+       <span class="version-text-block">2026-12-01 17:43</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">

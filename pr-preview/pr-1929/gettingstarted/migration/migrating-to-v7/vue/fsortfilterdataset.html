@@ -6854,6 +6854,10 @@
                             </summary>
                             <ul>
                                 
+                                <li><a href="#placeholderfilter_har_ersatts_av_filterlabel">placeholderFilter har ersatts av filterLabel</a></li>
+                                
+                                <li><a href="#sortering_och_filtrering_ar_dolda_som_standard">Sortering och filtrering är dolda som standard</a></li>
+                                
                                 <li><a href="#ny_lista_med_befintliga_rader_raknas_som_redigering">Ny lista med befintliga rader räknas som redigering</a></li>
                                 
                             </ul>
@@ -6862,10 +6866,11 @@
                     </div>
                     
 
-                    <div id="docs-content"><p class="docs-paragraph">Propen <code>placeholderFilter</code> är borttagen och ersatt med <code>filterLabel</code>.</p>
+                    <div id="docs-content"><h2 id="placeholderfilter_har_ersatts_av_filterlabel" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#placeholderfilter_har_ersatts_av_filterlabel"><code>placeholderFilter</code> har ersatts av <code>filterLabel</code></a></h2><p class="docs-paragraph">Propen <code>placeholderFilter</code> var redan deprekerad och är nu borttagen.
+Den ersätts av <code>filterLabel</code>, som är identisk i funktion.</p>
 
                 <div
-                    id="example-0e53c5"
+                    id="example-5c68ae"
                     class="code-preview code-preview--default"
                     
                     
@@ -6883,18 +6888,19 @@
                 <summary class="docs-messagebox__title">
                     🤖 Prompt för AI Agenter
                 </summary>
-                <p class="docs-paragraph">För varje användning av propen <code>placeholderFilter</code> på komponenten <code>FSortFilterDataset</code>, ersätt med propen med <code>filterLabel</code>.
-Propen är identisk i funktion.</p>
-<p class="docs-paragraph">Verifiera resultatet genom att bygga projektet och köra enhetstester.
-Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.</p>
+                <p class="docs-paragraph">Sök efter <code>placeholderFilter</code> på <code>FSortFilterDataset</code> och <code>&lt;f-sort-filter-dataset&gt;</code> i applikationen.
+Ersätt propen med <code>filterLabel</code>.</p>
+<p class="docs-paragraph">Verifiera ändringen med relevanta tester och bygg projektet.
+Ignorera orelaterade fel; övriga delar av migreringen hanteras separat.</p>
 
             </details>
-        <p class="docs-paragraph">Sorteringslistan och sökfältet är nu dolda som standard.
-Ange <code>showSort</code> och <code>showFilter</code> för att visa dem, om du tidigare förlitade dig på standardvärdena.
+        <h2 id="sortering_och_filtrering_ar_dolda_som_standard" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#sortering_och_filtrering_ar_dolda_som_standard">Sortering och filtrering är dolda som standard</a></h2><p class="docs-paragraph">Sorteringslistan och sökfältet visas inte längre som standard.
+Du väljer själv vilka kontroller som ska visas, så att användaren bara ser de som behövs.</p>
+<p class="docs-paragraph">Ange <code>showSort</code> och <code>showFilter</code> för att visa dem, om du tidigare förlitade dig på standardvärdena.
 Du kan ange dem oberoende av varandra.</p>
 
                 <div
-                    id="example-f3e94b"
+                    id="example-45c9b7"
                     class="code-preview code-preview--default"
                     
                     
@@ -6916,22 +6922,23 @@ Förvald sortering och sortering via tabellens kolumnrubriker påverkas inte av 
                 <summary class="docs-messagebox__title">
                     🤖 Prompt för AI Agenter
                 </summary>
-                <p class="docs-paragraph">För varje användning av <code>FSortFilterDataset</code>, lägg till <code>show-sort</code> respektive <code>show-filter</code> där propen saknas och motsvarande kontroll tidigare visades.
-Ta bort statiska <code>:show-sort=&quot;false&quot;</code> och <code>:show-filter=&quot;false&quot;</code> eftersom kontrollerna nu är dolda som standard.
-Behåll explicita <code>true</code>-värden och dynamiska värden.</p>
-<p class="docs-paragraph">Verifiera resultatet genom att bygga projektet och köra enhetstester.
-Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.</p>
+                <p class="docs-paragraph">Sök efter <code>FSortFilterDataset</code> och <code>&lt;f-sort-filter-dataset&gt;</code> i applikationen.
+Lägg till <code>show-sort</code> och <code>show-filter</code> där motsvarande kontroll tidigare visades.
+Ta bort statiska <code>:show-sort=&quot;false&quot;</code> och <code>:show-filter=&quot;false&quot;</code>; behåll dynamiska värden.</p>
+<p class="docs-paragraph">Be användaren kontrollera sorterings- och filterkontrollerna visuellt.
+Verifiera ändringen med relevanta tester och bygg projektet.
+Ignorera orelaterade fel; övriga delar av migreringen hanteras separat.</p>
 
             </details>
         <h2 id="ny_lista_med_befintliga_rader_raknas_som_redigering" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#ny_lista_med_befintliga_rader_raknas_som_redigering">Ny lista med befintliga rader räknas som redigering</a></h2><p class="docs-paragraph">Tidigare sorterades och filtrerades listan om varje gång <code>data</code> sattes till en ny lista.
-Nu räknas en ny lista som innehåller någon av de tidigare raderna som en redigering, på samma sätt som när raderna ändras direkt i listan:</p>
+Det gjorde att uppdateringar som ersätter listan, till exempel från <a href="../../../../components/table-and-list/fcruddataset.html">datamängdredigeraren</a>, tömde sökningen och markerade rader.</p>
+<p class="docs-paragraph">Nu räknas en ny lista som innehåller någon av de tidigare raderna som en redigering, på samma sätt som när raderna ändras direkt i listan:</p>
 <ul>
 <li>Nya rader läggs till sist i stället för att sorteras in.</li>
 <li>Raderna filtreras inte om.</li>
 <li>Sökningen och markerade rader i tabellen behålls, tidigare tömdes de.</li>
 <li>Sorteringslistan återställs till &quot;Välj&quot; eftersom listan inte längre är sorterad.</li>
 </ul>
-<p class="docs-paragraph">Det gäller till exempel uppdateringar från <a href="../../../../components/table-and-list/fcruddataset.html">datamängdredigeraren</a>.</p>
 <p class="docs-paragraph">Om den nya listan inte innehåller någon av de tidigare raderna, till exempel när data hämtas på nytt från servern, sorteras och filtreras listan om som tidigare.</p>
 <p class="docs-paragraph">I de flesta fall behöver du inte ändra något.
 Användaren sorterar om genom att välja sortering igen och filtrerar om genom att ändra sökningen.
@@ -6943,11 +6950,9 @@ Då töms även sökningen och de markerade raderna.</p>
                 <summary class="docs-messagebox__title">
                     🤖 Prompt för AI Agenter
                 </summary>
-                <p class="docs-paragraph">Leta upp användningar av <code>FSortFilterDataset</code> där <code>data</code> sätts till en ny lista som innehåller befintliga rader, till exempel med spread, <code>filter()</code>, <code>map()</code> som returnerar samma objekt eller via <code>FCrudDataset</code>.
-Ändra ingenting om koden inte förutsätter att listan sorteras eller filtreras om, eller att sökningen töms, efter ändringen.
-Om koden förutsätter det, rapportera platsen till utvecklaren i stället för att ändra beteendet.</p>
-<p class="docs-paragraph">Verifiera resultatet genom att bygga projektet och köra enhetstester.
-Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.</p>
+                <p class="docs-paragraph">Sök efter användningar av <code>FSortFilterDataset</code> och <code>&lt;f-sort-filter-dataset&gt;</code> där <code>data</code> ersätts med en ny lista som innehåller befintliga rader, till exempel via <code>filter()</code>, <code>map()</code> eller <code>FCrudDataset</code>.
+Ändra inget om koden inte förutsätter omsortering, omfiltrering eller tömd sökning.
+Rapportera sådana beroenden med fil och plats i stället för att ändra beteendet.</p>
 
             </details>
         
@@ -7018,9 +7023,9 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
         <a class="docs-footer__anchor" href="../../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/a2752c159a442ef23ae0f850f95bd4f85967c44f">a2752c1</a>)<br />
+<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/150be89f4fc4b4831a21b4181a922f3e3ea343d7">150be89</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1929">PR 1929</a><br />
-       <span class="version-text-block">2026-12-01 09:53</span>
+       <span class="version-text-block">2026-12-01 17:43</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">

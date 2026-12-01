@@ -6850,8 +6850,8 @@
                     </div>
                     
 
-                    <div id="docs-content"><p class="docs-paragraph"><code>@fkui/theme-desktop</code> kommer inte längre att underhållas eller få uppdateringar.
-Ersätt det med <a href="https://www.npmjs.com/package/@fkui-community/theme-int"><code>@fkui-community/theme-int</code></a>.</p>
+                    <div id="docs-content"><p class="docs-paragraph"><code>@fkui/theme-desktop</code> är borttaget och kommer inte längre att underhållas eller få uppdateringar.
+Det ersätts av <a href="https://www.npmjs.com/package/@fkui-community/theme-int"><code>@fkui-community/theme-int</code></a>.</p>
 <p class="docs-paragraph">Avinstallera <code>@fkui/theme-desktop</code> och installera sedan ersättaren:</p>
 
                 <div
@@ -6883,6 +6883,19 @@ Gör ändringen i den Sass-fil där temat importeras, till exempel <code>src/mai
             <p class="docs-paragraph">Importen läser in det ljusa färgschemat som standard.
 Information om hur du konfigurerar ljust och mörkt läge finns i dokumentationen för <a href="https://www.npmjs.com/package/@fkui-community/theme-int"><code>@fkui-community/theme-int</code></a>.</p>
 
+            <details class="docs-messagebox docs-messagebox--details">
+                <summary class="docs-messagebox__title">
+                    🤖 Prompt för AI Agenter
+                </summary>
+                <p class="docs-paragraph">Sök efter <code>@fkui/theme-desktop</code> i <code>package.json</code> och Sass-filer.
+Om paketet används, byt det i <code>package.json</code> till <code>@fkui-community/theme-int</code> och uppdatera importen till <code>@use &quot;@fkui-community/theme-int&quot;</code>. Ändra inget om paketet saknas.</p>
+<p class="docs-paragraph">Informera användaren om att temat som standard använder ljust läge.
+Be användaren granska utseendet visuellt i de lägen som applikationen stöder.</p>
+<p class="docs-paragraph">Verifiera ändringen med relevanta tester och bygg projektet.
+Ignorera orelaterade fel; övriga delar av migreringen hanteras separat.</p>
+
+            </details>
+        
 
                     </div>
                 </main>
@@ -6950,9 +6963,9 @@ Information om hur du konfigurerar ljust och mörkt läge finns i dokumentatione
         <a class="docs-footer__anchor" href="../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/a2752c159a442ef23ae0f850f95bd4f85967c44f">a2752c1</a>)<br />
+<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/150be89f4fc4b4831a21b4181a922f3e3ea343d7">150be89</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1929">PR 1929</a><br />
-       <span class="version-text-block">2026-12-01 09:53</span>
+       <span class="version-text-block">2026-12-01 17:43</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">

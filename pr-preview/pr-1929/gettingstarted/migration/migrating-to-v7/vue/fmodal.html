@@ -6858,17 +6858,23 @@
                                 
                                 <li><a href="#is_open_har_tagits_bort">is-open har tagits bort</a></li>
                                 
+                                <li><a href="#size_fullscreen_har_tagits_bort">size=&quot;fullscreen&quot; har tagits bort</a></li>
+                                
+                                <li><a href="#migrering">Migrering</a></li>
+                                
                             </ul>
                         </details>
                         
                     </div>
                     
 
-                    <div id="docs-content"><h2 id="modaler_oppnas_programmatiskt" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#modaler_oppnas_programmatiskt">Modaler öppnas programmatiskt</a></h2><p class="docs-paragraph">Nu finns enbart stöd för att öppna modaler programmatiskt.</p>
+                    <div id="docs-content"><h2 id="modaler_oppnas_programmatiskt" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#modaler_oppnas_programmatiskt">Modaler öppnas programmatiskt</a></h2><p class="docs-paragraph">Modaler kan inte längre ligga inbäddade i en template och styras med <code>is-open</code>.
+Du öppnar dem i stället programmatiskt med <code>openModal()</code>, och varje modal är en egen Vue-komponent.
+Ändringen ger ett enklare och stabilare API.</p>
 <p class="docs-paragraph">Tidigare kunde en applikation ha en modal inbäddad i sin template och styra den med <code>is-open</code>:</p>
 
                 <div
-                    id="example-ddfeb8"
+                    id="example-b046ca"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -6921,7 +6927,7 @@ Vid stängning ska modalen skicka ett <code>close</code>-event:</li>
 </ol>
 
                 <div
-                    id="example-c3985d"
+                    id="example-d6ca11"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -6959,7 +6965,7 @@ Vid stängning ska modalen skicka ett <code>close</code>-event:</li>
 </ol>
 
                 <div
-                    id="example-e091b6"
+                    id="example-1e0e19"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -6982,11 +6988,11 @@ Vid stängning ska modalen skicka ett <code>close</code>-event:</li>
 <span class="hljs-tag">&lt;/<span class="hljs-name">template</span>&gt;</span>
 </code></pre>
                 </div>
-            <h2 id="is_open_har_tagits_bort" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#is_open_har_tagits_bort"><code>is-open</code> har tagits bort</a></h2><p class="docs-paragraph">Propen <code>is-open</code> har tagits bort från <code>FModal</code> (se även <a href="./fconfirmmodal.html#bekraftelsemodaler_oppnas_programmatiskt"><code>FConfirmModal</code></a> och <a href="./fformmodal.html#formularsmodaler_oppnas_programmatiskt"><code>FFormModal</code></a>).
+            <h2 id="is_open_har_tagits_bort" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#is_open_har_tagits_bort"><code>is-open</code> har tagits bort</a></h2><p class="docs-paragraph">Propen <code>is-open</code> är borttagen från <code>FModal</code>, eftersom modaler nu öppnas programmatiskt (se även <a href="./fconfirmmodal.html#bekraftelsemodaler_oppnas_programmatiskt"><code>FConfirmModal</code></a> och <a href="./fformmodal.html#formularsmodaler_oppnas_programmatiskt"><code>FFormModal</code></a>).
 En modal är alltid öppen när den renderas och stängs genom att den tas bort (vilket <code>openModal()</code> gör när <code>close</code>-eventet skickas).</p>
 
                 <div
-                    id="example-c1389b"
+                    id="example-2af45b"
                     class="code-preview code-preview--default"
                     
                     
@@ -6997,20 +7003,11 @@ En modal är alltid öppen när den renderas och stängs genom att den tas bort 
 <span class="hljs-addition">+&lt;f-modal&gt;&lt;/f-modal&gt;</span>
 </code></pre>
                 </div>
-            
-            <details class="docs-messagebox docs-messagebox--details">
-                <summary class="docs-messagebox__title">
-                    🤖 Prompt för AI Agenter
-                </summary>
-                <p class="docs-paragraph">Leta efter <code>FModal</code> som har propen <code>is-open</code> och ta bort den.</p>
-<p class="docs-paragraph">Verifiera resultatet genom att bygga projektet och köra relevanta tester.
-Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.</p>
-
-            </details>
-        <h3 id="size_fullscreen_har_tagits_bort" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#size_fullscreen_har_tagits_bort"><code>size=&quot;fullscreen&quot;</code> har tagits bort</a></h3><p class="docs-paragraph">Propen <code>size</code> stödjer inte längre aliaset <code>fullscreen</code> och är ersatt med <code>fullwidth</code>.</p>
+            <h2 id="size_fullscreen_har_tagits_bort" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#size_fullscreen_har_tagits_bort"><code>size=&quot;fullscreen&quot;</code> har tagits bort</a></h2><p class="docs-paragraph">Värdet <code>fullscreen</code> för propen <code>size</code> är borttaget.
+Det var ett deprekerat alias för <code>fullwidth</code>, som gör samma sak.</p>
 
                 <div
-                    id="example-540ab5"
+                    id="example-eef73f"
                     class="code-preview code-preview--default"
                     
                     
@@ -7024,18 +7021,26 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
  });
 </code></pre>
                 </div>
-            
+            <h2 id="migrering" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#migrering">Migrering</a></h2>
             <details class="docs-messagebox docs-messagebox--details">
                 <summary class="docs-messagebox__title">
                     🤖 Prompt för AI Agenter
                 </summary>
-                <p class="docs-paragraph">För varje användning av egenskapen <code>size</code> till <code>openModal()</code>, <code>confirmModal()</code> eller <code>formModal()</code>, ersätt värdet <code>fullscreen</code> med <code>fullwidth</code>.
-Värdet är identisk i funktion.</p>
-<p class="docs-paragraph">För varje användning av propen <code>size</code> av <code>FModal</code>, <code>FConfirmModal</code> och <code>FFormModal</code>, ersätt värdet <code>fullscreen</code> med <code>fullwidth</code>.
-Värdet är identisk i funktion.</p>
-<p class="docs-paragraph">Verifiera resultatet genom att bygga projektet och köra enhetstester.
-Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.</p>
-<p class="docs-paragraph">Be användaren göra en okulär granskning av de modaler som påverkats för att säkerställa att rätt storlek används.</p>
+                <p class="docs-paragraph">Sök efter <code>FModal</code> och <code>&lt;f-modal&gt;</code> i applikationen.
+Migrera användningarna som ligger i en template och styrs med <code>is-open</code>:</p>
+<ul>
+<li>Flytta modalen och dess slotinnehåll till en egen komponent.
+Ta bort <code>is-open</code>, ta emot eventuell data som props och skicka vidare <code>close</code>-eventet.</li>
+<li>Om modalen använder <code>inject()</code>, skicka värdena som props eftersom modalen renderas i en separat Vue-applikation.</li>
+<li>Ta bort modal och state från den ursprungliga komponenten.
+Ersätt öppning med <code>true</code> med <code>await openModal(MyModal, { props })</code> från <code>useModal()</code>; stängning hanteras av <code>close</code>-eventet.</li>
+<li>Ta bort <code>is-open</code> från övriga <code>FModal</code>-användningar. Ändra inte modaler som redan öppnas med <code>openModal()</code>.</li>
+<li>Ersätt statiskt <code>size: &quot;fullscreen&quot;</code> med <code>size: &quot;fullwidth&quot;</code> i <code>openModal()</code>, <code>confirmModal()</code>, <code>formModal()</code> och på <code>FModal</code>, <code>FConfirmModal</code> och <code>FFormModal</code>.
+Behåll dynamiska värden och andra storlekar.</li>
+</ul>
+<p class="docs-paragraph">Be användaren granska de migrerade modalernas innehåll och storlek visuellt.
+Verifiera ändringen med relevanta tester och bygg projektet.
+Ignorera orelaterade fel; övriga delar av migreringen hanteras separat.</p>
 
             </details>
         
@@ -7106,9 +7111,9 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
         <a class="docs-footer__anchor" href="../../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/a2752c159a442ef23ae0f850f95bd4f85967c44f">a2752c1</a>)<br />
+<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/150be89f4fc4b4831a21b4181a922f3e3ea343d7">150be89</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1929">PR 1929</a><br />
-       <span class="version-text-block">2026-12-01 09:53</span>
+       <span class="version-text-block">2026-12-01 17:43</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">

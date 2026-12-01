@@ -6850,10 +6850,12 @@
                     </div>
                     
 
-                    <div id="docs-content"><p class="docs-paragraph"><code>FInteractiveTable</code> stödjer inte längre <code>TableScroll.VERTICAL</code> och <code>TableScroll.BOTH</code>.</p>
+                    <div id="docs-content"><p class="docs-paragraph"><code>FInteractiveTable</code> stödjer inte längre <code>TableScroll.VERTICAL</code> och <code>TableScroll.BOTH</code>.
+Vertikal scroll i tabeller var redan deprekerad och är nu borttagen.
+Anledningen är att scrollbara ytor är svåra att göra tillgängliga för alla användare.</p>
 
                 <div
-                    id="example-7e4d4f"
+                    id="example-39ac53"
                     class="code-preview code-preview--default"
                     
                     
@@ -6873,11 +6875,12 @@
                 <summary class="docs-messagebox__title">
                     🤖 Prompt för AI Agenter
                 </summary>
-                <p class="docs-paragraph">Summera för användaren vilka förekomster av <code>TableScroll.VERTICAL</code> och <code>TableScroll.BOTH</code> som förekommer i applikationen.
-Per rekommendation från designsystemet föreslå att för <code>TableScroll.VERTICAL</code> ta bort användning och för <code>TableScroll.BOTH</code> ersätta med <code>TableScroll.HORIZONTAL</code>.
-Gör inga ändringar förrän användaren bekräftat vilka åtgärder som ska göras.</p>
-<p class="docs-paragraph">Verifiera resultatet genom att bygga projektet och köra enhetstester.
-Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.</p>
+                <p class="docs-paragraph">Sök efter <code>TableScroll.VERTICAL</code> och <code>TableScroll.BOTH</code> i applikationen.
+Rapportera förekomsterna och föreslå att ta bort <code>VERTICAL</code> respektive ersätta <code>BOTH</code> med <code>HORIZONTAL</code>.
+Gör inga ändringar innan användaren har godkänt förslaget.</p>
+<p class="docs-paragraph">Efter godkända ändringar: be användaren kontrollera tabellernas utseende och tangentbordsnavigering.
+Verifiera ändringen med relevanta tester och bygg projektet.
+Ignorera orelaterade fel; övriga delar av migreringen hanteras separat.</p>
 
             </details>
         
@@ -6948,9 +6951,9 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
         <a class="docs-footer__anchor" href="../../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/a2752c159a442ef23ae0f850f95bd4f85967c44f">a2752c1</a>)<br />
+<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/150be89f4fc4b4831a21b4181a922f3e3ea343d7">150be89</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1929">PR 1929</a><br />
-       <span class="version-text-block">2026-12-01 09:53</span>
+       <span class="version-text-block">2026-12-01 17:43</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">

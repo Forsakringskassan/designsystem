@@ -6854,7 +6854,7 @@
                             </summary>
                             <ul>
                                 
-                                <li><a href="#migrering_av_kolumndefinitioner">Migrering av kolumndefinitioner</a></li>
+                                <li><a href="#text_har_bytt_namn_till_screenreadertext">text har bytt namn till screenreaderText</a></li>
                                 
                                 <li><a href="#datamangder_usedatasetref">Datamängder useDatasetRef</a></li>
                                 
@@ -6864,9 +6864,9 @@
                     </div>
                     
 
-                    <div id="docs-content"><p class="docs-paragraph">Egenskapen <code>text</code> bytt namn till <code>screenreaderText</code> för tabellkolumner av typen <code>&quot;button&quot;</code> och <code>&quot;menu&quot;</code> i <code>FTable</code>.
-Ändringen förtydligar att strängen som returneras endast används som tillgänglighetstext för skärmläsare och inte visas visuellt i cellen.</p>
-<h2 id="migrering_av_kolumndefinitioner" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#migrering_av_kolumndefinitioner">Migrering av kolumndefinitioner</a></h2><p class="docs-paragraph">Uppdatera samtliga kolumner med <code>type: &quot;button&quot;</code> eller <code>type: &quot;menu&quot;</code> i <code>defineTableColumns</code> genom att byta ut <code>text</code> mot <code>screenreaderText</code>:</p>
+                    <div id="docs-content"><h2 id="text_har_bytt_namn_till_screenreadertext" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#text_har_bytt_namn_till_screenreadertext"><code>text</code> har bytt namn till <code>screenreaderText</code></a></h2><p class="docs-paragraph">Egenskapen <code>text</code> heter nu <code>screenreaderText</code> för tabellkolumner av typen <code>&quot;button&quot;</code> och <code>&quot;menu&quot;</code> i <code>FTable</code>.
+Namnet förtydligar att strängen endast används som text för skärmläsare och inte visas i cellen.</p>
+<p class="docs-paragraph">Uppdatera samtliga kolumner med <code>type: &quot;button&quot;</code> eller <code>type: &quot;menu&quot;</code> i <code>defineTableColumns</code> genom att byta ut <code>text</code> mot <code>screenreaderText</code>:</p>
 
                 <div
                     id="example-6fe6f8"
@@ -6896,19 +6896,19 @@
                 <summary class="docs-messagebox__title">
                     🤖 Prompt för AI Agenter
                 </summary>
-                <p class="docs-paragraph">Search the codebase for <code>defineTableColumns</code> and column objects containing <code>type: &quot;button&quot;</code> or <code>type: &quot;menu&quot;</code>.
-Rename <code>text</code> to <code>screenreaderText</code> on matching column objects.
-Run TypeScript type-checking (<code>tsc</code>) to verify no remaining type errors exist.</p>
-<p class="docs-paragraph">Verifiera resultatet genom att bygga projektet och köra relevanta tester.
-Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.</p>
+                <p class="docs-paragraph">Sök efter <code>defineTableColumns</code> i applikationen.
+Byt <code>text</code> till <code>screenreaderText</code> endast i kolumner av typen <code>button</code> eller <code>menu</code>.</p>
+<p class="docs-paragraph">Verifiera ändringen med relevanta tester och bygg projektet.
+Ignorera orelaterade fel; övriga delar av migreringen hanteras separat.</p>
 
             </details>
-        <h2 id="datamangder_usedatasetref" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#datamangder_usedatasetref">Datamängder <code>useDatasetRef</code></a></h2><p class="docs-paragraph">Det metadata-baserade datamängds-API:et är borttaget.
-Det omfattar typen <code>Dataset&lt;T&gt;</code>, typerna <code>DatasetArrayMetadata</code> och <code>DatasetElementMetadata</code> samt funktionerna <code>useDatasetRef()</code>, <code>datasetIterator()</code> och <code>getDatasetMetadata()</code>.</p>
-<p class="docs-paragraph">Använd vanliga arrayer eller Vue-refar i stället för <code>useDatasetRef()</code>.</p>
+        <h2 id="datamangder_usedatasetref" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#datamangder_usedatasetref">Datamängder <code>useDatasetRef</code></a></h2><p class="docs-paragraph">Det metadatabaserade datamängds-API:et var redan deprekerat och är nu borttaget.
+Tabellen kan ta emot rader direkt från vanliga arrayer och Vue-refar, så du behöver inte längre <code>useDatasetRef()</code>.</p>
+<p class="docs-paragraph">Borttaget är typen <code>Dataset&lt;T&gt;</code>, typerna <code>DatasetArrayMetadata</code> och <code>DatasetElementMetadata</code> samt funktionerna <code>useDatasetRef()</code>, <code>datasetIterator()</code> och <code>getDatasetMetadata()</code>.</p>
+<p class="docs-paragraph">Använd vanliga arrayer eller Vue-refar i stället för <code>useDatasetRef()</code>:</p>
 
                 <div
-                    id="example-dd40d1"
+                    id="example-635a15"
                     class="code-preview code-preview--default"
                     
                     
@@ -6922,7 +6922,7 @@ Det omfattar typen <code>Dataset&lt;T&gt;</code>, typerna <code>DatasetArrayMeta
             <p class="docs-paragraph">För nästlade tabellrader anger du egenskapen med <code>expandable-attribute</code>:</p>
 
                 <div
-                    id="example-2f1b68"
+                    id="example-22d7a3"
                     class="code-preview code-preview--default"
                     
                     
@@ -6935,7 +6935,7 @@ Det omfattar typen <code>Dataset&lt;T&gt;</code>, typerna <code>DatasetArrayMeta
                 </div>
             
                 <div
-                    id="example-23419d"
+                    id="example-7fb1b4"
                     class="code-preview code-preview--default"
                     
                     
@@ -6951,7 +6951,7 @@ Ersätt den med <a href="../../../../functions/functions/remove-table-rows.html"
 Ange <code>expandableAttribute</code> när rader ska kunna tas bort från nästlade arrayer:</p>
 
                 <div
-                    id="example-c9cde9"
+                    id="example-5fc471"
                     class="code-preview code-preview--default"
                     
                     
@@ -6967,15 +6967,18 @@ Ange <code>expandableAttribute</code> när rader ska kunna tas bort från nästl
                 <summary class="docs-messagebox__title">
                     🤖 Prompt för AI Agenter
                 </summary>
-                <p class="docs-paragraph">Sök igenom applikationen efter <code>Dataset&lt;T&gt;</code>, <code>DatasetArrayMetadata</code>, <code>DatasetElementMetadata</code>, <code>useDatasetRef()</code>, <code>datasetIterator()</code>, <code>getDatasetMetadata()</code> och <code>removeDatasetRows()</code>.</p>
-<p class="docs-paragraph">Migrera till vanliga arrayer eller Vue-refar.
-Använd <code>ref&lt;T[]&gt;(...)</code> när raderna behöver vara reaktiva och en vanlig array när de inte ändras.
-Ta bort beroenden av datasetmetadata och uppdatera importer och typannoteringar.
-För nästlade rader i <code>FTable</code>, ange egenskapen med <code>expandable-attribute</code>.
-Ersätt <code>removeDatasetRows()</code> med <code>removeTableRows()</code> och ange egenskapen för nästlade rader när det behövs.
-Om befintlig funktionalitet använder metadata för att visa positioner, beräkna positionen utifrån applikationens data och bevara den avsedda presentationen.</p>
-<p class="docs-paragraph">Verifiera resultatet genom att bygga projektet och köra relevanta tester.
-Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.</p>
+                <p class="docs-paragraph">Sök efter <code>Dataset&lt;T&gt;</code>, <code>DatasetArrayMetadata</code>, <code>DatasetElementMetadata</code>, <code>useDatasetRef()</code>, <code>datasetIterator()</code>, <code>getDatasetMetadata()</code> och <code>removeDatasetRows()</code> i applikationen.
+Ersätt dem enligt följande:</p>
+<ul>
+<li>Använd en vanlig array eller <code>ref&lt;T[]&gt;(...)</code> beroende på om raderna behöver vara reaktiva.
+Ta bort metadata-beroenden och uppdatera importer och typer.</li>
+<li>För nästlade rader i <code>FTable</code> och <code>&lt;f-table&gt;</code>, ange <code>expandable-attribute</code>.
+Ersätt <code>removeDatasetRows()</code> med <code>removeTableRows()</code> och ange egenskapen för nästlade rader vid behov.</li>
+<li>Om metadata används för att visa radpositioner, beräkna dem från applikationens data och bevara presentationen.</li>
+</ul>
+<p class="docs-paragraph">Be användaren granska tabeller och radpositioner visuellt.
+Verifiera ändringen med relevanta tester och bygg projektet.
+Ignorera orelaterade fel; övriga delar av migreringen hanteras separat.</p>
 
             </details>
         
@@ -7046,9 +7049,9 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
         <a class="docs-footer__anchor" href="../../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/a2752c159a442ef23ae0f850f95bd4f85967c44f">a2752c1</a>)<br />
+<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/150be89f4fc4b4831a21b4181a922f3e3ea343d7">150be89</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1929">PR 1929</a><br />
-       <span class="version-text-block">2026-12-01 09:53</span>
+       <span class="version-text-block">2026-12-01 17:43</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">

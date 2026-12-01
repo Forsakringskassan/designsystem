@@ -6856,16 +6856,21 @@
                                 
                                 <li><a href="#bekraftelsemodaler_oppnas_programmatiskt">Bekräftelsemodaler öppnas programmatiskt</a></li>
                                 
+                                <li><a href="#migrera_steg_for_steg">Migrera steg för steg</a></li>
+                                
                             </ul>
                         </details>
                         
                     </div>
                     
 
-                    <div id="docs-content"><h2 id="bekraftelsemodaler_oppnas_programmatiskt" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#bekraftelsemodaler_oppnas_programmatiskt">Bekräftelsemodaler öppnas programmatiskt</a></h2><p class="docs-paragraph">Tidigare kunde en bekräftelsemodal ligga inbäddad i applikationens template och styras med <code>is-open</code>:</p>
+                    <div id="docs-content"><h2 id="bekraftelsemodaler_oppnas_programmatiskt" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#bekraftelsemodaler_oppnas_programmatiskt">Bekräftelsemodaler öppnas programmatiskt</a></h2><p class="docs-paragraph">Bekräftelsemodaler kan inte längre ligga inbäddade i en template och styras med <code>is-open</code>.
+Du öppnar dem i stället programmatiskt med <code>confirmModal()</code> eller <code>openModal()</code>.
+Det är samma ändring som för <a href="./fmodal.html#modaler_oppnas_programmatiskt">alla andra modaler</a> och ger ett enklare och stabilare API.</p>
+<p class="docs-paragraph">Tidigare kunde en bekräftelsemodal ligga inbäddad i applikationens template och styras med <code>is-open</code>:</p>
 
                 <div
-                    id="example-e9c6a6"
+                    id="example-9fbec2"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -6902,11 +6907,21 @@
 <span class="hljs-tag">&lt;/<span class="hljs-name">template</span>&gt;</span>
 </code></pre>
                 </div>
-            <p class="docs-paragraph">Ta bort <code>FConfirmModal</code> från templaten och öppna istället modalen med <code>confirmModal()</code> från <a href="../../../../functions/functions/use-modal.html"><code>useModal()</code></a>.
-Du behöver ingen egen komponent, <code>confirmModal()</code> returnerar ett promise som löses ut med <code>true</code> om användaren bekräftar och <code>false</code> annars:</p>
+            <h2 id="migrera_steg_for_steg" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#migrera_steg_for_steg">Migrera steg för steg</a></h2><p class="docs-paragraph">Följ stegen för varje användning av <code>FConfirmModal</code>.</p>
+<h3 id="steg_1_ta_bort_modalen_fran_templaten" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#steg_1_ta_bort_modalen_fran_templaten">Steg 1: Ta bort modalen från templaten</a></h3><p class="docs-paragraph">Ta bort <code>&lt;f-confirm-modal&gt;</code> från templaten.
+Ta också bort state som styr <code>is-open</code>.</p>
+<h3 id="steg_2_oppna_modalen_med_confirmmodal" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#steg_2_oppna_modalen_med_confirmmodal">Steg 2: Öppna modalen med <code>confirmModal()</code></a></h3><p class="docs-paragraph">Använd <code>confirmModal()</code> från <a href="../../../../functions/functions/use-modal.html"><code>useModal()</code></a> där du tidigare satte <code>is-open</code> till <code>true</code>.
+Du behöver ingen egen komponent.
+<code>confirmModal()</code> returnerar ett promise som löses ut med <code>true</code> om användaren bekräftar och <code>false</code> annars.</p>
+<ul>
+<li>Använd <code>heading</code> och <code>content</code> som rubrik och brödtext.</li>
+<li>Använd knapptexterna som <code>confirm</code> och <code>dismiss</code>.</li>
+<li>Flytta logik från <code>@confirm</code> till grenen där resultatet är <code>true</code>.</li>
+<li>Flytta logik från <code>@dismiss</code> till grenen där resultatet är <code>false</code>.</li>
+</ul>
 
                 <div
-                    id="example-e221e0"
+                    id="example-4fbb41"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -6936,11 +6951,13 @@ Du behöver ingen egen komponent, <code>confirmModal()</code> returnerar ett pro
 <span class="hljs-tag">&lt;/<span class="hljs-name">template</span>&gt;</span>
 </code></pre>
                 </div>
-            <p class="docs-paragraph">Om du använder egna knappar (propen <code>buttons</code>) eller andra props än rubrik och brödtext, öppna <code>FConfirmModal</code> med <code>openModal()</code> istället.
-Promiset löses då ut med ett objekt där <code>reason</code> är eventet för knappen som användaren klickade på:</p>
+            <h3 id="steg_3_egna_knappar_eller_andra_props" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#steg_3_egna_knappar_eller_andra_props">Steg 3: Egna knappar eller andra props</a></h3><p class="docs-paragraph">Gör det här steget bara om du använder egna knappar (propen <code>buttons</code>) eller andra props än rubrik och brödtext.</p>
+<p class="docs-paragraph">Öppna då <code>FConfirmModal</code> med <code>openModal()</code> i stället för <code>confirmModal()</code>.
+Promiset löses ut med ett objekt där <code>reason</code> är eventet för knappen som användaren klickade på.
+Grena på <code>reason</code> i stället för på <code>true</code> och <code>false</code>.</p>
 
                 <div
-                    id="example-15b044"
+                    id="example-d86b85"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -6960,23 +6977,24 @@ Promiset löses då ut med ett objekt där <code>reason</code> är eventet för 
 });
 </code></pre>
                 </div>
-            <p class="docs-paragraph">Propen <code>is-open</code> har tagits bort från <code>FConfirmModal</code>.</p>
+            <p class="docs-paragraph">Propen <code>is-open</code> har tagits bort från <code>FConfirmModal</code>.
+Kontrollera att inga användningar har kvar propen.</p>
 
             <details class="docs-messagebox docs-messagebox--details">
                 <summary class="docs-messagebox__title">
                     🤖 Prompt för AI Agenter
                 </summary>
-                <p class="docs-paragraph">Sök igenom applikationen efter användningar av <code>FConfirmModal</code> och <code>&lt;f-confirm-modal&gt;</code> i templates, renderfunktioner och JSX.
-För varje användning:</p>
-<ol>
-<li>Ta bort <code>&lt;f-confirm-modal&gt;</code> från templaten tillsammans med state som styr <code>is-open</code>.</li>
-<li>Öppna istället modalen med <code>confirmModal()</code> från <code>useModal()</code> där <code>is-open</code> tidigare sattes till <code>true</code>.
-Använd <code>heading</code> och <code>content</code> som rubrik och brödtext och knapptexterna som <code>confirm</code> och <code>dismiss</code>.</li>
-<li>Flytta logik från <code>@confirm</code> till grenen där <code>confirmModal()</code> returnerar <code>true</code> och logik från <code>@dismiss</code> till grenen där den returnerar <code>false</code>.</li>
-<li>Om modalen har fler än två knappar, egna knappevent eller andra props, använd istället <code>openModal(FConfirmModal, { props })</code> och grena på <code>reason</code> i resultatet.</li>
-</ol>
-<p class="docs-paragraph">Verifiera resultatet genom att bygga projektet och köra relevanta tester.
-Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.</p>
+                <p class="docs-paragraph">Sök efter <code>FConfirmModal</code> och <code>&lt;f-confirm-modal&gt;</code> i applikationen.
+Migrera användningarna som styrs med <code>is-open</code>:</p>
+<ul>
+<li>Ta bort modalen ur templaten och ta bort state som styr <code>is-open</code>.</li>
+<li>Använd <code>confirmModal()</code> från <code>useModal()</code> för två standardknappar.
+Skicka <code>heading</code>, <code>content</code>, <code>confirm</code> och <code>dismiss</code>; flytta bekräftelse- och avbrytningslogik till grenarna för <code>true</code> respektive <code>false</code>.</li>
+<li>Om modalen har egna knappar, egna knappevent eller andra props, använd <code>openModal(FConfirmModal, { props })</code> och hantera resultatets <code>reason</code>.</li>
+</ul>
+<p class="docs-paragraph">Be användaren granska modalens innehåll och knappar visuellt.
+Verifiera ändringen med relevanta tester och bygg projektet.
+Ignorera orelaterade fel; övriga delar av migreringen hanteras separat.</p>
 
             </details>
         
@@ -7047,9 +7065,9 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
         <a class="docs-footer__anchor" href="../../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/a2752c159a442ef23ae0f850f95bd4f85967c44f">a2752c1</a>)<br />
+<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/150be89f4fc4b4831a21b4181a922f3e3ea343d7">150be89</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1929">PR 1929</a><br />
-       <span class="version-text-block">2026-12-01 09:53</span>
+       <span class="version-text-block">2026-12-01 17:43</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">

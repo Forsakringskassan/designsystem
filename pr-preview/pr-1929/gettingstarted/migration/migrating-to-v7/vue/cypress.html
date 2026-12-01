@@ -6872,46 +6872,56 @@
                     </div>
                     
 
-                    <div id="docs-content"><h2 id="fcalenderdaypageobject" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#fcalenderdaypageobject"><code>FCalenderDayPageobject</code></a></h2><p class="docs-paragraph">Aliaset <code>FCalenderDayPageobject</code> (felstavning) är borttaget och ersatt med <code>FCalendarDayPageObject</code> (rättstavat).</p>
+                    <div id="docs-content"><h2 id="fcalenderdaypageobject" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#fcalenderdaypageobject"><code>FCalenderDayPageobject</code></a></h2><p class="docs-paragraph">Aliaset <code>FCalenderDayPageobject</code> är borttaget och ersatt med <code>FCalendarDayPageObject</code>.
+Aliaset var en deprekerad variant med felstavat namn.
+Byt namn på pageobjektet, inga övriga åtgärder behöver göras.</p>
 
             <details class="docs-messagebox docs-messagebox--details">
                 <summary class="docs-messagebox__title">
                     🤖 Prompt för AI Agenter
                 </summary>
-                <p class="docs-paragraph">For each usage of the Cypress pageobject <code>FCalenderDayPageobject</code>, replace with <code>FCalendarDayPageObject</code>.</p>
-<p class="docs-paragraph">Verify the result by running each affected Cypress test.</p>
+                <p class="docs-paragraph">Sök efter <code>FCalenderDayPageobject</code> i Cypress-testerna och ersätt varje förekomst med <code>FCalendarDayPageObject</code>.</p>
+<p class="docs-paragraph">Verifiera ändringen med relevanta tester och bygg projektet.
+Ignorera orelaterade fel; övriga delar av migreringen hanteras separat.</p>
 
             </details>
-        <h2 id="ffileitempageobject" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#ffileitempageobject"><code>FFileItemPageObject</code></a></h2><p class="docs-paragraph">Aliaset <code>typeOfFileIcon()</code> är borttaget och ersatt med <code>typeOfFile()</code>.
+        <h2 id="ffileitempageobject" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#ffileitempageobject"><code>FFileItemPageObject</code></a></h2><p class="docs-paragraph">Metoden <code>typeOfFileIcon()</code> är borttagen och ersatt med <code>typeOfFile()</code>.
+<code>typeOfFileIcon()</code> var ett deprekerat alias.
 Båda är funktionellt ekvivalenta och inga övriga åtgärder behöver göras.</p>
 
             <details class="docs-messagebox docs-messagebox--details">
                 <summary class="docs-messagebox__title">
                     🤖 Prompt för AI Agenter
                 </summary>
-                <p class="docs-paragraph">For each usage of the Cypress pageobject <code>FFileItemPageObject</code>, replace each usage of <code>typeOfFileIcon()</code> with <code>typeOfFile()</code>.
-The former was a deprecated alias and was functionally equivalent.</p>
-<p class="docs-paragraph">Verify the result by running each affected Cypress test.</p>
+                <p class="docs-paragraph">Sök efter <code>FFileItemPageObject.typeOfFileIcon()</code> i Cypress-testerna och ersätt varje anrop med <code>typeOfFile()</code>.</p>
+<p class="docs-paragraph">Verifiera ändringen med relevanta tester och bygg projektet.
+Ignorera orelaterade fel; övriga delar av migreringen hanteras separat.</p>
 
             </details>
-        <h2 id="ftablecolumnpageobject" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#ftablecolumnpageobject"><code>FTableColumnPageObject</code></a></h2><p class="docs-paragraph">Pageobjektet <code>FTableColumnPageObject</code> är borttaget och ersatt med att anropa <a href="../../../../functions/cypress/pageobjects/FInteractiveTablePageObject/cell.html"><code>cell()</code></a> (och i vissa fall <a href="../../../../functions/cypress/pageobjects/FInteractiveTablePageObject/header.html"><code>header()</code></a>) på <code>FInteractiveTablePageObject()</code>.</p>
+        <h2 id="ftablecolumnpageobject" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#ftablecolumnpageobject"><code>FTableColumnPageObject</code></a></h2><p class="docs-paragraph">Pageobjektet <code>FTableColumnPageObject</code> var redan deprekerat och är nu borttaget.
+Trots namnet representerade det en rad i tabellen, vilket var missvisande.
+Du anropar i stället <a href="../../../../functions/cypress/pageobjects/FInteractiveTablePageObject/cell.html"><code>cell()</code></a> (och i vissa fall <a href="../../../../functions/cypress/pageobjects/FInteractiveTablePageObject/header.html"><code>header()</code></a>) på <code>FInteractiveTablePageObject()</code>.
+Då pekar du ut en specifik cell i stället för en hel rad.</p>
 
             <details class="docs-messagebox docs-messagebox--details">
                 <summary class="docs-messagebox__title">
                     🤖 Prompt för AI Agenter
                 </summary>
-                <p class="docs-paragraph">For each usage of the Cypress pageobject <code>FTableColumnPageObject</code>, determine which table row it references and replace with using <code>cell()</code> on the <code>FInteractiveTablePageObject</code> pageobject.
-Despite the class name it references a <code>&lt;tr&gt;</code> row.
-<code>cell()</code> needs both row and column to be 1-indexed.</p>
-<p class="docs-paragraph">If the referenced row is the header row, it should be replaced with <code>header()</code> instead of <code>cell()</code>.</p>
-<p class="docs-paragraph">Verify the result by running each affected Cypress test.</p>
+                <p class="docs-paragraph">Sök efter <code>FTableColumnPageObject</code> i Cypress-testerna och ersätt det med <code>FInteractiveTablePageObject.cell({ row, col })</code>.
+Använd <code>header()</code> för rubrikraden.
+Både rad och kolumn är 1-baserade.
+Om rad eller kolumn inte går att fastställa, rapportera användningen för manuell granskning i stället för att gissa.</p>
+<p class="docs-paragraph">Verifiera ändringen med relevanta tester och bygg projektet.
+Ignorera orelaterade fel; övriga delar av migreringen hanteras separat.</p>
 
             </details>
-        <h2 id="finteractivetablepageobject" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#finteractivetablepageobject"><code>FInteractiveTablePageObject</code></a></h2><p class="docs-paragraph">Metoden <code>columnItem()</code> är borttagen och ersatt med <a href="../../../../functions/cypress/pageobjects/FInteractiveTablePageObject/cell.html"><code>cell()</code></a> (och i vissa fall <a href="../../../../functions/cypress/pageobjects/FInteractiveTablePageObject/header.html"><code>header()</code></a>).</p>
+        <h2 id="finteractivetablepageobject" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#finteractivetablepageobject"><code>FInteractiveTablePageObject</code></a></h2><p class="docs-paragraph">Metoderna <code>columnItem()</code>, <code>headerRowItem()</code> och <code>checkbox()</code> var redan deprekerade och är nu borttagna.
+Ersättarna är mer precisa: de pekar ut en specifik cell, kolumnrubrik eller kryssruta i stället för en hel rad.</p>
+<h3 id="columnitem" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#columnitem"><code>columnItem()</code></a></h3><p class="docs-paragraph">Metoden <code>columnItem()</code> är borttagen och ersatt med <a href="../../../../functions/cypress/pageobjects/FInteractiveTablePageObject/cell.html"><code>cell()</code></a> (och i vissa fall <a href="../../../../functions/cypress/pageobjects/FInteractiveTablePageObject/header.html"><code>header()</code></a>).</p>
 <p class="docs-paragraph">Notera att <code>cell()</code> refererar till en specifik tabellcell (<code>&lt;td&gt;</code> element) och inte hela tabellraden (<code>&lt;tr&gt;</code> element) samt att <code>FTableColumnPageObject</code> är 0-indexerat (första kolumnen är 0, andra är 1, osv) medans <code>cell()</code> är 1-indexerat.</p>
 
                 <div
-                    id="example-b6d8ef"
+                    id="example-ec07d7"
                     class="code-preview code-preview--default"
                     
                     
@@ -6939,19 +6949,20 @@ Despite the class name it references a <code>&lt;tr&gt;</code> row.
                 <summary class="docs-messagebox__title">
                     🤖 Prompt för AI Agenter
                 </summary>
-                <p class="docs-paragraph">For each usage of the Cypress pageobject <code>FInteractiveTablePageObject</code>, replace each usage of <code>columnItem()</code> with <code>cell()</code>.
-The former returns a wrapper around the <code>&lt;tr&gt;</code> row and the latter returns a specific <code>&lt;td&gt;</code> or <code>&lt;th&gt;</code> cell.
-<code>cell()</code> needs both row and column to be 1-indexed.</p>
-<p class="docs-paragraph">If <code>columnItem()</code> is called with index 0 it referenced the row in <code>&lt;thead&gt;</code> and should be replaced with <code>header()</code> instead of <code>cell()</code>.</p>
-<p class="docs-paragraph">Flag other usages for manual review by the user.</p>
-<p class="docs-paragraph">Verify the result by running each affected Cypress test.</p>
+                <p class="docs-paragraph">Sök efter anrop till <code>columnItem()</code> på <code>FInteractiveTablePageObject</code> i Cypress-testerna.
+Ersätt varje kedja med <code>cell({ row, col })</code> för samma cell.
+Avgör rad och kolumn från argumenten och kedjade anrop; båda indexen i <code>cell()</code> är 1-baserade.
+Om anropet avser tabellhuvudet, använd <code>header()</code>.
+Rapportera användningar där den avsedda cellen inte kan fastställas i stället för att gissa.</p>
+<p class="docs-paragraph">Verifiera ändringen med relevanta tester och bygg projektet.
+Ignorera orelaterade fel; övriga delar av migreringen hanteras separat.</p>
 
             </details>
-        <p class="docs-paragraph">Metoden <code>headerRowItem()</code> är borttagen och ersatt med <a href="../../../../functions/cypress/pageobjects/FInteractiveTablePageObject/header.html"><code>header()</code></a>).</p>
+        <h3 id="headerrowitem" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#headerrowitem"><code>headerRowItem()</code></a></h3><p class="docs-paragraph">Metoden <code>headerRowItem()</code> är borttagen och ersatt med <a href="../../../../functions/cypress/pageobjects/FInteractiveTablePageObject/header.html"><code>header()</code></a>.</p>
 <p class="docs-paragraph">Notera att <code>header()</code> refererar till en specifik kolumnrubrik (<code>&lt;th&gt;</code> element) och inte hela tabellhuvudet (<code>&lt;thead&gt;</code> element) samt att <code>tableRowHeaderContent().eq()</code> är 0-indexerat (första kolumnen är 0, andra är 1, osv) medans <code>header()</code> är 1-indexerat.</p>
 
                 <div
-                    id="example-69a8cc"
+                    id="example-d72cbf"
                     class="code-preview code-preview--default"
                     
                     
@@ -6973,30 +6984,32 @@ The former returns a wrapper around the <code>&lt;tr&gt;</code> row and the latt
                 <summary class="docs-messagebox__title">
                     🤖 Prompt för AI Agenter
                 </summary>
-                <p class="docs-paragraph">For each usage of the Cypress pageobject <code>FInteractiveTablePageObject</code>, replace each usage of <code>headerRowItem()</code> with <code>header()</code>.
-The former returns a wrapper around the <code>&lt;tr&gt;</code> row and the latter returns a specific <code>&lt;th&gt;</code> cell.
-<code>cell()</code> needs both row and column to be 1-indexed.</p>
-<p class="docs-paragraph">Flag other usages for manual review by the user.</p>
-<p class="docs-paragraph">Verify the result by running each affected Cypress test.</p>
+                <p class="docs-paragraph">Sök efter anrop till <code>headerRowItem()</code> på <code>FInteractiveTablePageObject</code> i Cypress-testerna.
+Ersätt <code>headerRowItem().tableRowHeaderContent().eq(index)</code> med <code>header(index + 1)</code>.
+Rapportera andra användningar som inte passar det mönstret för manuell granskning.</p>
+<p class="docs-paragraph">Verifiera ändringen med relevanta tester och bygg projektet.
+Ignorera orelaterade fel; övriga delar av migreringen hanteras separat.</p>
 
             </details>
-        <p class="docs-paragraph">Metoden <code>checkbox()</code> är borttagen och ersatt med <code>FInteractiveTablePageObject.selectable()</code>.</p>
+        <h3 id="checkbox" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#checkbox"><code>checkbox()</code></a></h3><p class="docs-paragraph">Metoden <code>checkbox()</code> är borttagen och ersatt med <code>FInteractiveTablePageObject.selectable()</code>.</p>
 
             <details class="docs-messagebox docs-messagebox--details">
                 <summary class="docs-messagebox__title">
                     🤖 Prompt för AI Agenter
                 </summary>
-                <p class="docs-paragraph">For each usage of the Cypress pageobject <code>FInteractiveTablePageObject</code>, replace each usage of <code>checkbox()</code> with <code>selectable()</code>.
-The former returns a wrapper around the <code>input type=&quot;checkbox&quot;&gt;</code> element and the latter returns the <code>&lt;input&gt;</code> element directly.</p>
-<p class="docs-paragraph">Verify the result by running each affected Cypress test.</p>
+                <p class="docs-paragraph">Sök efter <code>FInteractiveTablePageObject.checkbox()</code> i Cypress-testerna och ersätt varje anrop med <code>selectable()</code>.</p>
+<p class="docs-paragraph">Verifiera ändringen med relevanta tester och bygg projektet.
+Ignorera orelaterade fel; övriga delar av migreringen hanteras separat.</p>
 
             </details>
-        <h2 id="ftextareafieldpageobject" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#ftextareafieldpageobject"><code>FTextareaFieldPageObject</code></a></h2><p class="docs-paragraph">Metoden <code>errorIcon()</code> är borttagen och har ingen ersättare.</p>
-<h2 id="icalendarnavbarpageobject" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#icalendarnavbarpageobject"><code>ICalendarNavbarPageObject</code></a></h2><p class="docs-paragraph">Aliaset <code>text()</code> är borttaget och ersatt med <code>title()</code> metoden.
+        <h2 id="ftextareafieldpageobject" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#ftextareafieldpageobject"><code>FTextareaFieldPageObject</code></a></h2><p class="docs-paragraph">Metoden <code>errorIcon()</code> var redan deprekerad och är nu borttagen.
+Den har ingen ersättare.</p>
+<h2 id="icalendarnavbarpageobject" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#icalendarnavbarpageobject"><code>ICalendarNavbarPageObject</code></a></h2><p class="docs-paragraph">Metoden <code>text()</code> är borttagen och ersatt med <code>title()</code>.
+<code>text()</code> var ett deprekerat alias.
 Båda är funktionellt ekvivalenta och inga övriga åtgärder behöver göras.</p>
 
                 <div
-                    id="example-0bf9f3"
+                    id="example-89ddd0"
                     class="code-preview code-preview--default"
                     
                     
@@ -7013,13 +7026,9 @@ Båda är funktionellt ekvivalenta och inga övriga åtgärder behöver göras.<
                 <summary class="docs-messagebox__title">
                     🤖 Prompt för AI Agenter
                 </summary>
-                <p class="docs-paragraph">Ersätt alla anrop till <code>text()</code> på Cypress-pageobjeket <code>ICalendarNavbarPageObject</code> med <code>title()</code>.</p>
-<p class="docs-paragraph">Metoden <code>text()</code> tas bort i FKUI 7.
-Den är ett föråldrat alias för <code>title()</code>, som redan finns.
-Metoderna är funktionellt likvärdiga, så endast metodnamnet behöver ändras.
-Behåll övrig kod och testernas förväntade resultat.</p>
-<p class="docs-paragraph">Verifera ändringen genom att köra samtliga berörda Cypress-tester med projektets befintliga testkommandon.
-Redovisa resultatet och ange om några tester inte kunde köras.</p>
+                <p class="docs-paragraph">Sök efter <code>ICalendarNavbarPageObject.text()</code> i Cypress-testerna och ersätt varje anrop med <code>title()</code>. Ändra inget annat.</p>
+<p class="docs-paragraph">Verifiera ändringen med relevanta tester och bygg projektet.
+Ignorera orelaterade fel; övriga delar av migreringen hanteras separat.</p>
 
             </details>
         
@@ -7090,9 +7099,9 @@ Redovisa resultatet och ange om några tester inte kunde köras.</p>
         <a class="docs-footer__anchor" href="../../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/a2752c159a442ef23ae0f850f95bd4f85967c44f">a2752c1</a>)<br />
+<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/150be89f4fc4b4831a21b4181a922f3e3ea343d7">150be89</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1929">PR 1929</a><br />
-       <span class="version-text-block">2026-12-01 09:53</span>
+       <span class="version-text-block">2026-12-01 17:43</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">

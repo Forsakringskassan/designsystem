@@ -6864,25 +6864,45 @@
                     </div>
                     
 
-                    <div id="docs-content"><h2 id="diskret_knapp" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#diskret_knapp">Diskret knapp</a></h2><p class="docs-paragraph">Vissa klasser på <code>button</code> ersätts med andra. Om du redan idag använder <code>FButton</code> så påverkas du inte av denna ändringen.</p>
-<p class="docs-paragraph">Byt ut dessa klasser till den ersättande klassen.
-Om möjligt rekommendares det att använda <code>FButton</code> istället för egna knappar med dessa klasser.</p>
+                    <div id="docs-content"><h2 id="diskret_knapp" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#diskret_knapp">Diskret knapp</a></h2><p class="docs-paragraph">Om du redan använder <code>FButton</code> påverkas du inte av ändringen.</p>
+<p class="docs-paragraph">Klasserna <code>button--text</code>, <code>button--text--black</code>, <code>button--discrete</code> och <code>button--discrete--black</code> är borttagna.
+De var redan deprekerade och har ersatts av klasserna för tertiär knapp.
+Då finns det bara en variant av tertiär knapp.</p>
+<p class="docs-paragraph">Byt ut klasserna mot den ersättande klassen.
+Om möjligt rekommenderar vi att du använder <code>FButton</code> istället för egna knappar med dessa klasser.</p>
 <ul>
 <li><code>button--text</code> ersätts med <code>button--tertiary</code></li>
 <li><code>button--text--black</code> ersätts med <code>button--tertiary--muted</code></li>
 <li><code>button--discrete</code> ersätts med <code>button--tertiary</code></li>
 <li><code>button--discrete--black</code> ersätts med <code>button--tertiary--muted</code></li>
 </ul>
-<p class="docs-paragraph">Efter migreringen kommer knapparna ha lite rundade kanter och en <code>min-width</code>.
+<p class="docs-paragraph">Efter migreringen har knapparna lite rundade kanter och en <code>min-width</code>.
 Kontrollera om detta behöver överskrivas i din applikation.</p>
-<h2 id="forkompilerad_css" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#forkompilerad_css">Förkompilerad CSS</a></h2><p class="docs-paragraph">Ändringen gäller dig som använder FKUI:s förkompilerade CSS-fil (<code>fkui.min.css</code>).
+
+            <details class="docs-messagebox docs-messagebox--details">
+                <summary class="docs-messagebox__title">
+                    🤖 Prompt för AI Agenter
+                </summary>
+                <p class="docs-paragraph">Sök efter <code>button--discrete--black</code>, <code>button--discrete</code>, <code>button--text--black</code> och <code>button--text</code>.
+Ersätt dem enligt följande:</p>
+<ul>
+<li><code>button--discrete--black</code> och <code>button--text--black</code> med <code>button--tertiary--muted</code>.</li>
+<li><code>button--discrete</code> och <code>button--text</code> med <code>button--tertiary</code>.</li>
+</ul>
+<p class="docs-paragraph">Föreslå <code>FButton</code> för egna knappar när det passar, men ändra dem inte.
+Be användaren granska de ändrade knapparna visuellt.</p>
+<p class="docs-paragraph">Verifiera ändringen med relevanta tester och bygg projektet.
+Ignorera orelaterade fel; övriga delar av migreringen hanteras separat.</p>
+
+            </details>
+        <h2 id="forkompilerad_css" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#forkompilerad_css">Förkompilerad CSS</a></h2><p class="docs-paragraph">Ändringen gäller dig som använder FKUI:s förkompilerade CSS-fil (<code>fkui.min.css</code>).
 Om du däremot använder Sass och importerar temat före <code>@fkui/design</code> påverkas du inte av ändringen.</p>
 <p class="docs-paragraph">I version 7 innehåller den förkompilerade CSS-filen från <code>@fkui/design</code> inte längre något standardtema.
-Tidigare räckte det att ladda in den filen för att använda FKUI:s ramverk.
+Tidigare räckte det att ladda in filen för att använda FKUI:s ramverk.
 Nu behöver du även ladda in ett tema för att komponenterna ska få korrekt utseende.</p>
 <p class="docs-paragraph">Ändringen görs eftersom den förkompilerade CSS-filen tidigare bara utgick från det ljusa temat.</p>
 <p class="docs-paragraph">Nu används i stället det tema som applikationen explicit har laddat.</p>
-<h3 id="migrering" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#migrering">Migrering</a></h3><p class="docs-paragraph">Instruktioner för hur du laddar in FKUI:s CSS och tema finns på sidan <a href="../../use-design-system/getting-started-application.html">Ta fram applikation</a>.</p>
+<p class="docs-paragraph">Instruktioner för hur du laddar in FKUI:s CSS och tema finns på sidan <a href="../../use-design-system/getting-started-application.html">Ta fram applikation</a>.</p>
 
 
                     </div>
@@ -6951,9 +6971,9 @@ Nu behöver du även ladda in ett tema för att komponenterna ska få korrekt ut
         <a class="docs-footer__anchor" href="../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/a2752c159a442ef23ae0f850f95bd4f85967c44f">a2752c1</a>)<br />
+<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/150be89f4fc4b4831a21b4181a922f3e3ea343d7">150be89</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1929">PR 1929</a><br />
-       <span class="version-text-block">2026-12-01 09:53</span>
+       <span class="version-text-block">2026-12-01 17:43</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">

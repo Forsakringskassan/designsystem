@@ -6850,10 +6850,13 @@
                     </div>
                     
 
-                    <div id="docs-content"><p class="docs-paragraph">Använd <code>findItemIdentifier()</code> om objektet kan sakna en identifierare, eller <code>getItemIdentifier()</code> om identifieraren är garanterad att finnas, istället för att hämta ut nyckeln.</p>
+                    <div id="docs-content"><p class="docs-paragraph">Funktionen <code>getLegacyInternalKey()</code> var redan deprekerad och är nu borttagen.
+Den returnerade en nyckel som du använde för att slå upp ett objekts identifierare.
+Med <code>findItemIdentifier()</code> och <code>getItemIdentifier()</code> hämtar du identifieraren direkt.</p>
+<p class="docs-paragraph">Använd <code>findItemIdentifier()</code> om objektet kan sakna en identifierare, eller <code>getItemIdentifier()</code> om identifieraren är garanterad att finnas, istället för att hämta ut nyckeln.</p>
 
                 <div
-                    id="example-fb90da"
+                    id="example-845557"
                     class="code-preview code-preview--default"
                     
                     
@@ -6870,10 +6873,11 @@
                 <summary class="docs-messagebox__title">
                     🤖 Prompt för AI Agenter
                 </summary>
-                <p class="docs-paragraph">För varje användning av funktionen <code>getLegacyInternalKey()</code>, ersätt med <code>findItemIdentifier()</code> om objektet kan sakna en identifierare, annars <code>getItemIdentifier()</code>.
-Funktionen <code>getLegacyInternalKey()</code> är borttagen och returnerade en unik nyckel för att slå upp en identifierare i ett objekt medans <code>findItemIdentifier()</code>/<code>getItemIdentifier()</code> returnerar identifieraren direkt.</p>
-<p class="docs-paragraph">Verifiera resultatet genom att bygga projektet och köra enhetstester.
-Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.</p>
+                <p class="docs-paragraph">Sök efter <code>getLegacyInternalKey()</code> i applikationen.
+Ersätt varje användning med direkt uppslagning: använd <code>findItemIdentifier()</code> om identifieraren kan saknas och <code>getItemIdentifier()</code> om den alltid finns.
+Ta bort den gamla nyckeluppslagningen och uppdatera importer.</p>
+<p class="docs-paragraph">Verifiera ändringen med relevanta tester och bygg projektet.
+Ignorera orelaterade fel; övriga delar av migreringen hanteras separat.</p>
 
             </details>
         
@@ -6944,9 +6948,9 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
         <a class="docs-footer__anchor" href="../../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/a2752c159a442ef23ae0f850f95bd4f85967c44f">a2752c1</a>)<br />
+<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/150be89f4fc4b4831a21b4181a922f3e3ea343d7">150be89</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1929">PR 1929</a><br />
-       <span class="version-text-block">2026-12-01 09:53</span>
+       <span class="version-text-block">2026-12-01 17:43</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">

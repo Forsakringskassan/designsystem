@@ -6847,69 +6847,58 @@
 
 
                         
+                        <details id="docs-outline">
+                            <summary class="outline__heading">
+                                Innehåll
+                                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
+                            </summary>
+                            <ul>
+                                
+                                <li><a href="#migrera_steg_for_steg">Migrera steg för steg</a></li>
+                                
+                                <li><a href="#borttaget">Borttaget</a></li>
+                                
+                            </ul>
+                        </details>
+                        
                     </div>
                     
 
                     <div id="docs-content"><p class="docs-paragraph"><a href="../../../../components/table-and-list/fcruddataset.html"><code>FCrudDataset</code></a> öppnar inte längre några modaler själv.
-Istället anropas <code>onCreate</code>, <code>onUpdate</code> och <code>onDelete</code> med en callback <code>commit</code> som applikationen anropar när åtgärden ska genomföras.
-Applikationen ansvarar för att öppna modaler, till exempel med <a href="../../../../functions/functions/use-modal.html"><code>formModal()</code> och <code>confirmModal()</code></a>.</p>
-<p class="docs-paragraph">Följande har tagits bort:</p>
+Applikationen ansvarar i stället för att öppna modaler, till exempel med <a href="../../../../functions/functions/use-modal.html"><code>formModal()</code> och <code>confirmModal()</code></a>.
+Ändringen följer att modaler nu <a href="./fmodal.html#modaler_oppnas_programmatiskt">öppnas programmatiskt</a>.
+Applikationen styr då själv hur modalerna ser ut och beter sig.</p>
+<p class="docs-paragraph">Komponenten anropar i stället <code>onCreate</code>, <code>onUpdate</code> och <code>onDelete</code> med en callback <code>commit</code>.
+Applikationen anropar <code>commit</code> när åtgärden ska genomföras.</p>
+<h2 id="migrera_steg_for_steg" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#migrera_steg_for_steg">Migrera steg för steg</a></h2><p class="docs-paragraph">Följ stegen i ordning för varje användning av <code>FCrudDataset</code>.</p>
+<h3 id="steg_1_flytta_modalens_innehall_till_en_egen_komponent" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#steg_1_flytta_modalens_innehall_till_en_egen_komponent">Steg 1: Flytta modalens innehåll till en egen komponent</a></h3><p class="docs-paragraph">Skapa en ny komponent baserad på <code>FFormModal</code> och flytta innehållet från slottarna <code>#add</code> och <code>#modify</code> dit.
+Se <a href="./fformmodal.html#formularsmodaler_oppnas_programmatiskt">Formulärsmodaler öppnas programmatiskt</a> för hur komponenten ska se ut.</p>
+<p class="docs-paragraph">Flytta även dessa props från <code>FCrudDataset</code> till den nya komponenten:</p>
 <ul>
-<li>Slottarna <code>#add</code>, <code>#modify</code> och <code>#delete</code>.</li>
-<li>Propparna <code>beforeCreate</code>, <code>beforeSubmit</code>, <code>beforeValidation</code>, <code>onCancel</code>, <code>addNewModalHeader</code>, <code>modifyModalHeader</code>, <code>deleteModalHeader</code> och <code>formModalSize</code>.
-Motsvarande värden skickas istället direkt till modalerna.</li>
-<li>Eventen <code>created</code>, <code>updated</code> och <code>deleted</code>.
-Applikationen vet själv när den anropar <code>commit</code>.</li>
-<li>Enumen <code>Operation</code> (<code>ADD</code>, <code>DELETE</code>, <code>MODIFY</code>, <code>NONE</code>).
-Använd istället de åtgärdsspecifika callbackarna <code>onCreate</code>, <code>onUpdate</code> och <code>onDelete</code>, eftersom varje callback redan motsvarar en åtgärd.</li>
-<li>Textnycklarna för modalernas rubriker och knappar (<code>fkui.crud-dataset.modal.*</code>).
-Det finns inga standardtexter längre, så applikationen behöver själv ange knapptexterna.
-För samma beteende som tidigare: &quot;Lägg till&quot; och &quot;Avbryt&quot; när en rad läggs till, &quot;Spara&quot; och &quot;Avbryt&quot; när en rad ändras samt &quot;Ja, ta bort&quot; och &quot;Nej, avbryt&quot; när en rad tas bort.</li>
-<li>Metoderna <code>cancelButton()</code>, <code>confirmButton()</code> och egenskapen <code>form</code> från <code>FCrudDatasetPageObject</code> samt <code>cancelButton()</code> och <code>confirmButton()</code> från <code>FCrudDatasetSelectors</code>.
-Använd <code>FModalPageObject</code> eller <code>FModalSelectors</code> istället.</li>
-<li><code>ActivateItemInjected()</code> och typerna <code>ActivateItemInterface</code> och <code>ActivateItemCallback</code>.
-En egen komponent som presenterar raderna använder istället <code>useCrudDatasetPresenter()</code> med <code>afterCreate</code>, <code>handleDelete</code> och <code>nestedKey</code>.
-<code>handleDelete(item, commit)</code> ersätter <code>registerCallbackBeforeItemDelete</code> och måste anropa <code>commit()</code> synkront.</li>
+<li><code>beforeSubmit</code></li>
+<li><code>beforeValidation</code></li>
+<li><code>formModalSize</code></li>
+<li><code>addNewModalHeader</code> och <code>modifyModalHeader</code> (används som rubrik i modalen).</li>
 </ul>
+<p class="docs-paragraph">Modalkomponenten renderas i en separat Vue-applikation, precis som alla modaler som öppnas med <code>openModal()</code>, <code>formModal()</code> och <code>confirmModal()</code>.
+Om komponenten använder <code>inject()</code> för värden som en komponent ovanför <code>FCrudDataset</code> tillhandahåller med <code>provide()</code> måste du skicka värdena som props i stället.</p>
+<h3 id="steg_2_lagg_till_oncreate" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#steg_2_lagg_till_oncreate">Steg 2: Lägg till <code>onCreate</code></a></h3><p class="docs-paragraph">Öppna modalen med <code>formModal()</code> och anropa <code>commit</code> med resultatet.
+Om användaren avbryter avvisas promiset, så fånga det.</p>
+<p class="docs-paragraph">Objektet som du tidigare returnerade från <code>beforeCreate</code> skickar du som props till modalen.
+Logik från eventet <code>created</code> flyttar du till <code>onCreate</code>, före <code>commit</code>.</p>
+<p class="docs-paragraph">Du kan skicka med ett meddelande för skärmläsare som andra argument till <code>commit</code>, till exempel <code>commit(row, `${row.name} har lagts till`)</code>.
+Använd ett namn eller en annan egenskap som identifierar raden för användaren.</p>
 <p class="docs-paragraph">Knappen &quot;Lägg till ny&quot; visas när <code>onCreate</code> är satt (tidigare när slotten <code>#add</code> fanns).</p>
-<p class="docs-paragraph">Innehållet kan läggas direkt i <code>FCrudDataset</code>, <code>&lt;template #default&gt;</code> behövs inte längre.</p>
-<p class="docs-paragraph"><code>onCreate</code>, <code>onUpdate</code> och <code>onDelete</code> kan vara asynkrona.
-Om en callback returnerar ett promise som avvisas rapporteras felet till <code>app.config.errorHandler</code>.</p>
 
                 <div
-                    id="example-a5f14c"
-                    class="code-preview code-preview--default"
-                    
-                    
-                    data-language="diff"
-                >
-                    
-                    <pre class="code-preview__markup"><code class="hljs lang-diff" tabindex="0"><span class="hljs-deletion">-&lt;f-crud-dataset v-model=&quot;rows&quot; :before-create @created=&quot;save&quot;&gt;</span>
-<span class="hljs-deletion">-    &lt;template #default&gt; ... &lt;/template&gt;</span>
-<span class="hljs-deletion">-    &lt;template #add=&quot;{ item }&quot;&gt;</span>
-<span class="hljs-deletion">-        &lt;f-text-field v-model=&quot;item.name&quot;&gt; Namn &lt;/f-text-field&gt;</span>
-<span class="hljs-deletion">-    &lt;/template&gt;</span>
-<span class="hljs-deletion">-    &lt;template #delete=&quot;{ item }&quot;&gt; Vill du ta bort {{ item.name }}? &lt;/template&gt;</span>
-<span class="hljs-deletion">-&lt;/f-crud-dataset&gt;</span>
-<span class="hljs-addition">+&lt;f-crud-dataset v-model=&quot;rows&quot; :on-create :on-delete&gt;</span>
-<span class="hljs-addition">+    ...</span>
-<span class="hljs-addition">+&lt;/f-crud-dataset&gt;</span>
-</code></pre>
-                </div>
-            
-                <div
-                    id="example-6bc403"
+                    id="example-73e7bf"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
                     data-language="typescript"
                 >
                     
-                    <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-keyword">function</span> <span class="hljs-title function_">save</span>(<span class="hljs-params"><span class="hljs-attr">row</span>: <span class="hljs-title class_">Row</span></span>): <span class="hljs-built_in">void</span> {
-    <span class="hljs-comment">// save implementation</span>
-}
-
-<span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">onCreate</span>(<span class="hljs-params"><span class="hljs-attr">commit</span>: <span class="hljs-title class_">FCrudDatasetCommitCreate</span>&lt;<span class="hljs-title class_">Row</span>&gt;</span>): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-built_in">void</span>&gt; {
+                    <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">onCreate</span>(<span class="hljs-params"><span class="hljs-attr">commit</span>: <span class="hljs-title class_">FCrudDatasetCommitCreate</span>&lt;<span class="hljs-title class_">Row</span>&gt;</span>): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-built_in">void</span>&gt; {
     <span class="hljs-keyword">try</span> {
         <span class="hljs-keyword">const</span> row = <span class="hljs-keyword">await</span> formModal&lt;<span class="hljs-title class_">Row</span>&gt;(<span class="hljs-title class_">MyRowModal</span>, {
             <span class="hljs-attr">props</span>: { <span class="hljs-attr">row</span>: { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;&quot;</span> } },
@@ -6920,8 +6909,51 @@ Om en callback returnerar ett promise som avvisas rapporteras felet till <code>a
         <span class="hljs-comment">/* användaren avbröt */</span>
     }
 }
+</code></pre>
+                </div>
+            <h3 id="steg_3_lagg_till_onupdate" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#steg_3_lagg_till_onupdate">Steg 3: Lägg till <code>onUpdate</code></a></h3><p class="docs-paragraph">Gör på samma sätt som för <code>onCreate</code>.
+<code>onUpdate</code> får en kopia av raden, så originalet lämnas orört om användaren avbryter.
+Du behöver därför inte klona objektet.
+Skicka det ändrade objektet till <code>commit</code>.
+Logik från eventet <code>updated</code> flyttar du hit, före <code>commit</code>.</p>
 
-<span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">onDelete</span>(<span class="hljs-params">
+                <div
+                    id="example-0f146e"
+                    class="code-preview code-preview--default"
+                    
+                    data-tags="static"
+                    data-language="typescript"
+                >
+                    
+                    <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">onUpdate</span>(<span class="hljs-params">
+    <span class="hljs-attr">row</span>: <span class="hljs-title class_">Row</span>,
+    <span class="hljs-attr">commit</span>: <span class="hljs-title class_">FCrudDatasetCommitUpdate</span>&lt;<span class="hljs-title class_">Row</span>&gt;,
+</span>): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-built_in">void</span>&gt; {
+    <span class="hljs-keyword">try</span> {
+        <span class="hljs-keyword">const</span> modified = <span class="hljs-keyword">await</span> formModal&lt;<span class="hljs-title class_">Row</span>&gt;(<span class="hljs-title class_">MyRowModal</span>, {
+            <span class="hljs-attr">props</span>: { row },
+        });
+        <span class="hljs-title function_">save</span>(modified);
+        <span class="hljs-title function_">commit</span>(modified);
+    } <span class="hljs-keyword">catch</span> {
+        <span class="hljs-comment">/* användaren avbröt */</span>
+    }
+}
+</code></pre>
+                </div>
+            <h3 id="steg_4_ersatt_slotten_delete_med_ondelete" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#steg_4_ersatt_slotten_delete_med_ondelete">Steg 4: Ersätt slotten <code>#delete</code> med <code>onDelete</code></a></h3><p class="docs-paragraph">Öppna en bekräftelsemodal med <code>confirmModal()</code> och anropa <code>commit()</code> om användaren bekräftar.
+Använd tidigare <code>deleteModalHeader</code> som rubrik.
+Logik från eventet <code>deleted</code> flyttar du hit, före <code>commit</code>.</p>
+
+                <div
+                    id="example-4ea31c"
+                    class="code-preview code-preview--default"
+                    
+                    data-tags="static"
+                    data-language="typescript"
+                >
+                    
+                    <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">onDelete</span>(<span class="hljs-params">
     <span class="hljs-attr">row</span>: <span class="hljs-title class_">Row</span>,
     <span class="hljs-attr">commit</span>: <span class="hljs-title class_">FCrudDatasetCommitDelete</span>,
 </span>): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-built_in">void</span>&gt; {
@@ -6937,39 +6969,100 @@ Om en callback returnerar ett promise som avvisas rapporteras felet till <code>a
 }
 </code></pre>
                 </div>
-            <p class="docs-paragraph">Innehållet från slottarna <code>#add</code> och <code>#modify</code> flyttas till en egen modalkomponent baserad på <code>FFormModal</code> (se <a href="./fformmodal.html#formularsmodaler_oppnas_programmatiskt">Formulärsmodaler öppnas programmatiskt</a>).
-<code>onUpdate</code> får en kopia av objektet, så originalet lämnas orört om användaren avbryter.
-Skicka det ändrade objektet till <code>commit()</code>.</p>
-<p class="docs-paragraph">Modalkomponenten renderas i en separat Vue-applikation (som alla modaler som öppnas med <code>openModal()</code>, <code>formModal()</code> och <code>confirmModal()</code>).
-Komponenter som tidigare låg i slottarna och använder <code>inject()</code> för att hämta värden som tillhandahålls (<code>provide()</code>) av en komponent ovanför <code>FCrudDataset</code> behöver istället få värdena som props.</p>
+            <h3 id="steg_5_ange_knapptexter" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#steg_5_ange_knapptexter">Steg 5: Ange knapptexter</a></h3><p class="docs-paragraph">Det finns inga standardtexter längre, så du måste själv ange knapptexterna i modalerna.
+För samma beteende som tidigare använder du dessa texter:</p>
+<ul>
+<li>Lägg till: &quot;Lägg till&quot; och &quot;Avbryt&quot;.</li>
+<li>Ändra: &quot;Spara&quot; och &quot;Avbryt&quot;.</li>
+<li>Ta bort: &quot;Ja, ta bort&quot; och &quot;Nej, avbryt&quot;.</li>
+</ul>
+<p class="docs-paragraph">Om du har egna översättningar av textnycklarna <code>fkui.crud-dataset.modal.*</code> använder du dem i stället.
+Du kan sedan ta bort nycklarna.</p>
+<h3 id="steg_6_uppdatera_fcruddataset_i_templaten" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#steg_6_uppdatera_fcruddataset_i_templaten">Steg 6: Uppdatera <code>FCrudDataset</code> i templaten</a></h3><p class="docs-paragraph">Skicka callbackarna som <code>on-create</code>, <code>on-update</code> och <code>on-delete</code>.
+Ta bort slottarna <code>#add</code>, <code>#modify</code> och <code>#delete</code>, de props och event som tagits bort (se Borttaget nedan) samt <code>&lt;template #default&gt;</code>.
+Innehållet kan läggas direkt i <code>FCrudDataset</code>.</p>
+<p class="docs-paragraph"><code>onCreate</code>, <code>onUpdate</code> och <code>onDelete</code> kan vara asynkrona.
+Om en callback returnerar ett promise som avvisas rapporteras felet till <code>app.config.errorHandler</code>.</p>
+
+                <div
+                    id="example-ecba91"
+                    class="code-preview code-preview--default"
+                    
+                    
+                    data-language="diff"
+                >
+                    
+                    <pre class="code-preview__markup"><code class="hljs lang-diff" tabindex="0"><span class="hljs-deletion">-&lt;f-crud-dataset v-model=&quot;rows&quot; :before-create @created=&quot;save&quot;&gt;</span>
+<span class="hljs-deletion">-    &lt;template #default&gt; ... &lt;/template&gt;</span>
+<span class="hljs-deletion">-    &lt;template #add=&quot;{ item }&quot;&gt;</span>
+<span class="hljs-deletion">-        &lt;f-text-field v-model=&quot;item.name&quot;&gt; Namn &lt;/f-text-field&gt;</span>
+<span class="hljs-deletion">-    &lt;/template&gt;</span>
+<span class="hljs-deletion">-    &lt;template #delete=&quot;{ item }&quot;&gt; Vill du ta bort {{ item.name }}? &lt;/template&gt;</span>
+<span class="hljs-deletion">-&lt;/f-crud-dataset&gt;</span>
+<span class="hljs-addition">+&lt;f-crud-dataset v-model=&quot;rows&quot; :on-create :on-update :on-delete&gt;</span>
+<span class="hljs-addition">+    ...</span>
+<span class="hljs-addition">+&lt;/f-crud-dataset&gt;</span>
+</code></pre>
+                </div>
+            <h3 id="steg_7_uppdatera_tester" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#steg_7_uppdatera_tester">Steg 7: Uppdatera tester</a></h3><p class="docs-paragraph">Ersätt <code>confirmButton()</code> och <code>cancelButton()</code> på <code>FCrudDatasetPageObject</code> med <code>FModalPageObject</code>.
+För <code>FCrudDatasetSelectors</code> använder du <code>FModalSelectors</code> i stället.</p>
+
+                <div
+                    id="example-b530ff"
+                    class="code-preview code-preview--default"
+                    
+                    
+                    data-language="diff"
+                >
+                    
+                    <pre class="code-preview__markup"><code class="hljs lang-diff" tabindex="0"><span class="hljs-deletion">-new FCrudDatasetPageObject(&quot;.crud&quot;).confirmButton();</span>
+<span class="hljs-addition">+new FModalPageObject(&quot;.modal&quot;).primaryButton();</span>
+</code></pre>
+                </div>
+            <h3 id="steg_8_ersatt_operation_och_activateiteminjected" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#steg_8_ersatt_operation_och_activateiteminjected">Steg 8: Ersätt <code>Operation</code> och <code>ActivateItemInjected()</code></a></h3><p class="docs-paragraph">Gör bara det här steget om applikationen använder dem.</p>
+<p class="docs-paragraph">Enumen <code>Operation</code> (<code>ADD</code>, <code>DELETE</code>, <code>MODIFY</code>, <code>NONE</code>) är borttagen.
+Flytta kod som grenar på värdena till <code>onCreate</code>, <code>onUpdate</code> respektive <code>onDelete</code>, eftersom varje callback redan motsvarar en åtgärd.
+Ta bort kod som använder <code>Operation.NONE</code>.</p>
+<p class="docs-paragraph">Om du har en egen komponent som presenterar raderna använder du <code>useCrudDatasetPresenter()</code> med <code>afterCreate</code>, <code>handleDelete</code> och <code>nestedKey</code> i stället för <code>ActivateItemInjected()</code>.
+<code>handleDelete(item, commit)</code> ersätter <code>registerCallbackBeforeItemDelete</code> och måste anropa <code>commit()</code> synkront.</p>
+<h2 id="borttaget" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#borttaget">Borttaget</a></h2><p class="docs-paragraph">Följande har tagits bort:</p>
+<ul>
+<li>Slottarna <code>#add</code>, <code>#modify</code> och <code>#delete</code>.</li>
+<li>Propparna <code>beforeCreate</code>, <code>beforeSubmit</code>, <code>beforeValidation</code>, <code>onCancel</code>, <code>addNewModalHeader</code>, <code>modifyModalHeader</code>, <code>deleteModalHeader</code> och <code>formModalSize</code>.
+Motsvarande värden skickas i stället direkt till modalerna.</li>
+<li>Eventen <code>created</code>, <code>updated</code> och <code>deleted</code>.
+Applikationen vet själv när den anropar <code>commit</code>.</li>
+<li>Enumen <code>Operation</code>.</li>
+<li>Textnycklarna <code>fkui.crud-dataset.modal.*</code>.</li>
+<li>Metoderna <code>cancelButton()</code>, <code>confirmButton()</code> och egenskapen <code>form</code> från <code>FCrudDatasetPageObject</code> samt <code>cancelButton()</code> och <code>confirmButton()</code> från <code>FCrudDatasetSelectors</code>.</li>
+<li><code>ActivateItemInjected()</code> och typerna <code>ActivateItemInterface</code> och <code>ActivateItemCallback</code>.</li>
+</ul>
 
             <details class="docs-messagebox docs-messagebox--details">
                 <summary class="docs-messagebox__title">
                     🤖 Prompt för AI Agenter
                 </summary>
-                <p class="docs-paragraph">För varje användning av <code>FCrudDataset</code>:</p>
-<ol>
-<li>Flytta innehållet i slottarna <code>#add</code> och <code>#modify</code> till en ny komponent som använder <code>FFormModal</code> med propen <code>value</code> och vidarebefordrar <code>close</code>-eventet.</li>
-<li>Lägg till <code>onCreate(commit)</code> som öppnar modalen med <code>formModal()</code> från <code>useModal()</code>, med objektet som tidigare returnerades av <code>beforeCreate</code>, och anropar <code>commit(item)</code> med resultatet.
-Fånga avbrott (<code>formModal()</code> avvisar promise när användaren avbryter).</li>
-<li>Lägg till <code>onUpdate(item, commit)</code> på motsvarande sätt och anropa <code>commit(modified)</code>.
-<code>item</code> är redan en kopia, så den behöver inte klonas.</li>
-<li>Ersätt slotten <code>#delete</code> med <code>onDelete(item, commit)</code> som öppnar <code>confirmModal()</code> och anropar <code>commit()</code> om användaren bekräftar.
-Använd tidigare <code>deleteModalHeader</code> som rubrik.</li>
-<li>Flytta logik från eventen <code>created</code>, <code>updated</code> och <code>deleted</code> till respektive callback innan <code>commit</code> anropas.</li>
-<li>Flytta <code>beforeSubmit</code>, <code>beforeValidation</code>, <code>formModalSize</code> och modalrubriker till modalkomponenten.</li>
-<li>Ange knapptexter explicit i modalerna, de har inga standardtexter längre.
-Använd tidigare standardtexter: &quot;Lägg till&quot;/&quot;Avbryt&quot; för lägg till, &quot;Spara&quot;/&quot;Avbryt&quot; för ändra och &quot;Ja, ta bort&quot;/&quot;Nej, avbryt&quot; (<code>confirm</code>/<code>dismiss</code> i <code>confirmModal()</code>) för ta bort.
-Sök efter översättningar av textnycklarna <code>fkui.crud-dataset.modal.*</code> i projektet, använd de värdena istället och ta bort nycklarna.</li>
-<li>Skicka med ett meddelande för skärmläsare som är specifikt för raden som argumentet <code>alert</code> till <code>commit</code>, till exempel <code>commit(item, `${item.name} har lagts till`)</code>, <code>commit(modified, `${modified.name} har ändrats`)</code> och <code>commit(`${item.name} har tagits bort`)</code>.
-Använd ett namn eller annan egenskap som identifierar raden för användaren.</li>
-<li>Ersätt <code>FCrudDatasetPageObject.confirmButton()</code>/<code>cancelButton()</code> i tester med <code>new FModalPageObject(&quot;.modal&quot;).primaryButton()</code>/<code>secondaryButton()</code>.</li>
-<li>Ta bort importer av <code>Operation</code> från <code>@fkui/vue</code>.
-Flytta kod som grenar på <code>Operation.ADD</code>, <code>Operation.MODIFY</code> eller <code>Operation.DELETE</code> till <code>onCreate</code>, <code>onUpdate</code> respektive <code>onDelete</code>.
-Ta bort kod som använder <code>Operation.NONE</code>.</li>
-</ol>
-<p class="docs-paragraph">Verifiera resultatet genom att bygga projektet och köra relevanta tester.
-Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas orelaterade kvarstående fel.</p>
+                <p class="docs-paragraph">Sök efter <code>FCrudDataset</code> och <code>&lt;f-crud-dataset&gt;</code> i applikationen.
+Migrera varje användning:</p>
+<ul>
+<li>Flytta innehållet i <code>#add</code> och <code>#modify</code> till en egen <code>FFormModal</code>-komponent med propen <code>value</code> och vidarebefordrat <code>close</code>-event.
+Flytta även modalrubriker, <code>beforeSubmit</code>, <code>beforeValidation</code> och <code>formModalSize</code> dit.</li>
+<li>Lägg till <code>onCreate(commit)</code> och <code>onUpdate(item, commit)</code>. Öppna formulären med <code>formModal()</code> och anropa <code>commit</code> efter den befintliga sparlogiken.
+Skicka resultatet från <code>beforeCreate</code> som props; <code>item</code> i <code>onUpdate</code> är redan en kopia.
+Fånga avbrutna formulär.</li>
+<li>Ersätt <code>#delete</code> med <code>onDelete(item, commit)</code>.
+Använd <code>confirmModal()</code> med tidigare rubrik och anropa <code>commit()</code> endast vid bekräftelse.</li>
+<li>Flytta logiken från <code>created</code>, <code>updated</code> och <code>deleted</code> till respektive callback före <code>commit</code>.
+Ange modalernas knapptexter explicit. Återanvänd översättningar av <code>fkui.crud-dataset.modal.*</code> om sådana finns.</li>
+<li>Skicka ett radanpassat skärmläsarmeddelande som <code>alert</code> till <code>commit</code>.</li>
+<li>Ta bort <code>Operation</code>.
+Flytta hantering av <code>ADD</code>, <code>MODIFY</code> och <code>DELETE</code> till motsvarande callback och ta bort hantering av <code>NONE</code>.</li>
+<li>Ersätt <code>FCrudDatasetPageObject.confirmButton()</code> och <code>cancelButton()</code> i tester med <code>FModalPageObject</code>-knappar.
+Om <code>ActivateItemInjected()</code> används, byt till <code>useCrudDatasetPresenter()</code> med <code>afterCreate</code>, <code>handleDelete</code> och <code>nestedKey</code>; anropa <code>commit()</code> synkront i <code>handleDelete</code>.</li>
+</ul>
+<p class="docs-paragraph">Be användaren granska de nya modalernas innehåll och knappar visuellt.
+Verifiera ändringen med relevanta tester och bygg projektet.
+Ignorera orelaterade fel; övriga delar av migreringen hanteras separat.</p>
 
             </details>
         
@@ -7040,9 +7133,9 @@ Ignorera övriga fel, applikationen migreras till FKUI v7 och det kan finnas ore
         <a class="docs-footer__anchor" href="../../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/a2752c159a442ef23ae0f850f95bd4f85967c44f">a2752c1</a>)<br />
+<div class="version"><span class="version-text-block">v7-docs</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/150be89f4fc4b4831a21b4181a922f3e3ea343d7">150be89</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1929">PR 1929</a><br />
-       <span class="version-text-block">2026-12-01 09:53</span>
+       <span class="version-text-block">2026-12-01 17:43</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">
