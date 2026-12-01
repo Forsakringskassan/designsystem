@@ -266,9 +266,10 @@ gettingstarted/migration/migrating-to-v6/overview.html
 gettingstarted/migration/migrating-to-v6/vue.html
 gettingstarted/migration/migrating-to-v7/color-palette.html
 gettingstarted/migration/migrating-to-v7/design.html
-gettingstarted/migration/migrating-to-v7/general.html
 gettingstarted/migration/migrating-to-v7/overview.html
 gettingstarted/migration/migrating-to-v7/theme-builder.html
+gettingstarted/migration/migrating-to-v7/theme-default.html
+gettingstarted/migration/migrating-to-v7/theme-desktop.html
 gettingstarted/migration/migrating-to-v7/vue/cypress.html
 gettingstarted/migration/migrating-to-v7/vue/fconfirmmodal.html
 gettingstarted/migration/migrating-to-v7/vue/fcrudbutton.html

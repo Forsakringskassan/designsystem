@@ -13,6 +13,13 @@ Här finns även en översikt över andra ändringar i releasen som inte är bry
 
 Observera att vi förutsätter att du redan har version 6 i din applikation innan du migrerar upp till version 7.
 
+Rekommenderad toolchain är:
+
+- Vite
+- Vitest
+- Cypress
+- Cloneman för livscykelhantering
+
 ## Modal
 
 Modaler har ändrats ifrån ett template-baserat api till ett enbart ett programatiskt API. Varje modal måste numer mountas som sin egna vue-komponent.
@@ -32,8 +39,18 @@ Nu måste utvecklare aktivt välja att slå på dessa funktioner när de behövs
 Vi inför en ny färgpalett med fler nyanser i färgskalorna.
 Paletten är anpassad för både ljust och mörkt tema.
 
-Om du använder Sass-variabler från den tidigare paletten behöver du {@link migrating-to-v7-general#ny_fargpalett byta till CSS-variabler}.
+Om du använder Sass-variabler från den tidigare paletten behöver du {@link migrating-to-v7-theme-default#ny_fargpalett byta till CSS-variabler}.
 På sidan {@link migrating-to-v7-color-palette Mappning av palettfärger} finns förslag på ersättare.
+
+## ESM Only
+
+ESM (ECMAScript Modules) är JavaScripts standardformat för moduler och använder `import` och `export`.
+I version 7 exponerar FKUI-paketen sina JavaScript-ingångar som ESM.
+CommonJS-ingångar via `require()` stöds inte längre som ett publikt sätt att ladda paketen.
+
+Om applikationen använder Vite behöver du normalt inte ändra någon Vite-konfiguration.
+Importera FKUI-paketen med `import` i applikationskoden, precis som tidigare.
+Vite hanterar ESM-importerna när applikationen körs och byggs.
 
 ## Övriga ändringar
 

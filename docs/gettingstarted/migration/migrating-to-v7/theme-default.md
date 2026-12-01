@@ -1,15 +1,8 @@
 ---
-title: "Version 7 migreringsguide: Generellt"
-short-title: "Generellt"
-name: migrating-to-v7-general
-sortorder: 2
+title: "Version 7 migreringsguide: @fkui/theme-default"
+short-title: "@fkui/theme-default"
+name: migrating-to-v7-theme-default
 layout: article
-search:
-    terms:
-        - ESM
-        - CommonJS
-        - CJS
-        - Javascript-ingång
 ---
 
 ## Ny färgpalett
@@ -51,28 +44,6 @@ Om temat senare byter nyans för vanlig text kan du fortsätta använda samma va
 
 I {@link colors#semantiska_farger Semantiska färger} kan du söka efter en färgvariabel och se vilken färg den har i ljust och mörkt tema.
 
-## @fkui/theme-desktop
-
-`@fkui/theme-desktop` kommer inte längre att underhållas eller få uppdateringar.
-Ersätt det med [`@fkui-community/theme-int`](https://www.npmjs.com/package/@fkui-community/theme-int).
-
-Avinstallera `@fkui/theme-desktop` och installera sedan ersättaren:
-
-```bash
-npm uninstall @fkui/theme-desktop
-npm install @fkui-community/theme-int
-```
-
-Byt därefter ut importen av `@fkui/theme-desktop` mot importen av det nya temat.
-Gör ändringen i den Sass-fil där temat importeras, till exempel `src/main.scss`:
-
-```css
-@use "@fkui-community/theme-int";
-```
-
-Importen läser in det ljusa färgschemat som standard.
-Information om hur du konfigurerar ljust och mörkt läge finns i dokumentationen för [`@fkui-community/theme-int`](https://www.npmjs.com/package/@fkui-community/theme-int).
-
 ## @fkui/theme-default
 
 Tidigare räckte det att använda `@use "@fkui/theme-default"` i Sass för att indirekt lägga det ljusa temats CSS-variabler globalt i din applikation.
@@ -101,30 +72,3 @@ import "@fkui/theme-default/theme-light";
 ```
 
 Läs mer om hur du använder standardtemat i [dokumentationen för `@fkui/theme-default`](https://github.com/Forsakringskassan/designsystem/tree/main/packages/theme-default).
-
-## ESM Only
-
-ESM (ECMAScript Modules) är JavaScripts standardformat för moduler och använder `import` och `export`.
-I version 7 exponerar FKUI-paketen sina JavaScript-ingångar som ESM.
-CommonJS-ingångar via `require()` stöds inte längre som ett publikt sätt att ladda paketen.
-
-Om du använder `require()` för att importera ett FKUI-paket behöver du ändra koden till ESM-import:
-
-```diff
--const { FDate } from require("@fkui/date");
-+import { FDate } from "@fkui/date";
-```
-
-### Vite-användare
-
-Om applikationen använder Vite behöver du normalt inte ändra någon Vite-konfiguration.
-Importera FKUI-paketen med `import` i applikationskoden, precis som tidigare.
-Vite hanterar ESM-importerna när applikationen körs och byggs.
-
-Om du däremot kör JavaScript direkt i Node.js behöver filen vara en ES-modul.
-Ange då `"type": "module"` i projektets `package.json`, eller använd filändelsen `.mjs`.
-
-### Test och andra byggverktyg
-
-Kontrollera även test och byggverktyg samt konfigurationsfiler som laddar FKUI-paketen.
-De måste kunna hantera ESM, direkt eller genom ett byggsteg.
