@@ -47,18 +47,17 @@ Om temat senare byter nyans för vanlig text kan du fortsätta använda samma va
 
 I {@link colors#semantiska_farger Semantiska färger} kan du söka efter en färgvariabel och se vilken färg den har i ljust och mörkt tema.
 
-## @fkui/theme-default
+## Användning utav temat
 
-Det här påverkar dig som använder `@fkui/theme-default` direkt.
+Det här påverkar dig som använder `@fkui/theme-default` i din applikation.
 
-Temat läses inte längre in automatiskt när du importerar `@fkui/theme-default`.
-Du väljer själv var och hur temat används.
-Det gör att applikationen kan styra vilket tema som gäller, till exempel för både ljust och mörkt läge.
+Temat läses inte längre in automatiskt när du importerar paketet.
+Du väljer själv var och hur det ska användas.
 
-Tidigare räckte det att använda `@use "@fkui/theme-default"` i Sass för att indirekt lägga det ljusa temats CSS-variabler globalt i din applikation.
-Det sker inte längre.
+Om du tidigare använde `@use "@fkui/theme-default"` i Sass lades det ljusa temats CSS-variabler automatiskt till globalt i applikationen.
+Så fungerar det inte längre.
 
-För att använda det ljusa temat på hela sidan med Sass, använd mixinen `theme.light`:
+För att aktivera det ljusa temat på hela sidan med Sass, använd mixinen `theme.light`:
 
 ```scss
 @use "@fkui/theme-default" as theme;
@@ -67,7 +66,7 @@ För att använda det ljusa temat på hela sidan med Sass, använd mixinen `them
     @include theme.light;
 }
 
-/* Begränsa temats CSS-variabler till den här delen av sidan */
+/* Begränsa temats CSS-variabler till en specifik del av sidan */
 .my-scope {
     @include theme.light;
 }
