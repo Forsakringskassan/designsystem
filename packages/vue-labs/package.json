@@ -1,6 +1,6 @@
 {
   "name": "@fkui/vue-labs",
-  "version": "6.66.1",
+  "version": "7.0.0",
   "description": "Experimental and unstable FKUI components",
   "keywords": [
     "fkui",
@@ -53,13 +53,13 @@
     "@vueuse/core": "15.1.0"
   },
   "devDependencies": {
-    "@fkui/date": "6.66.1",
-    "@fkui/design": "6.66.1",
-    "@fkui/icon-lib-default": "6.66.1",
-    "@fkui/logic": "6.66.1",
-    "@fkui/test-utils": "6.66.1",
-    "@fkui/theme-default": "6.66.1",
-    "@fkui/vue": "6.66.1",
+    "@fkui/date": "7.0.0",
+    "@fkui/design": "7.0.0",
+    "@fkui/icon-lib-default": "7.0.0",
+    "@fkui/logic": "7.0.0",
+    "@fkui/test-utils": "7.0.0",
+    "@fkui/theme-default": "7.0.0",
+    "@fkui/vue": "7.0.0",
     "@forsakringskassan/docs-generator": "3.27.0",
     "@forsakringskassan/vite-lib-config": "6.0.3",
     "@forsakringskassan/vitest-config-jsdom": "5.1.0",
@@ -71,10 +71,10 @@
     "vue-router": "5.5.3"
   },
   "peerDependencies": {
-    "@fkui/date": "^6.66.1",
-    "@fkui/design": "^6.66.1",
-    "@fkui/logic": "^6.66.1",
-    "@fkui/vue": "^6.66.1",
+    "@fkui/date": "^7.0.0",
+    "@fkui/design": "^7.0.0",
+    "@fkui/logic": "^7.0.0",
+    "@fkui/vue": "^7.0.0",
     "html-validate": ">= 10.10.0",
     "vue": "^3.5.40"
   },

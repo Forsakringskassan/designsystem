@@ -1,5 +1,117 @@
 # CHANGELOG
 
+## 7.0.0 (2026-12-02)
+
+### ⚠ BREAKING CHANGES
+
+* **@fkui/docs, @fkui/vue:** `FSortFilterDataset` treats new array with existing rows as edit (refs SFKUI-8467)
+* **@fkui/docs, @fkui/vue:** modal isOpen prop removal (refs SFKUI-8385)
+* **@fkui/docs, @fkui/vue:** make `FSortFilterDataset` sort and filter opt-in (refs SFKUI-6500)
+* **@fkui/docs, @fkui/design, @fkui/theme-builder, @fkui/theme-default, @fkui/vue-labs, @fkui/vue:** Add public Sass, CSS and metadata exports. Expose deprecated
+variables through a Sass mixin and a separate CSS entry point.
+* **@fkui/docs, @fkui/vue:** make IPopup keyboard trap opt-in (refs SFKUI-6500)
+* **@fkui/docs, @fkui/vue:** merge IPopup focus props into opt-in focus (refs SFKUI-6500)
+* **@fkui/docs, @fkui/vue:** f-crud-dataset delegates modals (refs SFKUI-8583)
+* **@fkui/docs, @fkui/theme-builder, @fkui/theme-default:** css palette (refs SFKUI-8398)
+* **@fkui/docs, @fkui/vue:** remove `useDatasetRef()` function (refs SFKUI-6500)
+* **@fkui/logic, @fkui/test-utils:** remove cjs fallbacks (fixes SFKUI-7431)
+* **@fkui/docs, @fkui/design:** remove light-only CSS variable fallbacks (refs SFKUI-8398)
+* **@fkui/docs, @fkui/vue:** make `FValidationForm` error list opt-in (refs SFKUI-6500)
+* **@fkui/docs, @fkui/vue:** make `FFormModal` error list opt-in (refs SFKUI-6500)
+* **@fkui/theme-default:** remove fkui-css-variables in theme-default (refs SFKUI-8398)
+* **@fkui/docs, @fkui/vue:** `FCrudButton` has been removed. Use `FButton` with
+`updateItem(item)` och `deleteItem(item)` instead. See
+v7 migration guide for more information.
+* **@fkui/docs, @fkui/vue:** change api for column-type button and menu (fixes SFKUI-8381)
+* **@fkui/docs, @fkui/vue:** remove deprecated `FModal` `"fullwidth"` value to `size` prop (fixes SFKUI-8388)
+* **@fkui/docs, @fkui/vue:** remove deprecated `FSortFilterDataset` `placeholder` prop (fixes SFKUI-8388)
+* **@fkui/docs, @fkui/vue:** remove deprecated `TableScroll.VERTICAL` and `TableScroll.BOTH` constants (fixes SFKUI-8388)
+* **@fkui/docs, @fkui/vue:** remove deprecated `getLegacyInternalKey()` function (fixes SFKUI-8388)
+* **@fkui/docs, @fkui/vue:** remove deprecated `FFileItemPageObject.typeOfFileIcon()` method (fixes SFKUI-8388)
+* **@fkui/docs, @fkui/vue:** remove deprecated `FTableColumnPageObject` pageobject (fixes SFKUI-8388)
+* **@fkui/docs, @fkui/vue:** remove deprecated `FInteractiveTablePageObject.checkbox()` method (fixes SFKUI-8388)
+* **@fkui/docs, @fkui/vue:** remove deprecated `FInteractiveTablePageObject.headerRowItem()` and `FInteractiveTablePageObject.columnItem()` methods (fixes SFKUI-8388)
+* **@fkui/docs, @fkui/vue:** remove deprecated `FTextareaFieldPageObject.errorIcon()` method (fixes SFKUI-8388)
+* **@fkui/docs, @fkui/vue:** remove deprecated `ICalendarNavbarPageObject.text()` method (fixes SFKUI-8388)
+* **@fkui/docs, @fkui/vue:** remove deprecated `FCalenderDayPageobject` pageobject (fixes SFKUI-8388)
+* **@fkui/docs, @fkui/vue:** remove template modal support (fixes SFKUI-8385)
+* **@fkui/docs, @fkui/vue:** make `f-wizard-step` error list opt-in (refs SFKUI-7428)
+* **@fkui/docs, @fkui/vue:** make wizard initial focus opt-in (refs SFKUI-7427)
+* **@fkui/docs, @fkui/design, @fkui/theme-default, @fkui/vue:** Removed depricated button classes which should be replaced with button--tertiary
+
+See the migration guide for details.
+* **@fkui/docs, @fkui/date, @fkui/i18next-translate, @fkui/logic, @fkui/test-utils, @fkui/vue-labs, @fkui/vue:** FKUI packages are now ESM-only, CJS entry points are no longer provided.
+
+See the migration guide for details.
+* **@fkui/theme-default:** introduce new color palette (refs SFKUI-8414)
+* **@fkui/docs:** remove @fkui/theme-desktop (fixes SFKUI-8340)
+
+### Features
+
+* **@fkui/design, @fkui/vue:** use ICloseButton in FDatepickerField (refs SFKUI-8417) f93f7f2
+* **@fkui/docs, @fkui/date, @fkui/i18next-translate, @fkui/logic, @fkui/test-utils, @fkui/vue-labs, @fkui/vue:** esm only (fixes SFKUI-7431) 5063b9e
+* **@fkui/docs, @fkui/design, @fkui/theme-builder, @fkui/theme-default, @fkui/vue-labs, @fkui/vue:** expose explicit theme entry points (refs SFKUI-8398) 40b4183
+* **@fkui/docs, @fkui/design, @fkui/theme-default, @fkui/vue:** remove deprecated button--discrete and button--text class (refs SFKUI-8387) ([#1840](undefined/Forsakringskassan/designsystem/issues/1840)) 2d93bbf
+* **@fkui/docs, @fkui/design, @fkui/vue:** add internal close button (refs SFKUI-8417) 555074a
+* **@fkui/docs, @fkui/theme-builder, @fkui/theme-default:** css palette (refs SFKUI-8398) 44df030
+* **@fkui/docs, @fkui/vue:** change api for column-type button and menu (fixes SFKUI-8381) 01b8391
+* **@fkui/docs, @fkui/vue:** f-crud-dataset delegates modals (refs SFKUI-8583) 6fbbc38
+* **@fkui/docs, @fkui/vue:** make `f-wizard-step` error list opt-in (refs SFKUI-7428) d635683
+* **@fkui/docs, @fkui/vue:** make `FFormModal` error list opt-in (refs SFKUI-6500) beea8c3
+* **@fkui/docs, @fkui/vue:** make `FSortFilterDataset` sort and filter opt-in (refs SFKUI-6500) c48e5e8
+* **@fkui/docs, @fkui/vue:** make `FValidationForm` error list opt-in (refs SFKUI-6500) d0dbe1d
+* **@fkui/docs, @fkui/vue:** make IPopup keyboard trap opt-in (refs SFKUI-6500) e67f7cd
+* **@fkui/docs, @fkui/vue:** make wizard initial focus opt-in (refs SFKUI-7427) a0de9b3
+* **@fkui/docs, @fkui/vue:** merge IPopup focus props into opt-in focus (refs SFKUI-6500) 51f7029
+* **@fkui/docs, @fkui/vue:** modal isOpen prop removal (refs SFKUI-8385) b7907c7
+* **@fkui/docs, @fkui/vue:** remove `useDatasetRef()` function (refs SFKUI-6500) edc7af4
+* **@fkui/docs, @fkui/vue:** remove deprecated `FCalenderDayPageobject` pageobject (fixes SFKUI-8388) e73d3cb
+* **@fkui/docs, @fkui/vue:** remove deprecated `FFileItemPageObject.typeOfFileIcon()` method (fixes SFKUI-8388) 6cce61c
+* **@fkui/docs, @fkui/vue:** remove deprecated `FInteractiveTablePageObject.checkbox()` method (fixes SFKUI-8388) 7f032b3
+* **@fkui/docs, @fkui/vue:** remove deprecated `FInteractiveTablePageObject.headerRowItem()` and `FInteractiveTablePageObject.columnItem()` methods (fixes SFKUI-8388) 1711236
+* **@fkui/docs, @fkui/vue:** remove deprecated `FModal` `"fullwidth"` value to `size` prop (fixes SFKUI-8388) 7335e69
+* **@fkui/docs, @fkui/vue:** remove deprecated `FSortFilterDataset` `placeholder` prop (fixes SFKUI-8388) 8fb0530
+* **@fkui/docs, @fkui/vue:** remove deprecated `FTableColumnPageObject` pageobject (fixes SFKUI-8388) 89ac4b1
+* **@fkui/docs, @fkui/vue:** remove deprecated `FTextareaFieldPageObject.errorIcon()` method (fixes SFKUI-8388) 85c5965
+* **@fkui/docs, @fkui/vue:** remove deprecated `getLegacyInternalKey()` function (fixes SFKUI-8388) 7b5921d
+* **@fkui/docs, @fkui/vue:** remove deprecated `ICalendarNavbarPageObject.text()` method (fixes SFKUI-8388) 4de3f1d
+* **@fkui/docs, @fkui/vue:** remove deprecated `TableScroll.VERTICAL` and `TableScroll.BOTH` constants (fixes SFKUI-8388) 93d0bd2
+* **@fkui/docs, @fkui/vue:** remove deprecated FCrudButton (refs SFKUI-8384) 7fb4d2f
+* **@fkui/docs, @fkui/vue:** remove template modal support (fixes SFKUI-8385) 471a0c7
+* **@fkui/docs:** remove @fkui/theme-desktop (fixes SFKUI-8340) 39011e6
+* **@fkui/theme-default:** introduce new color palette (refs SFKUI-8414) 085a7c7
+
+### Bug Fixes
+
+* **@fkui/design, @fkui/theme-default:** improve checkbox and radio details hover contrast (refs SFKUI-8420) 599ebd2
+* **@fkui/design, @fkui/theme-default:** improve loader contrast in dark mode (refs SFKUI-8420) 7a37ca0
+* **@fkui/design, @fkui/vue-labs:** correct file item text color and separator (refs SFKUI-8420) 98fe93f
+* **@fkui/design:** apply theme text color to offline banner (refs SFKUI-8420) cce239d
+* **@fkui/design:** correct tooltip icon border and fill (refs SFKUI-8420) 58442a8
+* **@fkui/design:** improve placeholder text contrast (refs SFKUI-8435) 0e840c6
+* **@fkui/design:** match progress bar border and fill colors (refs SFKUI-8420) 39ddac5
+* **@fkui/design:** preserve button text colors (refs SFKUI-8420) 92286bf
+* **@fkui/design:** use input text color for text field slot content (refs SFKUI-8420) 89958a8
+* **@fkui/docs, @fkui/design:** remove light-only CSS variable fallbacks (refs SFKUI-8398) 656c9e8
+* **@fkui/docs, @fkui/vue:** `FSortFilterDataset` treats new array with existing rows as edit (refs SFKUI-8467) fc4d65e
+* **@fkui/docs:** complteted links in overview (refs SB-4982) 7e69725
+* **@fkui/logic, @fkui/test-utils:** remove cjs fallbacks (fixes SFKUI-7431) 00acec5
+* **@fkui/theme-default:** adjust strong border colors (refs SFKUI-8435) 76a09aa
+* **@fkui/theme-default:** align dark selection hover colors (refs SFKUI-8435) 43dfcf8
+* **@fkui/theme-default:** clarify navigation hover indicator (refs SFKUI-8435) bf209fb
+* **@fkui/theme-default:** darken neutral badge background (refs SFKUI-8435) ac84b54
+* **@fkui/theme-default:** improve dark secondary action hover (refs SFKUI-8435) de9d6e7
+* **@fkui/theme-default:** lighten neutral-50 (refs SFKUI-8435) e0ac0fe
+* **@fkui/theme-default:** make secondary button background transparent (refs SFKUI-8435) 91e911e
+* **@fkui/theme-default:** refine dark neutral shades (refs SFKUI-8435) 88a7061
+* **@fkui/theme-default:** refine dark primary action hover (refs SFKUI-8435) 6eaf2a6
+* **@fkui/vue:** restore details panel close button hover (refs SFKUI-8420) 3a75399
+* **deps:** update dependency i18next to v27.2.10 37c72f2
+
+### Code Refactoring
+
+* **@fkui/theme-default:** remove fkui-css-variables in theme-default (refs SFKUI-8398) 2b15ed1
+
 ## 6.66.1 (2026-11-30)
 
 ### Bug Fixes
