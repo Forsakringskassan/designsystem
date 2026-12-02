@@ -14534,7 +14534,7 @@ function useTabstop(tableRef, metaRows) {
     const rowAboveIndex = findClosestRemainingRowIndex(oldRows, newRows, oldIndex, "above");
     const rowBelowIndex = findClosestRemainingRowIndex(oldRows, newRows, oldIndex, "below");
     const targetRowIndex = rowAboveIndex !== null && rowAboveIndex !== void 0 ? rowAboveIndex : rowBelowIndex;
-    if (targetRowIndex !== void 0) activateCell(getCellTarget(tableRef.value, targetRowIndex + 1, oldCellIndex), { focus: oldTabstopFocused });
+    if (targetRowIndex !== void 0) activateCell(findClosestRemainingCell(tableRef.value, targetRowIndex + 1, oldCellIndex), { focus: oldTabstopFocused });
     else fallbackToFirstCell(newRows, oldRows, oldTabstopFocused);
   });
   onUpdated(() => {
@@ -14557,6 +14557,10 @@ function useTabstop(tableRef, metaRows) {
       focusCell(cell);
     }
   };
+}
+function findClosestRemainingCell(tableElement, rowIndex, oldCellIndex) {
+  const targetCells = tableElement.rows[rowIndex].cells;
+  return getCellTarget(tableElement, rowIndex, Math.min(oldCellIndex, targetCells.length - 1));
 }
 var _hoisted_1$40 = ["role", "aria-rowcount"];
 var _hoisted_2$30 = {
