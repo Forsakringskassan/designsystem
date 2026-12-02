@@ -6856,7 +6856,7 @@
                                 
                                 <li><a href="#ny_fargpalett">Ny färgpalett</a></li>
                                 
-                                <li><a href="#fkui_theme_default">@fkui/theme-default</a></li>
+                                <li><a href="#anvandning_utav_temat">Användning utav temat</a></li>
                                 
                             </ul>
                         </details>
@@ -6909,16 +6909,15 @@ Använd till exempel en textvariabel för <code>color</code> och en bakgrundsvar
             <p class="docs-paragraph">I det ljusa temat blir texten mörk och i det mörka temat blir den ljus.
 Om temat senare byter nyans för vanlig text kan du fortsätta använda samma variabel.</p>
 <p class="docs-paragraph">I <a href="../../../styles/colors.html#semantiska_farger">Semantiska färger</a> kan du söka efter en färgvariabel och se vilken färg den har i ljust och mörkt tema.</p>
-<h2 id="fkui_theme_default" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#fkui_theme_default">@fkui/theme-default</a></h2><p class="docs-paragraph">Det här påverkar dig som använder <code>@fkui/theme-default</code> direkt.</p>
-<p class="docs-paragraph">Temat läses inte längre in automatiskt när du importerar <code>@fkui/theme-default</code>.
-Du väljer själv var och hur temat används.
-Det gör att applikationen kan styra vilket tema som gäller, till exempel för både ljust och mörkt läge.</p>
-<p class="docs-paragraph">Tidigare räckte det att använda <code>@use &quot;@fkui/theme-default&quot;</code> i Sass för att indirekt lägga det ljusa temats CSS-variabler globalt i din applikation.
-Det sker inte längre.</p>
-<p class="docs-paragraph">För att använda det ljusa temat på hela sidan med Sass, använd mixinen <code>theme.light</code>:</p>
+<h2 id="anvandning_utav_temat" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#anvandning_utav_temat">Användning utav temat</a></h2><p class="docs-paragraph">Det här påverkar dig som använder <code>@fkui/theme-default</code> i din applikation.</p>
+<p class="docs-paragraph">Temat läses inte längre in automatiskt när du importerar paketet.
+Du väljer själv var och hur det ska användas.</p>
+<p class="docs-paragraph">Om du tidigare använde <code>@use &quot;@fkui/theme-default&quot;</code> i Sass lades det ljusa temats CSS-variabler automatiskt till globalt i applikationen.
+Så fungerar det inte längre.</p>
+<p class="docs-paragraph">För att aktivera det ljusa temat på hela sidan med Sass, använd mixinen <code>theme.light</code>:</p>
 
                 <div
-                    id="example-f9f931"
+                    id="example-2d1281"
                     class="code-preview code-preview--default"
                     
                     
@@ -6931,7 +6930,7 @@ Det sker inte längre.</p>
     <span class="hljs-keyword">@include</span> theme.light;
 }
 
-<span class="hljs-comment">/* Begränsa temats CSS-variabler till den här delen av sidan */</span>
+<span class="hljs-comment">/* Begränsa temats CSS-variabler till en specifik del av sidan */</span>
 <span class="hljs-selector-class">.my-scope</span> {
     <span class="hljs-keyword">@include</span> theme.light;
 }
@@ -6940,7 +6939,7 @@ Det sker inte längre.</p>
             <p class="docs-paragraph">Du kan också importera CSS-filen från applikationens JavaScript:</p>
 
                 <div
-                    id="example-139f51"
+                    id="example-230cd4"
                     class="code-preview code-preview--default"
                     
                     
@@ -7019,9 +7018,9 @@ Det sker inte längre.</p>
         <a class="docs-footer__anchor" href="../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">main</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/d2a82b283a5ac760298e162406a3fcce988e06dd">d2a82b2</a>)<br />
+<div class="version"><span class="version-text-block">main</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/a712f972936317f5305f20423799ed7f24765629">a712f97</a>)<br />
         
-       <span class="version-text-block">2026-12-02 05:22</span>
+       <span class="version-text-block">2026-12-02 07:35</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">
