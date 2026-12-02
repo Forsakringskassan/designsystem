@@ -10,6 +10,12 @@ Popup är en ramverkskomponent som används tillsammans med andra komponenter f�
 IPopupExample.vue
 ```
 
+```html name=ipopup-base hidden
+<i-popup :is-open :anchor>
+    <!-- popup content -->
+</i-popup>
+```
+
 ## Styling
 
 Som standard har popup enbart `box-shadow` när den är overlay och konsumenten ansvarar för all annan styling samt layout.
@@ -28,27 +34,33 @@ För att ändra styling beroende på om popup är overlay eller inline så kan d
 
 ## Fokushantering
 
-Som standard hanterar popup fokus själv genom att flytta fokus till första tabbningsbara element när den öppnas,
-samt att fokus återställs när popup stängs.
+Som standard hanterar popup inte fokus.
+Sätt `focus` till `true` för att flytta fokus till det första tabbningsbara elementet när popup öppnas.
+Fokus återställs då när popup stängs.
 
-Om du behöver sätta fokus på ett annat element när popup öppnas kan du
-använda `focus-element` som tar en funktion som returnerar det element du vill ska få fokus.
-
-```diff
- <i-popup
-+    :focus-element="() => myFocusElement"
- >
+```html compare=ipopup-base
+<i-popup :is-open :anchor focus>
+    <!-- popup content -->
+</i-popup>
 ```
 
-Du kan stänga av den automatiska fokushanteringen genom att sätta `set-focus` till `false`.
-För att själv sätta fokus i detta fallet kan du lyssna på `"open"` eventet
+Om du behöver sätta fokus på ett annat element när popup öppnas kan du
+använda `focus` med en funktion som returnerar det element du vill ska få fokus.
+Om funktionen returnerar `null` flyttas inte fokus och det återställs inte heller när popup stängs.
+
+```html compare=ipopup-base
+<i-popup :is-open :anchor :focus="() => myFocusElement">
+    <!-- popup content -->
+</i-popup>
+```
+
+För att själv sätta fokus kan du lyssna på `"open"` eventet
 som sänds när popup är synlig och beräkning av position är klar.
 
-```diff
- <i-popup
-+    :set-focus="false"
-+    @open="onOpenSetFocus"
- >
+```html compare=ipopup-base
+<i-popup :is-open :anchor @open="onOpenSetFocus">
+    <!-- popup content -->
+</i-popup>
 ```
 
 ## Teleport
@@ -92,8 +104,10 @@ Standardvärdet `anchor-overlap="allow"` tillåter att popupen använder en plac
 Sätt `anchor-overlap="never"` om ankaret alltid ska vara synligt.
 Då utesluts placeringar som överlappar ankaret, medan ordningen för övriga placeringar är oförändrad.
 
-```html
-<i-popup :anchor="anchor" :is-open="isOpen" anchor-overlap="never"></i-popup>
+```html compare=ipopup-base
+<i-popup :is-open :anchor anchor-overlap="never">
+    <!-- popup content -->
+</i-popup>
 ```
 
 Ifall ingen av ovanstående positioner fungerar kommer en fallback användas.

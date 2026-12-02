@@ -33,6 +33,8 @@ function createWrapper(): VueWrapper {
         props: {
             data: DATA,
             sortableAttributes: ATTRIBUTES,
+            showSort: true,
+            showFilter: true,
         },
         global: {
             stubs: ["f-text-field", "f-icon"],
@@ -105,6 +107,8 @@ function createTableWrapper(
             <f-sort-filter-dataset
                 :data="data"
                 :sortable-attributes="attributes"
+                show-sort
+                show-filter
                 default-sort-attribute="a"
                 :default-sort-ascending="true"
             >
@@ -133,6 +137,8 @@ const tableTestComponentWithOutput = {
         <f-sort-filter-dataset
             :data="data"
             :sortable-attributes="attributes"
+            show-sort
+            show-filter
             default-sort-attribute="a"
             :default-sort-ascending="true"
             @used-sort-attributes="usedSortAttributes($event)"
@@ -315,7 +321,11 @@ describe("should keep sort on data change", () => {
         expect(rows[1].findAll("td")[1].text()).toBe("k");
         expect(rows[2].findAll("td")[1].text()).toBe("ö");
 
-        const newData = [...DATA, { a: 0, b: "b", c: "dummy", d: {} }];
+        /* new row objects: a new array keeping existing rows is an edit and is not resorted */
+        const newData = [
+            ...DATA.map((it) => ({ ...it })),
+            { a: 0, b: "b", c: "dummy", d: {} },
+        ];
         await wrapper.setData({ data: newData });
         await wrapper.vm.$nextTick();
 
@@ -339,7 +349,11 @@ describe("should keep sort on data change", () => {
         expect(rows[1].findAll("td")[1].text()).toBe("k");
         expect(rows[2].findAll("td")[1].text()).toBe("ö");
 
-        const newData = [...DATA, { a: 0, b: "b", c: "dummy", d: {} }];
+        /* new row objects: a new array keeping existing rows is an edit and is not resorted */
+        const newData = [
+            ...DATA.map((it) => ({ ...it })),
+            { a: 0, b: "b", c: "dummy", d: {} },
+        ];
         await wrapper.setData({ data: newData });
         await wrapper.vm.$nextTick();
 
@@ -420,6 +434,8 @@ it("should throw error when sorting objects", () => {
         mount(FSortFilterDataset, {
             props: {
                 data: DATA,
+                showSort: true,
+                showFilter: true,
                 sortableAttributes: {
                     d: "Column with objects",
                 },

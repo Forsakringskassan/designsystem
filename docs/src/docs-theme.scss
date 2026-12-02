@@ -1,4 +1,4 @@
-@use "pkg:@fkui/theme-default";
+@use "pkg:@fkui/theme-default/theme-light";
 @use "@fkui/design/src/core/config-variables" with (
     $asset-path: ".",
     $asset-path-images: "./images"
@@ -27,8 +27,9 @@ $fk-logo-large: "fk-logo-primary-large.svg";
     color-scheme: light dark;
 }
 
-#content a.button.docs-button {
-    color: #fff;
+#docs-content a.button.sandbox-button {
+    color: var(--fkds-color-action-text-inverted-default);
+    text-decoration: none;
 }
 
 .mermaid p {

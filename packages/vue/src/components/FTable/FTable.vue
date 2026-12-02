@@ -1,4 +1,12 @@
-<script setup lang="ts" generic="T extends object, KeyAttribute extends keyof T = keyof T">
+<script
+    setup
+    lang="ts"
+    generic="
+        T extends object,
+        KeyAttribute extends keyof T = keyof T,
+        ExpandableAttribute extends TableNestedKeyOf<T> = TableNestedKeyOf<T>
+    "
+>
 import {
     type ComponentPublicInstance,
     type HTMLAttributes,
@@ -15,8 +23,8 @@ import {
 import { assertRef, assertSet } from "@fkui/logic";
 import { useSlotUtils } from "../../composables";
 import { useTranslate } from "../../plugins";
-import { type Dataset, type ItemIdentifier, getDatasetMetadata, setItemIdentifiers } from "../../utils";
-import { isDataset } from "../../utils/dataset";
+import { type ItemIdentifier, setItemIdentifiers } from "../../utils";
+import { useCrudDatasetPresenter } from "../FCrudDataset/crud-dataset-presenter";
 import { FSortFilterDatasetInjected, useSortFilterDatasetEvents } from "../FSortFilterDataset";
 import ITableExpandButton from "./ITableExpandButton.vue";
 import ITableExpandable from "./ITableExpandable.vue";
@@ -48,7 +56,7 @@ const {
     expandableAttribute = undefined,
 } = defineProps<{
     columns: Array<TableColumn<T, KeyAttribute>>;
-    rows: Dataset<T> | T[];
+    rows: T[];
     keyAttribute?: KeyAttribute;
     /**
      * Optional callback for setting classes on table rows (`<tr>` element).
@@ -57,7 +65,7 @@ const {
     striped?: boolean;
     disableDividers?: boolean;
     selectable?: "single" | "multi";
-    expandableAttribute?: TableNestedKeyOf<T>;
+    expandableAttribute?: ExpandableAttribute;
 }>();
 
 defineSlots<{
@@ -86,20 +94,15 @@ defineSlots<{
 
 const sortFilterDatasetEvents = useSortFilterDatasetEvents();
 
-type ExpandedContent = Required<T>[TableNestedKeyOf<T>] extends unknown[]
-    ? Required<T>[TableNestedKeyOf<T>][number]
+type ExpandedContent = Required<T>[ExpandableAttribute] extends unknown[]
+    ? Required<T>[ExpandableAttribute][number]
     : never;
 
 const $t = useTranslate();
 const { hasSlot } = useSlotUtils();
 const tableRef = useTemplateRef("table");
 const expandedKeys: Ref<Set<ItemIdentifier>> = ref(new Set());
-const expandableAttributeName = isDataset(rows)
-    ? computed(
-          // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion -- required by vue-tsc as `DatasetNestedKeyOf<T>` is not provably assignable for generic `T`
-          () => getDatasetMetadata(rows).nestedAttribute as TableNestedKeyOf<T> | undefined,
-      )
-    : computed(() => expandableAttribute);
+const expandableAttributeName = computed(() => expandableAttribute);
 
 const keyedRows = computed(() => setItemIdentifiers(rows, keyAttribute, expandableAttributeName.value));
 const { rows: selectableSourceRows, isProvided: isSelectableSourceProvided } = useSelectableRowSource();
@@ -371,8 +374,16 @@ const { selectableHeaderState, toggleSelectableHeader, selectableRowState, toggl
 const tableApi = useTabstop(tableRef, metaRows);
 defineExpose(tableApi);
 
+useCrudDatasetPresenter<T>({
+    nestedKey: expandableAttributeName,
+    handleDelete(_row, commit) {
+        void tableApi.withTabstopBehaviour("row-removal", commit);
+    },
+});
+
 onMounted(() => {
     assertRef(tableRef);
+
     registerCallbackOnMount(callbackSortableColumns);
     registerCallbackOnSort(callbackOnSort);
     sortFilterDatasetEvents.onFilter(() => (selectedRows.value = []));
