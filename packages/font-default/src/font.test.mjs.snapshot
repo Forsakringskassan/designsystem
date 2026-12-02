@@ -29,6 +29,7 @@ exports[`should compile global as default 1`] = `
   --f-font-weight-normal: 400;
   --f-font-weight-medium: 600;
   --f-font-weight-bold: 700;
+  font-family: var(--f-font-family);
 }
 `;
 
@@ -67,6 +68,7 @@ exports[`should support compile with custom asset path 1`] = `
   --f-font-weight-normal: 400;
   --f-font-weight-medium: 600;
   --f-font-weight-bold: 700;
+  font-family: var(--f-font-family);
 }
 `;
 
@@ -101,5 +103,6 @@ exports[`should support compile with custom selector 1`] = `
   --f-font-weight-normal: 400;
   --f-font-weight-medium: 600;
   --f-font-weight-bold: 700;
+  font-family: var(--f-font-family);
 }
 `;
