@@ -42,7 +42,7 @@
   },
   "devDependencies": {
     "@fkui/logic": "7.0.0",
-    "@forsakringskassan/vitest-config": "5.1.0",
+    "@forsakringskassan/vitest-config": "5.2.0",
     "@rollup/plugin-commonjs": "29.0.3",
     "@rollup/plugin-node-resolve": "16.0.3",
     "@rollup/plugin-typescript": "12.3.1",
