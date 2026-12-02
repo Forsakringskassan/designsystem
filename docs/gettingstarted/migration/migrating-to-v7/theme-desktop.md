@@ -6,9 +6,9 @@ layout: article
 ---
 
 `@fkui/theme-desktop` är borttaget och kommer inte längre att underhållas eller få uppdateringar.
-Det ersätts av [`@fkui-community/theme-int`](https://www.npmjs.com/package/@fkui-community/theme-int).
+Det ersätts av [@fkui-community/theme-int](https://www.npmjs.com/package/@fkui-community/theme-int).
 
-Avinstallera `@fkui/theme-desktop` och installera sedan ersättaren:
+Kör följande kommandon för att byta ut paketen:
 
 ```bash
 npm uninstall @fkui/theme-desktop
@@ -23,7 +23,7 @@ Gör ändringen i den Sass-fil där temat importeras, till exempel `src/main.scs
 ```
 
 Importen läser in det ljusa färgschemat som standard.
-Information om hur du konfigurerar ljust och mörkt läge finns i dokumentationen för [`@fkui-community/theme-int`](https://www.npmjs.com/package/@fkui-community/theme-int).
+Information om hur du konfigurerar ljust och mörkt läge finns i dokumentationen för [@fkui-community/theme-int](https://www.npmjs.com/package/@fkui-community/theme-int).
 
 ::: details 🤖 Prompt för AI Agenter
 
