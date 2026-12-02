@@ -17,10 +17,15 @@ redirect_from:
 
 Releasen innehåller bland annat följande uppdateringar:
 
-- ny färgpalett
-- fyll på
+- ny färgpalett med fler nyanser i färgskalorna och som är anpassad för både ljust och mörkt tema
+- modaler stödjer nu bara programmatiskt API
+- funktioner som automatiska felmeddelandelistor i formulär, sorteringslistor och fokusstyrning i popuprutor är nu valbara istället för påslagna som standard
+- FKUI-paketen stödjer nu bara ESM
+- AI-promptar för att underlätta migreringen.
 
 {@link migrating-to-v7 Läs mer i migreringsguiden för version 7}
+
+För att se samtliga ändringar i releasen, se {@link changelog changelog}
 
 ## Version v6.65.0
 
