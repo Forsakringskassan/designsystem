@@ -1,6 +1,6 @@
 {
   "name": "@fkui/icon-lib-builder",
-  "version": "6.65.1",
+  "version": "7.0.0",
   "description": "Icon library builder",
   "keywords": [
     "fkui",
@@ -32,7 +32,7 @@
   },
   "devDependencies": {
     "@forsakringskassan/vitest-config": "5.1.0",
-    "vitest": "5.1.0"
+    "vitest": "5.1.2"
   },
   "engines": {
     "node": "^22.16 || >= 24",

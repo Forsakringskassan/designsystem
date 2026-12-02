@@ -20,8 +20,7 @@ export function parseOrganisationsnummer(
         return undefined;
     }
 
-    /* eslint-disable-next-line @typescript-eslint/prefer-regexp-exec -- technical debt */
-    const match = value.match(ORGANISATIONSNUMMER_REGEXP);
+    const match = ORGANISATIONSNUMMER_REGEXP.exec(value);
     if (!match) {
         return undefined;
     }

@@ -15,11 +15,16 @@ Datamängdsorterare används vid sortering av datamängd och/eller för sökning
 ## Användning
 
 Sätt `data` till lista som ska sorteras och filtreras samt `sortableAttributes` till en beskrivning av de fält som är sorterbara.
+Sätt `showSort` för att visa sorteringslistan och `showFilter` för att visa sökfältet.
+Båda är dolda som standard och kan visas oberoende av varandra.
+Förvald sortering och sortering via tabellens kolumnrubriker fungerar även när sorteringslistan är dold.
 
 ```html static
 <f-sort-filter-dataset
     :data="items"
     :sortable-attributes="{ givenname: 'Förnamn', surname: 'Efternamn' }"
+    show-sort
+    show-filter
 >
     <template #header="{ slotClass }">
         <h3 :class="slotClass">Rubrik</h3>
@@ -38,6 +43,8 @@ Sätt `defaultSortAttribute` till namnet på fältet som ska sorteras samt `defa
  <f-sort-filter-dataset
      :data="items"
      :sortable-attributes="{ givenname: 'Förnamn', surname: 'Efternamn' }"
+     show-sort
+     show-filter
 +    default-sort-attribute="name"
 +    :default-sort-ascending="true"
  >
@@ -59,6 +66,8 @@ Om `filterAttributes` inte anges inkluderas alla attribut i filtreringen.
  <f-sort-filter-dataset
      :data="items"
      :sortable-attributes="{ givenname: 'Förnamn', surname: 'Efternamn' }"
+     show-sort
+     show-filter
 +    :filter-attributes="['surname']"
  >
      <template #header="{ slotClass }">
@@ -116,11 +125,20 @@ FSortFilterDatasetTableExampleToolbar.vue
 
 ## Redigering av innehåll
 
-Om innehållet i en sorterad lista/tabell redigeras (exempelvis att användaren redigerar en rad) uppdateras inte sorteringsordningen i listan/tabellen.
-Användaren måste aktivt sortera om listan/tabellen .
-Nya rader läggs till sist oavsett sorteringsordning.
-Användaren behöver även här aktivt sortera om listan/tabellen.
-Om datamängden ersätts helt körs filter och sortering på nytt.
+När rader läggs till, ändras eller tas bort körs varken sortering eller filtrering om.
+Raderna ligger kvar där de är så att användaren inte tappar bort raden som just ändrats:
+
+- Ändrade rader ligger kvar på samma plats.
+- Nya rader läggs till sist.
+- Borttagna rader försvinner.
+- Sökningen och markerade rader behålls.
+- Sorteringslistan återställs till "Välj" eftersom listan inte längre är sorterad.
+
+Det gäller även om raden inte längre matchar sorteringen eller sökningen.
+Användaren sorterar om genom att välja sortering igen och filtrerar om genom att ändra sökningen.
+
+Samma sak gäller när `data` sätts till en ny lista som innehåller någon av de tidigare raderna, till exempel med {@link FCrudDataset datamängdredigeraren}.
+Om datamängden ersätts helt, det vill säga den nya listan innehåller ingen av de tidigare raderna, töms sökningen och både filtrering och sortering körs på nytt.
 
 ## Datamängdsorterare och egen presentation
 
@@ -136,6 +154,8 @@ Du kan variera storleken genom att inte använda den tillgängliga `slotClass` (
  <f-sort-filter-dataset
      :data="items"
      :sortable-attributes="{ givenname: 'Förnamn', surname: 'Efternamn' }"
+     show-sort
+     show-filter
  >
 -    <template #header="{ slotClass }">
 -        <h3 :class="slotClass">Rubrik</h3>
@@ -164,7 +184,7 @@ Vi använder begreppet "träffar" för att presentera resultat.
 Om det går att specificera träffar så är det bättre att göra det, till exempel "Det finns inga frukter att visa" istället för "Det finns inga träffar att visa".
 
 ```diff
- <f-sort-filter-dataset :data="items">
+ <f-sort-filter-dataset :data="items" :sortable-attributes show-sort show-filter>
      <template #default="{ sortFilterResult }">
 +        Visar {{ sortFilterResult.length }} av {{ items.length }} frukter.
         <f-table :rows="sortFilterResult" :columns>
@@ -177,7 +197,7 @@ Om det går att specificera träffar så är det bättre att göra det, till exe
 Detta går också utnyttja i tabell för att presentera om tabellen är tom pga filtrering eller att inga rader fanns från första början:
 
 ```diff
- <f-sort-filter-dataset :data="items">
+ <f-sort-filter-dataset :data="items" :sortable-attributes show-sort show-filter>
      <template #default="{ sortFilterResult }">
         <f-table :rows="sortFilterResult" :columns>
              <template #empty>
