@@ -64,6 +64,11 @@ const {
     rowClass?: (row: T) => HTMLAttributes["class"];
     striped?: boolean;
     disableDividers?: boolean;
+    /**
+     * Lets the user select one row (`single`) or several rows (`multi`).
+     * Selected rows are bound with `v-model:selected-rows`.
+     * Changing this prop clears the selected rows.
+     */
     selectable?: "single" | "multi";
     expandableAttribute?: ExpandableAttribute;
 }>();
@@ -366,7 +371,7 @@ function isAriaSelected(level: number = 1, row: T): boolean {
 const { onPopupError, onClosePopupError, activeErrorAnchor } = usePopupError();
 
 const { selectableHeaderState, toggleSelectableHeader, selectableRowState, toggleSelectableRow } = useSelectable({
-    selectable,
+    selectable: () => selectable,
     selectedRows,
     rows: selectableRows,
 });

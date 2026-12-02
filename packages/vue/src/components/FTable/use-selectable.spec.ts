@@ -261,6 +261,157 @@ describe("12.1 multi select", () => {
     });
 });
 
+describe("selectable changed after setup", () => {
+    function setupRows(): Row[] {
+        const rows: Row[] = [{ id: 1 }, { id: 2 }];
+        setItemIdentifiers(rows);
+        return rows;
+    }
+
+    it("should not select rows while not selectable", () => {
+        expect.assertions(2);
+        const rows = setupRows();
+        const selectedRows = ref<Row[]>([]);
+
+        const { toggleSelectableHeader, toggleSelectableRow } = useSelectable({
+            selectable: ref(undefined),
+            selectedRows,
+            rows,
+        });
+
+        toggleSelectableRow(rows[0]);
+        expect(selectedRows.value).toEqual([]);
+        toggleSelectableHeader();
+        expect(selectedRows.value).toEqual([]);
+    });
+
+    it("should not report rows as selected while not selectable", () => {
+        expect.assertions(1);
+        const rows = setupRows();
+
+        const { selectableRowState } = useSelectable({
+            selectable: undefined,
+            selectedRows: ref([rows[0]]),
+            rows,
+        });
+
+        expect(selectableRowState(rows[0])).toBeFalsy();
+    });
+
+    it("should not select all rows with header toggle in single select", () => {
+        expect.assertions(1);
+        const rows = setupRows();
+        const selectedRows = ref<Row[]>([]);
+
+        const { toggleSelectableHeader } = useSelectable({
+            selectable: "single",
+            selectedRows,
+            rows,
+        });
+
+        toggleSelectableHeader();
+        expect(selectedRows.value).toEqual([]);
+    });
+
+    it("should select all rows with header toggle after enabling multi select", async () => {
+        expect.assertions(2);
+        const rows = setupRows();
+        const selectable = ref<"single" | "multi" | undefined>(undefined);
+        const selectedRows = ref<Row[]>([]);
+
+        const { selectableHeaderState, toggleSelectableHeader } = useSelectable(
+            { selectable, selectedRows, rows },
+        );
+
+        selectable.value = "multi";
+        await flushPromises();
+        toggleSelectableHeader();
+        await flushPromises();
+
+        expect(selectedRows.value).toHaveLength(2);
+        expect(selectableHeaderState()).toBeTruthy();
+    });
+
+    it("should use the current selection mode when toggling rows", async () => {
+        expect.assertions(2);
+        const rows = setupRows();
+        const selectable = ref<"single" | "multi" | undefined>("multi");
+        const selectedRows = ref<Row[]>([]);
+
+        const { toggleSelectableRow } = useSelectable({
+            selectable,
+            selectedRows,
+            rows,
+        });
+
+        selectable.value = "single";
+        await flushPromises();
+        toggleSelectableRow(rows[0]);
+        toggleSelectableRow(rows[1]);
+        expect(selectedRows.value).toEqual([rows[1]]);
+
+        selectable.value = "multi";
+        await flushPromises();
+        toggleSelectableRow(rows[0]);
+        toggleSelectableRow(rows[1]);
+        expect(selectedRows.value).toEqual([rows[0], rows[1]]);
+    });
+
+    it("should clear selected rows and header state when selection mode changes", async () => {
+        expect.assertions(4);
+        const rows = ref<Row[]>(setupRows());
+        const selectable = ref<"single" | "multi" | undefined>("multi");
+        const selectedRows = ref<Row[]>([...rows.value]);
+
+        const { selectableHeaderState } = useSelectable({
+            selectable,
+            selectedRows,
+            rows,
+        });
+        await flushPromises();
+        expect(selectedRows.value).toHaveLength(2);
+        expect(selectableHeaderState()).toBeTruthy();
+
+        selectable.value = "single";
+        await flushPromises();
+
+        expect(selectedRows.value).toEqual([]);
+        expect(selectableHeaderState()).toBeFalsy();
+    });
+
+    it("should reset header state of empty table when selection mode changes", async () => {
+        expect.assertions(2);
+        const selectable = ref<"single" | "multi" | undefined>("multi");
+
+        const { selectableHeaderState, toggleSelectableHeader } = useSelectable(
+            { selectable, selectedRows: ref([]), rows: [] },
+        );
+        await flushPromises();
+
+        toggleSelectableHeader();
+        await flushPromises();
+        expect(selectableHeaderState()).toBeTruthy();
+
+        selectable.value = undefined;
+        await flushPromises();
+        expect(selectableHeaderState()).toBeFalsy();
+    });
+
+    it("should not update selected rows when rows change while not selectable", async () => {
+        expect.assertions(1);
+        const rows = ref<Row[]>(setupRows());
+        const selectedRows = ref<Row[]>([]);
+        const selectedRowsBeforeChange = selectedRows.value;
+
+        useSelectable({ selectable: undefined, selectedRows, rows });
+
+        rows.value = [{ id: 3 }];
+        await flushPromises();
+
+        expect(selectedRows.value).toBe(selectedRowsBeforeChange);
+    });
+});
+
 describe("7.7 Dataset change updates selection", () => {
     it("should update bulk checkbox state when all rows are selected and a new row is added", async () => {
         expect.assertions(3);
