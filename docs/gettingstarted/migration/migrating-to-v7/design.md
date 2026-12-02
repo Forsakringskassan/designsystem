@@ -7,7 +7,7 @@ layout: article
 
 ## Diskret knapp
 
-Om du redan använder `FButton` påverkas du inte av ändringen.
+Om du redan använder {@link component:FButton FButton} påverkas du inte av ändringen.
 
 Klasserna `button--text`, `button--text--black`, `button--discrete` och `button--discrete--black` är borttagna.
 De var redan deprekerade och har ersatts av klasserna för tertiär knapp.
