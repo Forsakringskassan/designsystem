@@ -94,6 +94,19 @@ $radio_button_label_offset: 0.1rem;
                 }
             }
         }
+
+        // Color settings for disabled radio buttons with values of true & false.
+        input[type="radio"][value="true"] + label::before {
+            box-shadow: inset 0 0 0 var(--f-border-width-medium) Canvas;
+            background: var(--fkds-color-background-primary);
+            border: var(--f-border-width-medium) solid $radio-button-color-border-disabled;
+        }
+
+        input[type="radio"][value="false"] + label::before {
+            box-shadow: inset 0 0 0 var(--f-border-width-medium) Canvas;
+            background: var(--fkds-color-background-primary);
+            border: var(--f-border-width-medium) solid $radio-button-color-border-disabled;
+        }
     }
 
     // Hide inner and outer ring by default
