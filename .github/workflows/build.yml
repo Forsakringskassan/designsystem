@@ -23,7 +23,7 @@ jobs:
             - name: Build documentation
               run: npm run build:docs
             - name: Tests
-              uses: Forsakringskassan/vitest-config@377b52787267326aadb6f3e84cd0c00241f38ef7 # v5.1.0
+              uses: Forsakringskassan/vitest-config@3296109feabe0328e677f1c01f305c68952231ee # v5.2.0
 
     cypress-e2e:
         name: Cypress E2E Tests
