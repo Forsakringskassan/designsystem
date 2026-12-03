@@ -18,7 +18,7 @@ Längdvalidering kan sättas genom att använda validatorn för maxlängd, `v-va
 Då kommer användaren få ett felmeddelande när hen lämnar fritextfältet om det är för många tecken.
 Några av de andra validatorerna som till exempel {@link validators organisationsnummer} och {@link validators telefonnummer} har maxlängd inbyggt som en del av valideringskriterierna.
 
-## Med atttribut
+## Med attribut
 
 Längdvalidering kan också sättas genom att använda attributet `maxlength`.
 I det här fallet får användaren inte ett felmeddelande, men när max antal tecken har uppnåtts kan användaren inte skriva in fler.
