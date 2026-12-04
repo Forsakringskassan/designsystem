@@ -40,7 +40,7 @@
   "devDependencies": {
     "@fkui/font-default": "7.0.0",
     "@fkui/logo-default": "7.0.0",
-    "@forsakringskassan/docs-generator": "3.27.0",
+    "@forsakringskassan/docs-generator": "3.28.0",
     "axios": "1.21.1",
     "cypress": "16.4.0",
     "vue": "3.5.46"
