@@ -37,7 +37,7 @@ var require_fails = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   module.exports = function(exec) {
     try {
       return !!exec();
-    } catch (error) {
+    } catch (error2) {
       return true;
     }
   };
@@ -216,7 +216,7 @@ var require_try_to_string = /* @__PURE__ */ __commonJSMin(((exports, module) => 
   module.exports = function(argument) {
     try {
       return $String(argument);
-    } catch (error) {
+    } catch (error2) {
       return "Object";
     }
   };
@@ -264,7 +264,7 @@ var require_define_global_property = /* @__PURE__ */ __commonJSMin(((exports, mo
         configurable: true,
         writable: true
       });
-    } catch (error) {
+    } catch (error2) {
       globalThis2[key] = value;
     }
     return value;
@@ -395,7 +395,7 @@ var require_object_get_own_property_descriptor = /* @__PURE__ */ __commonJSMin((
     P = toPropertyKey2(P);
     if (IE8_DOM_DEFINE) try {
       return $getOwnPropertyDescriptor(O, P);
-    } catch (error) {
+    } catch (error2) {
     }
     if (hasOwn(O, P)) return createPropertyDescriptor(!call(propertyIsEnumerableModule.f, O, P), O[P]);
   };
@@ -454,7 +454,7 @@ var require_object_define_property = /* @__PURE__ */ __commonJSMin(((exports) =>
     anObject(Attributes);
     if (IE8_DOM_DEFINE) try {
       return $defineProperty(O, P, Attributes);
-    } catch (error) {
+    } catch (error2) {
     }
     if ("get" in Attributes || "set" in Attributes) throw new $TypeError("Accessors not supported");
     if ("value" in Attributes) O[P] = Attributes.value;
@@ -615,7 +615,7 @@ var require_make_built_in = /* @__PURE__ */ __commonJSMin(((exports, module) => 
       if (options && hasOwn(options, "constructor") && options.constructor) {
         if (DESCRIPTORS) defineProperty(value, "prototype", { writable: false });
       } else if (value.prototype) value.prototype = void 0;
-    } catch (error) {
+    } catch (error2) {
     }
     var state = enforceInternalState(value);
     if (!hasOwn(state, "source")) state.source = join(TEMPLATE, typeof name == "string" ? name : "");
@@ -642,7 +642,7 @@ var require_define_built_in = /* @__PURE__ */ __commonJSMin(((exports, module) =
       try {
         if (!options.unsafe) delete O[key];
         else if (O[key]) simple = true;
-      } catch (error) {
+      } catch (error2) {
       }
       if (simple) O[key] = value;
       else definePropertyModule.f(O, key, {
@@ -657,10 +657,10 @@ var require_define_built_in = /* @__PURE__ */ __commonJSMin(((exports, module) =
 }));
 var require_math_trunc = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   var ceil = Math.ceil;
-  var floor = Math.floor;
+  var floor2 = Math.floor;
   module.exports = Math.trunc || function trunc(x) {
     var n = +x;
-    return (n > 0 ? floor : ceil)(n);
+    return (n > 0 ? floor2 : ceil)(n);
   };
 }));
 var require_to_integer_or_infinity = /* @__PURE__ */ __commonJSMin(((exports, module) => {
@@ -901,7 +901,7 @@ var require_object_create = /* @__PURE__ */ __commonJSMin(((exports, module) => 
   var NullProtoObject = function() {
     try {
       activeXDocument = new ActiveXObject("htmlfile");
-    } catch (error) {
+    } catch (error2) {
     }
     NullProtoObject = typeof document != "undefined" ? document.domain && activeXDocument ? NullProtoObjectViaActiveX(activeXDocument) : NullProtoObjectViaIFrame() : NullProtoObjectViaActiveX(activeXDocument);
     var length = enumBugKeys.length;
@@ -1004,8 +1004,8 @@ var require_array_set_length = /* @__PURE__ */ __commonJSMin(((exports, module) 
     if (this !== void 0) return true;
     try {
       Object.defineProperty([], "length", { writable: false }).length = 1;
-    } catch (error) {
-      return error instanceof TypeError;
+    } catch (error2) {
+      return error2 instanceof TypeError;
     }
   })() ? function(O, length) {
     if (isArray(O) && !getOwnPropertyDescriptor(O, "length").writable) throw new $TypeError("Cannot set read only .length");
@@ -1034,8 +1034,8 @@ var require_es_array_push = /* @__PURE__ */ __commonJSMin((() => {
   var properErrorOnNonWritableLength = function() {
     try {
       Object.defineProperty([], "length", { writable: false }).push();
-    } catch (error) {
-      return error instanceof TypeError;
+    } catch (error2) {
+      return error2 instanceof TypeError;
     }
   };
   $({
@@ -1121,7 +1121,7 @@ var require_function_uncurry_this_accessor = /* @__PURE__ */ __commonJSMin(((exp
   module.exports = function(object, key, method) {
     try {
       return uncurryThis(aCallable(Object.getOwnPropertyDescriptor(object, key)[method]));
-    } catch (error) {
+    } catch (error2) {
     }
   };
 }));
@@ -1233,11 +1233,11 @@ var require_set_method_accept_set_like = /* @__PURE__ */ __commonJSMin(((exports
         try {
           new Set2()[name](createSetLikeWithInfinitySize(-Infinity));
           return false;
-        } catch (error) {
+        } catch (error3) {
           return callback(new Set2([1, 2])[name](createSetLikeWithInfinitySize(Infinity)));
         }
       }
-    } catch (error) {
+    } catch (error2) {
       return false;
     }
   };
@@ -1336,9 +1336,9 @@ var require_iterator_close = /* @__PURE__ */ __commonJSMin(((exports, module) =>
         return value;
       }
       innerResult = call(innerResult, iterator);
-    } catch (error) {
+    } catch (error2) {
       innerError = true;
-      innerResult = error;
+      innerResult = error2;
     }
     if (kind === "throw") throw value;
     if (innerError) throw innerResult;
@@ -1473,7 +1473,7 @@ var require_set_method_get_keys_before_cloning_detection = /* @__PURE__ */ __com
         }
       });
       return result.size === 1 && result.values().next().value === 4;
-    } catch (error) {
+    } catch (error2) {
       return false;
     }
   };
@@ -2375,9 +2375,9 @@ var require_iterator_close_all = /* @__PURE__ */ __commonJSMin(((exports, module
       if (iters[i] === void 0) continue;
       try {
         value = iteratorClose(iters[i].iterator, kind, value);
-      } catch (error) {
+      } catch (error2) {
         kind = "throw";
-        value = error;
+        value = error2;
       }
     }
     if (kind === "throw") throw value;
@@ -2419,10 +2419,10 @@ var require_iterator_create_proxy = /* @__PURE__ */ __commonJSMin(((exports, mod
           var result = state.nextHandler();
           if (state.done) cleanupState(state);
           return state.returnHandlerResult ? result : createIterResultObject(result, state.done);
-        } catch (error) {
+        } catch (error2) {
           state.done = true;
           cleanupState(state);
-          throw error;
+          throw error2;
         }
       },
       "return": function() {
@@ -2440,14 +2440,14 @@ var require_iterator_create_proxy = /* @__PURE__ */ __commonJSMin(((exports, mod
         if (done) return createIterResultObject(void 0, true);
         if (inner) try {
           iteratorClose(inner.iterator, NORMAL);
-        } catch (error) {
-          return iteratorClose(iterator, THROW, error);
+        } catch (error2) {
+          return iteratorClose(iterator, THROW, error2);
         }
         if (openIters) try {
           iteratorCloseAll(openIters, NORMAL);
-        } catch (error) {
-          if (iterator) return iteratorClose(iterator, THROW, error);
-          throw error;
+        } catch (error2) {
+          if (iterator) return iteratorClose(iterator, THROW, error2);
+          throw error2;
         }
         if (iterator) iteratorClose(iterator, NORMAL);
         return createIterResultObject(void 0, true);
@@ -2480,8 +2480,8 @@ var require_call_with_safe_iteration_closing = /* @__PURE__ */ __commonJSMin(((e
   module.exports = function(iterator, fn2, value, ENTRIES) {
     try {
       return ENTRIES ? fn2(anObject(value)[0], value[1]) : fn2(value);
-    } catch (error) {
-      iteratorClose(iterator, "throw", error);
+    } catch (error2) {
+      iteratorClose(iterator, "throw", error2);
     }
   };
 }));
@@ -2490,7 +2490,7 @@ var require_iterator_helper_throws_on_invalid_iterator = /* @__PURE__ */ __commo
     var method = typeof Iterator == "function" && Iterator.prototype[methodName];
     if (method) try {
       method.call({ next: null }, argument).next();
-    } catch (error) {
+    } catch (error2) {
       return true;
     }
   };
@@ -2511,8 +2511,8 @@ var require_iterator_helper_without_closing_on_early_error = /* @__PURE__ */ __c
           CLOSED = true;
         }
       }, -1);
-    } catch (error) {
-      if (!(error instanceof ExpectedError)) CLOSED = false;
+    } catch (error2) {
+      if (!(error2 instanceof ExpectedError)) CLOSED = false;
     }
     if (!CLOSED) return method;
   };
@@ -2543,12 +2543,12 @@ var require_es_iterator_map = /* @__PURE__ */ __commonJSMin((() => {
     proto: true,
     real: true,
     forced: FORCED
-  }, { map: function map(mapper) {
+  }, { map: function map2(mapper) {
     anObject(this);
     try {
       aCallable(mapper);
-    } catch (error) {
-      iteratorClose(this, "throw", error);
+    } catch (error2) {
+      iteratorClose(this, "throw", error2);
     }
     if (mapWithoutClosingOnEarlyError) return call(mapWithoutClosingOnEarlyError, this, mapper);
     return new IteratorProxy(getIteratorDirect(this), { mapper });
@@ -2565,8 +2565,8 @@ var require__getMapData = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   require_es_iterator_constructor();
   require_es_iterator_map();
   var isKeyable = require__isKeyable();
-  function getMapData(map, key) {
-    var data = map.__data__;
+  function getMapData(map2, key) {
+    var data = map2.__data__;
     return isKeyable(key) ? data[typeof key == "string" ? "string" : "hash"] : data.map;
   }
   module.exports = getMapData;
@@ -2864,9 +2864,9 @@ var require_iterate = /* @__PURE__ */ __commonJSMin(((exports, module) => {
       var value = step.value;
       try {
         result = callFn(value);
-      } catch (error) {
-        if (iterator) iteratorClose(iterator, "throw", error);
-        else throw error;
+      } catch (error2) {
+        if (iterator) iteratorClose(iterator, "throw", error2);
+        else throw error2;
       }
       if (typeof result == "object" && result && isPrototypeOf(ResultPrototype, result)) return result;
     }
@@ -2891,8 +2891,8 @@ var require_es_iterator_for_each = /* @__PURE__ */ __commonJSMin((() => {
     anObject(this);
     try {
       aCallable(fn2);
-    } catch (error) {
-      iteratorClose(this, "throw", error);
+    } catch (error2) {
+      iteratorClose(this, "throw", error2);
     }
     if (forEachWithoutClosingOnEarlyError) return call(forEachWithoutClosingOnEarlyError, this, fn2);
     var record = getIteratorDirect(this);
@@ -2905,9 +2905,9 @@ var require_es_iterator_for_each = /* @__PURE__ */ __commonJSMin((() => {
 var require__mapToArray = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   require_es_iterator_constructor();
   require_es_iterator_for_each();
-  function mapToArray(map) {
-    var index = -1, result = Array(map.size);
-    map.forEach(function(value, key) {
+  function mapToArray(map2) {
+    var index = -1, result = Array(map2.size);
+    map2.forEach(function(value, key) {
       result[++index] = [key, value];
     });
     return result;
@@ -3304,7 +3304,7 @@ var require_array_buffer_is_detached = /* @__PURE__ */ __commonJSMin(((exports, 
     try {
       new DataView2(O);
       return false;
-    } catch (error) {
+    } catch (error2) {
       return true;
     }
   };
@@ -3370,11 +3370,11 @@ var require_get_built_in_node_module = /* @__PURE__ */ __commonJSMin(((exports, 
     if (IS_NODE) {
       try {
         return globalThis2.process.getBuiltinModule(name);
-      } catch (error) {
+      } catch (error2) {
       }
       try {
         return Function('return require("' + name + '")')();
-      } catch (error) {
+      } catch (error2) {
       }
     }
   };
@@ -3423,7 +3423,7 @@ var require_detach_transferable = /* @__PURE__ */ __commonJSMin(((exports, modul
         if (buffer.byteLength === 0) detach = $detach;
       }
     }
-  } catch (error) {
+  } catch (error2) {
   }
   module.exports = detach;
 }));
@@ -3620,8 +3620,8 @@ var require_es_iterator_some = /* @__PURE__ */ __commonJSMin((() => {
     anObject(this);
     try {
       aCallable(predicate);
-    } catch (error) {
-      iteratorClose(this, "throw", error);
+    } catch (error2) {
+      iteratorClose(this, "throw", error2);
     }
     if (someWithoutClosingOnEarlyError) return call(someWithoutClosingOnEarlyError, this, predicate);
     var record = getIteratorDirect(this);
@@ -3973,8 +3973,8 @@ var ModalReason = /* @__PURE__ */ (function(ModalReason2) {
     anObject(this);
     try {
       aCallable(predicate);
-    } catch (error) {
-      iteratorClose(this, "throw", error);
+    } catch (error2) {
+      iteratorClose(this, "throw", error2);
     }
     if (findWithoutClosingOnEarlyError) return call(findWithoutClosingOnEarlyError, this, predicate);
     var record = getIteratorDirect(this);
@@ -4657,8 +4657,8 @@ var require_es_iterator_every = /* @__PURE__ */ __commonJSMin((() => {
     anObject(this);
     try {
       aCallable(predicate);
-    } catch (error) {
-      iteratorClose(this, "throw", error);
+    } catch (error2) {
+      iteratorClose(this, "throw", error2);
     }
     if (everyWithoutClosingOnEarlyError) return call(everyWithoutClosingOnEarlyError, this, predicate);
     var record = getIteratorDirect(this);
@@ -4709,8 +4709,8 @@ var require_es_iterator_filter = /* @__PURE__ */ __commonJSMin((() => {
     anObject(this);
     try {
       aCallable(predicate);
-    } catch (error) {
-      iteratorClose(this, "throw", error);
+    } catch (error2) {
+      iteratorClose(this, "throw", error2);
     }
     if (filterWithoutClosingOnEarlyError) return call(filterWithoutClosingOnEarlyError, this, predicate);
     return new IteratorProxy(getIteratorDirect(this), { predicate });
@@ -5383,11 +5383,11 @@ function _defineProperty(e, r, t) {
   }) : e[r] = t, e;
 }
 var ErrorData = class {
-  constructor(error, vm, info) {
+  constructor(error2, vm, info) {
     _defineProperty(this, "error", void 0);
     _defineProperty(this, "vm", void 0);
     _defineProperty(this, "info", void 0);
-    this.error = error;
+    this.error = error2;
     this.vm = vm;
     this.info = info;
   }
@@ -5563,31 +5563,31 @@ var defaults = {
   captureWarnings: true,
   logToConsole: true
 };
-function errorHandler(options, error, vm, info) {
+function errorHandler(options, error2, vm, info) {
   if (options.logToConsole) {
     const consoleOutput = info ? [
       `Error in ${info}:`,
-      error,
+      error2,
       vm
-    ] : [error, vm];
+    ] : [error2, vm];
     console.error(...consoleOutput);
   }
-  if (error instanceof Error) {
-    const errorData = new ErrorData(error, vm, info);
+  if (error2 instanceof Error) {
+    const errorData = new ErrorData(error2, vm, info);
     EventBus.$emit(UNHANDLED_ERROR_EVENT, errorData);
   } else {
-    const errorData = new ErrorData(new Error(String(error)), vm, info);
+    const errorData = new ErrorData(new Error(String(error2)), vm, info);
     EventBus.$emit(UNHANDLED_ERROR_EVENT, errorData);
   }
 }
 function warnHandler(options, msg, vm, trace) {
   if (options.logToConsole) console.warn(`Warning:`, msg, trace);
-  const error = {
+  const error2 = {
     name: "warning",
     message: msg,
     stack: trace
   };
-  EventBus.$emit(UNHANDLED_ERROR_EVENT, new ErrorData(error, vm, "warning"));
+  EventBus.$emit(UNHANDLED_ERROR_EVENT, new ErrorData(error2, vm, "warning"));
 }
 var ErrorPlugin = { install(app, options) {
   const config2 = {
@@ -6413,15 +6413,15 @@ var require_es_iterator_flat_map = /* @__PURE__ */ __commonJSMin((() => {
         result = anObject(call(inner.next, inner.iterator));
         if (!result.done) return result.value;
         this.inner = null;
-      } catch (error) {
-        iteratorClose(iterator, "throw", error);
+      } catch (error2) {
+        iteratorClose(iterator, "throw", error2);
       }
       result = anObject(call(this.next, iterator));
       if (this.done = !!result.done) return;
       try {
         this.inner = getIteratorFlattenable(mapper(result.value, this.counter++), false);
-      } catch (error) {
-        iteratorClose(iterator, "throw", error);
+      } catch (error2) {
+        iteratorClose(iterator, "throw", error2);
       }
     }
   });
@@ -6434,8 +6434,8 @@ var require_es_iterator_flat_map = /* @__PURE__ */ __commonJSMin((() => {
     anObject(this);
     try {
       aCallable(mapper);
-    } catch (error) {
-      iteratorClose(this, "throw", error);
+    } catch (error2) {
+      iteratorClose(this, "throw", error2);
     }
     if (flatMapWithoutClosingOnEarlyError) return call(flatMapWithoutClosingOnEarlyError, this, mapper);
     return new IteratorProxy(getIteratorDirect(this), {
@@ -6478,8 +6478,8 @@ var require_es_iterator_reduce = /* @__PURE__ */ __commonJSMin((() => {
     anObject(this);
     try {
       aCallable(reducer);
-    } catch (error) {
-      iteratorClose(this, "throw", error);
+    } catch (error2) {
+      iteratorClose(this, "throw", error2);
     }
     var noInitial = arguments.length < 2;
     var accumulator = noInitial ? void 0 : arguments[1];
@@ -6515,7 +6515,7 @@ var require_classof = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   var tryGet = function(it, key) {
     try {
       return it[key];
-    } catch (error) {
+    } catch (error2) {
     }
   };
   module.exports = TO_STRING_TAG_SUPPORT ? classofRaw : function(it) {
@@ -6935,7 +6935,7 @@ var require_es_json_stringify = /* @__PURE__ */ __commonJSMin((() => {
     try {
       valueOf(it);
       return true;
-    } catch (error) {
+    } catch (error2) {
       return false;
     }
   };
@@ -6947,7 +6947,7 @@ var require_es_json_stringify = /* @__PURE__ */ __commonJSMin((() => {
     if (!isObject2(it) || isCallable(it) || isArray(it)) return false;
     try {
       return !isBoxedPrimitive(it);
-    } catch (error) {
+    } catch (error2) {
       return true;
     }
   };
@@ -7063,7 +7063,7 @@ var require_object_set_prototype_of = /* @__PURE__ */ __commonJSMin(((exports, m
       setter = uncurryThisAccessor(Object.prototype, "__proto__", "set");
       setter(test, []);
       CORRECT_SETTER = test instanceof Array;
-    } catch (error) {
+    } catch (error2) {
     }
     return function setPrototypeOf(O, proto) {
       requireObjectCoercible(O);
@@ -7156,10 +7156,10 @@ var require_array_buffer_view_core = /* @__PURE__ */ __commonJSMin(((exports, mo
       var TypedArrayConstructor = globalThis2[ARRAY];
       if (TypedArrayConstructor && hasOwn(TypedArrayConstructor.prototype, KEY)) try {
         delete TypedArrayConstructor.prototype[KEY];
-      } catch (error) {
+      } catch (error2) {
         try {
           TypedArrayConstructor.prototype[KEY] = property;
-        } catch (error2) {
+        } catch (error22) {
         }
       }
     }
@@ -7173,12 +7173,12 @@ var require_array_buffer_view_core = /* @__PURE__ */ __commonJSMin(((exports, mo
         TypedArrayConstructor = globalThis2[ARRAY];
         if (TypedArrayConstructor && hasOwn(TypedArrayConstructor, KEY)) try {
           delete TypedArrayConstructor[KEY];
-        } catch (error) {
+        } catch (error2) {
         }
       }
       if (!TypedArray[KEY] || forced) try {
         return defineBuiltIn(TypedArray, KEY, forced ? property : NATIVE_ARRAY_BUFFER_VIEWS && TypedArray[KEY] || property);
-      } catch (error) {
+      } catch (error2) {
       }
       else return;
     }
@@ -7308,14 +7308,14 @@ var require_es_typed_array_with = /* @__PURE__ */ __commonJSMin((() => {
       (/* @__PURE__ */ new Int8Array(1))["with"](2, { valueOf: function() {
         throw 8;
       } });
-    } catch (error) {
-      return error === 8;
+    } catch (error2) {
+      return error2 === 8;
     }
   })();
   var THROW_ON_NEGATIVE_FRACTIONAL_INDEX = PROPER_ORDER && (function() {
     try {
       (/* @__PURE__ */ new Int8Array(1))["with"](-0.5, 1);
-    } catch (error) {
+    } catch (error2) {
       return true;
     }
   })();
@@ -7388,7 +7388,7 @@ var require_uint8_from_base64 = /* @__PURE__ */ __commonJSMin(((exports, module)
   var TypeError2 = globalThis2.TypeError;
   var $Array = globalThis2.Array;
   var at = uncurryThis("".charAt);
-  var floor = Math.floor;
+  var floor2 = Math.floor;
   var skipAsciiWhitespace = function(string, index) {
     var length = string.length;
     for (; index < length; index++) {
@@ -7430,7 +7430,7 @@ var require_uint8_from_base64 = /* @__PURE__ */ __commonJSMin(((exports, module)
     if (lastChunkHandling !== "loose" && lastChunkHandling !== "strict" && lastChunkHandling !== "stop-before-partial") throw new TypeError2("Incorrect `lastChunkHandling` option");
     if (into) notDetached(into.buffer);
     var stringLength = string.length;
-    var bytes = into || $Array(floor(stringLength * 3 / 4));
+    var bytes = into || $Array(floor2(stringLength * 3 / 4));
     var written = 0;
     var read = 0;
     var chunk = "";
@@ -7512,16 +7512,16 @@ var require_es_uint8_array_set_from_base64 = /* @__PURE__ */ __commonJSMin((() =
     try {
       target.setFromBase64("", null);
       return;
-    } catch (error) {
+    } catch (error2) {
     }
     try {
       target.setFromBase64("a");
       return;
-    } catch (error) {
+    } catch (error2) {
     }
     try {
       target.setFromBase64("MjYyZg===");
-    } catch (error) {
+    } catch (error2) {
       return target[0] === 50 && target[1] === 54 && target[2] === 50 && target[3] === 255 && target[4] === 255;
     }
   })();
@@ -7574,7 +7574,7 @@ var require_es_uint8_array_set_from_hex = /* @__PURE__ */ __commonJSMin((() => {
     try {
       var rab = new ArrayBuffer(16, { maxByteLength: 1024 });
       new Uint8Array(rab).setFromHex("cafed00d");
-    } catch (error) {
+    } catch (error2) {
       return true;
     }
   }
@@ -7613,7 +7613,7 @@ var require_es_uint8_array_to_base64 = /* @__PURE__ */ __commonJSMin((() => {
   var INCORRECT_BEHAVIOR_OR_DOESNT_EXISTS = !Uint8Array2 || !Uint8Array2.prototype.toBase64 || !(function() {
     try {
       new Uint8Array2().toBase64(null);
-    } catch (error) {
+    } catch (error2) {
       return true;
     }
   })();
@@ -7682,7 +7682,7 @@ var require_es_uint8_array_to_hex = /* @__PURE__ */ __commonJSMin((() => {
         255,
         255
       ]).toHex() === "ffffffffffffffff";
-    } catch (error) {
+    } catch (error2) {
       return false;
     }
   })();
@@ -7767,8 +7767,8 @@ var require_es_weak_map_get_or_insert_computed = /* @__PURE__ */ __commonJSMin((
         if (WeakMap.prototype.getOrInsertComputed) (/* @__PURE__ */ new WeakMap()).getOrInsertComputed(1, function() {
           throw 1;
         });
-      } catch (error) {
-        return error instanceof TypeError;
+      } catch (error2) {
+        return error2 instanceof TypeError;
       }
     })()
   }, { getOrInsertComputed: function getOrInsertComputed(key, callbackfn) {
@@ -7962,9 +7962,9 @@ var require_web_dom_exception_stack = /* @__PURE__ */ __commonJSMin((() => {
     var argumentsLength = arguments.length;
     var message = normalizeStringArgument(argumentsLength < 1 ? void 0 : arguments[0]);
     var that = new NativeDOMException(message, normalizeStringArgument(argumentsLength < 2 ? void 0 : arguments[1], "Error"));
-    var error = new Error2(message);
-    error.name = DOM_EXCEPTION;
-    defineProperty(that, "stack", createPropertyDescriptor(1, clearErrorStack(error.stack, 1)));
+    var error2 = new Error2(message);
+    error2.name = DOM_EXCEPTION;
+    defineProperty(that, "stack", createPropertyDescriptor(1, clearErrorStack(error2.stack, 1)));
     inheritIfRequired(that, this, $DOMException);
     return that;
   };
@@ -13732,6 +13732,109 @@ function addInputValidators(inputElement, type) {
 function isAlphanumeric(e) {
   return e.key.length === 1 && !e.ctrlKey && !e.metaKey;
 }
+var maxInt = 2147483647;
+var base = 36;
+var tMin = 1;
+var tMax = 26;
+var skew = 38;
+var damp = 700;
+var initialBias = 72;
+var initialN = 128;
+var delimiter = "-";
+var regexPunycode = /^xn--/;
+var regexSeparators = /[\x2E\u3002\uFF0E\uFF61]/g;
+var errors = {
+  "overflow": "Overflow: input needs wider integers to process",
+  "not-basic": "Illegal input >= 0x80 (not a basic code point)",
+  "invalid-input": "Invalid input"
+};
+var baseMinusTMin = 35;
+var floor = Math.floor;
+String.fromCharCode;
+function error(type) {
+  throw new RangeError(errors[type]);
+}
+function map(array, callback) {
+  const result = [];
+  let length = array.length;
+  while (length--) result[length] = callback(array[length]);
+  return result;
+}
+function mapDomain(domain, callback) {
+  const parts = domain.split("@");
+  let result = "";
+  if (parts.length > 1) {
+    result = parts[0] + "@";
+    domain = parts[1];
+  }
+  domain = domain.replace(regexSeparators, ".");
+  const encoded = map(domain.split("."), callback).join(".");
+  return result + encoded;
+}
+var basicToDigit = function(codePoint) {
+  if (codePoint >= 48 && codePoint < 58) return 26 + (codePoint - 48);
+  if (codePoint >= 65 && codePoint < 91) return codePoint - 65;
+  if (codePoint >= 97 && codePoint < 123) return codePoint - 97;
+  return base;
+};
+var adapt = function(delta, numPoints, firstTime) {
+  let k = 0;
+  delta = firstTime ? floor(delta / damp) : delta >> 1;
+  delta += floor(delta / numPoints);
+  for (; delta > 455; k += base) delta = floor(delta / baseMinusTMin);
+  return floor(k + 36 * delta / (delta + skew));
+};
+var decode = function(input) {
+  const output = [];
+  const inputLength = input.length;
+  let i = 0;
+  let n = initialN;
+  let bias = initialBias;
+  let basic = input.lastIndexOf(delimiter);
+  if (basic < 0) basic = 0;
+  for (let j = 0; j < basic; ++j) {
+    if (input.charCodeAt(j) >= 128) error("not-basic");
+    output.push(input.charCodeAt(j));
+  }
+  for (let index = basic > 0 ? basic + 1 : 0; index < inputLength; ) {
+    const oldi = i;
+    for (let w = 1, k = base; ; k += base) {
+      if (index >= inputLength) error("invalid-input");
+      const digit = basicToDigit(input.charCodeAt(index++));
+      if (digit >= base) error("invalid-input");
+      if (digit > floor((maxInt - i) / w)) error("overflow");
+      i += digit * w;
+      const t = k <= bias ? tMin : k >= bias + tMax ? tMax : k - bias;
+      if (digit < t) break;
+      const baseMinusT = base - t;
+      if (w > floor(maxInt / baseMinusT)) error("overflow");
+      w *= baseMinusT;
+    }
+    const out = output.length + 1;
+    bias = adapt(i - oldi, out, oldi == 0);
+    if (floor(i / out) > maxInt - n) error("overflow");
+    n += floor(i / out);
+    i %= out;
+    output.splice(i++, 0, n);
+  }
+  return String.fromCodePoint(...output);
+};
+var toUnicode = function(input) {
+  return mapDomain(input, function(string) {
+    return regexPunycode.test(string) ? decode(string.slice(4).toLowerCase()) : string;
+  });
+};
+function punycodeToUnicode(email) {
+  const at = email.lastIndexOf("@");
+  if (at === -1) return email;
+  return email.slice(0, at + 1) + email.slice(at + 1).split(".").map((label) => {
+    try {
+      return toUnicode(label);
+    } catch {
+      return label;
+    }
+  }).join(".");
+}
 var _hoisted_1$41 = ["id", "aria-invalid"];
 var _hoisted_2$31 = {
   key: 0,
@@ -13957,6 +14060,10 @@ var ITableText_default = /* @__PURE__ */ defineComponent({
       }
       return value.toString();
     }
+    function displayValue() {
+      const value = fromColumnValue();
+      return __props.column.type === "text:email" ? punycodeToUnicode(value) : value;
+    }
     function toColumnValue(value) {
       assertRef(validity);
       if (validity.value.isValid) {
@@ -14061,7 +14168,7 @@ var ITableText_default = /* @__PURE__ */ defineComponent({
         onKeydown: onKeydown2
       }, [visible.value ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
         createElementVNode("div", { class: normalizeClass(divClasses.value) }, [
-          createElementVNode("span", { class: normalizeClass(["table-ng__editable__text", { "table-ng__editable__text--wrap": __props.column.wrap }]) }, toDisplayString(fromColumnValue()), 3),
+          createElementVNode("span", { class: normalizeClass(["table-ng__editable__text", { "table-ng__editable__text--wrap": __props.column.wrap }]) }, toDisplayString(displayValue()), 3),
           _cache[2] || (_cache[2] = createTextVNode()),
           viewModeErrorMessage.value ? (openBlock(), createElementBlock("span", _hoisted_2$31, toDisplayString(viewModeErrorMessage.value), 1)) : createCommentVNode("v-if", true),
           _cache[3] || (_cache[3] = createTextVNode()),
@@ -14108,7 +14215,7 @@ var ITableText_default = /* @__PURE__ */ defineComponent({
       }, [visible.value ? (openBlock(), createElementBlock("div", {
         key: 0,
         class: normalizeClass(["table-ng__cell--static__text", { "table-ng__cell--static__text--wrap": __props.column.wrap }])
-      }, toDisplayString(fromColumnValue()), 3)) : createCommentVNode("v-if", true)], 34));
+      }, toDisplayString(displayValue()), 3)) : createCommentVNode("v-if", true)], 34));
     };
   }
 });
@@ -14285,16 +14392,16 @@ function normalizeTextColumn(column) {
   };
 }
 function normalizeTableColumn(column) {
-  const base = normalizeBaseColumn(column);
+  const base2 = normalizeBaseColumn(column);
   if ("render" in column) return Object.freeze({
     ...normalizeRenderColumn(column),
-    ...base
+    ...base2
   });
   switch (column.type) {
     case "checkbox":
       return Object.freeze({
         ...normalizeCheckboxColumn(column),
-        ...base,
+        ...base2,
         component: ITableCheckbox_default
       });
     case "text:currency":
@@ -14302,7 +14409,7 @@ function normalizeTableColumn(column) {
     case "text:percent":
       return Object.freeze({
         ...normalizeNumberColumn(column),
-        ...base,
+        ...base2,
         component: ITableText_default
       });
     case "text":
@@ -14318,43 +14425,43 @@ function normalizeTableColumn(column) {
     case "text:postalCode":
       return Object.freeze({
         ...normalizeTextColumn(column),
-        ...base,
+        ...base2,
         component: ITableText_default
       });
     case "rowheader":
       return Object.freeze({
         ...normalizeRowHeaderColumn(column),
-        ...base,
+        ...base2,
         component: ITableRowheader_default
       });
     case "anchor":
       return Object.freeze({
         ...normalizeAnchorColumn(column),
-        ...base,
+        ...base2,
         component: ITableAnchor_default
       });
     case "button":
       return Object.freeze({
         ...normalizeButtonColumn(column),
-        ...base,
+        ...base2,
         component: ITableButton_default
       });
     case "select":
       return Object.freeze({
         ...normalizeSelectColumn(column),
-        ...base,
+        ...base2,
         component: ITableSelect_default
       });
     case "menu":
       return Object.freeze({
         ...normalizeMenuColumn(column),
-        ...base,
+        ...base2,
         component: ITableMenu_default
       });
     case void 0:
       return Object.freeze({
         ...normalizeSimpleColumn(column),
-        ...base,
+        ...base2,
         component: ITableText_default
       });
   }

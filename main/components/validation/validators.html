@@ -26,7 +26,7 @@
     "@fkui/vue/selectors": "../../assets/vendor-fkui-vue-selectors-8b05fd.js",
     "@fkui/logic": "../../assets/vendor-fkui-logic-7866a8.js",
     "@fkui/date": "../../assets/vendor-fkui-date-e69aa3.js",
-    "@fkui/vue": "../../assets/vendor-fkui-vue-612edb.js",
+    "@fkui/vue": "../../assets/vendor-fkui-vue-d1bbce.js",
     "@fkui/vue-labs": "../../assets/vendor-fkui-vue-labs-ba4509.js",
     "@forsakringskassan/docs-live-example": "../../assets/vendor-forsakringskassan-docs-live-example-397dc2.js"
   },
@@ -35,7 +35,7 @@
     "../../assets/vendor-fkui-vue-selectors-8b05fd.js": "sha384-2mnkTHm7o+ZAcO/zNNF4QL71Iw2LhmAkVUK7+jnhoZ1o5YP4KO3kW5cPW5lEl+P9",
     "../../assets/vendor-fkui-logic-7866a8.js": "sha384-eXsoTVUCSvvgA62uGrKZbhHoXqCpRXd2WnxidTe6ei5+SaNSL6q3l3M9UO+UyvQs",
     "../../assets/vendor-fkui-date-e69aa3.js": "sha384-jnB2UL07zrp0tG0WvHrWGs8AwuSkGCNmCw+vyrs6LHSKH1uvPeuA1mHMcqgmKzdA",
-    "../../assets/vendor-fkui-vue-612edb.js": "sha384-uk8OQJ4KV+c5h7Ub9XHhmiSHHQQAtyPJ0wyADOJqlKrgwiwvUqp039IJJasQ04pj",
+    "../../assets/vendor-fkui-vue-d1bbce.js": "sha384-UXlcimVFstdN/kqp55sXbKf8iaNLtTQ1dpnBbgR06ulikYgT/iAOXu3nmKDexex0",
     "../../assets/vendor-fkui-vue-labs-ba4509.js": "sha384-MwxKgbRV1dhrw8gIkySd60ZTBVb99sGn4CPxhX0WT73SmZJmKYZN8fccJnaMqAIu",
     "../../assets/vendor-forsakringskassan-docs-live-example-397dc2.js": "sha384-tV9GNfyo7hj3EgVS5G7SAzwdunjkG1A4IfBl69A2sM1edYoEeESy2IQ3Qw/MfRnJ"
   }
@@ -9066,9 +9066,20 @@ Max antal tecken är konfigurerbart.</p>
 <li>Max antal tecken följer det angivna värdet (konfigurerbart).</li>
 </ul>
 <p class="docs-paragraph">Utgångsvärdet för max antal tecken för hela mejladressen är 254 tecken och för <strong>localpart</strong> är utgångsvärdet för max antal tecken 64.</p>
+<p class="docs-paragraph">Validatorn godkänner inte andra tecken än a-z, 0-9, bindestreck och punkt i <strong>domain</strong>, till exempel å, ä, ö eller é.
+En domän med sådana tecken är giltig först när den är skriven som <a href="https://en.wikipedia.org/wiki/Punycode">punycode</a>, till exempel <code>a@xn--5ca.example</code> i stället för <code>a@å.example</code>.
+Vissa webbläsare, men inte alla, konverterar själva domänen till punycode, om det behövs, när användaren skriver in mejladressen i ett fält med <code>type=&quot;email&quot;</code>.
+I övriga webbläsare får användaren ett valideringsfel om domänen innehåller sådana tecken.</p>
+<p class="docs-paragraph">Det är alltså vilken <code>type</code> i input-elementet som avgör hur det blir:</p>
+<ul>
+<li><code>f-email-text-field</code> får <code>type=&quot;email&quot;</code> utan att du behöver ange det.</li>
+<li><code>f-text-field</code> har <code>type=&quot;text&quot;</code> om du inte anger något annat.
+Webbläsaren konverterar då aldrig domänen och en domän med andra tecken än a-z, 0-9 och bindestreck ger alltid valideringsfel.</li>
+<li>Med <code>type=&quot;email&quot;</code> kan webbläsaren konvertera domänen, men inte alla webbläsare gör det.</li>
+</ul>
 
                 <div
-                    id="example-2182a7"
+                    id="example-d6dcdb"
                     class="code-preview code-preview--default"
                     
                     data-tags="nomarkup"
@@ -9091,7 +9102,7 @@ Max antal tecken är konfigurerbart.</p>
             <p class="docs-paragraph">Skriv så här i kod när användaren ska fylla i mejladress:</p>
 
                 <div
-                    id="example-98672d"
+                    id="example-982dbe"
                     class="code-preview code-preview--default"
                     
                     
@@ -9118,7 +9129,7 @@ Mejladressen är inte rätt ifylld.</p>
 </ul>
 
                 <div
-                    id="example-9c0b11"
+                    id="example-20ad6b"
                     class="code-preview code-preview--default"
                     
                     data-tags="nomarkup"
@@ -9141,7 +9152,7 @@ Mejladressen är inte rätt ifylld.</p>
             <p class="docs-paragraph">Skriv så här i kod när användare ska fylla i postnummer:</p>
 
                 <div
-                    id="example-379218"
+                    id="example-1ad274"
                     class="code-preview code-preview--default"
                     
                     
@@ -9173,7 +9184,7 @@ Fyll i postnumret med fem siffror.</p>
 </ul>
 
                 <div
-                    id="example-4eba74"
+                    id="example-0fe87b"
                     class="code-preview code-preview--default"
                     
                     data-tags="nomarkup"
@@ -9196,7 +9207,7 @@ Fyll i postnumret med fem siffror.</p>
             <p class="docs-paragraph">Skriv så här i kod när användaren ska fylla i telefonnummer:</p>
 
                 <div
-                    id="example-5da70e"
+                    id="example-1281db"
                     class="code-preview code-preview--default"
                     
                     
@@ -9225,7 +9236,7 @@ Kolla att telefonnumret stämmer.</p>
 </ul>
 
                 <div
-                    id="example-e1d013"
+                    id="example-a0807d"
                     class="code-preview code-preview--default"
                     
                     data-tags="nomarkup"
@@ -9248,7 +9259,7 @@ Kolla att telefonnumret stämmer.</p>
             <p class="docs-paragraph">Skriv så här i kod när användaren ska fylla i bankgiro:</p>
 
                 <div
-                    id="example-ca6d16"
+                    id="example-2c8e89"
                     class="code-preview code-preview--default"
                     
                     
@@ -9280,7 +9291,7 @@ Fyll i bankgironumret med sju eller åtta siffror och bindestreck.</p>
 </ul>
 
                 <div
-                    id="example-be97b4"
+                    id="example-3b597d"
                     class="code-preview code-preview--default"
                     
                     data-tags="nomarkup"
@@ -9303,7 +9314,7 @@ Fyll i bankgironumret med sju eller åtta siffror och bindestreck.</p>
             <p class="docs-paragraph">Skriv så här i kod när användaren ska fylla i clearingnummer:</p>
 
                 <div
-                    id="example-ef7832"
+                    id="example-d8c04b"
                     class="code-preview code-preview--default"
                     
                     
@@ -9331,7 +9342,7 @@ Fyll i ett clearingnummer.</p>
 </ul>
 
                 <div
-                    id="example-2d5c73"
+                    id="example-a96e30"
                     class="code-preview code-preview--default"
                     
                     data-tags="nomarkup"
@@ -9354,7 +9365,7 @@ Fyll i ett clearingnummer.</p>
             <p class="docs-paragraph">Skriv så här i kod när användaren ska fylla i kontonummer:</p>
 
                 <div
-                    id="example-db5e51"
+                    id="example-f10871"
                     class="code-preview code-preview--default"
                     
                     
@@ -9385,7 +9396,7 @@ Max åtta tecken får vara siffror.</li>
 </ul>
 
                 <div
-                    id="example-8250b8"
+                    id="example-4caf3b"
                     class="code-preview code-preview--default"
                     
                     data-tags="nomarkup"
@@ -9408,7 +9419,7 @@ Max åtta tecken får vara siffror.</li>
             <p class="docs-paragraph">Skriv så här i kod när användaren ska fylla i plusgiro:</p>
 
                 <div
-                    id="example-9a4044"
+                    id="example-0ae214"
                     class="code-preview code-preview--default"
                     
                     
@@ -9500,9 +9511,9 @@ Fyll i plusgironumret med siffror och bindestreck.</p>
         <a class="docs-footer__anchor" href="../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">main</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/872b9572e60bbbe2a3baa9af331c9a17a7e540df">872b957</a>)<br />
+<div class="version"><span class="version-text-block">main</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/655404447ff2164ef887080859a53f4203c19c87">6554044</a>)<br />
         
-       <span class="version-text-block">2026-12-04 08:44</span>
+       <span class="version-text-block">2026-12-04 09:41</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">

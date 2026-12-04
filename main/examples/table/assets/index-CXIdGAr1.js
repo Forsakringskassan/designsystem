@@ -29111,6 +29111,180 @@ function addInputValidators(inputElement, type) {
 function isAlphanumeric(e) {
 	return e.key.length === 1 && !e.ctrlKey && !e.metaKey;
 }
+/** Highest positive signed 32-bit float value */
+var maxInt = 0x7fffffff;
+/** Bootstring parameters */
+var base = 36;
+var tMin = 1;
+var tMax = 26;
+var skew = 38;
+var damp = 700;
+var initialBias = 72;
+var initialN = 128;
+var delimiter = "-";
+/** Regular expressions */
+var regexPunycode = /^xn--/;
+var regexSeparators = /[\x2E\u3002\uFF0E\uFF61]/g;
+/** Error messages */
+var errors = {
+	"overflow": "Overflow: input needs wider integers to process",
+	"not-basic": "Illegal input >= 0x80 (not a basic code point)",
+	"invalid-input": "Invalid input"
+};
+/** Convenience shortcuts */
+var baseMinusTMin = 35;
+var floor = Math.floor;
+String.fromCharCode;
+/**
+* A generic error utility function.
+* @private
+* @param {String} type The error type.
+* @returns {Error} Throws a `RangeError` with the applicable error message.
+*/
+function error(type) {
+	throw new RangeError(errors[type]);
+}
+/**
+* A generic `Array#map` utility function.
+* @private
+* @param {Array} array The array to iterate over.
+* @param {Function} callback The function that gets called for every array
+* item.
+* @returns {Array} A new array of values returned by the callback function.
+*/
+function map(array, callback) {
+	const result = [];
+	let length = array.length;
+	while (length--) result[length] = callback(array[length]);
+	return result;
+}
+/**
+* A simple `Array#map`-like wrapper to work with domain name strings or email
+* addresses.
+* @private
+* @param {String} domain The domain name or email address.
+* @param {Function} callback The function that gets called for every
+* character.
+* @returns {String} A new string of characters returned by the callback
+* function.
+*/
+function mapDomain(domain, callback) {
+	const parts = domain.split("@");
+	let result = "";
+	if (parts.length > 1) {
+		result = parts[0] + "@";
+		domain = parts[1];
+	}
+	domain = domain.replace(regexSeparators, ".");
+	const encoded = map(domain.split("."), callback).join(".");
+	return result + encoded;
+}
+/**
+* Converts a basic code point into a digit/integer.
+* @see `digitToBasic()`
+* @private
+* @param {Number} codePoint The basic numeric code point value.
+* @returns {Number} The numeric value of a basic code point (for use in
+* representing integers) in the range `0` to `base - 1`, or `base` if
+* the code point does not represent a value.
+*/
+var basicToDigit = function(codePoint) {
+	if (codePoint >= 48 && codePoint < 58) return 26 + (codePoint - 48);
+	if (codePoint >= 65 && codePoint < 91) return codePoint - 65;
+	if (codePoint >= 97 && codePoint < 123) return codePoint - 97;
+	return base;
+};
+/**
+* Bias adaptation function as per section 3.4 of RFC 3492.
+* https://tools.ietf.org/html/rfc3492#section-3.4
+* @private
+*/
+var adapt = function(delta, numPoints, firstTime) {
+	let k = 0;
+	delta = firstTime ? floor(delta / damp) : delta >> 1;
+	delta += floor(delta / numPoints);
+	for (; delta > 455; k += base) delta = floor(delta / baseMinusTMin);
+	return floor(k + 36 * delta / (delta + skew));
+};
+/**
+* Converts a Punycode string of ASCII-only symbols to a string of Unicode
+* symbols.
+* @memberOf punycode
+* @param {String} input The Punycode string of ASCII-only symbols.
+* @returns {String} The resulting string of Unicode symbols.
+*/
+var decode$1 = function(input) {
+	const output = [];
+	const inputLength = input.length;
+	let i = 0;
+	let n = initialN;
+	let bias = initialBias;
+	let basic = input.lastIndexOf(delimiter);
+	if (basic < 0) basic = 0;
+	for (let j = 0; j < basic; ++j) {
+		if (input.charCodeAt(j) >= 128) error("not-basic");
+		output.push(input.charCodeAt(j));
+	}
+	for (let index = basic > 0 ? basic + 1 : 0; index < inputLength;) {
+		const oldi = i;
+		for (let w = 1, k = base;; k += base) {
+			if (index >= inputLength) error("invalid-input");
+			const digit = basicToDigit(input.charCodeAt(index++));
+			if (digit >= base) error("invalid-input");
+			if (digit > floor((maxInt - i) / w)) error("overflow");
+			i += digit * w;
+			const t = k <= bias ? tMin : k >= bias + tMax ? tMax : k - bias;
+			if (digit < t) break;
+			const baseMinusT = base - t;
+			if (w > floor(maxInt / baseMinusT)) error("overflow");
+			w *= baseMinusT;
+		}
+		const out = output.length + 1;
+		bias = adapt(i - oldi, out, oldi == 0);
+		if (floor(i / out) > maxInt - n) error("overflow");
+		n += floor(i / out);
+		i %= out;
+		output.splice(i++, 0, n);
+	}
+	return String.fromCodePoint(...output);
+};
+/**
+* Converts a Punycode string representing a domain name or an email address
+* to Unicode. Only the Punycoded parts of the input will be converted, i.e.
+* it doesn't matter if you call it on a string that has already been
+* converted to Unicode.
+* @memberOf punycode
+* @param {String} input The Punycoded domain name or email address to
+* convert to Unicode.
+* @returns {String} The Unicode representation of the given Punycode
+* string.
+*/
+var toUnicode = function(input) {
+	return mapDomain(input, function(string) {
+		return regexPunycode.test(string) ? decode$1(string.slice(4).toLowerCase()) : string;
+	});
+};
+/**
+* Converts punycode labels (`xn--`) in the domain part of an email address to
+* unicode, e.g. `a@xn--5ca.example` becomes `a@å.example`.
+*
+* Browsers differ in how they handle the domain of an `<input type="email">`.
+* Some (e.g. Chromium-based ones) convert it to punycode but the user expects
+* to see what they typed. Labels which cannot be decoded are left untouched.
+*
+* @internal
+*/
+function punycodeToUnicode(email) {
+	const at = email.lastIndexOf("@");
+	if (at === -1) return email;
+	return email.slice(0, at + 1) + email.slice(at + 1).split(".").map((label) => {
+		try {
+			return toUnicode(label);
+		} catch {
+			return label;
+		}
+	}).join(".");
+}
 var _hoisted_1$41 = ["id", "aria-invalid"];
 var _hoisted_2$31 = {
 	key: 0,
@@ -29336,6 +29510,10 @@ var ITableText_default = /* @__PURE__ */ defineComponent({
 			}
 			return value.toString();
 		}
+		function displayValue() {
+			const value = fromColumnValue();
+			return __props.column.type === "text:email" ? punycodeToUnicode(value) : value;
+		}
 		function toColumnValue(value) {
 			assertRef(validity);
 			if (validity.value.isValid) {
@@ -29440,7 +29618,7 @@ var ITableText_default = /* @__PURE__ */ defineComponent({
 				onKeydown
 			}, [visible.value ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
 				createBaseVNode("div", { class: normalizeClass(divClasses.value) }, [
-					createBaseVNode("span", { class: normalizeClass(["table-ng__editable__text", { "table-ng__editable__text--wrap": __props.column.wrap }]) }, toDisplayString(fromColumnValue()), 3),
+					createBaseVNode("span", { class: normalizeClass(["table-ng__editable__text", { "table-ng__editable__text--wrap": __props.column.wrap }]) }, toDisplayString(displayValue()), 3),
 					_cache[2] || (_cache[2] = createTextVNode()),
 					viewModeErrorMessage.value ? (openBlock(), createElementBlock("span", _hoisted_2$31, toDisplayString(viewModeErrorMessage.value), 1)) : createCommentVNode("v-if", true),
 					_cache[3] || (_cache[3] = createTextVNode()),
@@ -29486,7 +29664,7 @@ var ITableText_default = /* @__PURE__ */ defineComponent({
 			}, [visible.value ? (openBlock(), createElementBlock("div", {
 				key: 0,
 				class: normalizeClass(["table-ng__cell--static__text", { "table-ng__cell--static__text--wrap": __props.column.wrap }])
-			}, toDisplayString(fromColumnValue()), 3)) : createCommentVNode("v-if", true)], 34));
+			}, toDisplayString(displayValue()), 3)) : createCommentVNode("v-if", true)], 34));
 		};
 	}
 });
