@@ -33,7 +33,7 @@ export default defineComponent({
             required: false,
             default: parseNumber,
         },
-        maxLength: {
+        maxlength: {
             type: Number,
             required: false,
             default: 20,
@@ -45,7 +45,7 @@ export default defineComponent({
     mounted() {
         const inputElement = getInputElement(this);
         inputElement.setAttribute("inputmode", "numeric");
-        inputElement.setAttribute("maxlength", this.maxLength.toString());
+        inputElement.setAttribute("maxlength", this.maxlength.toString());
 
         ValidationService.addValidatorsToElement(
             inputElement,

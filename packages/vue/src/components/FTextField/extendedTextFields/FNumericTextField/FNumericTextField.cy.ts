@@ -1,9 +1,4 @@
-import {
-    type Component,
-    type DefineComponent,
-    defineComponent,
-    reactive,
-} from "vue";
+import { type Component, type DefineComponent, defineComponent } from "vue";
 import { FTextFieldPageObject } from "../../../../cypress";
 import FNumericTextField from "./FNumericTextField.vue";
 
@@ -162,7 +157,7 @@ it("should show format error message when v-model has wrong value upon mount", (
 });
 
 it("should have 20 characters max length as default", () => {
-    const data = reactive<{ value: string | number }>({ value: "" });
+    const data: { value: string | number } = { value: "" };
     const TestComponent = defineComponent({
         name: "TestComponent",
         template: /* HTML */ `
@@ -186,14 +181,14 @@ it("should have 20 characters max length as default", () => {
 });
 
 it("should allow max length", () => {
-    const data = reactive<{ value: string | number }>({ value: "" });
+    const data: { value: string | number } = { value: "" };
     const TestComponent = defineComponent({
         name: "TestComponent",
         template: /* HTML */ `
             <f-numeric-text-field
                 v-model="value"
                 v-test="'textField'"
-                :maxLength="4"
+                :maxlength="4"
             >
                 Test
             </f-numeric-text-field>
