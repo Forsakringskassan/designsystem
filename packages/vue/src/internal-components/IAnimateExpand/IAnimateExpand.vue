@@ -36,6 +36,7 @@ export default defineComponent({
          */
         expanded: {
             type: [String, Number, Boolean],
+            /* eslint-disable-next-line vue/no-boolean-default -- false positive, since it can take an string and number as well it does not default to `false` as the rule suggests */
             default: true,
         },
         /* Toggle opacity in animation */
