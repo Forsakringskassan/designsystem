@@ -52,10 +52,20 @@ I {@link colors#semantiska_farger Semantiska färger} kan du söka efter en fär
 Det här påverkar dig som använder `@fkui/theme-default` i din applikation.
 
 Temat läses inte längre in automatiskt när du importerar paketet.
-Du väljer själv var och hur det ska användas.
+Du väljer själv var och hur det ska användas med specifika mixiner.
 
 Om du tidigare använde `@use "@fkui/theme-default"` i Sass lades det ljusa temats CSS-variabler automatiskt till globalt i applikationen.
-Så fungerar det inte längre.
+Det fanns även möjlighet att förhindra att det lades in globalt genom att passa in `$global: false`.
+I version 7 är `$global`-parametern borttagen så den ska inte längre användas:
+
+```diff
+-@use "@fkui/theme-default" as theme with (
+-    $global: false
+-);
++@use "@fkui/theme-default" as theme;
+```
+
+### Aktivera temat med mixiner
 
 För att aktivera det ljusa temat på hela sidan med Sass, använd mixinen `theme.light`:
 
