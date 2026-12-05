@@ -33,6 +33,11 @@ export default defineComponent({
             required: false,
             default: parseNumber,
         },
+        maxlength: {
+            type: Number,
+            required: false,
+            default: 20,
+        },
     },
     setup(props) {
         return useTextFieldSetup(props);
@@ -40,7 +45,7 @@ export default defineComponent({
     mounted() {
         const inputElement = getInputElement(this);
         inputElement.setAttribute("inputmode", "numeric");
-        inputElement.setAttribute("maxlength", "20");
+        inputElement.setAttribute("maxlength", this.maxlength.toString());
 
         ValidationService.addValidatorsToElement(
             inputElement,
