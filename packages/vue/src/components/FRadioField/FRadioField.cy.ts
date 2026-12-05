@@ -21,6 +21,7 @@ function createComponent(template: string): DefineComponent {
         data() {
             return {
                 radioModel: "",
+                modelValue: true,
             };
         },
         mounted() {
@@ -256,6 +257,25 @@ describe("FRadioField", () => {
         radio1.details().should("be.visible");
         radio2.details().should("be.visible");
         cy.get("fieldset").should("exist");
+        cy.get("fieldset").toMatchScreenshot({ baseDelay: 500 });
+    });
+
+    it("should set a specific color for the radio buttons if they are disabled", () => {
+        const template = /* HTML */ `
+            <f-fieldset name="disabled-radio-buttons" border>
+                <template #default>
+                    <f-radio-field v-model="modelValue" disabled :value="true">
+                        Yes
+                    </f-radio-field>
+                    <f-radio-field v-model="modelValue" disabled :value="false">
+                        No
+                    </f-radio-field>
+                </template>
+            </f-fieldset>
+        `;
+
+        cy.mount(createComponent(template));
+
         cy.get("fieldset").toMatchScreenshot({ baseDelay: 500 });
     });
 
