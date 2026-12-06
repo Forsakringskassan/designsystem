@@ -90,8 +90,8 @@
     }
   },
   "devDependencies": {
-    "@babel/core": "7.29.16",
-    "@babel/preset-env": "7.29.14",
+    "@babel/core": "7.29.17",
+    "@babel/preset-env": "7.29.17",
     "@fkui/cypress-split": "*",
     "@forsakringskassan/commitlint-config": "4.2.8",
     "@forsakringskassan/cypress-config": "1.11.2",
