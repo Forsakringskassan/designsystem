@@ -9771,6 +9771,11 @@ body:has(#mobile-toggle:checked) {
   overflow-y: initial;
 }
 
+.code-preview,
+.user-theme {
+  font-family: var(--f-font-family);
+}
+
 /* sfc-style:/home/runner/work/docs-live-example/docs-live-example/src/LiveExampleSourcecode.vue?type=style&index=0 */
 .collapsed[data-v-7a98eb26] {
   display: none;
