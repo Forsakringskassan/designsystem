@@ -74,22 +74,41 @@ describe("FBadge", () => {
         });
     });
 
-    describe("screenshots narrow viewport", () => {
+    describe("Visual forcedColor", () => {
+        const forcedColorModes = ["none", "dark", "light"] as const;
+
         beforeEach(() => {
             cy.viewport(200, 700);
         });
 
-        it("Badges text on multiple lines", () => {
-            cy.mount(createComponent(false));
-            cy.get('[data-test="badges"]').scrollIntoView();
-            cy.get('[data-test="badges"]').toMatchScreenshot(0.05);
-        });
+        for (const mode of Object.values(forcedColorModes)) {
+            it(`Badges text on multiple lines for mode, ${mode} (visual)`, () => {
+                if (mode !== "none") {
+                    cy.prefersColorScheme(mode);
+                    cy.forcedColors("active");
+                }
 
-        it("Badges inverted text on multiple lines", () => {
-            cy.mount(createComponent(true));
-            cy.get('[data-test="badges"]').scrollIntoView();
-            cy.get('[data-test="badges"]').toMatchScreenshot(0.05);
-        });
+                cy.mount(createComponent(false));
+                cy.get('[data-test="badges"]').scrollIntoView();
+                cy.get('[data-test="badges"]').toMatchScreenshot({
+                    baseDelay: 500,
+                });
+            });
+        }
+        for (const mode of Object.values(forcedColorModes)) {
+            it(`Badges inverted text on multiple lines for mode, ${mode} (visual)`, () => {
+                if (mode !== "none") {
+                    cy.prefersColorScheme(mode);
+                    cy.forcedColors("active");
+                }
+
+                cy.mount(createComponent(true));
+                cy.get('[data-test="badges"]').scrollIntoView();
+                cy.get('[data-test="badges"]').toMatchScreenshot({
+                    baseDelay: 500,
+                });
+            });
+        }
     });
 
     describe("density", () => {
