@@ -16651,6 +16651,7 @@ function _sfc_render$26(_ctx, _cache, $props, $setup, $data, $options) {
 	], 8, _hoisted_6$14));
 }
 var FLabel_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(FLabel_vue_vue_type_script_lang_default, [["render", _sfc_render$26]]);
+String.fromCharCode;
 function resolveWidthClass(words, inline) {
 	return inline ? void 0 : words.split(" ").map((word) => `i-width-${word}`).join(" ");
 }
