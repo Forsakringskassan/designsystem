@@ -6910,14 +6910,12 @@ Använd till exempel en textvariabel för <code>color</code> och en bakgrundsvar
 Om temat senare byter nyans för vanlig text kan du fortsätta använda samma variabel.</p>
 <p class="docs-paragraph">I <a href="../../../styles/colors.html#semantiska_farger">Semantiska färger</a> kan du söka efter en färgvariabel och se vilken färg den har i ljust och mörkt tema.</p>
 <h2 id="anvandning_utav_temat" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#anvandning_utav_temat">Användning utav temat</a></h2><p class="docs-paragraph">Det här påverkar dig som använder <code>@fkui/theme-default</code> i din applikation.</p>
-<p class="docs-paragraph">Temat läses inte längre in automatiskt när du importerar paketet.
-Du väljer själv var och hur det ska användas.</p>
-<p class="docs-paragraph">Om du tidigare använde <code>@use &quot;@fkui/theme-default&quot;</code> i Sass lades det ljusa temats CSS-variabler automatiskt till globalt i applikationen.
-Så fungerar det inte längre.</p>
-<p class="docs-paragraph">För att aktivera det ljusa temat på hela sidan med Sass, använd mixinen <code>theme.light</code>:</p>
+<p class="docs-paragraph">Paketet har inte längre någon standardexport som läser in temat automatiskt.</p>
+<h3 id="sass" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#sass">Sass</a></h3><p class="docs-paragraph">Tidigare lade <code>@use &quot;@fkui/theme-default&quot;</code> automatiskt till det ljusa temats CSS-variabler globalt.
+Nu måste du själv aktivera temat med specifika Sass mixins:</p>
 
                 <div
-                    id="example-2d1281"
+                    id="example-6fd742"
                     class="code-preview code-preview--default"
                     
                     
@@ -6929,27 +6927,45 @@ Så fungerar det inte längre.</p>
 <span class="hljs-selector-pseudo">:root</span> {
     <span class="hljs-keyword">@include</span> theme.light;
 }
-
-<span class="hljs-comment">/* Begränsa temats CSS-variabler till en specifik del av sidan */</span>
-<span class="hljs-selector-class">.my-scope</span> {
-    <span class="hljs-keyword">@include</span> theme.light;
-}
 </code></pre>
                 </div>
-            <p class="docs-paragraph">Du kan också importera CSS-filen från applikationens JavaScript:</p>
+            <p class="docs-paragraph">Om du tidigare angav <code>$global: false</code> för att förhindra att temat lades till globalt behöver du bara ta bort parametern, eftersom det nu är standardbeteendet:</p>
 
                 <div
-                    id="example-230cd4"
+                    id="example-18431b"
                     class="code-preview code-preview--default"
                     
                     
-                    data-language="javascript"
+                    data-language="diff"
                 >
                     
-                    <pre class="code-preview__markup"><code class="hljs lang-javascript" tabindex="0"><span class="hljs-keyword">import</span> <span class="hljs-string">&quot;@fkui/theme-default/theme-light&quot;</span>;
+                    <pre class="code-preview__markup"><code class="hljs lang-diff" tabindex="0"><span class="hljs-deletion">-@use &quot;@fkui/theme-default&quot; as theme with (</span>
+<span class="hljs-deletion">-    $global: false</span>
+<span class="hljs-deletion">-);</span>
+<span class="hljs-addition">+@use &quot;@fkui/theme-default&quot; as theme;</span>
 </code></pre>
                 </div>
-            <p class="docs-paragraph">Läs mer om hur du använder standardtemat i <a href="https://github.com/Forsakringskassan/designsystem/tree/main/packages/theme-default">dokumentationen för <code>@fkui/theme-default</code></a>.</p>
+            <h3 id="css" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#css">CSS</a></h3><p class="docs-paragraph">Tidigare läste <code>import &quot;@fkui/theme-default&quot;</code> in det ljusa temat som standard.
+Nu måste du ange vilket tema du vill använda:</p>
+<ul>
+<li><code>@fkui/theme-default/theme-light</code>: ljust tema.</li>
+<li><code>@fkui/theme-default/theme-dark</code>: mörkt tema.</li>
+<li><code>@fkui/theme-default/theme-auto</code>: ljust eller mörkt tema utifrån användarens systeminställning.</li>
+</ul>
+
+                <div
+                    id="example-a46306"
+                    class="code-preview code-preview--default"
+                    
+                    
+                    data-language="diff"
+                >
+                    
+                    <pre class="code-preview__markup"><code class="hljs lang-diff" tabindex="0"><span class="hljs-deletion">-import &quot;@fkui/theme-default&quot;;</span>
+<span class="hljs-addition">+import &quot;@fkui/theme-default/theme-light&quot;;</span>
+</code></pre>
+                </div>
+            <p class="docs-paragraph">Läs mer i <a href="../../use-design-system/getting-started-application.html#satt_valt_tema_for_applikation">Sätt valt tema för applikation</a>.</p>
 
 
                     </div>
@@ -7018,9 +7034,9 @@ Så fungerar det inte längre.</p>
         <a class="docs-footer__anchor" href="../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">test/darkmodeFBadge</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/e4873af305792f8313cbe95eda666b3728831941">e4873af</a>)<br />
+<div class="version"><span class="version-text-block">test/darkmodeFBadge</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/27f21011bafbd105ebf3bbe8edc6b2493c8b9fe7">27f2101</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1945">PR 1945</a><br />
-       <span class="version-text-block">2026-12-07 09:41</span>
+       <span class="version-text-block">2026-12-07 10:57</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">
