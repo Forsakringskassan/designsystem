@@ -64,6 +64,10 @@ const {
     rowClass?: (row: T) => HTMLAttributes["class"];
     striped?: boolean;
     disableDividers?: boolean;
+    /**
+     * Enables row selection, either a single row (`"single"`) or multiple rows (`"multi"`).
+     * Changing selection mode clears `selectedRows`.
+     */
     selectable?: "single" | "multi";
     expandableAttribute?: ExpandableAttribute;
 }>();
@@ -366,7 +370,7 @@ function isAriaSelected(level: number = 1, row: T): boolean {
 const { onPopupError, onClosePopupError, activeErrorAnchor } = usePopupError();
 
 const { selectableHeaderState, toggleSelectableHeader, selectableRowState, toggleSelectableRow } = useSelectable({
-    selectable,
+    selectable: () => selectable,
     selectedRows,
     rows: selectableRows,
 });

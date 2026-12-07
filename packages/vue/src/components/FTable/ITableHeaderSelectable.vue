@@ -15,7 +15,7 @@ const $t = useTranslate();
 const indeterminate = computed(() => state === "indeterminate");
 /* eslint-disable-next-line unicorn/prefer-logical-operator-over-ternary -- false positive */
 const checked = computed(() => (state === "indeterminate" ? false : state));
-const expose: Partial<FTableCellApi> = {};
+const expose: FTableCellApi = { tabstopEl: useTemplateRef("input") };
 const ariaLabel = computed(() => {
     if (!checked.value || indeterminate.value) {
         /** Screenreader text for "toggle all" checkbox when not all rows are selected. */
@@ -25,11 +25,6 @@ const ariaLabel = computed(() => {
     /** Screenreader text for "toggle all" checkbox when all rows are selected. */
     return $t("fkui.ftable.unselect-all.aria-label", "Avmarkera alla rader");
 });
-if (selectable === "multi") {
-    const inputRef = useTemplateRef("input");
-    expose.tabstopEl = inputRef;
-}
-
 defineExpose(expose);
 </script>
 
