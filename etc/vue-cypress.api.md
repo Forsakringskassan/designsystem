@@ -46,6 +46,25 @@ export class CalendarPageObject implements BasePageObject {
     yearSelectorListbox(): DefaultCypressChainable;
 }
 
+// @internal (undocumented)
+export const colorSchemes: readonly [{
+    readonly mode: "none";
+    readonly value: "light";
+    readonly description: "Light";
+}, {
+    readonly mode: "none";
+    readonly value: "dark";
+    readonly description: "Dark";
+}, {
+    readonly mode: "active";
+    readonly value: "light";
+    readonly description: "High Contrast Light";
+}, {
+    readonly mode: "active";
+    readonly value: "dark";
+    readonly description: "High Contrast Dark";
+}];
+
 // @public (undocumented)
 export enum dayType {
     // (undocumented)

@@ -5,6 +5,7 @@ import {
     densityWrapperWidth,
 } from "@fkui/test-utils/vue";
 import { FBadgePageObject } from "../../cypress";
+import { colorSchemes } from "../../cypress/color-scheme";
 import FBadge from "./FBadge.vue";
 
 function createComponent(inverted: boolean): DefineComponent {
@@ -74,22 +75,21 @@ describe("FBadge", () => {
         });
     });
 
-    describe("screenshots narrow viewport", () => {
+    describe("Visual", () => {
         beforeEach(() => {
-            cy.viewport(200, 700);
+            cy.viewport(200, 500);
         });
-
-        it("Badges text on multiple lines", () => {
-            cy.mount(createComponent(false));
-            cy.get('[data-test="badges"]').scrollIntoView();
-            cy.get('[data-test="badges"]').toMatchScreenshot(0.05);
-        });
-
-        it("Badges inverted text on multiple lines", () => {
-            cy.mount(createComponent(true));
-            cy.get('[data-test="badges"]').scrollIntoView();
-            cy.get('[data-test="badges"]').toMatchScreenshot(0.05);
-        });
+        for (const colorScheme of colorSchemes) {
+            it(colorScheme.description, () => {
+                cy.prefersColorScheme(colorScheme.value);
+                cy.forcedColors(colorScheme.mode);
+                cy.mount(createComponent(false));
+                cy.get('[data-test="badges"]').scrollIntoView();
+                cy.get('[data-test="badges"]').toMatchScreenshot({
+                    baseDelay: 500,
+                });
+            });
+        }
     });
 
     describe("density", () => {

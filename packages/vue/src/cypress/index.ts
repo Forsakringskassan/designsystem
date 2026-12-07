@@ -1,4 +1,5 @@
 export { type BasePageObject, type DefaultCypressChainable } from "./common";
+export { colorSchemes } from "./color-scheme";
 export { FCalendarDayPageObject, dayType } from "./FCalendarDay.pageobject";
 export { FBadgePageObject } from "./FBadge.pageobject";
 export { FCheckboxFieldPageObject } from "./FCheckboxField.pageobject";
