@@ -237,10 +237,12 @@ exports[`snapshots > should match snapshot with notification 1`] = `
             Du har 2 notifieringar.
           </span>
            
+          
           <f-icon-stub
             library="f"
             name="bell"
           />
+          
         </span>
       </span>
        

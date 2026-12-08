@@ -113,6 +113,7 @@ function dispatchEvent(
 function triggerValidityEvent(
     eventName: string,
     inputValue: string | boolean,
+    /* eslint-disable-next-line unicorn/prefer-options-parameter -- technical debt */
     type: "text" | "radio" = "text",
     validityConfigs = lazyValidatorConfigs,
     /* eslint-disable-next-line unicorn/no-object-as-default-parameter -- technical debt */

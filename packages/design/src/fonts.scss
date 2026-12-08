@@ -1,3 +1,8 @@
+// @deprecated
+// Deprecated and to be removed in next major
+// Cannot be removed without a breaking change since it is used by applications.
+
+// This variable is defined in @fkui/font-default, or should be defined by the application if any other font is used.
 body {
     font-family: var(--f-font-family);
 }

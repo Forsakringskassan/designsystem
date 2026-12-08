@@ -1,7 +1,12 @@
 {
     "gitignore": true,
     "globs": ["**/*.md"],
-    "ignores": ["**/node_modules/**", "etc/*.api.md", "etc/docs-manifest.md"],
+    "ignores": [
+        "**/node_modules/**",
+        "etc/*.api.md",
+        "etc/docs-manifest.md",
+        "CHANGELOG.md",
+    ],
     "customRules": ["markdownlint-rule-max-one-sentence-per-line"],
     "config": {
         /* enable all rules by default */

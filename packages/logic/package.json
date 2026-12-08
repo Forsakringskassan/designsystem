@@ -1,6 +1,6 @@
 {
   "name": "@fkui/logic",
-  "version": "6.65.1",
+  "version": "7.0.0",
   "description": "Logic",
   "keywords": [
     "fkui",
@@ -16,29 +16,24 @@
   "license": "MIT",
   "author": "Försäkringskassan",
   "sideEffects": [
-    "./dist/cjs/polyfills.js",
     "./dist/esm/polyfills.js",
     "./dist/polyfills.js"
   ],
   "exports": {
     ".": {
       "types": "./dist/types/index.d.ts",
-      "import": "./dist/esm/index.js",
-      "require": "./dist/cjs/index.js"
+      "default": "./dist/esm/index.js"
     },
     "./polyfills": {
       "types": "./dist/types/polyfills.d.ts",
-      "import": "./dist/esm/polyfills.js",
-      "require": "./dist/cjs/polyfills.js"
+      "default": "./dist/esm/polyfills.js"
     },
     "./lib/polyfills": {
       "types": "./dist/types/polyfills.d.ts",
-      "import": "./dist/esm/polyfills.js",
-      "require": "./dist/cjs/polyfills.js"
+      "default": "./dist/esm/polyfills.js"
     }
   },
-  "main": "dist/cjs/index.js",
-  "module": "dist/esm/index.js",
+  "main": "dist/esm/index.js",
   "types": "dist/types/index.d.ts",
   "files": [
     "dist"
@@ -59,19 +54,19 @@
     "lodash.clonedeep": "4.5.0"
   },
   "devDependencies": {
-    "@fkui/date": "6.65.1",
-    "@fkui/test-utils": "6.65.1",
-    "@forsakringskassan/vitest-config-jsdom": "5.1.0",
-    "@rollup/plugin-commonjs": "29.0.3",
+    "@fkui/date": "7.0.0",
+    "@fkui/test-utils": "7.0.0",
+    "@forsakringskassan/vitest-config-jsdom": "5.2.0",
+    "@rollup/plugin-commonjs": "29.1.0",
     "@rollup/plugin-node-resolve": "16.0.3",
     "@rollup/plugin-typescript": "12.3.1",
     "@types/lodash.clonedeep": "4.5.9",
-    "rollup": "4.68.7",
+    "rollup": "4.69.3",
     "rollup-plugin-dts": "6.5.1",
-    "vitest": "5.1.1"
+    "vitest": "5.1.2"
   },
   "peerDependencies": {
-    "@fkui/date": "^6.65.1"
+    "@fkui/date": "^7.0.0"
   },
   "engines": {
     "node": "^22.16 || >= 24",

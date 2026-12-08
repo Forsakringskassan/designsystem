@@ -1,6 +1,6 @@
 {
   "name": "@fkui/vue-labs",
-  "version": "6.65.1",
+  "version": "7.0.0",
   "description": "Experimental and unstable FKUI components",
   "keywords": [
     "fkui",
@@ -19,22 +19,20 @@
   "exports": {
     ".": {
       "types": "./dist/types/index.d.ts",
-      "import": "./dist/esm/index.esm.js",
-      "require": "./dist/cjs/index.cjs.js"
+      "default": "./dist/esm/index.esm.js"
     },
     "./cypress": {
       "types": "./dist/types/cypress.d.ts",
-      "import": "./dist/esm/cypress.esm.js",
-      "require": "./dist/cjs/cypress.cjs.js"
+      "default": "./dist/esm/cypress.esm.js"
     },
     "./style.css": "./dist/esm/style.css",
     "./htmlvalidate": "./htmlvalidate/index.mjs"
   },
-  "main": "./dist/cjs/index.cjs.js",
-  "module": "./dist/esm/index.esm.js",
+  "main": "dist/esm/index.esm.js",
   "types": "./dist/types/index.d.ts",
   "files": [
     "dist",
+    "!dist/cjs",
     "dummy.css",
     "htmlvalidate",
     "!**/examples/**",
@@ -52,31 +50,31 @@
     "start": "vite --"
   },
   "dependencies": {
-    "@vueuse/core": "15.0.0"
+    "@vueuse/core": "15.1.0"
   },
   "devDependencies": {
-    "@fkui/date": "6.65.1",
-    "@fkui/design": "6.65.1",
-    "@fkui/icon-lib-default": "6.65.1",
-    "@fkui/logic": "6.65.1",
-    "@fkui/test-utils": "6.65.1",
-    "@fkui/theme-default": "6.65.0",
-    "@fkui/vue": "6.65.1",
-    "@forsakringskassan/docs-generator": "3.25.0",
-    "@forsakringskassan/vite-lib-config": "6.0.2",
-    "@forsakringskassan/vitest-config-jsdom": "5.1.0",
+    "@fkui/date": "7.0.0",
+    "@fkui/design": "7.0.0",
+    "@fkui/icon-lib-default": "7.0.0",
+    "@fkui/logic": "7.0.0",
+    "@fkui/test-utils": "7.0.0",
+    "@fkui/theme-default": "7.0.0",
+    "@fkui/vue": "7.0.0",
+    "@forsakringskassan/docs-generator": "3.29.0",
+    "@forsakringskassan/vite-lib-config": "6.0.5",
+    "@forsakringskassan/vitest-config-jsdom": "5.2.0",
     "@vue/test-utils": "2.6.0",
     "esbuild": "0.28.2",
-    "vite": "8.3.8",
-    "vitest": "5.1.1",
-    "vue": "3.5.45",
-    "vue-router": "5.5.1"
+    "vite": "8.4.1",
+    "vitest": "5.1.2",
+    "vue": "3.5.47",
+    "vue-router": "5.5.3"
   },
   "peerDependencies": {
-    "@fkui/date": "^6.65.1",
-    "@fkui/design": "^6.65.1",
-    "@fkui/logic": "^6.65.1",
-    "@fkui/vue": "^6.65.1",
+    "@fkui/date": "^7.0.0",
+    "@fkui/design": "^7.0.0",
+    "@fkui/logic": "^7.0.0",
+    "@fkui/vue": "^7.0.0",
     "html-validate": ">= 10.10.0",
     "vue": "^3.5.40"
   },

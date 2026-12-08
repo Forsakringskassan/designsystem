@@ -1,6 +1,6 @@
 {
   "name": "@fkui/example-page-layout",
-  "version": "6.65.1",
+  "version": "7.0.0",
   "private": true,
   "description": "An example and testbed for application layout components",
   "homepage": "https://designsystem.forsakringskassan.se/",
@@ -19,16 +19,16 @@
     "start": "vite --"
   },
   "dependencies": {
-    "@fkui/design": "6.65.1",
-    "@fkui/icon-lib-default": "6.65.1",
-    "@fkui/theme-default": "6.65.0",
-    "@fkui/vue": "6.65.1",
-    "vue": "3.5.45",
-    "vue-router": "5.5.1"
+    "@fkui/design": "7.0.0",
+    "@fkui/icon-lib-default": "7.0.0",
+    "@fkui/theme-default": "7.0.0",
+    "@fkui/vue": "7.0.0",
+    "vue": "3.5.47",
+    "vue-router": "5.5.3"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "6.0.11",
-    "vite": "8.3.8"
+    "vite": "8.4.1"
   },
   "engines": {
     "node": "^22.16 || >= 24",

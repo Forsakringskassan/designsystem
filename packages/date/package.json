@@ -1,6 +1,6 @@
 {
   "name": "@fkui/date",
-  "version": "6.65.1",
+  "version": "7.0.0",
   "description": "Date",
   "keywords": [
     "fkui",
@@ -18,12 +18,10 @@
   "exports": {
     ".": {
       "types": "./dist/types/index.d.ts",
-      "import": "./dist/esm/index.js",
-      "require": "./dist/cjs/index.js"
+      "default": "./dist/esm/index.js"
     }
   },
-  "main": "dist/cjs/index.js",
-  "module": "dist/esm/index.js",
+  "main": "dist/esm/index.js",
   "types": "dist/types/index.d.ts",
   "files": [
     "dist"
@@ -44,12 +42,12 @@
     "dayjs": "1.11.23"
   },
   "devDependencies": {
-    "@forsakringskassan/vitest-config": "5.1.0",
-    "@rollup/plugin-commonjs": "29.0.3",
+    "@forsakringskassan/vitest-config": "5.2.0",
+    "@rollup/plugin-commonjs": "29.1.0",
     "@rollup/plugin-node-resolve": "16.0.3",
     "@rollup/plugin-typescript": "12.3.1",
-    "rollup": "4.68.7",
-    "vitest": "5.1.1"
+    "rollup": "4.69.3",
+    "vitest": "5.1.2"
   },
   "engines": {
     "node": "^22.16 || >= 24",
