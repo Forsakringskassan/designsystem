@@ -70,6 +70,8 @@ $asset-path: "" !default;
     --f-font-weight-normal: 400;
     --f-font-weight-medium: 600;
     --f-font-weight-bold: 700;
+
+    font-family: var(--f-font-family);
 }
 
 @mixin font {
