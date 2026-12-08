@@ -30,7 +30,7 @@
 })();
 // ../../node_modules/@vue/shared/dist/shared.esm-bundler.js
 /**
-* @vue/shared v3.5.46
+* @vue/shared v3.5.47
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -266,7 +266,7 @@ var stringifySymbol = (v, i = "") => {
 };
 // ../../node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
 /**
-* @vue/reactivity v3.5.46
+* @vue/reactivity v3.5.47
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -828,21 +828,23 @@ function shallowReadArray(arr) {
 	track(arr = /* @__PURE__ */ toRaw(arr), "iterate", ARRAY_ITERATE_KEY);
 	return arr;
 }
-function toWrapped(target, item) {
-	if (/* @__PURE__ */ isReadonly(target)) return /* @__PURE__ */ isReactive(target) ? toReadonly(toReactive(item)) : toReadonly(item);
-	return toReactive(item);
+var toReadonlyReactive = (item) => toReadonly(toReactive(item));
+function getWrapper(target) {
+	if (/* @__PURE__ */ isReadonly(target)) return /* @__PURE__ */ isReactive(target) ? toReadonlyReactive : toReadonly;
+	return toReactive;
 }
 var arrayInstrumentations = {
 	__proto__: null,
 	[Symbol.iterator]() {
-		return iterator(this, Symbol.iterator, (item) => toWrapped(this, item));
+		return iterator(this, Symbol.iterator, getWrapper(this));
 	},
 	concat(...args) {
 		return reactiveReadArray(this).concat(...args.map((x) => isArray$1(x) ? reactiveReadArray(x) : x));
 	},
 	entries() {
+		const wrap = getWrapper(this);
 		return iterator(this, "entries", (value) => {
-			value[1] = toWrapped(this, value[1]);
+			value[1] = wrap(value[1]);
 			return value;
 		});
 	},
@@ -850,16 +852,16 @@ var arrayInstrumentations = {
 		return apply(this, "every", fn, thisArg, void 0, arguments);
 	},
 	filter(fn, thisArg) {
-		return apply(this, "filter", fn, thisArg, (v) => v.map((item) => toWrapped(this, item)), arguments);
+		return apply(this, "filter", fn, thisArg, (v) => v.map(getWrapper(this)), arguments);
 	},
 	find(fn, thisArg) {
-		return apply(this, "find", fn, thisArg, (item) => toWrapped(this, item), arguments);
+		return apply(this, "find", fn, thisArg, (item) => getWrapper(this)(item), arguments);
 	},
 	findIndex(fn, thisArg) {
 		return apply(this, "findIndex", fn, thisArg, void 0, arguments);
 	},
 	findLast(fn, thisArg) {
-		return apply(this, "findLast", fn, thisArg, (item) => toWrapped(this, item), arguments);
+		return apply(this, "findLast", fn, thisArg, (item) => getWrapper(this)(item), arguments);
 	},
 	findLastIndex(fn, thisArg) {
 		return apply(this, "findLastIndex", fn, thisArg, void 0, arguments);
@@ -916,7 +918,7 @@ var arrayInstrumentations = {
 		return noTracking(this, "unshift", args);
 	},
 	values() {
-		return iterator(this, "values", (item) => toWrapped(this, item));
+		return iterator(this, "values", getWrapper(this));
 	}
 };
 function iterator(self, method, wrapValue) {
@@ -959,10 +961,12 @@ function apply(self, method, fn, thisArg, wrappedRetFn, args) {
 	}
 	let wrappedFn = fn;
 	if (arr !== self) {
-		if (needsWrap) wrappedFn = function(item, index) {
-			return fn.call(this, toWrapped(self, item), index, self);
-		};
-		else if (fn.length > 2) wrappedFn = function(item, index) {
+		if (needsWrap) {
+			const wrap = getWrapper(self);
+			wrappedFn = function(item, index) {
+				return fn.call(this, wrap(item), index, self);
+			};
+		} else if (fn.length > 2) wrappedFn = function(item, index) {
 			return fn.call(this, item, index, self);
 		};
 	}
@@ -976,20 +980,21 @@ function reduce(self, method, fn, args) {
 	let wrapInitialAccumulator = false;
 	if (arr !== self) {
 		if (needsWrap) {
+			const wrap = getWrapper(self);
 			wrapInitialAccumulator = args.length === 0;
 			wrappedFn = function(acc, item, index) {
 				if (wrapInitialAccumulator) {
 					wrapInitialAccumulator = false;
-					acc = toWrapped(self, acc);
+					acc = wrap(acc);
 				}
-				return fn.call(this, acc, toWrapped(self, item), index, self);
+				return fn.call(this, acc, wrap(item), index, self);
 			};
 		} else if (fn.length > 3) wrappedFn = function(acc, item, index) {
 			return fn.call(this, acc, item, index, self);
 		};
 	}
 	const result = arr[method](wrappedFn, ...args);
-	return wrapInitialAccumulator ? toWrapped(self, result) : result;
+	return wrapInitialAccumulator ? getWrapper(self)(result) : result;
 }
 function searchProxy(self, method, args) {
 	const arr = /* @__PURE__ */ toRaw(self);
@@ -1541,7 +1546,7 @@ function onWatcherCleanup(cleanupFn, failSilently = false, owner = activeWatcher
 	}
 }
 function watch$1(source, cb, options = EMPTY_OBJ) {
-	const { immediate, deep, once, scheduler, augmentJob, call } = options;
+	const { immediate, deep, once, scheduler, augmentJob, call, onStop } = options;
 	const reactiveGetter = (source2) => {
 		if (deep) return source2;
 		if (/* @__PURE__ */ isShallow(source2) || deep === false || deep === 0) return traverse(source2, 1);
@@ -1590,16 +1595,18 @@ function watch$1(source, cb, options = EMPTY_OBJ) {
 	if (cb && deep) {
 		const baseGetter = getter;
 		const depth = deep === true ? 1e400 : deep;
-		getter = () => traverse(baseGetter(), depth);
+		getter = () => traverse(baseGetter(), isMultiSource ? depth + 1 : depth);
 	}
 	const scope = getCurrentScope();
 	const watchHandle = () => {
 		effect.stop();
 		if (scope && scope.active) remove(scope.effects, effect);
 	};
+	let onceCallbackInvoked = false;
 	if (once && cb) {
 		const _cb = cb;
 		cb = (...args) => {
+			onceCallbackInvoked = true;
 			try {
 				return _cb(...args);
 			} finally {
@@ -1609,7 +1616,7 @@ function watch$1(source, cb, options = EMPTY_OBJ) {
 	}
 	let oldValue = isMultiSource ? new Array(source.length).fill(INITIAL_WATCHER_VALUE) : INITIAL_WATCHER_VALUE;
 	const job = (immediateFirstRun) => {
-		if (!(effect.flags & 1) || !effect.dirty && !immediateFirstRun) return;
+		if (onceCallbackInvoked || !(effect.flags & 1) || !effect.dirty && !immediateFirstRun) return;
 		if (cb) {
 			const newValue = effect.run();
 			if (immediateFirstRun || deep || forceTrigger || (isMultiSource ? newValue.some((v, i) => hasChanged(v, oldValue[i])) : hasChanged(newValue, oldValue))) {
@@ -1644,6 +1651,10 @@ function watch$1(source, cb, options = EMPTY_OBJ) {
 			cleanupMap.delete(effect);
 		}
 	};
+	if (onStop) effect.onStop = () => {
+		cleanup();
+		onStop();
+	};
 	if (cb) {
 		if (immediate) job(true);
 		else oldValue = effect.run();
@@ -1661,19 +1672,28 @@ function traverse(value, depth = 1e400, seen) {
 	seen.set(value, depth);
 	depth--;
 	if (/* @__PURE__ */ isRef(value)) traverse(value.value, depth, seen);
-	else if (isArray$1(value)) for (let i = 0; i < value.length; i++) traverse(value[i], depth, seen);
-	else if (isSet$1(value) || isMap(value)) value.forEach((v) => {
+	else if (isArray$1(value)) {
+		if (/* @__PURE__ */ isReactive(value) && !/* @__PURE__ */ isReadonly(value) && !/* @__PURE__ */ isShallow(value)) {
+			const raw = /* @__PURE__ */ toRaw(value);
+			track(raw, "iterate", ARRAY_ITERATE_KEY);
+			for (let i = 0; i < raw.length; i++) {
+				const item = raw[i];
+				traverse(/* @__PURE__ */ isRef(item) ? item : toReactive(item), depth, seen);
+			}
+		} else for (let i = 0; i < value.length; i++) traverse(value[i], depth, seen);
+	} else if (isSet$1(value) || isMap(value)) value.forEach((v) => {
 		traverse(v, depth, seen);
 	});
 	else if (isPlainObject(value)) {
 		for (const key in value) traverse(value[key], depth, seen);
-		for (const key of Object.getOwnPropertySymbols(value)) if (Object.prototype.propertyIsEnumerable.call(value, key)) traverse(value[key], depth, seen);
+		const raw = /* @__PURE__ */ toRaw(value);
+		for (const key of Object.getOwnPropertySymbols(raw)) if (Object.prototype.propertyIsEnumerable.call(raw, key)) traverse(value[key], depth, seen);
 	}
 	return value;
 }
 // ../../node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
 /**
-* @vue/runtime-core v3.5.46
+* @vue/runtime-core v3.5.47
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -1999,7 +2019,18 @@ function doWatch(source, cb, options = EMPTY_OBJ) {
 			return watchStopHandle;
 		}
 	}
-	const instance = currentInstance;
+	let instance = currentInstance;
+	let watcherJob;
+	if (instance && getCurrentScope() !== instance.scope) {
+		if (instance.scope.active) {
+			const ownerScope = instance.scope.run(() => new EffectScope());
+			ownerScope.run(() => onScopeDispose(() => Promise.resolve().then(() => {
+				instance = null;
+				if (watcherJob) watcherJob.i = null;
+			})));
+			baseWatchOptions.onStop = () => ownerScope.stop();
+		} else instance = null;
+	}
 	baseWatchOptions.call = (fn, type, args) => callWithAsyncErrorHandling(fn, instance, type, args);
 	let isPre = false;
 	if (flush === "post") baseWatchOptions.scheduler = (job) => {
@@ -2014,6 +2045,7 @@ function doWatch(source, cb, options = EMPTY_OBJ) {
 		};
 	}
 	baseWatchOptions.augmentJob = (job) => {
+		watcherJob = job;
 		if (cb) job.flags |= 4;
 		if (isPre) {
 			job.flags |= 2;
@@ -2219,8 +2251,9 @@ function hydrateTeleport(node, vnode, parentComponent, parentSuspense, slotScope
 			} else {
 				vnode.anchor = nextSibling(node);
 				hydrateAnchor(target, targetNode);
-				if (!vnode.targetAnchor) prepareAnchor(target, vnode, createText, insert);
-				hydrateChildren(targetNode && nextSibling(targetNode), vnode, target, parentComponent, parentSuspense, slotScopeIds, optimized);
+				const hasSSRAnchor = !!vnode.targetAnchor;
+				if (!hasSSRAnchor) prepareAnchor(target, vnode, createText, insert);
+				hydrateChildren(hasSSRAnchor ? targetNode && nextSibling(targetNode) : null, vnode, target, parentComponent, parentSuspense, slotScopeIds, optimized, vnode.targetAnchor);
 			}
 		}
 		updateCssVars(vnode, disabled);
@@ -4659,10 +4692,10 @@ function h(type, propsOrChildren, children) {
 		setBlockTracking(1);
 	}
 }
-var version = "3.5.46";
+var version = "3.5.47";
 // ../../node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
 /**
-* @vue/runtime-dom v3.5.46
+* @vue/runtime-dom v3.5.47
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -5475,11 +5508,17 @@ var keyNames = {
 var withKeys = (fn, modifiers) => {
 	const cache = fn._withKeys || (fn._withKeys = {});
 	const cacheKey = modifiers.join(".");
-	return cache[cacheKey] || (cache[cacheKey] = ((event) => {
-		if (!("key" in event)) return;
+	const cached = cache[cacheKey];
+	if (cached) return cached;
+	const hasButtonModifier = modifiers.some((m) => m === "left" || m === "right");
+	return cache[cacheKey] = ((event) => {
+		if (!("key" in event)) {
+			if (hasButtonModifier) return fn(event);
+			return;
+		}
 		const eventKey = hyphenate(event.key);
 		if (modifiers.some((k) => k === eventKey || keyNames[k] === eventKey)) return fn(event);
-	}));
+	});
 };
 var rendererOptions = /* @__PURE__ */ extend({ patchProp }, nodeOps);
 var renderer;

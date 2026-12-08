@@ -3270,7 +3270,7 @@ var xt2 = (t, e) => {
   for (var r in e) Mu(t, r, { get: e[r], enumerable: true });
 };
 var Iu = {};
-xt2(Iu, { __debug: () => Ji2, check: () => Ki2, doc: () => lr2, format: () => ku, formatWithCursor: () => bu, getSupportInfo: () => Hi2, util: () => pr2, version: () => Au });
+xt2(Iu, { __debug: () => qi2, check: () => Hi2, doc: () => lr2, format: () => ku, formatWithCursor: () => bu, getSupportInfo: () => Ji2, util: () => pr2, version: () => Au });
 var Q = (t, e) => (r, n, ...o) => r | 1 && n == null ? void 0 : (e.call(n) ?? n[t]).apply(n, o);
 var Yu = String.prototype.replaceAll ?? function(t, e) {
   return t.global ? this.replace(t, e) : this.split(t).join(e);
@@ -5405,53 +5405,55 @@ function h(t) {
   let e = new Set(t);
   return (r) => e.has(r?.type);
 }
-var hf = h(["TSAsExpression", "TSSatisfiesExpression", "AsExpression", "AsConstExpression", "SatisfiesExpression"]);
-var gf = h(["SatisfiesExpression", "TSSatisfiesExpression"]);
-var yf = h(["TSUnionType", "UnionTypeAnnotation"]);
-var _f = h(["TSIntersectionType", "IntersectionTypeAnnotation"]);
-var Af = h(["TupleTypeAnnotation", "TSTupleType"]);
-var xf = h(["TSConditionalType", "ConditionalTypeAnnotation"]);
-var Tf = h(["TSTemplateLiteralType", "TemplateLiteralTypeAnnotation"]);
-var Nf = h(["TSImportType", "ImportType"]);
-var Bf = h(["TSExternalModuleReference", "ExternalModuleReference"]);
-var wf = h(["TSTypeAliasDeclaration", "TypeAlias"]);
-var Sf = h(["ReturnStatement", "ThrowStatement"]);
-var Of = h(["ReturnStatement", "ThrowStatement", "YieldExpression", "UnaryExpression"]);
-var Pf = h(["ExportDefaultDeclaration", "DeclareExportDeclaration", "ExportNamedDeclaration", "ExportAllDeclaration", "DeclareExportAllDeclaration"]);
+var gf = h(["TSAsExpression", "TSSatisfiesExpression", "AsExpression", "AsConstExpression", "SatisfiesExpression"]);
+var yf = h(["SatisfiesExpression", "TSSatisfiesExpression"]);
+var _f = h(["TSUnionType", "UnionTypeAnnotation"]);
+var Af = h(["TSIntersectionType", "IntersectionTypeAnnotation"]);
+var xf = h(["TupleTypeAnnotation", "TSTupleType"]);
+var Tf = h(["TSConditionalType", "ConditionalTypeAnnotation"]);
+var Nf = h(["TSTemplateLiteralType", "TemplateLiteralTypeAnnotation"]);
+var Bf = h(["TSImportType", "ImportType"]);
+var wf = h(["TSExternalModuleReference", "ExternalModuleReference"]);
+var Sf = h(["TSTypeAliasDeclaration", "TypeAlias"]);
+var Of = h(["ReturnStatement", "ThrowStatement"]);
+var Pf = h(["ReturnStatement", "ThrowStatement", "YieldExpression", "UnaryExpression"]);
+var bf = h(["ExportDefaultDeclaration", "DeclareExportDeclaration", "ExportNamedDeclaration", "ExportAllDeclaration", "DeclareExportAllDeclaration"]);
 var Du = h(["TSExportAssignment", "ExportAssignment"]);
-var bf = h(["AbstractMethodDefinition", "TSAbstractMethodDefinition"]);
-var kf = h(["AbstractPropertyDefinition", "TSAbstractPropertyDefinition"]);
-var If = h(["TSParameterProperty", "ParameterProperty"]);
-var Rf = h(["TSNonNullExpression", "NonNullExpression"]);
-var Lf = h(["ArrayExpression"]);
-var vf = h(["ObjectExpression"]);
-var Mf = h(["Literal", "BooleanLiteral", "BigIntLiteral", "DirectiveLiteral", "NullLiteral", "NumericLiteral", "RegExpLiteral", "StringLiteral"]);
-var Yf = h(["ObjectTypeAnnotation", "TSTypeLiteral", "TSMappedType"]);
-var jf = h(["FunctionExpression", "ArrowFunctionExpression"]);
-var Uf = h(["JSXElement", "JSXFragment"]);
-var Vf = h(["BinaryExpression", "LogicalExpression", "NGPipeExpression"]);
-var Wf = h(["CallExpression", "OptionalCallExpression"]);
-var $f = h(["MemberExpression", "OptionalMemberExpression"]);
-var zf = h(["CallExpression", "OptionalCallExpression", "NewExpression"]);
-var Gf = h(["CallExpression", "OptionalCallExpression", "NewExpression", "ImportExpression"]);
-var Kf = h(["ChainExpression", "TSNonNullExpression", "NonNullExpression"]);
-var Hf = h(["TSArrayType", "ArrayTypeAnnotation"]);
-var Jf = h(["TSTypeParameterInstantiation", "TypeParameterInstantiation"]);
-var qf = h(["TSTypeAnnotation", "TypeAnnotation"]);
-var Xf = h(["TSModuleDeclaration", "DeclareModule", "DeclareNamespace"]);
-var Qf = h(["TSConstructorType", "ConstructorTypeAnnotation"]);
-var Zf = h(["ClassDeclaration", "ClassExpression"]);
-var ep = h(["ImportNamespaceSpecifier", "ExportNamespaceSpecifier"]);
-var tp = h(["TSEnumDeclaration", "EnumDeclaration", "DeclareEnum"]);
-var rp = h(["TSEnumBody", "EnumBody"]);
-function Ci2(t, e) {
+var kf = h(["AbstractMethodDefinition", "TSAbstractMethodDefinition"]);
+var If = h(["AbstractPropertyDefinition", "TSAbstractPropertyDefinition"]);
+var Ci2 = ["ClassProperty", "PropertyDefinition", "ClassPrivateProperty", "ClassAccessorProperty", "AccessorProperty", "AbstractPropertyDefinition", "TSAbstractPropertyDefinition", "TSAbstractAccessorProperty"];
+var Rf = h(Ci2);
+var Lf = h(["TSParameterProperty", "ParameterProperty"]);
+var vf = h(["TSNonNullExpression", "NonNullExpression"]);
+var Mf = h(["ArrayExpression"]);
+var Yf = h(["ObjectExpression"]);
+var jf = h(["Literal", "BooleanLiteral", "BigIntLiteral", "DirectiveLiteral", "NullLiteral", "NumericLiteral", "RegExpLiteral", "StringLiteral"]);
+var Uf = h(["ObjectTypeAnnotation", "TSTypeLiteral", "TSMappedType"]);
+var Vf = h(["FunctionExpression", "ArrowFunctionExpression"]);
+var Wf = h(["JSXElement", "JSXFragment"]);
+var $f = h(["BinaryExpression", "LogicalExpression", "NGPipeExpression"]);
+var zf = h(["CallExpression", "OptionalCallExpression"]);
+var Gf = h(["MemberExpression", "OptionalMemberExpression"]);
+var Kf = h(["CallExpression", "OptionalCallExpression", "NewExpression"]);
+var Hf = h(["CallExpression", "OptionalCallExpression", "NewExpression", "ImportExpression"]);
+var Jf = h(["ChainExpression", "TSNonNullExpression", "NonNullExpression"]);
+var qf = h(["TSArrayType", "ArrayTypeAnnotation"]);
+var Xf = h(["TSTypeParameterInstantiation", "TypeParameterInstantiation"]);
+var Qf = h(["TSTypeAnnotation", "TypeAnnotation"]);
+var Zf = h(["TSModuleDeclaration", "DeclareModule", "DeclareNamespace"]);
+var ep = h(["TSConstructorType", "ConstructorTypeAnnotation"]);
+var tp = h(["ClassDeclaration", "ClassExpression"]);
+var rp = h(["ImportNamespaceSpecifier", "ExportNamespaceSpecifier"]);
+var np = h(["TSEnumDeclaration", "EnumDeclaration", "DeclareEnum"]);
+var up = h(["TSEnumBody", "EnumBody"]);
+function hi2(t, e) {
   return e = new Set(e), t.find((r) => lu.has(r.type) && e.has(r));
 }
 function cu(t) {
   let e = au(0, t, (r) => r.type !== "Program" && r.type !== "File");
   return e === -1 ? t : t.slice(0, e + 1);
 }
-function hi2(t, e, r) {
+function gi2(t, e, r) {
   let { locStart: n, locEnd: o } = r, [u, ...i] = t, [a, ...s] = e;
   if (u === a) return [u, a];
   let D2 = n(u);
@@ -5475,20 +5477,19 @@ function sr2(t, e, r, n, o = [], u, i) {
   }
   if (n(t, o[0])) return p2;
 }
-function gi2(t, e) {
+function yi2(t, e) {
   return e?.type === "ForStatement" && e.init === t || (e?.type === "ForInStatement" || e?.type === "ForOfStatement") && e.left === t;
 }
-function yi2(t, e) {
+function _i2(t, e) {
   let { type: r } = t;
-  return e?.type !== "DeclareExportDeclaration" && r !== "TypeParameterDeclaration" && r !== "TSTypeParameterDeclaration" && !(r === "VariableDeclaration" && gi2(t, e)) && (r === "Directive" || r === "TypeAlias" || Du(t) || r.startsWith("Declare") || r.startsWith("TSDeclare") || r.endsWith("Statement") || r.endsWith("Declaration"));
+  return e?.type !== "DeclareExportDeclaration" && r !== "TypeParameterDeclaration" && r !== "TSTypeParameterDeclaration" && !(r === "VariableDeclaration" && yi2(t, e)) && (r === "Directive" || r === "TypeAlias" || Du(t) || r.startsWith("Declare") || r.startsWith("TSDeclare") || r.endsWith("Statement") || r.endsWith("Declaration"));
 }
 var lu = /* @__PURE__ */ new Set(["JsonRoot", "ObjectExpression", "ArrayExpression", "StringLiteral", "NumericLiteral", "BooleanLiteral", "NullLiteral", "UnaryExpression", "TemplateLiteral"]);
-var _i2 = /* @__PURE__ */ new Set(["OperationDefinition", "FragmentDefinition", "VariableDefinition", "TypeExtensionDefinition", "ObjectTypeDefinition", "FieldDefinition", "DirectiveDefinition", "EnumTypeDefinition", "EnumValueDefinition", "InputValueDefinition", "InputObjectTypeDefinition", "SchemaDefinition", "OperationTypeDefinition", "InterfaceTypeDefinition", "UnionTypeDefinition", "ScalarTypeDefinition"]);
+var Ai2 = /* @__PURE__ */ new Set(["OperationDefinition", "FragmentDefinition", "VariableDefinition", "TypeExtensionDefinition", "ObjectTypeDefinition", "FieldDefinition", "DirectiveDefinition", "EnumTypeDefinition", "EnumValueDefinition", "InputValueDefinition", "InputObjectTypeDefinition", "SchemaDefinition", "OperationTypeDefinition", "InterfaceTypeDefinition", "UnionTypeDefinition", "ScalarTypeDefinition"]);
 function ar2(t, e, r) {
   if (!e) return false;
   switch (t.parser) {
     case "flow":
-    case "hermes":
     case "babel":
     case "babel-flow":
     case "babel-ts":
@@ -5501,14 +5502,14 @@ function ar2(t, e, r) {
     case "yuku":
     case "yuku-ts":
     case "__babel_estree":
-      return yi2(e, r);
+      return _i2(e, r);
     case "json":
     case "json5":
     case "jsonc":
     case "json-stringify":
       return lu.has(e.type);
     case "graphql":
-      return _i2.has(e.kind);
+      return Ai2.has(e.kind);
     case "vue":
       return e.tag !== "root";
   }
@@ -5525,9 +5526,9 @@ function fu(t, e, r) {
   if (!D2) return;
   let c, p2;
   if (r.type === "JsonRoot") {
-    let l = Ci2(s, D2);
+    let l = hi2(s, D2);
     c = l, p2 = l;
-  } else [c, p2] = hi2(s, D2, e);
+  } else [c, p2] = gi2(s, D2, e);
   let { locStart: f, locEnd: m2 } = a;
   return [Math.min(f(c), f(p2)), Math.max(m2(c), m2(p2))];
 }
@@ -5566,7 +5567,7 @@ async function Fu(t, e, r = 0) {
   }
   return { formatted: i.formatted, cursorOffset: -1, comments: a };
 }
-async function Ai2(t, e) {
+async function xi2(t, e) {
   let { ast: r, text: n } = await de2(t, e), [o, u] = fu(n, e, r) ?? [0, 0], i = n.slice(o, u), a = Math.min(o, n.lastIndexOf(`
 `, o) + 1), s = n.slice(a, o).match(/^\s*/)[0], D2 = ge2(s, e.tabWidth), c = await Fu(i, { ...e, rangeStart: 0, rangeEnd: Number.POSITIVE_INFINITY, cursorOffset: e.cursorOffset > o && e.cursorOffset <= u ? e.cursorOffset - o : -1, endOfLine: "lf" }, D2), p2 = c.formatted.trimEnd(), { cursorOffset: f } = e;
   f > u ? f += p2.length - i.length : c.cursorOffset >= 0 && (f = c.cursorOffset + o);
@@ -5600,14 +5601,14 @@ async function du(t, e) {
   let r = await Ue2(e);
   return !r.hasPragma || r.hasPragma(t);
 }
-async function xi2(t, e) {
+async function Ti2(t, e) {
   return (await Ue2(e)).hasIgnorePragma?.(t);
 }
 async function cr2(t, e) {
   let { hasBom: r, text: n, options: o } = Eu(t, await ae2(e));
-  if (o.rangeStart >= o.rangeEnd && n !== "" || o.requirePragma && !await du(n, o) || o.checkIgnorePragma && await xi2(n, o)) return { formatted: t, cursorOffset: e.cursorOffset, comments: [] };
+  if (o.rangeStart >= o.rangeEnd && n !== "" || o.requirePragma && !await du(n, o) || o.checkIgnorePragma && await Ti2(n, o)) return { formatted: t, cursorOffset: e.cursorOffset, comments: [] };
   let u;
-  return o.rangeStart > 0 || o.rangeEnd < n.length ? u = await Ai2(n, o) : (!o.requirePragma && o.insertPragma && o.printer.insertPragma && !await du(n, o) && (n = o.printer.insertPragma(n)), u = await Fu(n, o)), r && (u.formatted = nn2(u.formatted), u.cursorOffset >= 0 && u.cursorOffset++), u;
+  return o.rangeStart > 0 || o.rangeEnd < n.length ? u = await xi2(n, o) : (!o.requirePragma && o.insertPragma && o.printer.insertPragma && !await du(n, o) && (n = o.printer.insertPragma(n)), u = await Fu(n, o)), r && (u.formatted = nn2(u.formatted), u.cursorOffset >= 0 && u.cursorOffset++), u;
 }
 async function Cu(t, e, r) {
   let { text: n, options: o } = Eu(t, await ae2(e)), u = await de2(n, o);
@@ -5631,100 +5632,100 @@ async function _u(t, e) {
   return he2(t, await ae2(e));
 }
 var lr2 = {};
-xt2(lr2, { builders: () => Ni2, printer: () => Bi2, utils: () => wi2 });
-var Ni2 = { join: Je2, line: et2, softline: jr2, hardline: $2, literalline: qe, group: Ot2, conditionalGroup: Lr2, fill: Rr2, lineSuffix: Ie2, lineSuffixBoundary: Ur2, cursor: te2, breakParent: ce2, ifBreak: vr2, trim: Vr2, indent: ie2, indentIfBreak: Mr2, align: De2, addAlignmentToDoc: Ze2, markAsRoot: Qe2, dedentToRoot: kr2, dedent: Ir2, hardlineWithoutBreakParent: ke2, literallineWithoutBreakParent: Pt2, label: Yr2, concat: (t) => t };
-var Bi2 = { printDocToString: he2 };
-var wi2 = { willBreak: Nr2, traverseDoc: Oe2, findInDoc: Ke2, mapDoc: be2, removeLines: wr2, stripTrailingHardline: He2, replaceEndOfLine: Sr2, canBreak: Or2 };
-var Au = "3.10.1";
+xt2(lr2, { builders: () => Bi2, printer: () => wi2, utils: () => Si2 });
+var Bi2 = { join: Je2, line: et2, softline: jr2, hardline: $2, literalline: qe, group: Ot2, conditionalGroup: Lr2, fill: Rr2, lineSuffix: Ie2, lineSuffixBoundary: Ur2, cursor: te2, breakParent: ce2, ifBreak: vr2, trim: Vr2, indent: ie2, indentIfBreak: Mr2, align: De2, addAlignmentToDoc: Ze2, markAsRoot: Qe2, dedentToRoot: kr2, dedent: Ir2, hardlineWithoutBreakParent: ke2, literallineWithoutBreakParent: Pt2, label: Yr2, concat: (t) => t };
+var wi2 = { printDocToString: he2 };
+var Si2 = { willBreak: Nr2, traverseDoc: Oe2, findInDoc: Ke2, mapDoc: be2, removeLines: wr2, stripTrailingHardline: He2, replaceEndOfLine: Sr2, canBreak: Or2 };
+var Au = "3.10.2";
 var pr2 = {};
-xt2(pr2, { addDanglingComment: () => ne2, addLeadingComment: () => le2, addTrailingComment: () => fe2, getAlignmentSize: () => ge2, getIndentSize: () => xu, getMaxContinuousCount: () => Tu, getNextNonSpaceNonCommentCharacter: () => Nu, getNextNonSpaceNonCommentCharacterIndex: () => Ui2, getPreferredQuote: () => Su, getStringWidth: () => Re2, hasNewline: () => J2, hasNewlineInRange: () => Ou, hasSpaces: () => Pu, isNextLineEmpty: () => Gi2, isNextLineEmptyAfterIndex: () => _t2, isPreviousLineEmpty: () => Wi2, makeString: () => zi2, skip: () => _e2, skipEverythingButNewLine: () => it2, skipInlineComment: () => Ne2, skipNewline: () => z, skipSpaces: () => U2, skipToLineEnd: () => ot, skipTrailingComment: () => Be3, skipWhitespace: () => on2 });
-function Si2(t, e) {
+xt2(pr2, { addDanglingComment: () => ne2, addLeadingComment: () => le2, addTrailingComment: () => fe2, getAlignmentSize: () => ge2, getIndentSize: () => xu, getMaxContinuousCount: () => Tu, getNextNonSpaceNonCommentCharacter: () => Nu, getNextNonSpaceNonCommentCharacterIndex: () => Vi2, getPreferredQuote: () => Su, getStringWidth: () => Re2, hasNewline: () => J2, hasNewlineInRange: () => Ou, hasSpaces: () => Pu, isNextLineEmpty: () => Ki2, isNextLineEmptyAfterIndex: () => _t2, isPreviousLineEmpty: () => $i2, makeString: () => Gi2, skip: () => _e2, skipEverythingButNewLine: () => it2, skipInlineComment: () => Ne2, skipNewline: () => z, skipSpaces: () => U2, skipToLineEnd: () => ot, skipTrailingComment: () => Be3, skipWhitespace: () => on2 });
+function Oi2(t, e) {
   if (e === false) return false;
   if (t.charAt(e) === "/" && t.charAt(e + 1) === "*") {
     for (let r = e + 2; r < t.length; ++r) if (t.charAt(r) === "*" && t.charAt(r + 1) === "/") return r + 2;
   }
   return e;
 }
-var Ne2 = Si2;
-function Oi2(t, e) {
+var Ne2 = Oi2;
+function Pi2(t, e) {
   return e === false ? false : t.charAt(e) === "/" && t.charAt(e + 1) === "/" ? it2(t, e) : e;
 }
-var Be3 = Oi2;
-function Pi2(t, e) {
+var Be3 = Pi2;
+function bi2(t, e) {
   let r = null, n = e;
   for (; n !== r; ) r = n, n = U2(t, n), n = Ne2(t, n), n = Be3(t, n), n = z(t, n);
   return n;
 }
-var We2 = Pi2;
-function bi2(t, e) {
+var We2 = bi2;
+function ki2(t, e) {
   let r = null, n = e;
   for (; n !== r; ) r = n, n = ot(t, n), n = Ne2(t, n), n = U2(t, n);
   return n = Be3(t, n), n = z(t, n), n !== false && J2(t, n);
 }
-var _t2 = bi2;
-function ki2(t, e) {
+var _t2 = ki2;
+function Ii2(t, e) {
   let r = t.lastIndexOf(`
 `);
   return r === -1 ? 0 : ge2(t.slice(r + 1).match(/^[\t ]*/)[0], e);
 }
-var xu = ki2;
+var xu = Ii2;
 function fr2(t) {
   if (typeof t != "string") throw new TypeError("Expected a string");
   return t.replace(/[|\\{}()[\]^$+*?.]/g, "\\$&").replace(/-/g, "\\x2d");
 }
-function Ii2(t, e) {
+function Ri2(t, e) {
   let r = t.matchAll(new RegExp(`(?:${fr2(e)})+`, "g"));
   return r.reduce || (r = [...r]), r.reduce((n, [o]) => Math.max(n, o.length), 0) / e.length;
 }
-var Tu = Ii2;
-function Ri2(t, e) {
+var Tu = Ri2;
+function Li2(t, e) {
   let r = We2(t, e);
   return r === false ? "" : t.charAt(r);
 }
-var Nu = Ri2;
+var Nu = Li2;
 var Bu = Object.freeze({ character: "'", codePoint: 39 });
 var wu = Object.freeze({ character: '"', codePoint: 34 });
-var Li2 = Object.freeze({ preferred: Bu, alternate: wu });
-var vi2 = Object.freeze({ preferred: wu, alternate: Bu });
+var vi2 = Object.freeze({ preferred: Bu, alternate: wu });
+var Mi2 = Object.freeze({ preferred: wu, alternate: Bu });
 function Su(t, e) {
-  let { preferred: r, alternate: n } = e === true || e === "'" ? Li2 : vi2, { length: o } = t, u = 0, i = 0;
+  let { preferred: r, alternate: n } = e === true || e === "'" ? vi2 : Mi2, { length: o } = t, u = 0, i = 0;
   for (let a = 0; a < o; a++) {
     let s = t.charCodeAt(a);
     s === r.codePoint ? u++ : s === n.codePoint && i++;
   }
   return (u > i ? n : r).character;
 }
-function Mi2(t, e, r) {
+function Yi2(t, e, r) {
   for (let n = e; n < r; ++n) if (t.charAt(n) === `
 `) return true;
   return false;
 }
-var Ou = Mi2;
-function Yi2(t, e, r = {}) {
+var Ou = Yi2;
+function ji2(t, e, r = {}) {
   return U2(t, r.backwards ? e - 1 : e, r) !== e;
 }
-var Pu = Yi2;
-function ji2(t, e, r) {
+var Pu = ji2;
+function Ui2(t, e, r) {
   return We2(t, r(e));
 }
-function Ui2(t, e) {
-  return arguments.length === 2 || typeof e == "number" ? We2(t, e) : ji2(...arguments);
+function Vi2(t, e) {
+  return arguments.length === 2 || typeof e == "number" ? We2(t, e) : Ui2(...arguments);
 }
-function Vi2(t, e, r) {
+function Wi2(t, e, r) {
   return Le2(t, r(e));
 }
-function Wi2(t, e) {
-  return arguments.length === 2 || typeof e == "number" ? Le2(t, e) : Vi2(...arguments);
-}
-function $i2(t, e, r) {
-  return _t2(t, r(e));
+function $i2(t, e) {
+  return arguments.length === 2 || typeof e == "number" ? Le2(t, e) : Wi2(...arguments);
 }
 function zi2(t, e, r) {
+  return _t2(t, r(e));
+}
+function Gi2(t, e, r) {
   let n = e === '"' ? "'" : '"', u = ue2(0, t, /\\(.)|(["'])/gs, (i, a, s) => a === n ? a : s === e ? "\\" + s : s || (r && /^[^\n\r"'0-7\\bfnrt-vx\u2028\u2029]$/.test(a) ? a : "\\" + a));
   return e + u + e;
 }
-function Gi2(t, e) {
-  return arguments.length === 2 || typeof e == "number" ? _t2(t, e) : $i2(...arguments);
+function Ki2(t, e) {
+  return arguments.length === 2 || typeof e == "number" ? _t2(t, e) : zi2(...arguments);
 }
 function Fe2(t, e = 1) {
   return async (...r) => {
@@ -5737,11 +5738,11 @@ async function ku(t, e) {
   let { formatted: r } = await bu(t, { ...e, cursorOffset: -1 });
   return r;
 }
-async function Ki2(t, e) {
+async function Hi2(t, e) {
   return await ku(t, e) === t;
 }
-var Hi2 = Fe2(at2, 0);
-var Ji2 = { parse: Fe2(Cu), formatAST: Fe2(hu), formatDoc: Fe2(gu), printToDoc: Fe2(yu), printDocToString: Fe2(_u) };
+var Ji2 = Fe2(at2, 0);
+var qi2 = { parse: Fe2(Cu), formatAST: Fe2(hu), formatDoc: Fe2(gu), printToDoc: Fe2(yu), printDocToString: Fe2(_u) };
 
 // node_modules/@forsakringskassan/docs-live-example/dist/esm/index.js
 import { createElementVNode as _createElementVNode, toDisplayString as _toDisplayString, createTextVNode as _createTextVNode, createCommentVNode as _createCommentVNode, vModelRadio as _vModelRadio, withDirectives as _withDirectives, openBlock as _openBlock, createElementBlock as _createElementBlock, Fragment as _Fragment } from "vue";

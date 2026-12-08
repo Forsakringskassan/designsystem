@@ -41,7 +41,7 @@ var __exportAll = (all, flags) => {
 })();
 // ../../node_modules/@vue/shared/dist/shared.esm-bundler.js
 /**
-* @vue/shared v3.5.46
+* @vue/shared v3.5.47
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -297,7 +297,7 @@ function normalizeCssVarValue(value) {
 }
 // ../../node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
 /**
-* @vue/reactivity v3.5.46
+* @vue/reactivity v3.5.47
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -876,21 +876,23 @@ function shallowReadArray(arr) {
 	track(arr = /* @__PURE__ */ toRaw(arr), "iterate", ARRAY_ITERATE_KEY);
 	return arr;
 }
-function toWrapped(target, item) {
-	if (/* @__PURE__ */ isReadonly(target)) return /* @__PURE__ */ isReactive(target) ? toReadonly(toReactive(item)) : toReadonly(item);
-	return toReactive(item);
+var toReadonlyReactive = (item) => toReadonly(toReactive(item));
+function getWrapper(target) {
+	if (/* @__PURE__ */ isReadonly(target)) return /* @__PURE__ */ isReactive(target) ? toReadonlyReactive : toReadonly;
+	return toReactive;
 }
 var arrayInstrumentations = {
 	__proto__: null,
 	[Symbol.iterator]() {
-		return iterator(this, Symbol.iterator, (item) => toWrapped(this, item));
+		return iterator(this, Symbol.iterator, getWrapper(this));
 	},
 	concat(...args) {
 		return reactiveReadArray(this).concat(...args.map((x) => isArray$1(x) ? reactiveReadArray(x) : x));
 	},
 	entries() {
+		const wrap = getWrapper(this);
 		return iterator(this, "entries", (value) => {
-			value[1] = toWrapped(this, value[1]);
+			value[1] = wrap(value[1]);
 			return value;
 		});
 	},
@@ -898,16 +900,16 @@ var arrayInstrumentations = {
 		return apply(this, "every", fn, thisArg, void 0, arguments);
 	},
 	filter(fn, thisArg) {
-		return apply(this, "filter", fn, thisArg, (v) => v.map((item) => toWrapped(this, item)), arguments);
+		return apply(this, "filter", fn, thisArg, (v) => v.map(getWrapper(this)), arguments);
 	},
 	find(fn, thisArg) {
-		return apply(this, "find", fn, thisArg, (item) => toWrapped(this, item), arguments);
+		return apply(this, "find", fn, thisArg, (item) => getWrapper(this)(item), arguments);
 	},
 	findIndex(fn, thisArg) {
 		return apply(this, "findIndex", fn, thisArg, void 0, arguments);
 	},
 	findLast(fn, thisArg) {
-		return apply(this, "findLast", fn, thisArg, (item) => toWrapped(this, item), arguments);
+		return apply(this, "findLast", fn, thisArg, (item) => getWrapper(this)(item), arguments);
 	},
 	findLastIndex(fn, thisArg) {
 		return apply(this, "findLastIndex", fn, thisArg, void 0, arguments);
@@ -964,7 +966,7 @@ var arrayInstrumentations = {
 		return noTracking(this, "unshift", args);
 	},
 	values() {
-		return iterator(this, "values", (item) => toWrapped(this, item));
+		return iterator(this, "values", getWrapper(this));
 	}
 };
 function iterator(self, method, wrapValue) {
@@ -1007,10 +1009,12 @@ function apply(self, method, fn, thisArg, wrappedRetFn, args) {
 	}
 	let wrappedFn = fn;
 	if (arr !== self) {
-		if (needsWrap) wrappedFn = function(item, index) {
-			return fn.call(this, toWrapped(self, item), index, self);
-		};
-		else if (fn.length > 2) wrappedFn = function(item, index) {
+		if (needsWrap) {
+			const wrap = getWrapper(self);
+			wrappedFn = function(item, index) {
+				return fn.call(this, wrap(item), index, self);
+			};
+		} else if (fn.length > 2) wrappedFn = function(item, index) {
 			return fn.call(this, item, index, self);
 		};
 	}
@@ -1024,20 +1028,21 @@ function reduce(self, method, fn, args) {
 	let wrapInitialAccumulator = false;
 	if (arr !== self) {
 		if (needsWrap) {
+			const wrap = getWrapper(self);
 			wrapInitialAccumulator = args.length === 0;
 			wrappedFn = function(acc, item, index) {
 				if (wrapInitialAccumulator) {
 					wrapInitialAccumulator = false;
-					acc = toWrapped(self, acc);
+					acc = wrap(acc);
 				}
-				return fn.call(this, acc, toWrapped(self, item), index, self);
+				return fn.call(this, acc, wrap(item), index, self);
 			};
 		} else if (fn.length > 3) wrappedFn = function(acc, item, index) {
 			return fn.call(this, acc, item, index, self);
 		};
 	}
 	const result = arr[method](wrappedFn, ...args);
-	return wrapInitialAccumulator ? toWrapped(self, result) : result;
+	return wrapInitialAccumulator ? getWrapper(self)(result) : result;
 }
 function searchProxy(self, method, args) {
 	const arr = /* @__PURE__ */ toRaw(self);
@@ -1618,7 +1623,7 @@ function onWatcherCleanup(cleanupFn, failSilently = false, owner = activeWatcher
 	}
 }
 function watch$1(source, cb, options = EMPTY_OBJ) {
-	const { immediate, deep, once, scheduler, augmentJob, call } = options;
+	const { immediate, deep, once, scheduler, augmentJob, call, onStop } = options;
 	const reactiveGetter = (source2) => {
 		if (deep) return source2;
 		if (/* @__PURE__ */ isShallow(source2) || deep === false || deep === 0) return traverse(source2, 1);
@@ -1667,16 +1672,18 @@ function watch$1(source, cb, options = EMPTY_OBJ) {
 	if (cb && deep) {
 		const baseGetter = getter;
 		const depth = deep === true ? 1e400 : deep;
-		getter = () => traverse(baseGetter(), depth);
+		getter = () => traverse(baseGetter(), isMultiSource ? depth + 1 : depth);
 	}
 	const scope = getCurrentScope();
 	const watchHandle = () => {
 		effect.stop();
 		if (scope && scope.active) remove(scope.effects, effect);
 	};
+	let onceCallbackInvoked = false;
 	if (once && cb) {
 		const _cb = cb;
 		cb = (...args) => {
+			onceCallbackInvoked = true;
 			try {
 				return _cb(...args);
 			} finally {
@@ -1686,7 +1693,7 @@ function watch$1(source, cb, options = EMPTY_OBJ) {
 	}
 	let oldValue = isMultiSource ? new Array(source.length).fill(INITIAL_WATCHER_VALUE) : INITIAL_WATCHER_VALUE;
 	const job = (immediateFirstRun) => {
-		if (!(effect.flags & 1) || !effect.dirty && !immediateFirstRun) return;
+		if (onceCallbackInvoked || !(effect.flags & 1) || !effect.dirty && !immediateFirstRun) return;
 		if (cb) {
 			const newValue = effect.run();
 			if (immediateFirstRun || deep || forceTrigger || (isMultiSource ? newValue.some((v, i) => hasChanged(v, oldValue[i])) : hasChanged(newValue, oldValue))) {
@@ -1721,6 +1728,10 @@ function watch$1(source, cb, options = EMPTY_OBJ) {
 			cleanupMap.delete(effect);
 		}
 	};
+	if (onStop) effect.onStop = () => {
+		cleanup();
+		onStop();
+	};
 	if (cb) {
 		if (immediate) job(true);
 		else oldValue = effect.run();
@@ -1738,19 +1749,28 @@ function traverse(value, depth = 1e400, seen) {
 	seen.set(value, depth);
 	depth--;
 	if (/* @__PURE__ */ isRef(value)) traverse(value.value, depth, seen);
-	else if (isArray$1(value)) for (let i = 0; i < value.length; i++) traverse(value[i], depth, seen);
-	else if (isSet$1(value) || isMap(value)) value.forEach((v) => {
+	else if (isArray$1(value)) {
+		if (/* @__PURE__ */ isReactive(value) && !/* @__PURE__ */ isReadonly(value) && !/* @__PURE__ */ isShallow(value)) {
+			const raw = /* @__PURE__ */ toRaw(value);
+			track(raw, "iterate", ARRAY_ITERATE_KEY);
+			for (let i = 0; i < raw.length; i++) {
+				const item = raw[i];
+				traverse(/* @__PURE__ */ isRef(item) ? item : toReactive(item), depth, seen);
+			}
+		} else for (let i = 0; i < value.length; i++) traverse(value[i], depth, seen);
+	} else if (isSet$1(value) || isMap(value)) value.forEach((v) => {
 		traverse(v, depth, seen);
 	});
 	else if (isPlainObject(value)) {
 		for (const key in value) traverse(value[key], depth, seen);
-		for (const key of Object.getOwnPropertySymbols(value)) if (Object.prototype.propertyIsEnumerable.call(value, key)) traverse(value[key], depth, seen);
+		const raw = /* @__PURE__ */ toRaw(value);
+		for (const key of Object.getOwnPropertySymbols(raw)) if (Object.prototype.propertyIsEnumerable.call(raw, key)) traverse(value[key], depth, seen);
 	}
 	return value;
 }
 // ../../node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
 /**
-* @vue/runtime-core v3.5.46
+* @vue/runtime-core v3.5.47
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -2178,7 +2198,18 @@ function doWatch(source, cb, options = EMPTY_OBJ) {
 			return watchStopHandle;
 		}
 	}
-	const instance = currentInstance;
+	let instance = currentInstance;
+	let watcherJob;
+	if (instance && getCurrentScope() !== instance.scope) {
+		if (instance.scope.active) {
+			const ownerScope = instance.scope.run(() => new EffectScope());
+			ownerScope.run(() => onScopeDispose(() => Promise.resolve().then(() => {
+				instance = null;
+				if (watcherJob) watcherJob.i = null;
+			})));
+			baseWatchOptions.onStop = () => ownerScope.stop();
+		} else instance = null;
+	}
 	baseWatchOptions.call = (fn, type, args) => callWithAsyncErrorHandling(fn, instance, type, args);
 	let isPre = false;
 	if (flush === "post") baseWatchOptions.scheduler = (job) => {
@@ -2193,6 +2224,7 @@ function doWatch(source, cb, options = EMPTY_OBJ) {
 		};
 	}
 	baseWatchOptions.augmentJob = (job) => {
+		watcherJob = job;
 		if (cb) job.flags |= 4;
 		if (isPre) {
 			job.flags |= 2;
@@ -2398,8 +2430,9 @@ function hydrateTeleport(node, vnode, parentComponent, parentSuspense, slotScope
 			} else {
 				vnode.anchor = nextSibling(node);
 				hydrateAnchor(target, targetNode);
-				if (!vnode.targetAnchor) prepareAnchor(target, vnode, createText, insert);
-				hydrateChildren(targetNode && nextSibling(targetNode), vnode, target, parentComponent, parentSuspense, slotScopeIds, optimized);
+				const hasSSRAnchor = !!vnode.targetAnchor;
+				if (!hasSSRAnchor) prepareAnchor(target, vnode, createText, insert);
+				hydrateChildren(hasSSRAnchor ? targetNode && nextSibling(targetNode) : null, vnode, target, parentComponent, parentSuspense, slotScopeIds, optimized, vnode.targetAnchor);
 			}
 		}
 		updateCssVars(vnode, disabled);
@@ -2510,11 +2543,13 @@ var BaseTransitionImpl = {
 						earlyRemove();
 						el[leaveCbKey] = void 0;
 						delete enterHooks.delayedLeave;
+						delete leavingHooks.delayLeave;
 						oldInnerChild = void 0;
 					};
 					enterHooks.delayedLeave = () => {
 						delayedLeave();
 						delete enterHooks.delayedLeave;
+						delete leavingHooks.delayLeave;
 						oldInnerChild = void 0;
 					};
 				};
@@ -2900,7 +2935,7 @@ function createHydrationFunctions(rendererInternals) {
 						nextNode = nextSibling(nextNode);
 					}
 					return isFragmentStart ? nextSibling(nextNode) : nextNode;
-				} else onMismatch();
+				} else nextNode = onMismatch();
 				break;
 			case Fragment:
 				if (!isFragmentStart) nextNode = onMismatch();
@@ -2938,7 +2973,7 @@ function createHydrationFunctions(rendererInternals) {
 		const { type, dynamicProps, props, patchFlag, shapeFlag, dirs, transition } = vnode;
 		const forcePatch = type === "input" || type === "option";
 		const hasDynamicProps = !!dynamicProps;
-		if (forcePatch || hasDynamicProps || patchFlag !== -1) {
+		if (forcePatch || hasDynamicProps || patchFlag !== -1 || transition && type !== "template" && isTemplateNode(el)) {
 			if (dirs) invokeDirectiveHook(vnode, null, parentComponent, "created");
 			let needCallTransitionHooks = false;
 			if (isTemplateNode(el)) {
@@ -2991,15 +3026,17 @@ function createHydrationFunctions(rendererInternals) {
 		}
 		return el.nextSibling;
 	};
-	const hydrateChildren = (node, parentVNode, container, parentComponent, parentSuspense, slotScopeIds, optimized) => {
+	const hydrateChildren = (node, parentVNode, container, parentComponent, parentSuspense, slotScopeIds, optimized, anchor) => {
 		optimized = optimized || !!parentVNode.dynamicChildren;
 		const children = parentVNode.children;
 		const l = children.length;
+		const isFragment = parentVNode.type === Fragment;
 		let hasCheckedMismatch = false;
 		for (let i = 0; i < l; i++) {
 			const vnode = optimized ? children[i] : children[i] = normalizeVNode(children[i]);
 			const isText = vnode.type === Text;
-			if (node) {
+			if (isFragment && node && isComment(node) && node.data === "]") anchor = node;
+			if (node && node !== anchor) {
 				if (isText && !optimized) {
 					if (i + 1 < l && normalizeVNode(children[i + 1]).type === Text) {
 						insert(createText(node.data.slice(vnode.children.length)), container, nextSibling(node));
@@ -3007,13 +3044,13 @@ function createHydrationFunctions(rendererInternals) {
 					}
 				}
 				node = hydrateNode(node, vnode, parentComponent, parentSuspense, slotScopeIds, optimized);
-			} else if (isText && !vnode.children) insert(vnode.el = createText(""), container);
+			} else if (isText && !vnode.children) insert(vnode.el = createText(""), container, anchor);
 			else {
 				if (!hasCheckedMismatch) {
 					hasCheckedMismatch = true;
 					if (!isMismatchAllowed(container, 1)) logMismatchError();
 				}
-				patch(null, vnode, container, null, parentComponent, parentSuspense, getContainerType(container), slotScopeIds);
+				patch(null, vnode, container, anchor, parentComponent, parentSuspense, getContainerType(container), slotScopeIds);
 			}
 		}
 		return node;
@@ -3388,7 +3425,7 @@ var KeepAlive = {
 		function pruneCacheEntry(key) {
 			const cached = cache.get(key);
 			if (cached && (!current || !isSameVNodeType(cached, current))) unmount(cached);
-			else if (current) {
+			else if (current && (current.key == null ? current.type : current.key) === key) {
 				resetShapeFlag(current);
 				if (cached) resetShapeFlag(cached);
 			}
@@ -5464,6 +5501,8 @@ function patchSuspense(n1, n2, container, anchor, parentComponent, namespace, sl
 			} else if (activeBranch && isSameVNodeType(activeBranch, newBranch)) {
 				patch(activeBranch, newBranch, container, anchor, parentComponent, suspense, namespace, slotScopeIds, optimized);
 				suspense.resolve(true);
+				suspense.pendingId = suspenseId++;
+				suspense.deps = 0;
 			} else {
 				patch(null, newBranch, suspense.hiddenContainer, null, parentComponent, suspense, namespace, slotScopeIds, optimized);
 				if (suspense.deps <= 0) suspense.resolve();
@@ -6243,7 +6282,7 @@ function isMemoSame(cached, memo) {
 	if (isBlockTreeEnabled > 0 && currentBlock) currentBlock.push(cached);
 	return true;
 }
-var version = "3.5.46";
+var version = "3.5.47";
 var warn = NOOP;
 var ErrorTypeStrings = ErrorTypeStrings$1;
 var devtools = devtools$1;
@@ -6262,7 +6301,7 @@ var ssrUtils = {
 };
 // ../../node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
 /**
-* @vue/runtime-dom v3.5.46
+* @vue/runtime-dom v3.5.47
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -7879,11 +7918,17 @@ var keyNames = {
 var withKeys = (fn, modifiers) => {
 	const cache = fn._withKeys || (fn._withKeys = {});
 	const cacheKey = modifiers.join(".");
-	return cache[cacheKey] || (cache[cacheKey] = ((event) => {
-		if (!("key" in event)) return;
+	const cached = cache[cacheKey];
+	if (cached) return cached;
+	const hasButtonModifier = modifiers.some((m) => m === "left" || m === "right");
+	return cache[cacheKey] = ((event) => {
+		if (!("key" in event)) {
+			if (hasButtonModifier) return fn(event);
+			return;
+		}
 		const eventKey = hyphenate(event.key);
 		if (modifiers.some((k) => k === eventKey || keyNames[k] === eventKey)) return fn(event);
-	}));
+	});
 };
 var rendererOptions = /* @__PURE__ */ extend({ patchProp }, nodeOps);
 var renderer;
@@ -7947,7 +7992,7 @@ var initDirectivesForSSR = () => {
 };
 // ../../node_modules/@vue/compiler-core/dist/compiler-core.esm-bundler.js
 /**
-* @vue/compiler-core v3.5.46
+* @vue/compiler-core v3.5.47
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -8303,6 +8348,7 @@ var Tokenizer = class {
 		this.index = 0;
 		this.baseState = 1;
 		this.inRCDATA = false;
+		this.inVPre = false;
 		this.currentSequence = void 0;
 		this.newlines.length = 0;
 		this.delimiterOpen = defaultDelimitersOpen;
@@ -9568,6 +9614,9 @@ function reset() {
 	currentAttrValue = "";
 	currentAttrStartIndex = -1;
 	currentAttrEndIndex = -1;
+	inPre = 0;
+	inVPre = false;
+	currentVPreBoundary = null;
 	stack.length = 0;
 }
 function baseParse(input, options) {
@@ -10745,15 +10794,15 @@ var transformElement = (node, context) => {
 		let dynamicPropNames;
 		let vnodeDirectives;
 		let needsPatch = false;
-		let isBlockRequired = false;
-		let shouldUseBlock = isDynamicComponent || vnodeTag === TELEPORT || vnodeTag === SUSPENSE || !isComponent && (tag === "svg" || tag === "foreignObject" || tag === "math");
+		let isBlockRequired = !isComponent && (tag === "svg" || tag === "foreignObject" || tag === "math");
+		let shouldUseBlock = isDynamicComponent || vnodeTag === TELEPORT || vnodeTag === SUSPENSE || isBlockRequired;
 		if (props.length > 0) {
 			const propsBuildResult = buildProps(node, context, void 0, isComponent, isDynamicComponent);
 			vnodeProps = propsBuildResult.props;
 			patchFlag = propsBuildResult.patchFlag;
 			dynamicPropNames = propsBuildResult.dynamicPropNames;
 			needsPatch = propsBuildResult.needsPatch;
-			isBlockRequired = propsBuildResult.isBlockRequired;
+			if (propsBuildResult.isBlockRequired) isBlockRequired = true;
 			const directives = propsBuildResult.directives;
 			vnodeDirectives = directives && directives.length ? createArrayExpression(directives.map((dir) => buildDirectiveArgs(dir, context))) : void 0;
 			if (propsBuildResult.shouldUseBlock) shouldUseBlock = true;
@@ -11429,7 +11478,7 @@ function baseCompile(source, options = {}) {
 var noopDirectiveTransform = () => ({ props: [] });
 // ../../node_modules/@vue/compiler-dom/dist/compiler-dom.esm-bundler.js
 /**
-* @vue/compiler-dom v3.5.46
+* @vue/compiler-dom v3.5.47
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -11681,7 +11730,7 @@ function compile(src, options = {}) {
 }
 // ../../node_modules/vue/dist/vue.esm-bundler.js
 /**
-* vue v3.5.46
+* vue v3.5.47
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -36449,7 +36498,7 @@ var vi$1 = new Map(Object.entries({
 	"aria-valuetext": "ariaValueText"
 }));
 var Ja = Array.from(vi$1).reduce((e, [t, r]) => (e.set(t, r), e), /* @__PURE__ */ new Map());
-var Ci$1 = class extends Si$1 {
+var Ci = class extends Si$1 {
 	_schema = /* @__PURE__ */ new Map();
 	_eventSchema = /* @__PURE__ */ new Map();
 	constructor() {
@@ -36739,7 +36788,7 @@ function De$1(e) {
 			contentType: 1,
 			ignoreFirstLf: !0
 		})
-	}), new Ci$1().allKnownElementNames().forEach((t) => {
+	}), new Ci().allKnownElementNames().forEach((t) => {
 		!rt$1[t] && Pe$1(t) === null && (rt$1[t] = new m({ canSelfClose: !1 }));
 	})), rt$1[e] ?? Ei;
 }
@@ -36853,7 +36902,7 @@ var ki$1 = class extends de$1 {
 	}
 	kind = "cdata";
 };
-var Ti = class extends de$1 {
+var Ti$1 = class extends de$1 {
 	switchValue;
 	type;
 	cases;
@@ -36939,7 +36988,7 @@ var Li$1 = class {
 	}
 	kind = "comment";
 };
-var Ni$1 = class {
+var Ni = class {
 	value;
 	sourceSpan;
 	constructor(e, t) {
@@ -39239,7 +39288,7 @@ var to$1 = class {
 		this.tokens = e, this.errors = t, this.nonNormalizedIcuExpressions = r;
 	}
 };
-function qi(e, t, r, n = {}) {
+function qi$1(e, t, r, n = {}) {
 	let i = new oo$1(new nt$1(e, t), r, n);
 	return i.tokenize(), new to$1(fo$1(i.tokens), i.errors, i.nonNormalizedIcuExpressions);
 }
@@ -40020,7 +40069,7 @@ var Wi$1 = class {
 		this.getTagDefinition = e;
 	}
 	parse(e, t, r, n = !1, i) {
-		let s = (h) => (f, ...g) => h(f.toLowerCase(), ...g), a = n ? this.getTagDefinition : s(this.getTagDefinition), o = (h) => a(h).getContentType(), l = n ? i : s(i), c = qi(e, t, i ? (h, f, g, v) => {
+		let s = (h) => (f, ...g) => h(f.toLowerCase(), ...g), a = n ? this.getTagDefinition : s(this.getTagDefinition), o = (h) => a(h).getContentType(), l = n ? i : s(i), c = qi$1(e, t, i ? (h, f, g, v) => {
 			let z = l(h, f, g, v);
 			return z !== void 0 ? z : o(h);
 		} : o, r), u = r && r.canSelfClose || !1, d = r && r.allowHtmComponentClosingTags || !1, S = new So(c.tokens, a, u, d, n);
@@ -40062,7 +40111,7 @@ var So = class Gi {
 	}
 	_consumeDocType(t) {
 		let r = this._advanceIf(7), n = this._advanceIf(20), i = r != null ? r.parts[0].trim() : null, s = new p(t.sourceSpan.start, (n || r || t).sourceSpan.end);
-		this._addToParent(new Ni$1(i, s));
+		this._addToParent(new Ni(i, s));
 	}
 	_consumeExpansion(t) {
 		let r = this._advance(), n = this._advance(), i = [];
@@ -40076,7 +40125,7 @@ var So = class Gi {
 			return;
 		}
 		let s = new p(t.sourceSpan.start, this._peek.sourceSpan.end, t.sourceSpan.fullStart);
-		this._addToParent(new Ti(r.parts[0], n.parts[0], i, s, r.sourceSpan)), this._advance();
+		this._addToParent(new Ti$1(r.parts[0], n.parts[0], i, s, r.sourceSpan)), this._advance();
 	}
 	_parseExpansionCase() {
 		let t = this._advance();
@@ -41857,12 +41906,12 @@ var xt = (t, e) => {
 	});
 };
 xt({}, {
-	__debug: () => Ji,
-	check: () => Ki,
+	__debug: () => qi,
+	check: () => Hi,
 	doc: () => lr,
 	format: () => ku,
 	formatWithCursor: () => bu,
-	getSupportInfo: () => Hi,
+	getSupportInfo: () => Ji,
 	util: () => pr,
 	version: () => Au
 });
@@ -45061,6 +45110,16 @@ h([
 var Du = h(["TSExportAssignment", "ExportAssignment"]);
 h(["AbstractMethodDefinition", "TSAbstractMethodDefinition"]);
 h(["AbstractPropertyDefinition", "TSAbstractPropertyDefinition"]);
+h([
+	"ClassProperty",
+	"PropertyDefinition",
+	"ClassPrivateProperty",
+	"ClassAccessorProperty",
+	"AccessorProperty",
+	"AbstractPropertyDefinition",
+	"TSAbstractPropertyDefinition",
+	"TSAbstractAccessorProperty"
+]);
 h(["TSParameterProperty", "ParameterProperty"]);
 h(["TSNonNullExpression", "NonNullExpression"]);
 h(["ArrayExpression"]);
@@ -45122,14 +45181,14 @@ h([
 	"DeclareEnum"
 ]);
 h(["TSEnumBody", "EnumBody"]);
-function Ci(t, e) {
+function hi(t, e) {
 	return e = new Set(e), t.find((r) => lu.has(r.type) && e.has(r));
 }
 function cu(t) {
 	let e = au(0, t, (r) => r.type !== "Program" && r.type !== "File");
 	return e === -1 ? t : t.slice(0, e + 1);
 }
-function hi(t, e, r) {
+function gi(t, e, r) {
 	let { locStart: n, locEnd: o } = r, [u, ...i] = t, [a, ...s] = e;
 	if (u === a) return [u, a];
 	let D = n(u);
@@ -45160,12 +45219,12 @@ function sr(t, e, r, n, o = [], u, i) {
 	}
 	if (n(t, o[0])) return p;
 }
-function gi(t, e) {
+function yi(t, e) {
 	return e?.type === "ForStatement" && e.init === t || (e?.type === "ForInStatement" || e?.type === "ForOfStatement") && e.left === t;
 }
-function yi(t, e) {
+function _i(t, e) {
 	let { type: r } = t;
-	return e?.type !== "DeclareExportDeclaration" && r !== "TypeParameterDeclaration" && r !== "TSTypeParameterDeclaration" && !(r === "VariableDeclaration" && gi(t, e)) && (r === "Directive" || r === "TypeAlias" || Du(t) || r.startsWith("Declare") || r.startsWith("TSDeclare") || r.endsWith("Statement") || r.endsWith("Declaration"));
+	return e?.type !== "DeclareExportDeclaration" && r !== "TypeParameterDeclaration" && r !== "TSTypeParameterDeclaration" && !(r === "VariableDeclaration" && yi(t, e)) && (r === "Directive" || r === "TypeAlias" || Du(t) || r.startsWith("Declare") || r.startsWith("TSDeclare") || r.endsWith("Statement") || r.endsWith("Declaration"));
 }
 var lu = /* @__PURE__ */ new Set([
 	"JsonRoot",
@@ -45178,7 +45237,7 @@ var lu = /* @__PURE__ */ new Set([
 	"UnaryExpression",
 	"TemplateLiteral"
 ]);
-var _i = /* @__PURE__ */ new Set([
+var Ai = /* @__PURE__ */ new Set([
 	"OperationDefinition",
 	"FragmentDefinition",
 	"VariableDefinition",
@@ -45200,7 +45259,6 @@ function ar(t, e, r) {
 	if (!e) return !1;
 	switch (t.parser) {
 		case "flow":
-		case "hermes":
 		case "babel":
 		case "babel-flow":
 		case "babel-ts":
@@ -45212,12 +45270,12 @@ function ar(t, e, r) {
 		case "oxc-ts":
 		case "yuku":
 		case "yuku-ts":
-		case "__babel_estree": return yi(e, r);
+		case "__babel_estree": return _i(e, r);
 		case "json":
 		case "json5":
 		case "jsonc":
 		case "json-stringify": return lu.has(e.type);
-		case "graphql": return _i.has(e.kind);
+		case "graphql": return Ai.has(e.kind);
 		case "vue": return e.tag !== "root";
 	}
 	return !1;
@@ -45233,9 +45291,9 @@ function fu(t, e, r) {
 	if (!D) return;
 	let c, p;
 	if (r.type === "JsonRoot") {
-		let l = Ci(s, D);
+		let l = hi(s, D);
 		c = l, p = l;
-	} else [c, p] = hi(s, D, e);
+	} else [c, p] = gi(s, D, e);
 	let { locStart: f, locEnd: m } = a;
 	return [Math.min(f(c), f(p)), Math.max(m(c), m(p))];
 }
@@ -45293,7 +45351,7 @@ async function Fu(t, e, r = 0) {
 		comments: a
 	};
 }
-async function Ai(t, e) {
+async function xi(t, e) {
 	let { ast: r, text: n } = await de(t, e), [o, u] = fu(n, e, r) ?? [0, 0], i = n.slice(o, u), a = Math.min(o, n.lastIndexOf(`
 `, o) + 1), D = ge(n.slice(a, o).match(/^\s*/)[0], e.tabWidth), c = await Fu(i, {
 		...e,
@@ -45352,18 +45410,18 @@ async function du(t, e) {
 	let r = await Ue(e);
 	return !r.hasPragma || r.hasPragma(t);
 }
-async function xi(t, e) {
+async function Ti(t, e) {
 	return (await Ue(e)).hasIgnorePragma?.(t);
 }
 async function cr(t, e) {
 	let { hasBom: r, text: n, options: o } = Eu(t, await ae(e));
-	if (o.rangeStart >= o.rangeEnd && n !== "" || o.requirePragma && !await du(n, o) || o.checkIgnorePragma && await xi(n, o)) return {
+	if (o.rangeStart >= o.rangeEnd && n !== "" || o.requirePragma && !await du(n, o) || o.checkIgnorePragma && await Ti(n, o)) return {
 		formatted: t,
 		cursorOffset: e.cursorOffset,
 		comments: []
 	};
 	let u;
-	return o.rangeStart > 0 || o.rangeEnd < n.length ? u = await Ai(n, o) : (!o.requirePragma && o.insertPragma && o.printer.insertPragma && !await du(n, o) && (n = o.printer.insertPragma(n)), u = await Fu(n, o)), r && (u.formatted = nn(u.formatted), u.cursorOffset >= 0 && u.cursorOffset++), u;
+	return o.rangeStart > 0 || o.rangeEnd < n.length ? u = await xi(n, o) : (!o.requirePragma && o.insertPragma && o.printer.insertPragma && !await du(n, o) && (n = o.printer.insertPragma(n)), u = await Fu(n, o)), r && (u.formatted = nn(u.formatted), u.cursorOffset >= 0 && u.cursorOffset++), u;
 }
 async function Cu(t, e, r) {
 	let { text: n, options: o } = Eu(t, await ae(e)), u = await de(n, o);
@@ -45393,11 +45451,11 @@ async function _u(t, e) {
 }
 var lr = {};
 xt(lr, {
-	builders: () => Ni,
-	printer: () => Bi,
-	utils: () => wi
+	builders: () => Bi,
+	printer: () => wi,
+	utils: () => Si
 });
-var Ni = {
+var Bi = {
 	join: Je,
 	line: et,
 	softline: jr,
@@ -45424,8 +45482,8 @@ var Ni = {
 	label: Yr,
 	concat: (t) => t
 };
-var Bi = { printDocToString: he };
-var wi = {
+var wi = { printDocToString: he };
+var Si = {
 	willBreak: Nr,
 	traverseDoc: Oe,
 	findInDoc: Ke,
@@ -45435,7 +45493,7 @@ var wi = {
 	replaceEndOfLine: Sr,
 	canBreak: Or
 };
-var Au = "3.10.1";
+var Au = "3.10.2";
 var pr = {};
 xt(pr, {
 	addDanglingComment: () => ne,
@@ -45445,16 +45503,16 @@ xt(pr, {
 	getIndentSize: () => xu,
 	getMaxContinuousCount: () => Tu,
 	getNextNonSpaceNonCommentCharacter: () => Nu,
-	getNextNonSpaceNonCommentCharacterIndex: () => Ui,
+	getNextNonSpaceNonCommentCharacterIndex: () => Vi,
 	getPreferredQuote: () => Su,
 	getStringWidth: () => Re,
 	hasNewline: () => J,
 	hasNewlineInRange: () => Ou,
 	hasSpaces: () => Pu,
-	isNextLineEmpty: () => Gi,
+	isNextLineEmpty: () => Ki,
 	isNextLineEmptyAfterIndex: () => _t,
-	isPreviousLineEmpty: () => Wi,
-	makeString: () => zi,
+	isPreviousLineEmpty: () => $i,
+	makeString: () => Gi,
 	skip: () => _e,
 	skipEverythingButNewLine: () => it,
 	skipInlineComment: () => Ne,
@@ -45464,50 +45522,50 @@ xt(pr, {
 	skipTrailingComment: () => Be,
 	skipWhitespace: () => on
 });
-function Si(t, e) {
+function Oi(t, e) {
 	if (e === !1) return !1;
 	if (t.charAt(e) === "/" && t.charAt(e + 1) === "*") {
 		for (let r = e + 2; r < t.length; ++r) if (t.charAt(r) === "*" && t.charAt(r + 1) === "/") return r + 2;
 	}
 	return e;
 }
-var Ne = Si;
-function Oi(t, e) {
+var Ne = Oi;
+function Pi(t, e) {
 	return e === !1 ? !1 : t.charAt(e) === "/" && t.charAt(e + 1) === "/" ? it(t, e) : e;
 }
-var Be = Oi;
-function Pi(t, e) {
+var Be = Pi;
+function bi(t, e) {
 	let r = null, n = e;
 	for (; n !== r;) r = n, n = U(t, n), n = Ne(t, n), n = Be(t, n), n = z(t, n);
 	return n;
 }
-var We = Pi;
-function bi(t, e) {
+var We = bi;
+function ki(t, e) {
 	let r = null, n = e;
 	for (; n !== r;) r = n, n = ot(t, n), n = Ne(t, n), n = U(t, n);
 	return n = Be(t, n), n = z(t, n), n !== !1 && J(t, n);
 }
-var _t = bi;
-function ki(t, e) {
+var _t = ki;
+function Ii(t, e) {
 	let r = t.lastIndexOf(`
 `);
 	return r === -1 ? 0 : ge(t.slice(r + 1).match(/^[\t ]*/)[0], e);
 }
-var xu = ki;
+var xu = Ii;
 function fr(t) {
 	if (typeof t != "string") throw new TypeError("Expected a string");
 	return t.replace(/[|\\{}()[\]^$+*?.]/g, "\\$&").replace(/-/g, "\\x2d");
 }
-function Ii(t, e) {
+function Ri(t, e) {
 	let r = t.matchAll(new RegExp(`(?:${fr(e)})+`, "g"));
 	return r.reduce || (r = [...r]), r.reduce((n, [o]) => Math.max(n, o.length), 0) / e.length;
 }
-var Tu = Ii;
-function Ri(t, e) {
+var Tu = Ri;
+function Li(t, e) {
 	let r = We(t, e);
 	return r === !1 ? "" : t.charAt(r);
 }
-var Nu = Ri;
+var Nu = Li;
 var Bu = Object.freeze({
 	character: "'",
 	codePoint: 39
@@ -45516,53 +45574,53 @@ var wu = Object.freeze({
 	character: "\"",
 	codePoint: 34
 });
-var Li = Object.freeze({
+var vi = Object.freeze({
 	preferred: Bu,
 	alternate: wu
 });
-var vi = Object.freeze({
+var Mi = Object.freeze({
 	preferred: wu,
 	alternate: Bu
 });
 function Su(t, e) {
-	let { preferred: r, alternate: n } = e === !0 || e === "'" ? Li : vi, { length: o } = t, u = 0, i = 0;
+	let { preferred: r, alternate: n } = e === !0 || e === "'" ? vi : Mi, { length: o } = t, u = 0, i = 0;
 	for (let a = 0; a < o; a++) {
 		let s = t.charCodeAt(a);
 		s === r.codePoint ? u++ : s === n.codePoint && i++;
 	}
 	return (u > i ? n : r).character;
 }
-function Mi(t, e, r) {
+function Yi(t, e, r) {
 	for (let n = e; n < r; ++n) if (t.charAt(n) === `
 `) return !0;
 	return !1;
 }
-var Ou = Mi;
-function Yi(t, e, r = {}) {
+var Ou = Yi;
+function ji(t, e, r = {}) {
 	return U(t, r.backwards ? e - 1 : e, r) !== e;
 }
-var Pu = Yi;
-function ji(t, e, r) {
+var Pu = ji;
+function Ui(t, e, r) {
 	return We(t, r(e));
 }
-function Ui(t, e) {
-	return arguments.length === 2 || typeof e == "number" ? We(t, e) : ji(...arguments);
+function Vi(t, e) {
+	return arguments.length === 2 || typeof e == "number" ? We(t, e) : Ui(...arguments);
 }
-function Vi(t, e, r) {
+function Wi(t, e, r) {
 	return Le(t, r(e));
 }
-function Wi(t, e) {
-	return arguments.length === 2 || typeof e == "number" ? Le(t, e) : Vi(...arguments);
-}
-function $i(t, e, r) {
-	return _t(t, r(e));
+function $i(t, e) {
+	return arguments.length === 2 || typeof e == "number" ? Le(t, e) : Wi(...arguments);
 }
 function zi(t, e, r) {
+	return _t(t, r(e));
+}
+function Gi(t, e, r) {
 	let n = e === "\"" ? "'" : "\"";
 	return e + ue(0, t, /\\(.)|(["'])/gs, (i, a, s) => a === n ? a : s === e ? "\\" + s : s || (r && /^[^\n\r"'0-7\\bfnrt-vx\u2028\u2029]$/.test(a) ? a : "\\" + a)) + e;
 }
-function Gi(t, e) {
-	return arguments.length === 2 || typeof e == "number" ? _t(t, e) : $i(...arguments);
+function Ki(t, e) {
+	return arguments.length === 2 || typeof e == "number" ? _t(t, e) : zi(...arguments);
 }
 function Fe(t, e = 1) {
 	return async (...r) => {
@@ -45581,11 +45639,11 @@ async function ku(t, e) {
 	});
 	return r;
 }
-async function Ki(t, e) {
+async function Hi(t, e) {
 	return await ku(t, e) === t;
 }
-var Hi = Fe(at, 0);
-var Ji = {
+var Ji = Fe(at, 0);
+var qi = {
 	parse: Fe(Cu),
 	formatAST: Fe(hu),
 	formatDoc: Fe(gu),
