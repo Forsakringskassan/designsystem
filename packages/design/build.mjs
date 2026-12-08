@@ -4,8 +4,13 @@ import { styleText } from "node:util";
 import autoprefixer from "autoprefixer";
 import cssnano from "cssnano";
 import postcss, { CssSyntaxError } from "postcss";
-
+import { verifyVars } from "postcss-verify-variables";
 import * as sass from "sass";
+
+const themeLight = await fs.readFile(
+    new URL(import.meta.resolve("@fkui/theme-default/theme-light")),
+    "utf8",
+);
 
 async function postprocess(css, from, to, { minify, sourceMap }) {
     /** @type {import("cssnano").Options} */
@@ -14,6 +19,10 @@ async function postprocess(css, from, to, { minify, sourceMap }) {
     };
     const plugins = [
         autoprefixer,
+        verifyVars({
+            global: themeLight,
+            ignore: ["--f-font-family"], // Used by fonts.scss
+        }),
         minify ? cssnano(cssnanoOptions) : false,
     ].filter(Boolean);
     return await postcss(plugins).process(css, {
