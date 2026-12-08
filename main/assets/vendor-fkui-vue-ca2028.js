@@ -18513,12 +18513,6 @@ var FExpandablePanel_vue_vue_type_script_lang_default = /* @__PURE__ */ defineCo
     },
     screenReaderNotificationText() {
       return this.screenReaderNotificationTemplate.replace("%VALUE%", () => this.notifications.toString());
-    },
-    notificationTitle() {
-      return this.$t("fkui.expandable-panel.notification.title", "{{ count }} notifiering{{ suffix }}", {
-        count: this.notifications,
-        suffix: this.notifications > 1 ? "ar" : ""
-      });
     }
   },
   methods: { onClickHeadingButton(event) {
@@ -18528,7 +18522,10 @@ var FExpandablePanel_vue_vue_type_script_lang_default = /* @__PURE__ */ defineCo
 var _hoisted_1$25 = ["aria-expanded", "aria-controls"];
 var _hoisted_2$20 = { class: "expandable-panel__title" };
 var _hoisted_3$15 = { class: "expandable-panel__title__text" };
-var _hoisted_4$13 = ["title"];
+var _hoisted_4$13 = {
+  key: 0,
+  class: "expandable-panel__notification"
+};
 var _hoisted_5$11 = { class: "sr-only" };
 var _hoisted_6$9 = { class: "expandable-panel__icon" };
 var _hoisted_7$6 = ["id", "inert"];
@@ -18550,15 +18547,11 @@ function _sfc_render$18(_ctx, _cache, $props, $setup, $data, $options) {
         createElementVNode("span", _hoisted_2$20, [
           createElementVNode("span", _hoisted_3$15, [renderSlot(_ctx.$slots, "title")]),
           _cache[2] || (_cache[2] = createTextVNode()),
-          _ctx.haveNotifications ? (openBlock(), createElementBlock("span", {
-            key: 0,
-            class: "expandable-panel__notification",
-            title: _ctx.notificationTitle
-          }, [
+          _ctx.haveNotifications ? (openBlock(), createElementBlock("span", _hoisted_4$13, [
             createElementVNode("span", _hoisted_5$11, toDisplayString(_ctx.screenReaderNotificationText), 1),
             _cache[1] || (_cache[1] = createTextVNode()),
             renderSlot(_ctx.$slots, "icon", {}, () => [createVNode(_component_f_icon, { name: "bell" })])
-          ], 8, _hoisted_4$13)) : createCommentVNode("v-if", true)
+          ])) : createCommentVNode("v-if", true)
         ]),
         _cache[3] || (_cache[3] = createTextVNode()),
         createElementVNode("span", _hoisted_6$9, [createVNode(_component_f_icon, { name: "arrow-down" })])
