@@ -42,7 +42,7 @@
     "@fkui/logo-default": "7.0.0",
     "@forsakringskassan/docs-generator": "3.29.0",
     "axios": "1.21.1",
-    "cypress": "16.4.0",
+    "cypress": "16.5.0",
     "vue": "3.5.46"
   },
   "engines": {
