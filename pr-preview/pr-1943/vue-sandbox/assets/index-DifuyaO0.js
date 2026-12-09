@@ -17388,9 +17388,9 @@ function _sfc_render$1(_ctx, _cache) {
 	return openBlock(), createBlock(_component_router_view);
 }
 var App_default = /*#__PURE__*/ _plugin_vue_export_helper_default(_sfc_main, [["render", _sfc_render$1]]);
-// ../../node_modules/vue-router/dist/injectionSymbols-CGHHjbrE.js
+// ../../node_modules/vue-router/dist/injectionSymbols-B38fr3Ur.js
 /*!
-* vue-router v5.5.3
+* vue-router v5.6.1
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -17495,9 +17495,9 @@ var routerViewLocationKey = Symbol("");
 * @internal
 */
 var routerViewOnRouteRenderedKey = Symbol("");
-// ../../node_modules/vue-router/dist/RouterLink-TyasWdjU.js
+// ../../node_modules/vue-router/dist/RouterLink-CPUnr16d.js
 /*!
-* vue-router v5.5.3
+* vue-router v5.6.1
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -17927,9 +17927,9 @@ function getOriginalPath(record) {
 * @param defaultClass
 */
 var getLinkClass = (propClass, globalClass, defaultClass) => propClass != null ? propClass : globalClass != null ? globalClass : defaultClass;
-// ../../node_modules/vue-router/dist/devtools-BMoSDrUg.js
+// ../../node_modules/vue-router/dist/devtools-BbgG-2Xl.js
 /*!
-* vue-router v5.5.3
+* vue-router v5.6.1
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -18201,9 +18201,9 @@ function extractChangingRecords(to, from) {
 		enteringRecords
 	];
 }
-// ../../node_modules/vue-router/dist/RouterView-CtWCmpOu.js
+// ../../node_modules/vue-router/dist/RouterView-CuTPa8eW.js
 /*!
-* vue-router v5.5.3
+* vue-router v5.6.1
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -18327,7 +18327,7 @@ function normalizeSlot(slot, data) {
 var RouterView = RouterViewImpl;
 // ../../node_modules/vue-router/dist/vue-router.js
 /*!
-* vue-router v5.5.3
+* vue-router v5.6.1
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */

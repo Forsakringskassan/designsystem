@@ -31,10 +31,10 @@ function setup(options) {
 // virtual-entry:virtual:docs/components/page-layout/FNavigationMenu.md:FNavigationMenu-54f7bd.js
 import { defineComponent as _defineComponent } from "vue";
 
-// node_modules/vue-router/dist/injectionSymbols-CGHHjbrE.js
+// node_modules/vue-router/dist/injectionSymbols-B38fr3Ur.js
 var routerKey = /* @__PURE__ */ Symbol(true ? "router" : "");
 
-// node_modules/vue-router/dist/useApi-A8c8Zi5P.js
+// node_modules/vue-router/dist/useApi--qCRhwkd.js
 import { inject } from "vue";
 function useRouter() {
   return inject(routerKey);
@@ -67,11 +67,11 @@ setup({
 });
 /*! Bundled license information:
 
-vue-router/dist/injectionSymbols-CGHHjbrE.js:
-vue-router/dist/useApi-A8c8Zi5P.js:
+vue-router/dist/injectionSymbols-B38fr3Ur.js:
+vue-router/dist/useApi--qCRhwkd.js:
 vue-router/dist/vue-router.js:
   (*!
-  * vue-router v5.5.3
+  * vue-router v5.6.1
   * (c) 2026 Eduardo San Martin Morote
   * @license MIT
   *)
