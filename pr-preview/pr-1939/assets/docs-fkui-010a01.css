@@ -88,7 +88,6 @@
     --f-background-sidepanel-button-tertiary-hover: var(--fkds-color-action-background-secondary-hover);
     --f-box-modal-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
     --f-input-shadow-inset: inset 0 2px 3px rgba(0, 0, 0, 0.1);
-    --f-font-family: "ExpFont", "NeueHass", "Helvetica Neue", "Helvetica", "Roboto", "Arial", sans-serif;
     --f-font-family-code: "Consolas", "Liberation Mono", "Courier", monospace;
     --f-font-size-default-rem: 16px;
     --f-font-size-default-large-up-rem: 16px;
@@ -330,7 +329,6 @@
     --f-background-sidepanel-button-tertiary-hover: var(--fkds-color-action-background-secondary-hover);
     --f-box-modal-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
     --f-input-shadow-inset: inset 0 2px 3px rgba(0, 0, 0, 0.1);
-    --f-font-family: "ExpFont", "NeueHass", "Helvetica Neue", "Helvetica", "Roboto", "Arial", sans-serif;
     --f-font-family-code: "Consolas", "Liberation Mono", "Courier", monospace;
     --f-font-size-default-rem: 16px;
     --f-font-size-default-large-up-rem: 16px;
@@ -512,6 +510,7 @@
   --f-font-weight-normal: 400;
   --f-font-weight-medium: 600;
   --f-font-weight-bold: 700;
+  font-family: var(--f-font-family);
 }
 
 .code-preview__preview,
@@ -521,7 +520,7 @@
   --f-font-weight-normal: 400;
   --f-font-weight-medium: 600;
   --f-font-weight-bold: 700;
+  font-family: var(--f-font-family);
   --f-logo-image-small: url("./images/fk-logo-primary-small.svg"), linear-gradient(var(--fkds-color-header-background-primary), var(--fkds-color-header-background-primary));
   --f-logo-image-large: url("./images/fk-logo-primary-large.svg"), linear-gradient(var(--fkds-color-header-background-primary), var(--fkds-color-header-background-primary));
-  font-family: var(--f-font-family);
 }

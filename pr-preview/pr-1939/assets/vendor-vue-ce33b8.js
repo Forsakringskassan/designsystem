@@ -384,6 +384,7 @@ function parseStringStyle(cssText) {
   });
   return ret;
 }
+var vendorPrefixRE = /^(?:webkit|moz|ms)-/;
 function stringifyStyle(styles) {
   if (!styles) return "";
   if (isString(styles)) return styles;
@@ -391,7 +392,10 @@ function stringifyStyle(styles) {
   for (const key in styles) {
     const value = styles[key];
     if (isString(value) || typeof value === "number") {
-      const normalizedKey = key.startsWith(`--`) ? key : hyphenate(key);
+      let normalizedKey = key.startsWith(`--`) ? key : hyphenate(key);
+      if (vendorPrefixRE.test(normalizedKey)) {
+        normalizedKey = `-${normalizedKey}`;
+      }
       ret += `${normalizedKey}:${value};`;
     }
   }
@@ -439,7 +443,7 @@ var isVoidTag = /* @__PURE__ */ makeMap(VOID_TAGS);
 var specialBooleanAttrs = `itemscope,allowfullscreen,disablepictureinpicture,disableremoteplayback,formnovalidate,ismap,nomodule,novalidate,playsinline,readonly`;
 var isSpecialBooleanAttr = /* @__PURE__ */ makeMap(specialBooleanAttrs);
 var isBooleanAttr = /* @__PURE__ */ makeMap(
-  specialBooleanAttrs + `,async,autofocus,autoplay,controls,default,defer,disabled,inert,loop,open,required,reversed,scoped,seamless,checked,muted,multiple,selected`
+  specialBooleanAttrs + `,async,autofocus,autoplay,controls,default,defer,disabled,inert,loop,open,required,reversed,scoped,seamless,checked,muted,multiple,selected,webkitdirectory`
 );
 function includeBooleanAttr(value) {
   return !!value || value === "";
@@ -455,7 +459,9 @@ function isRenderableAttrValue(value) {
     return false;
   }
   const type = typeof value;
-  return type === "string" || type === "number" || type === "boolean";
+  return type === "string" || type === "number" || type === "boolean" || // bigint stringifies the same way on both sides (`setAttribute`/property
+  // assignment on the client, `escapeHtml` during SSR)
+  type === "bigint";
 }
 var cssVarNameEscapeSymbolsRE = /[ !"#$%&'()*+,./:;<=>?@[\\\]^`{|}~]/g;
 function getEscapedCssVarName(key, doubleEscape) {
@@ -1325,16 +1331,17 @@ function shallowReadArray(arr) {
   track(arr = /* @__PURE__ */ toRaw(arr), "iterate", ARRAY_ITERATE_KEY);
   return arr;
 }
-function toWrapped(target, item) {
+var toReadonlyReactive = (item) => toReadonly(toReactive(item));
+function getWrapper(target) {
   if (/* @__PURE__ */ isReadonly(target)) {
-    return /* @__PURE__ */ isReactive(target) ? toReadonly(toReactive(item)) : toReadonly(item);
+    return /* @__PURE__ */ isReactive(target) ? toReadonlyReactive : toReadonly;
   }
-  return toReactive(item);
+  return toReactive;
 }
 var arrayInstrumentations = {
   __proto__: null,
   [Symbol.iterator]() {
-    return iterator(this, Symbol.iterator, (item) => toWrapped(this, item));
+    return iterator(this, Symbol.iterator, getWrapper(this));
   },
   concat(...args) {
     return reactiveReadArray(this).concat(
@@ -1342,8 +1349,9 @@ var arrayInstrumentations = {
     );
   },
   entries() {
+    const wrap = getWrapper(this);
     return iterator(this, "entries", (value) => {
-      value[1] = toWrapped(this, value[1]);
+      value[1] = wrap(value[1]);
       return value;
     });
   },
@@ -1356,7 +1364,7 @@ var arrayInstrumentations = {
       "filter",
       fn,
       thisArg,
-      (v) => v.map((item) => toWrapped(this, item)),
+      (v) => v.map(getWrapper(this)),
       arguments
     );
   },
@@ -1366,7 +1374,8 @@ var arrayInstrumentations = {
       "find",
       fn,
       thisArg,
-      (item) => toWrapped(this, item),
+      // only the found item is wrapped, so read the flags only then
+      (item) => getWrapper(this)(item),
       arguments
     );
   },
@@ -1379,7 +1388,8 @@ var arrayInstrumentations = {
       "findLast",
       fn,
       thisArg,
-      (item) => toWrapped(this, item),
+      // only the found item is wrapped, so read the flags only then
+      (item) => getWrapper(this)(item),
       arguments
     );
   },
@@ -1441,7 +1451,7 @@ var arrayInstrumentations = {
     return noTracking(this, "unshift", args);
   },
   values() {
-    return iterator(this, "values", (item) => toWrapped(this, item));
+    return iterator(this, "values", getWrapper(this));
   }
 };
 function iterator(self2, method, wrapValue) {
@@ -1493,8 +1503,9 @@ function apply(self2, method, fn, thisArg, wrappedRetFn, args) {
   let wrappedFn = fn;
   if (arr !== self2) {
     if (needsWrap) {
+      const wrap = getWrapper(self2);
       wrappedFn = function(item, index) {
-        return fn.call(this, toWrapped(self2, item), index, self2);
+        return fn.call(this, wrap(item), index, self2);
       };
     } else if (fn.length > 2) {
       wrappedFn = function(item, index) {
@@ -1512,13 +1523,14 @@ function reduce(self2, method, fn, args) {
   let wrapInitialAccumulator = false;
   if (arr !== self2) {
     if (needsWrap) {
+      const wrap = getWrapper(self2);
       wrapInitialAccumulator = args.length === 0;
       wrappedFn = function(acc, item, index) {
         if (wrapInitialAccumulator) {
           wrapInitialAccumulator = false;
-          acc = toWrapped(self2, acc);
+          acc = wrap(acc);
         }
-        return fn.call(this, acc, toWrapped(self2, item), index, self2);
+        return fn.call(this, acc, wrap(item), index, self2);
       };
     } else if (fn.length > 3) {
       wrappedFn = function(acc, item, index) {
@@ -1527,7 +1539,7 @@ function reduce(self2, method, fn, args) {
     }
   }
   const result = arr[method](wrappedFn, ...args);
-  return wrapInitialAccumulator ? toWrapped(self2, result) : result;
+  return wrapInitialAccumulator ? getWrapper(self2)(result) : result;
 }
 function searchProxy(self2, method, args) {
   const arr = /* @__PURE__ */ toRaw(self2);
@@ -2341,7 +2353,7 @@ function onWatcherCleanup(cleanupFn, failSilently = false, owner = activeWatcher
   }
 }
 function watch(source, cb, options = EMPTY_OBJ) {
-  const { immediate, deep, once, scheduler, augmentJob, call } = options;
+  const { immediate, deep, once, scheduler, augmentJob, call, onStop } = options;
   const warnInvalidSource = (s) => {
     (options.onWarn || warn)(
       `Invalid watch source: `,
@@ -2410,7 +2422,7 @@ function watch(source, cb, options = EMPTY_OBJ) {
   if (cb && deep) {
     const baseGetter = getter;
     const depth = deep === true ? Infinity : deep;
-    getter = () => traverse(baseGetter(), depth);
+    getter = () => traverse(baseGetter(), isMultiSource ? depth + 1 : depth);
   }
   const scope = getCurrentScope();
   const watchHandle = () => {
@@ -2419,9 +2431,11 @@ function watch(source, cb, options = EMPTY_OBJ) {
       remove(scope.effects, effect2);
     }
   };
+  let onceCallbackInvoked = false;
   if (once && cb) {
     const _cb = cb;
     cb = (...args) => {
+      onceCallbackInvoked = true;
       try {
         return _cb(...args);
       } finally {
@@ -2431,7 +2445,7 @@ function watch(source, cb, options = EMPTY_OBJ) {
   }
   let oldValue = isMultiSource ? new Array(source.length).fill(INITIAL_WATCHER_VALUE) : INITIAL_WATCHER_VALUE;
   const job = (immediateFirstRun) => {
-    if (!(effect2.flags & 1) || !effect2.dirty && !immediateFirstRun) {
+    if (onceCallbackInvoked || !(effect2.flags & 1) || !effect2.dirty && !immediateFirstRun) {
       return;
     }
     if (cb) {
@@ -2481,6 +2495,12 @@ function watch(source, cb, options = EMPTY_OBJ) {
       cleanupMap.delete(effect2);
     }
   };
+  if (onStop) {
+    effect2.onStop = () => {
+      cleanup();
+      onStop();
+    };
+  }
   if (true) {
     effect2.onTrack = options.onTrack;
     effect2.onTrigger = options.onTrigger;
@@ -2514,8 +2534,17 @@ function traverse(value, depth = Infinity, seen2) {
   if (/* @__PURE__ */ isRef2(value)) {
     traverse(value.value, depth, seen2);
   } else if (isArray(value)) {
-    for (let i = 0; i < value.length; i++) {
-      traverse(value[i], depth, seen2);
+    if (/* @__PURE__ */ isReactive(value) && !/* @__PURE__ */ isReadonly(value) && !/* @__PURE__ */ isShallow(value)) {
+      const raw = /* @__PURE__ */ toRaw(value);
+      track(raw, "iterate", ARRAY_ITERATE_KEY);
+      for (let i = 0; i < raw.length; i++) {
+        const item = raw[i];
+        traverse(/* @__PURE__ */ isRef2(item) ? item : toReactive(item), depth, seen2);
+      }
+    } else {
+      for (let i = 0; i < value.length; i++) {
+        traverse(value[i], depth, seen2);
+      }
     }
   } else if (isSet(value) || isMap(value)) {
     value.forEach((v) => {
@@ -2525,8 +2554,9 @@ function traverse(value, depth = Infinity, seen2) {
     for (const key in value) {
       traverse(value[key], depth, seen2);
     }
-    for (const key of Object.getOwnPropertySymbols(value)) {
-      if (Object.prototype.propertyIsEnumerable.call(value, key)) {
+    const raw = /* @__PURE__ */ toRaw(value);
+    for (const key of Object.getOwnPropertySymbols(raw)) {
+      if (Object.prototype.propertyIsEnumerable.call(raw, key)) {
         traverse(value[key], depth, seen2);
       }
     }
@@ -3486,7 +3516,27 @@ function doWatch(source, cb, options = EMPTY_OBJ) {
       return watchStopHandle;
     }
   }
-  const instance = currentInstance;
+  let instance = currentInstance;
+  let watcherJob;
+  if (instance && getCurrentScope() !== instance.scope) {
+    if (instance.scope.active) {
+      const ownerScope = instance.scope.run(() => new EffectScope());
+      ownerScope.run(
+        () => onScopeDispose(
+          () => (
+            // deferred: the watchers this unmount stops still report to the owner
+            Promise.resolve().then(() => {
+              instance = null;
+              if (watcherJob) watcherJob.i = null;
+            })
+          )
+        )
+      );
+      baseWatchOptions.onStop = () => ownerScope.stop();
+    } else {
+      instance = null;
+    }
+  }
   baseWatchOptions.call = (fn, type, args) => callWithAsyncErrorHandling(fn, instance, type, args);
   let isPre = false;
   if (flush === "post") {
@@ -3505,6 +3555,7 @@ function doWatch(source, cb, options = EMPTY_OBJ) {
     };
   }
   baseWatchOptions.augmentJob = (job) => {
+    watcherJob = job;
     if (cb) {
       job.flags |= 4;
     }
@@ -3873,17 +3924,20 @@ function hydrateTeleport(node, vnode, parentComponent, parentSuspense, slotScope
       } else {
         vnode.anchor = nextSibling(node);
         hydrateAnchor(target, targetNode);
-        if (!vnode.targetAnchor) {
+        const hasSSRAnchor = !!vnode.targetAnchor;
+        if (!hasSSRAnchor) {
           prepareAnchor(target, vnode, createText, insert);
         }
         hydrateChildren(
-          targetNode && nextSibling(targetNode),
+          // #15937 without SSR anchors, mount instead of hydrating unrelated nodes.
+          hasSSRAnchor ? targetNode && nextSibling(targetNode) : null,
           vnode,
           target,
           parentComponent,
           parentSuspense,
           slotScopeIds,
-          optimized
+          optimized,
+          vnode.targetAnchor
         );
       }
     }
@@ -4034,11 +4088,13 @@ var BaseTransitionImpl = {
               earlyRemove();
               el[leaveCbKey] = void 0;
               delete enterHooks.delayedLeave;
+              delete leavingHooks.delayLeave;
               oldInnerChild = void 0;
             };
             enterHooks.delayedLeave = () => {
               delayedLeave();
               delete enterHooks.delayedLeave;
+              delete leavingHooks.delayLeave;
               oldInnerChild = void 0;
             };
           };
@@ -4651,7 +4707,7 @@ function createHydrationFunctions(rendererInternals) {
           }
           return isFragmentStart ? nextSibling(nextNode) : nextNode;
         } else {
-          onMismatch();
+          nextNode = onMismatch();
         }
         break;
       case Fragment:
@@ -4885,15 +4941,19 @@ Server rendered element contains more child nodes than client vdom.`
     }
     return el.nextSibling;
   };
-  const hydrateChildren = (node, parentVNode, container, parentComponent, parentSuspense, slotScopeIds, optimized) => {
+  const hydrateChildren = (node, parentVNode, container, parentComponent, parentSuspense, slotScopeIds, optimized, anchor) => {
     optimized = optimized || !!parentVNode.dynamicChildren;
     const children = parentVNode.children;
     const l = children.length;
+    const isFragment = parentVNode.type === Fragment;
     let hasCheckedMismatch = false;
     for (let i = 0; i < l; i++) {
       const vnode = optimized ? children[i] : children[i] = normalizeVNode(children[i]);
       const isText2 = vnode.type === Text;
-      if (node) {
+      if (isFragment && node && isComment(node) && node.data === "]") {
+        anchor = node;
+      }
+      if (node && node !== anchor) {
         if (isText2 && !optimized) {
           if (i + 1 < l && normalizeVNode(children[i + 1]).type === Text) {
             insert(
@@ -4915,7 +4975,7 @@ Server rendered element contains more child nodes than client vdom.`
           optimized
         );
       } else if (isText2 && !vnode.children) {
-        insert(vnode.el = createText(""), container);
+        insert(vnode.el = createText(""), container, anchor);
       } else {
         if (!hasCheckedMismatch) {
           hasCheckedMismatch = true;
@@ -4937,7 +4997,7 @@ Server rendered element contains fewer child nodes than client vdom.`
           null,
           vnode,
           container,
-          null,
+          anchor,
           parentComponent,
           parentSuspense,
           getContainerType(container),
@@ -5659,7 +5719,7 @@ var KeepAliveImpl = {
       const cached = cache.get(key);
       if (cached && (!current || !isSameVNodeType(cached, current))) {
         unmount(cached);
-      } else if (current) {
+      } else if (current && (current.key == null ? current.type : current.key) === key) {
         resetShapeFlag(current);
         if (cached) resetShapeFlag(cached);
       }
@@ -10057,6 +10117,8 @@ function patchSuspense(n1, n2, container, anchor, parentComponent, namespace, sl
           optimized
         );
         suspense.resolve(true);
+        suspense.pendingId = suspenseId++;
+        suspense.deps = 0;
       } else {
         patch(
           null,
@@ -11630,7 +11692,7 @@ function isMemoSame(cached, memo) {
   }
   return true;
 }
-var version = "3.5.46";
+var version = "3.5.47";
 var warn2 = true ? warn$1 : NOOP;
 var ErrorTypeStrings = ErrorTypeStrings$1;
 var devtools = true ? devtools$1 : void 0;
@@ -13669,8 +13731,14 @@ var keyNames = {
 var withKeys = (fn, modifiers) => {
   const cache = fn._withKeys || (fn._withKeys = {});
   const cacheKey = modifiers.join(".");
-  return cache[cacheKey] || (cache[cacheKey] = ((event) => {
+  const cached = cache[cacheKey];
+  if (cached) return cached;
+  const hasButtonModifier = modifiers.some((m) => m === "left" || m === "right");
+  return cache[cacheKey] = ((event) => {
     if (!("key" in event)) {
+      if (hasButtonModifier) {
+        return fn(event);
+      }
       return;
     }
     const eventKey = hyphenate(event.key);
@@ -13679,7 +13747,7 @@ var withKeys = (fn, modifiers) => {
     )) {
       return fn(event);
     }
-  }));
+  });
 };
 var rendererOptions = /* @__PURE__ */ extend({ patchProp }, nodeOps);
 var renderer;
@@ -14152,6 +14220,7 @@ var Tokenizer = class {
     this.index = 0;
     this.baseState = 1;
     this.inRCDATA = false;
+    this.inVPre = false;
     this.currentSequence = void 0;
     this.newlines.length = 0;
     this.delimiterOpen = defaultDelimitersOpen;
@@ -16012,6 +16081,9 @@ function reset() {
   currentAttrValue = "";
   currentAttrStartIndex = -1;
   currentAttrEndIndex = -1;
+  inPre = 0;
+  inVPre = false;
+  currentVPreBoundary = null;
   stack2.length = 0;
 }
 function baseParse(input, options) {
@@ -18000,14 +18072,10 @@ var transformElement = (node, context) => {
     let dynamicPropNames;
     let vnodeDirectives;
     let needsPatch = false;
-    let isBlockRequired = false;
+    let isBlockRequired = !isComponent2 && (tag === "svg" || tag === "foreignObject" || tag === "math");
     let shouldUseBlock = (
       // dynamic component may resolve to plain elements
-      isDynamicComponent || vnodeTag === TELEPORT || vnodeTag === SUSPENSE || !isComponent2 && // <svg> and <foreignObject> must be forced into blocks so that block
-      // updates inside get proper isSVG flag at runtime. (#639, #643)
-      // This is technically web-specific, but splitting the logic out of core
-      // leads to too much unnecessary complexity.
-      (tag === "svg" || tag === "foreignObject" || tag === "math")
+      isDynamicComponent || vnodeTag === TELEPORT || vnodeTag === SUSPENSE || isBlockRequired
     );
     if (props.length > 0) {
       const propsBuildResult = buildProps(
@@ -18021,7 +18089,9 @@ var transformElement = (node, context) => {
       patchFlag = propsBuildResult.patchFlag;
       dynamicPropNames = propsBuildResult.dynamicPropNames;
       needsPatch = propsBuildResult.needsPatch;
-      isBlockRequired = propsBuildResult.isBlockRequired;
+      if (propsBuildResult.isBlockRequired) {
+        isBlockRequired = true;
+      }
       const directives = propsBuildResult.directives;
       vnodeDirectives = directives && directives.length ? createArrayExpression(
         directives.map((dir) => buildDirectiveArgs(dir, context))
@@ -20046,49 +20116,49 @@ export {
 
 @vue/shared/dist/shared.esm-bundler.js:
   (**
-  * @vue/shared v3.5.46
+  * @vue/shared v3.5.47
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **)
 
 @vue/reactivity/dist/reactivity.esm-bundler.js:
   (**
-  * @vue/reactivity v3.5.46
+  * @vue/reactivity v3.5.47
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **)
 
 @vue/runtime-core/dist/runtime-core.esm-bundler.js:
   (**
-  * @vue/runtime-core v3.5.46
+  * @vue/runtime-core v3.5.47
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **)
 
 @vue/runtime-dom/dist/runtime-dom.esm-bundler.js:
   (**
-  * @vue/runtime-dom v3.5.46
+  * @vue/runtime-dom v3.5.47
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **)
 
 @vue/compiler-core/dist/compiler-core.esm-bundler.js:
   (**
-  * @vue/compiler-core v3.5.46
+  * @vue/compiler-core v3.5.47
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **)
 
 @vue/compiler-dom/dist/compiler-dom.esm-bundler.js:
   (**
-  * @vue/compiler-dom v3.5.46
+  * @vue/compiler-dom v3.5.47
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **)
 
 vue/dist/vue.esm-bundler.js:
   (**
-  * vue v3.5.46
+  * vue v3.5.47
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **)

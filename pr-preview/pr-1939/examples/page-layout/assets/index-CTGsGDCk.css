@@ -105,7 +105,6 @@
   --f-background-sidepanel-button-tertiary-hover: var(--fkds-color-action-background-secondary-hover);
   --f-box-modal-shadow: 0 0 20px rgba(0,0,0,.3);
   --f-input-shadow-inset: inset 0 2px 3px rgba(0,0,0,.1);
-  --f-font-family: "ExpFont", "NeueHass", "Helvetica Neue", "Helvetica", "Roboto", "Arial", sans-serif;
   --f-font-family-code: "Consolas", "Liberation Mono", "Courier", monospace;
   --f-font-size-default-rem: 16px;
   --f-font-size-default-large-up-rem: 16px;
@@ -5390,7 +5389,7 @@ input[type=search]:focus-visible,
 }
 .radio-button.disabled .radio-button__label::before, .radio-button.disabled .radio-button__label::after {
   background: var(--fkds-color-text-disabled);
-  border: var(--f-border-width-medium) solid var(--fkds-color-text-disabled);
+  border: var(--f-border-width-medium) solid var(--fkds-color-border-disabled);
   cursor: default;
 }
 @media (forced-colors: active) {
@@ -5398,15 +5397,8 @@ input[type=search]:focus-visible,
     border: var(--f-border-width-medium) solid GrayText;
   }
 }
-.radio-button.disabled input[type=radio][value=true] + label::before {
-  box-shadow: inset 0 0 0 var(--f-border-width-medium) Canvas;
+.radio-button.disabled .radio-button__label::before {
   background: var(--fkds-color-background-primary);
-  border: var(--f-border-width-medium) solid var(--fkds-color-text-disabled);
-}
-.radio-button.disabled input[type=radio][value=false] + label::before {
-  box-shadow: inset 0 0 0 var(--f-border-width-medium) Canvas;
-  background: var(--fkds-color-background-primary);
-  border: var(--f-border-width-medium) solid var(--fkds-color-text-disabled);
 }
 .radio-button input[type=radio] + label::after {
   opacity: 0;
@@ -5434,7 +5426,7 @@ input[type=search]:focus-visible,
   .radio-button-group--horizontal .radio-button-group__content {
     flex-direction: column;
   }
-  .radio-button-group--horizontal .radio-button-group__content .radio-button {
+  .radio-button-group--horizontal .radio-button-group__content .radio-button:not(:last-child) {
     margin-bottom: 1rem;
   }
 }
@@ -7308,10 +7300,6 @@ input[type=search]:focus-visible,
   padding: 0.25rem 0.5rem;
 }
 
-body {
-  font-family: var(--f-font-family);
-}
-
 @font-face {
   font-family: Inter;
   font-weight: 300;
@@ -7342,6 +7330,7 @@ body {
   --f-font-weight-normal: 400;
   --f-font-weight-medium: 600;
   --f-font-weight-bold: 700;
+  font-family: var(--f-font-family);
 }
 
 html,
