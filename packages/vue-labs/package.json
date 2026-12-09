@@ -60,7 +60,7 @@
     "@fkui/test-utils": "7.0.0",
     "@fkui/theme-default": "7.0.0",
     "@fkui/vue": "7.0.0",
-    "@forsakringskassan/docs-generator": "3.29.0",
+    "@forsakringskassan/docs-generator": "3.30.0",
     "@forsakringskassan/vite-lib-config": "6.0.5",
     "@forsakringskassan/vitest-config-jsdom": "5.2.0",
     "@vue/test-utils": "2.6.0",
