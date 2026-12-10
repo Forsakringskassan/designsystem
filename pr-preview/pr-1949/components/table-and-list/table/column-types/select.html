@@ -6,16 +6,16 @@
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <title>Kolumntyp dropplista i tabell - FK Designsystem</title><link
             rel="stylesheet"
-            href="../../../../assets/docs-ef3f70.css"
+            href="../../../../assets/docs-9df286.css"
             crossorigin
-            integrity="sha384-cKxIPybaXn8/hJLox2dQkxuPQFMHqxP9ogTrJQ6VZwHVOHkAt97eeM4NkYpsri0o"
+            integrity="sha384-QCFStJzo9HZ31KlOabJ0WK2p9qJyGrKQgQAzsFbFmmup6CRmbyNHS+oVxMsjzBl3"
             
         />
         <link
             rel="stylesheet"
-            href="../../../../assets/docs-fkui-010a01.css"
+            href="../../../../assets/docs-fkui-c0758d.css"
             crossorigin
-            integrity="sha384-ZbTZTCpoxcWBpXDVTvtxSVPLjYynnI5hy/F0scsByGBjbGmLIpLOyCCKraJ/uISn"
+            integrity="sha384-Pb+++qaiYME6gdjSD8YOxDei5COGgTuK5i/Ed59NDuFC8QCdT7GD25qOmv5Pd5v+"
             
         />
 
@@ -26,7 +26,7 @@
     "@fkui/vue/selectors": "../../../../assets/vendor-fkui-vue-selectors-8b05fd.js",
     "@fkui/logic": "../../../../assets/vendor-fkui-logic-7866a8.js",
     "@fkui/date": "../../../../assets/vendor-fkui-date-e69aa3.js",
-    "@fkui/vue": "../../../../assets/vendor-fkui-vue-36362d.js",
+    "@fkui/vue": "../../../../assets/vendor-fkui-vue-5b465e.js",
     "@fkui/vue-labs": "../../../../assets/vendor-fkui-vue-labs-ba4509.js",
     "@forsakringskassan/docs-live-example": "../../../../assets/vendor-forsakringskassan-docs-live-example-d0c8f0.js"
   },
@@ -35,7 +35,7 @@
     "../../../../assets/vendor-fkui-vue-selectors-8b05fd.js": "sha384-2mnkTHm7o+ZAcO/zNNF4QL71Iw2LhmAkVUK7+jnhoZ1o5YP4KO3kW5cPW5lEl+P9",
     "../../../../assets/vendor-fkui-logic-7866a8.js": "sha384-eXsoTVUCSvvgA62uGrKZbhHoXqCpRXd2WnxidTe6ei5+SaNSL6q3l3M9UO+UyvQs",
     "../../../../assets/vendor-fkui-date-e69aa3.js": "sha384-jnB2UL07zrp0tG0WvHrWGs8AwuSkGCNmCw+vyrs6LHSKH1uvPeuA1mHMcqgmKzdA",
-    "../../../../assets/vendor-fkui-vue-36362d.js": "sha384-RK1Hno0mIeeY5i+oUqHYlD6Q3XlxCLuMAWg2nCaV9b84YJtBdxVYNkSkDQhtt8ac",
+    "../../../../assets/vendor-fkui-vue-5b465e.js": "sha384-wm3eSg+ghF856Ik5aw6sdesx5iHKjUvBnQx+2iW6lJxCxwfLbcdrA2BZRhCGckC8",
     "../../../../assets/vendor-fkui-vue-labs-ba4509.js": "sha384-MwxKgbRV1dhrw8gIkySd60ZTBVb99sGn4CPxhX0WT73SmZJmKYZN8fccJnaMqAIu",
     "../../../../assets/vendor-forsakringskassan-docs-live-example-d0c8f0.js": "sha384-SkHDehcXuHtBlPPxUjUCI97t1IEqTnr5DWbmKL8k2w1osy9RTyaqiNVF4AW/CJ3p"
   }
@@ -7662,6 +7662,8 @@
                             </summary>
                             <ul>
                                 
+                                <li><a href="#alternativ_i_dropplistan">Alternativ i dropplistan</a></li>
+                                
                                 <li><a href="#bra_att_veta">Bra att veta</a></li>
                                 
                                 <li><a href="#redigerbarhet">Redigerbarhet</a></li>
@@ -7703,8 +7705,73 @@
 ]);
 </code></pre>
                 </div>
-            <h2 id="bra_att_veta" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#bra_att_veta">Bra att veta</a></h2><ul>
+            <h2 id="alternativ_i_dropplistan" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#alternativ_i_dropplistan">Alternativ i dropplistan</a></h2><p class="docs-paragraph"><code>options</code> kan innehålla strängar eller objekt med <code>value</code> och <code>label</code>.
+Använd objekt när värdet som sparas i raden ska skilja sig från texten som visas för användaren.</p>
+
+                <div
+                    id="example-f5e713"
+                    class="code-preview code-preview--default"
+                    
+                    
+                    data-language="typescript"
+                >
+                    
+                    <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-keyword">import</span> { defineTableColumns } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@fkui/vue&quot;</span>;
+
+<span class="hljs-keyword">interface</span> <span class="hljs-title class_">Row</span> {
+    <span class="hljs-attr">season</span>: <span class="hljs-built_in">string</span>;
+}
+
+<span class="hljs-keyword">const</span> columns = defineTableColumns&lt;<span class="hljs-title class_">Row</span>&gt;([
+    {
+        <span class="hljs-attr">type</span>: <span class="hljs-string">&quot;select&quot;</span>,
+        <span class="hljs-attr">header</span>: <span class="hljs-string">&quot;Säsong&quot;</span>,
+        <span class="hljs-attr">key</span>: <span class="hljs-string">&quot;season&quot;</span>,
+        <span class="hljs-attr">options</span>: [
+            { <span class="hljs-attr">value</span>: <span class="hljs-string">&quot;spring&quot;</span>, <span class="hljs-attr">label</span>: <span class="hljs-string">&quot;Vår&quot;</span> },
+            { <span class="hljs-attr">value</span>: <span class="hljs-string">&quot;summer&quot;</span>, <span class="hljs-attr">label</span>: <span class="hljs-string">&quot;Sommar&quot;</span> },
+            { <span class="hljs-attr">value</span>: <span class="hljs-string">&quot;autumn&quot;</span>, <span class="hljs-attr">label</span>: <span class="hljs-string">&quot;Höst&quot;</span> },
+            { <span class="hljs-attr">value</span>: <span class="hljs-string">&quot;winter&quot;</span>, <span class="hljs-attr">label</span>: <span class="hljs-string">&quot;Vinter&quot;</span> },
+        ],
+    },
+]);
+</code></pre>
+                </div>
+            <p class="docs-paragraph">Det är också möjligt att blanda strängar och objekt i samma lista.
+För strängar används samma text som både värde och etikett.</p>
+<p class="docs-paragraph">Alternativen kan även anges med en funktion som returnerar en lista baserat på den aktuella raden.</p>
+
+                <div
+                    id="example-b8134b"
+                    class="code-preview code-preview--default"
+                    
+                    
+                    data-language="typescript"
+                >
+                    
+                    <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-keyword">import</span> { defineTableColumns } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@fkui/vue&quot;</span>;
+
+<span class="hljs-keyword">interface</span> <span class="hljs-title class_">Row</span> {
+    <span class="hljs-attr">season</span>: <span class="hljs-built_in">string</span>;
+    <span class="hljs-attr">availableSeasons</span>: <span class="hljs-built_in">string</span>[];
+}
+
+<span class="hljs-keyword">const</span> columns = defineTableColumns&lt;<span class="hljs-title class_">Row</span>&gt;([
+    {
+        <span class="hljs-attr">type</span>: <span class="hljs-string">&quot;select&quot;</span>,
+        <span class="hljs-attr">header</span>: <span class="hljs-string">&quot;Säsong&quot;</span>,
+        <span class="hljs-attr">key</span>: <span class="hljs-string">&quot;season&quot;</span>,
+        <span class="hljs-title function_">options</span>(<span class="hljs-params">row</span>) {
+            <span class="hljs-keyword">return</span> row.<span class="hljs-property">availableSeasons</span>;
+        },
+    },
+]);
+</code></pre>
+                </div>
+            <p class="docs-paragraph">Funktionen kan returnera både strängar och objekt med <code>value</code> och <code>label</code>.</p>
+<h2 id="bra_att_veta" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#bra_att_veta">Bra att veta</a></h2><ul>
 <li><code>options</code> är obligatorisk.</li>
+<li><code>value</code> är värdet som sparas i raden, medan <code>label</code> är texten som visas i dropplistan.</li>
 <li><code>selected(row)</code> kan användas om du inte vill läsa från <code>key</code>.</li>
 <li><code>update(row, newValue, oldValue)</code> används när du behöver egen uppdateringslogik.</li>
 </ul>
@@ -7713,7 +7780,7 @@
 som returnerar <code>true</code> eller <code>false</code>.</p>
 
                 <div
-                    id="example-9e05be"
+                    id="example-5efeee"
                     class="code-preview code-preview--default"
                     
                     
@@ -7741,7 +7808,7 @@ som returnerar <code>true</code> eller <code>false</code>.</p>
             <p class="docs-paragraph">Det är också möjligt att stänga av redigering för samtliga rader genom att sätta <code>editable</code> till värdet <code>false</code>.</p>
 
                 <div
-                    id="example-057336"
+                    id="example-169cfa"
                     class="code-preview code-preview--default"
                     
                     
@@ -7806,8 +7873,10 @@ The column will grow if no other column is allowed to grow and the table can be 
 <dd>‐</dd>
 <dt><code>label?(this: void, row: T): string;</code> <span class="docs-tag docs-tag--default">Optional</span></dt>
 <dd>Screenreader text</dd>
-<dt><code>options: string[] | ((this: void, row: T) =&gt; string[]);</code></dt>
-<dd>List of options or a callback function</dd>
+</dl>
+<p class="docs-paragraph"><code>options: Array&lt;string | {         value: string;         label: string;     }&gt; | ((this: void, row: T) =&gt; Array&lt;string | {         value: string;         label: string;     }&gt;);</code>
+: List of options (strings or value/label objects) or a callback function</p>
+<dl>
 <dt><code>selected?(this: void, row: T): string;</code> <span class="docs-tag docs-tag--default">Optional</span></dt>
 <dd>‐</dd>
 <dt><code>type: &quot;select&quot;;</code></dt>
@@ -7885,9 +7954,9 @@ The column will grow if no other column is allowed to grow and the table can be 
         <a class="docs-footer__anchor" href="../../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">design-verify-vars</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/5351e085c374c75fc4754c7d639dc4baef26648c">5351e08</a>)<br />
+<div class="version"><span class="version-text-block">design-verify-vars</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/ae6bb6edf8e80db2aef6f593fd349cf6419062e4">ae6bb6e</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1949">PR 1949</a><br />
-       <span class="version-text-block">2026-12-10 07:17</span>
+       <span class="version-text-block">2026-12-10 13:48</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">
@@ -8028,10 +8097,10 @@ The column will grow if no other column is allowed to grow and the table can be 
             integrity="sha384-MiyHuq1hbcemP/RGZgotKZC8qlPOYjlrbQ/VNcrv6ju3y4SnFHj2CvLfATECOQdA"
             
         ></script><script
-            src="../../../../assets/processors_selectable-version_select-version-9f28a8.js"
+            src="../../../../assets/processors_selectable-version_select-version-1c3d05.js"
             type="module"
             crossorigin
-            integrity="sha384-g4ZfQBcJT0dRuKFQRcNmMkXxcnYsxES0hzi8M4SGaH8s5Q/jXinokE1FgRIz+OAF"
+            integrity="sha384-Tg2gEHMtllsZMwZ4HBIy5g4qK9Zfc3aS7kgm1JBPzJfj6Fl8OrDnI/Fm3krNFhQ0"
             
         ></script><script
             src="../../../../assets/processors_cookie_cookie-efa23b.js"
