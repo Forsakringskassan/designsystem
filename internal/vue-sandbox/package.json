@@ -1,6 +1,6 @@
 {
   "name": "@fkui/vue-sandbox",
-  "version": "7.0.0",
+  "version": "7.0.1",
   "private": true,
   "description": "fkui-vue-sandbox",
   "homepage": "https://designsystem.forsakringskassan.se/",
@@ -19,13 +19,13 @@
     "start": "vite --"
   },
   "dependencies": {
-    "@fkui/date": "7.0.0",
-    "@fkui/design": "7.0.0",
-    "@fkui/icon-lib-default": "7.0.0",
-    "@fkui/logic": "7.0.0",
-    "@fkui/theme-default": "7.0.0",
-    "@fkui/vue": "7.0.0",
-    "@fkui/vue-labs": "7.0.0",
+    "@fkui/date": "7.0.1",
+    "@fkui/design": "7.0.1",
+    "@fkui/icon-lib-default": "7.0.1",
+    "@fkui/logic": "7.0.1",
+    "@fkui/theme-default": "7.0.1",
+    "@fkui/vue": "7.0.1",
+    "@fkui/vue-labs": "7.0.1",
     "vue": "3.5.47",
     "vue-router": "5.6.1"
   },
