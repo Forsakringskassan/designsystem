@@ -33,9 +33,9 @@ layout: article
 
 **Borttaget**:
 
-- {@link migrating-to-v6-design#fmodal_deprekerade_css_klasser `modal__dialog-container-large`}
-- {@link migrating-to-v6-design#fmodal_deprekerade_css_klasser `modal__dialog-container-fullscreen`}
-- {@link migrating-to-v6-design#deprekerade_css_variabler_exluderade_fran_standardtema `@fkui/css-variables`}
+- {@link migrating-to-v6-design#fmodal_borttagna_css_klasser `modal__dialog-container-large`}
+- {@link migrating-to-v6-design#fmodal_borttagna_css_klasser `modal__dialog-container-fullscreen`}
+- {@link migrating-to-v6-design#deprekerade_css_variabler_borttagna `@fkui/css-variables`}
 - {@link migrating-to-v6-design#logotyper_borttagna `@fkui/design/src/assets/images`}
 - {@link migrating-to-v6-design#navbar_borttagen `navbar`}
 
@@ -63,8 +63,8 @@ layout: article
 
 **Borttaget:**
 
-- {@link migrating-to-v6-vue#fkuiconfig_modaltarget_och_fkuiconfig_popuptarget `config.modalTarget`}
-- {@link migrating-to-v6-vue#fkuiconfig_modaltarget_och_fkuiconfig_popuptarget `config.popupTarget`}
+- {@link migrating-to-v6-vue#teleport_target `config.modalTarget`}
+- {@link migrating-to-v6-vue#teleport_target `config.popupTarget`}
 - {@link migrating-to-v6-vue#fcheckboxgroup_och_fcheckboxgroupfield `FCheckboxGroup`}
 - {@link migrating-to-v6-vue#fcheckboxgroup_och_fcheckboxgroupfield `FCheckboxGroupField`}
 - {@link migrating-to-v6-vue#fform_fformstep_och_fformstepbutton `FForm`}

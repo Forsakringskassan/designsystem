@@ -30,7 +30,6 @@
     --f-input-shadow-inset: inset 0 2px 3px rgba(0, 0, 0, 0.1); //  Inner shadow input fields
 
     /// Font variables
-    --f-font-family: "ExpFont", "NeueHass", "Helvetica Neue", "Helvetica", "Roboto", "Arial", sans-serif;
     --f-font-family-code: "Consolas", "Liberation Mono", "Courier", monospace;
 
     /// Default font size, 1 rem will be based on this value.
@@ -153,11 +152,6 @@
     --f-button-discrete-padding-right: #{$_f-button-discrete-padding-right};
     --f-button-discrete-padding-bottom: #{$_f-button-discrete-padding-bottom};
     --f-button-discrete-padding-left: #{$_f-button-discrete-padding-left};
-
-    --f-button-discrete-black-padding-top: #{$_f-button-discrete-padding-top};
-    --f-button-discrete-black-padding-right: #{$_f-button-discrete-padding-right};
-    --f-button-discrete-black-padding-bottom: #{$_f-button-discrete-padding-bottom};
-    --f-button-discrete-black-padding-left: #{$_f-button-discrete-padding-left};
 
     --f-modal-close-button-margin: 1rem 1rem 0;
     --f-modal-close-button-padding: none;

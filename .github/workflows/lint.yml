@@ -12,7 +12,7 @@ jobs:
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
             - name: Use Node.js 22.x
-              uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+              uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
               with:
                   node-version: 22.x
             - name: Install dependencies
@@ -20,10 +20,10 @@ jobs:
             - name: Minimal build
               run: npm exec lerna -- run --include-dependencies --scope=@fkui/theme-default --scope=@fkui/vue --scope=@fkui/vue-labs --scope=@fkui/cypress-split build
             - name: Prettier
-              uses: Forsakringskassan/prettier-config@747363ec97d22f19cf46afb24aa3b300409e6cb3 # v3.7.16
+              uses: Forsakringskassan/prettier-config@7a4abc32602684b83d1bbdf54e393f1fe2fabed0 # v3.7.17
             - name: ESLint
               if: success() || failure()
-              uses: Forsakringskassan/eslint-config@c71c43cff1ed496a12aea4ff8f0f343ac7e94e7b # v15.13.22
+              uses: Forsakringskassan/eslint-config@039b7a86bcebd27a2f799423a25a5a1763a2d244 # v15.14.9
             - name: HTML Validate
               if: success() || failure()
               run: npm run html-validate -- --max-warnings 0 || false
@@ -46,7 +46,7 @@ jobs:
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
             - name: Use Node.js 22.x
-              uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+              uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
               with:
                   node-version: 22.x
             - name: Install Dependencies
@@ -56,7 +56,7 @@ jobs:
                   npm run build
                   npm run build:docs
             - name: npm-pkg-lint
-              uses: ext/npm-pkg-lint@ad63685df0711a75bccfa89671d9a513add6245c # v5.5.0
+              uses: ext/npm-pkg-lint@438e843e59d03be6c01c7300f57e0861fe9c19b4 # v5.5.1
               with:
                   build: false
                   folders: packages/* docs

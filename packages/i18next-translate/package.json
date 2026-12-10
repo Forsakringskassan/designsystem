@@ -1,6 +1,6 @@
 {
   "name": "@fkui/i18next-translate",
-  "version": "6.66.0",
+  "version": "7.0.0",
   "description": "i18next translation provider for FKUI TranslationService",
   "keywords": [
     "fkui",
@@ -19,12 +19,10 @@
   "exports": {
     ".": {
       "types": "./dist/types/index.d.ts",
-      "import": "./dist/esm/index.js",
-      "require": "./dist/cjs/index.js"
+      "default": "./dist/esm/index.js"
     }
   },
-  "main": "dist/cjs/index.js",
-  "module": "dist/esm/index.js",
+  "main": "dist/esm/index.js",
   "types": "dist/types/index.d.ts",
   "files": [
     "dist"
@@ -40,19 +38,19 @@
     "watch": "rollup --config --watch"
   },
   "dependencies": {
-    "i18next": "27.2.4"
+    "i18next": "27.2.11"
   },
   "devDependencies": {
-    "@fkui/logic": "6.66.0",
-    "@forsakringskassan/vitest-config": "5.1.0",
-    "@rollup/plugin-commonjs": "29.0.3",
+    "@fkui/logic": "7.0.0",
+    "@forsakringskassan/vitest-config": "5.2.0",
+    "@rollup/plugin-commonjs": "29.1.0",
     "@rollup/plugin-node-resolve": "16.0.3",
     "@rollup/plugin-typescript": "12.3.1",
-    "rollup": "4.68.8",
-    "vitest": "5.1.1"
+    "rollup": "4.70.0",
+    "vitest": "5.1.2"
   },
   "peerDependencies": {
-    "@fkui/logic": "^6.66.0"
+    "@fkui/logic": "^7.0.0"
   },
   "engines": {
     "node": "^22.16 || >= 24",

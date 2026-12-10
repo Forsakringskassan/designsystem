@@ -33,11 +33,20 @@ search:
             </tr>
         </thead>
         <tbody>
-            <tr class="table__row active">
-                <td class="table__column table__column--text">v6</td>
+        <tr class="table__row active">
+                <td class="table__column table__column--text">v7</td>
                 <td class="table__column table__column--text">aktiv</td>
-                <td class="table__column table__column--text">2025-02</td>
+                <td class="table__column table__column--text">2026-12</td>
                 <td class="table__column table__column--text"></td>
+                <td class="table__column table__column--text">
+                    Ny färgpalett.
+                </td>
+            </tr>
+            <tr class="table__row supported">
+                <td class="table__column table__column--text">v6</td>
+                <td class="table__column table__column--text">underhåll</td>
+                <td class="table__column table__column--text">2025-02</td>
+                <td class="table__column table__column--text">2027-12</td>
                 <td class="table__column table__column--text">
                     Formulär (FForm) och formulärsteg (FFormStep) borttagna.
                 </td>

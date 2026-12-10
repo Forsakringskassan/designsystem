@@ -138,7 +138,7 @@ Du hittar åtgärder som du kan göra i GitBash och tillhörande kommando i tabe
 
 ## Buggar och förbättringsförslag
 
-Du kan rapportera buggar genom att följa instruktionen på sidan {@link help-and-support#rapportera_buggar# Hjälp och support}.
+Du kan rapportera buggar genom att följa instruktionen på sidan {@link help-and-support#rapportera_buggar Hjälp och support}.
 Vi ser gärna att du och ditt team bidrar genom att lösa de buggar ni själva hittar.
 Du behöver inte kontakta FKDS-teamet utan lägg en pull request direkt.
 

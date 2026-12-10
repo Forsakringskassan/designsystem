@@ -1,6 +1,4 @@
-@use "@fkui/theme-default" as theme with (
-    $global: false
-);
+@use "@fkui/theme-default" as theme;
 
 @use "@fkui/font-default" as font with (
     $global: false,
@@ -45,6 +43,4 @@ $fk-logo-large-url: "#{config-variables.$asset-path-images}/fk-logo-primary-larg
 
     --f-logo-image-small: url("#{$fk-logo-small-url}"), #{$solid-color};
     --f-logo-image-large: url("#{$fk-logo-large-url}"), #{$solid-color};
-
-    font-family: var(--f-font-family);
 }

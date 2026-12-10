@@ -20,7 +20,7 @@
             @include bp.breakpoint-down(sm) {
                 flex-direction: column;
 
-                .radio-button {
+                .radio-button:not(:last-child) {
                     margin-bottom: size.$margin-100;
                 }
             }
