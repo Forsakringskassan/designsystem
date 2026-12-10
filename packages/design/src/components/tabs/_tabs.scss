@@ -41,7 +41,7 @@
     }
 }
 
-.tabs-more-button {
+.tabs-overflow-button {
     display: flex;
     align-items: center;
     border: none;
@@ -59,15 +59,12 @@
     }
 }
 
-.tabs-more-icon {
-    width: 1rem;
-    height: 1rem;
+.tabs-overflow-button-icon {
+    width: var(--f-icon-size-large);
+    height: var(--f-icon-size-large);
 
-    &--right {
-        transform: rotate(-90deg);
-    }
     &--left {
-        transform: rotate(90deg);
+        transform: rotate(180deg);
     }
 }
 
