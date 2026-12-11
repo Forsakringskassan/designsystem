@@ -3079,6 +3079,45 @@ describe("with wrapping text cell values", () => {
 
         table.el().toMatchScreenshot();
     });
+
+    it("should wrap text next to a shrink column", () => {
+        const row = {
+            text: "This long text should wrap onto several lines in the narrow table.",
+            value: "33",
+        };
+        const columns = defineTableColumns<typeof row>([
+            {
+                type: "text",
+                header: "Wrapped text",
+                key: "text",
+                wrap: true,
+            },
+            {
+                type: "text",
+                header: "A long shrink column header",
+                key: "value",
+                size: "shrink",
+            },
+        ]);
+
+        cy.viewport(500, 400);
+        cy.mount(() =>
+            h(
+                "div",
+                { style: { width: "320px" } },
+                h(FTable<typeof row>, {
+                    rows: [row],
+                    columns,
+                }),
+            ),
+        );
+
+        cy.get(".table-ng__cell--static__text--wrap").should(($element) => {
+            const range = document.createRange();
+            range.selectNodeContents($element[0]);
+            expect(range.getClientRects().length).to.be.greaterThan(1);
+        });
+    });
 });
 
 describe("visible", () => {
