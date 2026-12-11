@@ -6,16 +6,16 @@
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <title>FTablePageObject - FK Designsystem</title><link
             rel="stylesheet"
-            href="../../../assets/docs-34377a.css"
+            href="../../../assets/docs-26c810.css"
             crossorigin
-            integrity="sha384-hW5hW/KVtrm/U62L8GYHNBg/Q5AdHHV3fkMWsel+ttk/80KJIv/81KFRWUNdJ6lM"
+            integrity="sha384-0CyiMjTrgADaASilMvGXzNy5fPmasT4xiEFigZf9yDj9obFEZB3WJR9hWj4xOZY1"
             
         />
         <link
             rel="stylesheet"
-            href="../../../assets/docs-fkui-010a01.css"
+            href="../../../assets/docs-fkui-c0758d.css"
             crossorigin
-            integrity="sha384-ZbTZTCpoxcWBpXDVTvtxSVPLjYynnI5hy/F0scsByGBjbGmLIpLOyCCKraJ/uISn"
+            integrity="sha384-Pb+++qaiYME6gdjSD8YOxDei5COGgTuK5i/Ed59NDuFC8QCdT7GD25qOmv5Pd5v+"
             
         />
 
@@ -26,7 +26,7 @@
     "@fkui/vue/selectors": "../../../assets/vendor-fkui-vue-selectors-8b05fd.js",
     "@fkui/logic": "../../../assets/vendor-fkui-logic-7866a8.js",
     "@fkui/date": "../../../assets/vendor-fkui-date-e69aa3.js",
-    "@fkui/vue": "../../../assets/vendor-fkui-vue-3ffea8.js",
+    "@fkui/vue": "../../../assets/vendor-fkui-vue-1f7a1c.js",
     "@fkui/vue-labs": "../../../assets/vendor-fkui-vue-labs-ba4509.js",
     "@forsakringskassan/docs-live-example": "../../../assets/vendor-forsakringskassan-docs-live-example-d0c8f0.js"
   },
@@ -35,7 +35,7 @@
     "../../../assets/vendor-fkui-vue-selectors-8b05fd.js": "sha384-2mnkTHm7o+ZAcO/zNNF4QL71Iw2LhmAkVUK7+jnhoZ1o5YP4KO3kW5cPW5lEl+P9",
     "../../../assets/vendor-fkui-logic-7866a8.js": "sha384-eXsoTVUCSvvgA62uGrKZbhHoXqCpRXd2WnxidTe6ei5+SaNSL6q3l3M9UO+UyvQs",
     "../../../assets/vendor-fkui-date-e69aa3.js": "sha384-jnB2UL07zrp0tG0WvHrWGs8AwuSkGCNmCw+vyrs6LHSKH1uvPeuA1mHMcqgmKzdA",
-    "../../../assets/vendor-fkui-vue-3ffea8.js": "sha384-cNvEtPSVESBLfMIikP3vim13JC9EobR967YYhVqcQm+qFeW1A88hqUSjNCgKcW9c",
+    "../../../assets/vendor-fkui-vue-1f7a1c.js": "sha384-K1o9hdm/OttTZMuVRJcCH0mQv1ri/KOF2dYXdx5LdYs9zjGwe6iS3yP5GT6hANk6",
     "../../../assets/vendor-fkui-vue-labs-ba4509.js": "sha384-MwxKgbRV1dhrw8gIkySd60ZTBVb99sGn4CPxhX0WT73SmZJmKYZN8fccJnaMqAIu",
     "../../../assets/vendor-forsakringskassan-docs-live-example-d0c8f0.js": "sha384-SkHDehcXuHtBlPPxUjUCI97t1IEqTnr5DWbmKL8k2w1osy9RTyaqiNVF4AW/CJ3p"
   }
@@ -7898,6 +7898,8 @@
                                 
                                 <li><a href="#rows">rows()</a></li>
                                 
+                                <li><a href="#select">select()</a></li>
+                                
                                 <li><a href="#selectdropdownoption">selectDropdownOption()</a></li>
                                 
                                 <li><a href="#selectheaderinput">selectHeaderInput()</a></li>
@@ -8498,30 +8500,37 @@ table.<span class="hljs-title function_">headerTitle</span>(<span class="hljs-nu
                     <pre class="code-preview__markup"><code class="hljs lang-ts" tabindex="0"><span class="hljs-keyword">const</span> table = <span class="hljs-keyword">new</span> <span class="hljs-title class_">FTablePageObject</span>(<span class="hljs-string">&quot;[data-test=table]&quot;</span>);
 table.<span class="hljs-title function_">rows</span>().<span class="hljs-title function_">should</span>(<span class="hljs-string">&quot;have.length&quot;</span>, <span class="hljs-number">3</span>);</code></pre>
                 </div>
-            <h2 id="selectdropdownoption" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#selectdropdownoption">selectDropdownOption()</a></h2><p class="docs-paragraph">Hämtar ett alternativ från en cell med en öppen dropplista.</p>
-<p class="docs-paragraph">Alternativnumreringen är 1-indexerad.</p>
-<p class="docs-paragraph">Dropplistans element teleporteras och använder därav inte <code>selector</code>.
-Se därför till att inte flera dropplistor är öppna samtidigt vid test.</p>
+            <h2 id="select" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#select">select()</a></h2><p class="docs-paragraph">Hämtar ett native <code>&lt;select&gt;</code> element från en redigerbar selectcell i tabellen.</p>
+<p class="docs-paragraph">Både rad och kolumnnumreringen är 1-indexerad.</p>
+<p class="docs-paragraph">Kolumnnumreringen inkluderar även eventuella kolumner för expanderingsknappar och valbara rader.</p>
 <h3 id="syntax--30" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--30">Syntax</a></h3>
                 <div
-                    id="example-e5da91"
+                    id="example-74bd14"
                     class="code-preview code-preview--default"
                     
                     data-tags="nocompile nolint"
                     data-language="typescript"
                 >
                     
-                    <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-title function_">selectDropdownOption</span>(option);
+                    <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-title function_">select</span>(descriptor);
 </code></pre>
                 </div>
             <h4 id="parametrar--31" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#parametrar--31">Parametrar</a></h4><dl>
-<dt><code>option: number</code></dt>
-<dd>Alternativnummer (1-indexerat).</dd>
+<dt><code>descriptor</code></dt>
+<dd>
+<p class="docs-paragraph">Rad och kolumn.</p>
+<dl>
+<dt><code>row</code>: number</dt>
+<dd>Radnummer (1-indexerat).</dd>
+<dt><code>col: number</code></dt>
+<dd>Kolumnnummer (1-indexerat).</dd>
 </dl>
-<h4 id="returvarde--32" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--32">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLElement</code> med ett alternativ för dropplistan.</p>
+</dd>
+</dl>
+<h4 id="returvarde--32" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--32">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLSelectElement</code> för selectcellen beskriven av <code>descriptor</code>.</p>
 <h3 id="exempel--33" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--33">Exempel</a></h3>
                 <div
-                    id="example-43e658"
+                    id="example-5be8c0"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -8532,7 +8541,7 @@ Se därför till att inte flera dropplistor är öppna samtidigt vid test.</p>
                 </div>
             
                 <div
-                    id="example-d6b658"
+                    id="example-6ce10f"
                     class="code-preview code-preview--default"
                     
                     data-tags="nomarkup"
@@ -8542,19 +8551,96 @@ Se därför till att inte flera dropplistor är öppna samtidigt vid test.</p>
                     
                     <div class="code-preview__preview user-background">
                         
-        <div id="example-0c5693"></div>
+        <div id="example-e8a9c3"></div>
         <!-- [html-validate-disable-next element-permitted-content -- technical debt, should be inserted into <head>] -->
         <style>
             
         </style>
         <!-- [html-validate-disable-next require-sri -- technical debt, should generate integrity but we don't know the hash of the compiled file yet] -->
-        <script type="module" src="./FTablePageObject-selectDropdownOption-0c5693.js"></script>
+        <script type="module" src="./FTablePageObject-select-e8a9c3.js"></script>
     
                     </div>
                 </div>
             
                 <div
-                    id="example-0ac077"
+                    id="example-772d05"
+                    class="code-preview code-preview--default"
+                    
+                    data-tags="static"
+                    data-language="ts"
+                >
+                    
+                    <pre class="code-preview__markup"><code class="hljs lang-ts" tabindex="0"><span class="hljs-keyword">const</span> table = <span class="hljs-keyword">new</span> <span class="hljs-title class_">FTablePageObject</span>(<span class="hljs-string">&quot;[data-test=table]&quot;</span>);
+
+table.<span class="hljs-title function_">select</span>({ <span class="hljs-attr">row</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">col</span>: <span class="hljs-number">2</span> }).<span class="hljs-title function_">should</span>(<span class="hljs-string">&quot;have.prop&quot;</span>, <span class="hljs-string">&quot;tagName&quot;</span>, <span class="hljs-string">&quot;SELECT&quot;</span>);
+table.<span class="hljs-title function_">select</span>({ <span class="hljs-attr">row</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">col</span>: <span class="hljs-number">2</span> }).<span class="hljs-title function_">should</span>(<span class="hljs-string">&quot;have.value&quot;</span>, <span class="hljs-string">&quot;Foo&quot;</span>);
+table.<span class="hljs-title function_">select</span>({ <span class="hljs-attr">row</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">col</span>: <span class="hljs-number">2</span> }).<span class="hljs-title function_">select</span>(<span class="hljs-string">&quot;Baz&quot;</span>);
+table.<span class="hljs-title function_">select</span>({ <span class="hljs-attr">row</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">col</span>: <span class="hljs-number">2</span> }).<span class="hljs-title function_">should</span>(<span class="hljs-string">&quot;have.value&quot;</span>, <span class="hljs-string">&quot;Baz&quot;</span>);</code></pre>
+                </div>
+            <h2 id="selectdropdownoption" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#selectdropdownoption">selectDropdownOption()</a></h2>
+            <div class="docs-messagebox docs-messagebox--warning">
+                <p class="docs-messagebox__title">Tänk på att</p>
+                <p class="docs-paragraph">Metoden är deprekerad och fungerar inte med native <code>&lt;select&gt;</code>.
+Använd <code>select({ row, col })</code> tillsammans med Cypress <code>.select()</code> istället.</p>
+
+            </div>
+        <p class="docs-paragraph">Hämtar ett alternativ från en cell med en öppen dropplista.</p>
+<p class="docs-paragraph">Alternativnumreringen är 1-indexerad.</p>
+<p class="docs-paragraph">Dropplistans element teleporteras och använder därav inte <code>selector</code>.
+Se därför till att inte flera dropplistor är öppna samtidigt vid test.</p>
+<h3 id="syntax--34" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--34">Syntax</a></h3>
+                <div
+                    id="example-eb9be6"
+                    class="code-preview code-preview--default"
+                    
+                    data-tags="nocompile nolint"
+                    data-language="typescript"
+                >
+                    
+                    <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-title function_">selectDropdownOption</span>(option);
+</code></pre>
+                </div>
+            <h4 id="parametrar--35" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#parametrar--35">Parametrar</a></h4><dl>
+<dt><code>option: number</code></dt>
+<dd>Alternativnummer (1-indexerat).</dd>
+</dl>
+<h4 id="returvarde--36" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--36">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLElement</code> med ett alternativ för dropplistan.</p>
+<h3 id="exempel--37" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--37">Exempel</a></h3>
+                <div
+                    id="example-4b7b4a"
+                    class="code-preview code-preview--default"
+                    
+                    data-tags="static"
+                    data-language="vue"
+                >
+                    
+                    <pre class="code-preview__markup"><code class="hljs lang-html" tabindex="0"><span class="hljs-tag">&lt;<span class="hljs-name">f-table</span> <span class="hljs-attr">v-test</span>=<span class="hljs-string">&quot;&#x27;table&#x27;&quot;</span> <span class="hljs-attr">:columns</span> <span class="hljs-attr">:rows</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">f-table</span>&gt;</span></code></pre>
+                </div>
+            
+                <div
+                    id="example-b3f052"
+                    class="code-preview code-preview--default"
+                    
+                    data-tags="nomarkup"
+                    
+                    data-language="vue"
+                >
+                    
+                    <div class="code-preview__preview user-background">
+                        
+        <div id="example-c5b171"></div>
+        <!-- [html-validate-disable-next element-permitted-content -- technical debt, should be inserted into <head>] -->
+        <style>
+            
+        </style>
+        <!-- [html-validate-disable-next require-sri -- technical debt, should generate integrity but we don't know the hash of the compiled file yet] -->
+        <script type="module" src="./FTablePageObject-selectDropdownOption-c5b171.js"></script>
+    
+                    </div>
+                </div>
+            
+                <div
+                    id="example-7b6428"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -8572,9 +8658,9 @@ table.<span class="hljs-title function_">cell</span>({ <span class="hljs-attr">r
                 </div>
             <h2 id="selectheaderinput" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#selectheaderinput">selectHeaderInput()</a></h2><p class="docs-paragraph">Hämtar checkboxen för bulkoperation från kolumnhuvudet för en flervalstabell.</p>
 <p class="docs-paragraph">Notera att denna metod kan endast användas om tabellen är en flervalstabell (den använder <code>selectable=&quot;multi&quot;</code>).</p>
-<h3 id="syntax--34" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--34">Syntax</a></h3>
+<h3 id="syntax--38" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--38">Syntax</a></h3>
                 <div
-                    id="example-5da472"
+                    id="example-7465f7"
                     class="code-preview code-preview--default"
                     
                     data-tags="nocompile nolint"
@@ -8584,10 +8670,10 @@ table.<span class="hljs-title function_">cell</span>({ <span class="hljs-attr">r
                     <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-title function_">selectHeaderInput</span>();
 </code></pre>
                 </div>
-            <h4 id="returvarde--35" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--35">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLInputElement</code> med checkboxen för bulkoperation.</p>
-<h3 id="exempel--36" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--36">Exempel</a></h3>
+            <h4 id="returvarde--39" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--39">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLInputElement</code> med checkboxen för bulkoperation.</p>
+<h3 id="exempel--40" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--40">Exempel</a></h3>
                 <div
-                    id="example-2af541"
+                    id="example-3c8d83"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -8598,7 +8684,7 @@ table.<span class="hljs-title function_">cell</span>({ <span class="hljs-attr">r
                 </div>
             
                 <div
-                    id="example-9e8d70"
+                    id="example-1e4a61"
                     class="code-preview code-preview--default"
                     
                     data-tags="nomarkup"
@@ -8608,19 +8694,19 @@ table.<span class="hljs-title function_">cell</span>({ <span class="hljs-attr">r
                     
                     <div class="code-preview__preview user-background">
                         
-        <div id="example-c9d441"></div>
+        <div id="example-8b064d"></div>
         <!-- [html-validate-disable-next element-permitted-content -- technical debt, should be inserted into <head>] -->
         <style>
             
         </style>
         <!-- [html-validate-disable-next require-sri -- technical debt, should generate integrity but we don't know the hash of the compiled file yet] -->
-        <script type="module" src="./FTablePageObject-selectHeaderInput-c9d441.js"></script>
+        <script type="module" src="./FTablePageObject-selectHeaderInput-8b064d.js"></script>
     
                     </div>
                 </div>
             
                 <div
-                    id="example-a338db"
+                    id="example-b35a0a"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -8636,9 +8722,9 @@ table.<span class="hljs-title function_">selectInput</span>(<span class="hljs-nu
             <h2 id="selectinput" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#selectinput">selectInput()</a></h2><p class="docs-paragraph">Hämtar inmatning för att välja en rad i en valbar tabell.</p>
 <p class="docs-paragraph">För en flervalstabell så är inmatningselementet en checkbox, annars en radioknapp.</p>
 <p class="docs-paragraph">Radnumreringen är 1-indexerad och inkluderar expanderade rader.</p>
-<h3 id="syntax--37" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--37">Syntax</a></h3>
+<h3 id="syntax--41" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--41">Syntax</a></h3>
                 <div
-                    id="example-0152f4"
+                    id="example-2a63f0"
                     class="code-preview code-preview--default"
                     
                     data-tags="nocompile nolint"
@@ -8648,14 +8734,14 @@ table.<span class="hljs-title function_">selectInput</span>(<span class="hljs-nu
                     <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-title function_">selectInput</span>(row);
 </code></pre>
                 </div>
-            <h4 id="parametrar--38" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#parametrar--38">Parametrar</a></h4><dl>
+            <h4 id="parametrar--42" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#parametrar--42">Parametrar</a></h4><dl>
 <dt><code>row: number</code></dt>
 <dd>Radnummer (1-indexerat).</dd>
 </dl>
-<h4 id="returvarde--39" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--39">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLInputElement</code> med checkbox eller radioknapp för en valbar tabell.</p>
-<h3 id="exempel--40" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--40">Exempel</a></h3>
+<h4 id="returvarde--43" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--43">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLInputElement</code> med checkbox eller radioknapp för en valbar tabell.</p>
+<h3 id="exempel--44" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--44">Exempel</a></h3>
                 <div
-                    id="example-88831b"
+                    id="example-dfae2f"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -8666,7 +8752,7 @@ table.<span class="hljs-title function_">selectInput</span>(<span class="hljs-nu
                 </div>
             
                 <div
-                    id="example-ed2415"
+                    id="example-51791c"
                     class="code-preview code-preview--default"
                     
                     data-tags="nomarkup"
@@ -8676,19 +8762,19 @@ table.<span class="hljs-title function_">selectInput</span>(<span class="hljs-nu
                     
                     <div class="code-preview__preview user-background">
                         
-        <div id="example-3c418f"></div>
+        <div id="example-cd6144"></div>
         <!-- [html-validate-disable-next element-permitted-content -- technical debt, should be inserted into <head>] -->
         <style>
             
         </style>
         <!-- [html-validate-disable-next require-sri -- technical debt, should generate integrity but we don't know the hash of the compiled file yet] -->
-        <script type="module" src="./FTablePageObject-selectInput-3c418f.js"></script>
+        <script type="module" src="./FTablePageObject-selectInput-cd6144.js"></script>
     
                     </div>
                 </div>
             
                 <div
-                    id="example-17566b"
+                    id="example-63fdca"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -8769,9 +8855,9 @@ table.<span class="hljs-title function_">selectInput</span>(<span class="hljs-nu
         <a class="docs-footer__anchor" href="../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">SFKUI-8407-missing-styling-active-and-inactive-radioBtn</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/1e227762235509e566a5b037368276cc82c1cea5">1e22776</a>)<br />
+<div class="version"><span class="version-text-block">SFKUI-8407-missing-styling-active-and-inactive-radioBtn</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/1a04b4b65ab0923b738f12518953d9c76005eb08">1a04b4b</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1939">PR 1939</a><br />
-       <span class="version-text-block">2026-12-09 14:38</span>
+       <span class="version-text-block">2026-12-11 12:01</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">
@@ -8912,10 +8998,10 @@ table.<span class="hljs-title function_">selectInput</span>(<span class="hljs-nu
             integrity="sha384-MiyHuq1hbcemP/RGZgotKZC8qlPOYjlrbQ/VNcrv6ju3y4SnFHj2CvLfATECOQdA"
             
         ></script><script
-            src="../../../assets/processors_selectable-version_select-version-9f28a8.js"
+            src="../../../assets/processors_selectable-version_select-version-1c3d05.js"
             type="module"
             crossorigin
-            integrity="sha384-g4ZfQBcJT0dRuKFQRcNmMkXxcnYsxES0hzi8M4SGaH8s5Q/jXinokE1FgRIz+OAF"
+            integrity="sha384-Tg2gEHMtllsZMwZ4HBIy5g4qK9Zfc3aS7kgm1JBPzJfj6Fl8OrDnI/Fm3krNFhQ0"
             
         ></script><script
             src="../../../assets/processors_cookie_cookie-efa23b.js"
