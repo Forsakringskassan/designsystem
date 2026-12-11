@@ -1,6 +1,6 @@
 {
   "name": "@fkui/logic",
-  "version": "7.0.0",
+  "version": "7.0.1",
   "description": "Logic",
   "keywords": [
     "fkui",
@@ -54,19 +54,19 @@
     "lodash.clonedeep": "4.5.0"
   },
   "devDependencies": {
-    "@fkui/date": "7.0.0",
-    "@fkui/test-utils": "7.0.0",
+    "@fkui/date": "7.0.1",
+    "@fkui/test-utils": "7.0.1",
     "@forsakringskassan/vitest-config-jsdom": "5.2.0",
-    "@rollup/plugin-commonjs": "29.0.3",
+    "@rollup/plugin-commonjs": "29.1.0",
     "@rollup/plugin-node-resolve": "16.0.3",
     "@rollup/plugin-typescript": "12.3.1",
     "@types/lodash.clonedeep": "4.5.9",
-    "rollup": "4.69.0",
+    "rollup": "4.70.0",
     "rollup-plugin-dts": "6.5.1",
     "vitest": "5.1.2"
   },
   "peerDependencies": {
-    "@fkui/date": "^7.0.0"
+    "@fkui/date": "^7.0.1"
   },
   "engines": {
     "node": "^22.16 || >= 24",
