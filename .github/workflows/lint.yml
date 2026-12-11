@@ -18,7 +18,7 @@ jobs:
             - name: Install dependencies
               run: npm ci
             - name: Minimal build
-              run: npm exec lerna -- run --include-dependencies --scope=@fkui/theme-default --scope=@fkui/vue --scope=@fkui/vue-labs --scope=@fkui/cypress-split build
+              run: npm exec lerna -- run --include-dependencies --scope=@fkui/theme-default --scope=@fkui/vue --scope=@fkui/vue-labs --scope=@fkui/cypress-split --scope=@fkui/skills build
             - name: Prettier
               uses: Forsakringskassan/prettier-config@7a4abc32602684b83d1bbdf54e393f1fe2fabed0 # v3.7.17
             - name: ESLint

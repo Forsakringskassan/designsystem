@@ -1,0 +1,349 @@
+{
+    "components": [
+        {
+            "name": "FBadge",
+            "description": "Visar en kort status eller markering.",
+            "tags": ["badge", "status", "markering"]
+        },
+        {
+            "name": "FButton",
+            "description": "Knapp för att utföra en åtgärd.",
+            "tags": ["button", "knapp", "åtgärd"]
+        },
+        {
+            "name": "FCalendar",
+            "description": "Kalender för att visa och välja datum.",
+            "tags": ["calendar", "kalender", "datum"]
+        },
+        {
+            "name": "FCalendarDay",
+            "description": "En dag i en kalender.",
+            "tags": ["calendar", "kalender", "dag", "datum"]
+        },
+        {
+            "name": "FCard",
+            "description": "Visar innehåll i ett kort.",
+            "tags": ["card", "kort", "innehåll"]
+        },
+        {
+            "name": "FCheckboxField",
+            "description": "Kryssruta för ett eller flera val.",
+            "tags": ["checkbox", "kryssruta", "val", "formulär"]
+        },
+        {
+            "name": "FContextMenu",
+            "description": "Meny med åtgärder för ett sammanhang.",
+            "tags": ["context menu", "kontextmeny", "åtgärder"]
+        },
+        {
+            "name": "FCrudDataset",
+            "description": "Hanterar skapande, läsning, ändring och borttagning i en datamängd.",
+            "tags": ["crud", "dataset", "datamängd"]
+        },
+        {
+            "name": "FDataTable",
+            "description": "Visar data i tabellform.",
+            "tags": ["table", "tabell", "data"]
+        },
+        {
+            "name": "FDatepickerField",
+            "description": "Inmatningsfält för att välja datum.",
+            "tags": ["datepicker", "datumväljare", "datum", "formulär"]
+        },
+        {
+            "name": "FDefinitionList",
+            "description": "Visar termer och deras beskrivningar.",
+            "tags": ["definition list", "definitionslista", "lista"]
+        },
+        {
+            "name": "FDetailsPanel",
+            "description": "Panel för detaljerad information.",
+            "tags": ["details", "detaljer", "panel"]
+        },
+        {
+            "name": "FDialogueTree",
+            "description": "Visar en dialog med frågor i flera steg.",
+            "tags": ["dialogue", "dialog", "frågor", "steg"]
+        },
+        {
+            "name": "FErrorList",
+            "description": "Visar en lista med valideringsfel.",
+            "tags": ["error", "fel", "validering", "lista"]
+        },
+        {
+            "name": "FExpand",
+            "description": "Visar eller döljer expanderbart innehåll.",
+            "tags": ["expand", "expandera", "visa", "dölj"]
+        },
+        {
+            "name": "FExpandablePanel",
+            "description": "Panel med expanderbart innehåll.",
+            "tags": ["expandable", "expanderbar", "panel"]
+        },
+        {
+            "name": "FExpandableParagraph",
+            "description": "Textstycke med expanderbart innehåll.",
+            "tags": ["expandable", "expanderbar", "text"]
+        },
+        {
+            "name": "FFieldset",
+            "description": "Grupperar relaterade formulärfält.",
+            "tags": ["fieldset", "fältgrupp", "formulär"]
+        },
+        {
+            "name": "FFileItem",
+            "description": "Visar information om en fil.",
+            "tags": ["file", "fil", "bilaga"]
+        },
+        {
+            "name": "FFileSelector",
+            "description": "Väljer filer för uppladdning.",
+            "tags": ["file", "upload", "fil", "uppladdning"]
+        },
+        {
+            "name": "FFixedPane",
+            "description": "Panel med fast position.",
+            "tags": ["fixed", "panel", "layout"]
+        },
+        {
+            "name": "FIcon",
+            "description": "Visar en ikon.",
+            "tags": ["icon", "ikon", "symbol"]
+        },
+        {
+            "name": "FInteractiveTable",
+            "description": "Tabell med interaktivt innehåll.",
+            "tags": ["table", "tabell", "interaktiv"]
+        },
+        {
+            "name": "FLabel",
+            "description": "Etikett för ett formulärfält.",
+            "tags": ["label", "etikett", "formulär"]
+        },
+        {
+            "name": "FLayoutApplicationTemplate",
+            "description": "Layoutmall för en applikation.",
+            "tags": ["layout", "application", "applikation", "sidmall"]
+        },
+        {
+            "name": "FLayoutLeftPanel",
+            "description": "Vänster panel i en layout.",
+            "tags": ["layout", "left", "vänster", "panel"]
+        },
+        {
+            "name": "FLayoutRightPanel",
+            "description": "Höger panel i en layout.",
+            "tags": ["layout", "right", "höger", "panel"]
+        },
+        {
+            "name": "FList",
+            "description": "Visar en lista med objekt.",
+            "tags": ["list", "lista"]
+        },
+        {
+            "name": "FLoader",
+            "description": "Visar att innehåll laddas.",
+            "tags": ["loader", "loading", "laddning"]
+        },
+        {
+            "name": "FLogo",
+            "description": "Visar en logotyp.",
+            "tags": ["logo", "logotyp"]
+        },
+        {
+            "name": "FMessageBox",
+            "description": "Visar ett meddelande till användaren.",
+            "tags": ["message", "meddelande", "information"]
+        },
+        {
+            "name": "FMinimizablePanel",
+            "description": "Panel som kan minimeras.",
+            "tags": ["minimize", "minimera", "panel"]
+        },
+        {
+            "name": "FConfirmModal",
+            "description": "Dialog för att bekräfta en åtgärd.",
+            "tags": ["confirm", "modal", "bekräfta", "dialog"]
+        },
+        {
+            "name": "FFormModal",
+            "description": "Dialog som innehåller ett formulär.",
+            "tags": ["form", "modal", "formulär", "dialog"]
+        },
+        {
+            "name": "FModal",
+            "description": "Modal dialog för innehåll eller åtgärder.",
+            "tags": ["modal", "dialog", "popup"]
+        },
+        {
+            "name": "FNavigationMenu",
+            "description": "Meny för navigering.",
+            "tags": ["navigation", "menu", "navigering", "meny"]
+        },
+        {
+            "name": "FOffline",
+            "description": "Visar information när anslutningen är offline.",
+            "tags": ["offline", "anslutning", "nätverk"]
+        },
+        {
+            "name": "FOutputField",
+            "description": "Visar ett fältvärde som utdata.",
+            "tags": ["output", "utdata", "fält", "värde"]
+        },
+        {
+            "name": "FPageHeader",
+            "description": "Sidhuvud för en sida.",
+            "tags": ["page header", "sidhuvud", "rubrik"]
+        },
+        {
+            "name": "FPageLayout",
+            "description": "Layout för sidans innehåll och områden.",
+            "tags": ["page layout", "sidlayout", "layout"]
+        },
+        {
+            "name": "FPaginateDataset",
+            "description": "Delar upp en datamängd i sidor.",
+            "tags": ["pagination", "dataset", "sidindelning", "datamängd"]
+        },
+        {
+            "name": "FPaginator",
+            "description": "Navigering mellan sidor i en datamängd.",
+            "tags": ["pagination", "paginator", "sidindelning"]
+        },
+        {
+            "name": "FProgressbar",
+            "description": "Visar förloppet för en uppgift.",
+            "tags": ["progress", "progressbar", "förlopp"]
+        },
+        {
+            "name": "FRadioField",
+            "description": "Radioknapp för att välja ett alternativ.",
+            "tags": ["radio", "radioknapp", "val", "formulär"]
+        },
+        {
+            "name": "FResizePane",
+            "description": "Panel vars storlek kan ändras.",
+            "tags": ["resize", "storlek", "panel"]
+        },
+        {
+            "name": "FSelectField",
+            "description": "Välj ett alternativ i en lista.",
+            "tags": ["select", "dropdown", "rullista", "formulär"]
+        },
+        {
+            "name": "FStaticField",
+            "description": "Visar ett statiskt fältvärde.",
+            "tags": ["static", "statiskt", "fält", "värde"]
+        },
+        {
+            "name": "FTableButton",
+            "description": "Knapp för en åtgärd i en tabell.",
+            "tags": ["table", "button", "tabell", "knapp"]
+        },
+        {
+            "name": "FTableColumn",
+            "description": "Definierar en kolumn i en tabell.",
+            "tags": ["table", "column", "tabell", "kolumn"]
+        },
+        {
+            "name": "FTextareaField",
+            "description": "Textfält för inmatning på flera rader.",
+            "tags": ["textarea", "textfält", "flerrad", "formulär"]
+        },
+        {
+            "name": "FBankAccountNumberTextField",
+            "description": "Textfält för bankkontonummer.",
+            "tags": ["bank account", "bankkonto", "kontonummer", "textfält"]
+        },
+        {
+            "name": "FBankgiroTextField",
+            "description": "Textfält för bankgironummer.",
+            "tags": ["bankgiro", "betalning", "textfält"]
+        },
+        {
+            "name": "FClearingnumberTextField",
+            "description": "Textfält för clearingnummer.",
+            "tags": ["clearing", "clearingnummer", "bank", "textfält"]
+        },
+        {
+            "name": "FCurrencyTextField",
+            "description": "Textfält för belopp i valuta.",
+            "tags": ["currency", "valuta", "belopp", "textfält"]
+        },
+        {
+            "name": "FEmailTextField",
+            "description": "Textfält för e-postadress.",
+            "tags": ["email", "e-post", "epost", "textfält"]
+        },
+        {
+            "name": "FNumericTextField",
+            "description": "Textfält för numeriska värden.",
+            "tags": ["number", "numeric", "nummer", "tal", "textfält"]
+        },
+        {
+            "name": "FOrganisationsnummerTextField",
+            "description": "Textfält för organisationsnummer.",
+            "tags": ["organisation", "organisationsnummer", "textfält"]
+        },
+        {
+            "name": "FPercentTextField",
+            "description": "Textfält för procentvärden.",
+            "tags": ["percent", "procent", "textfält"]
+        },
+        {
+            "name": "FPersonnummerTextField",
+            "description": "Textfält för personnummer.",
+            "tags": ["personal identity number", "personnummer", "textfält"]
+        },
+        {
+            "name": "FPhoneTextField",
+            "description": "Textfält för telefonnummer.",
+            "tags": ["phone", "telefon", "telefonnummer", "textfält"]
+        },
+        {
+            "name": "FPlusgiroTextField",
+            "description": "Textfält för plusgironummer.",
+            "tags": ["plusgiro", "betalning", "textfält"]
+        },
+        {
+            "name": "FPostalCodeTextField",
+            "description": "Textfält för postnummer.",
+            "tags": ["postal code", "postcode", "postnummer", "textfält"]
+        },
+        {
+            "name": "FSearchTextField",
+            "description": "Textfält för sökning.",
+            "tags": ["search", "sök", "sökning", "textfält"]
+        },
+        {
+            "name": "FTextField",
+            "description": "Textfält för inmatning på en rad.",
+            "tags": ["text", "input", "textfält", "formulär"]
+        },
+        {
+            "name": "FTooltip",
+            "description": "Visar kompletterande information nära ett element.",
+            "tags": ["tooltip", "hjälptext", "information"]
+        },
+        {
+            "name": "FValidationForm",
+            "description": "Formulär med validering.",
+            "tags": ["validation", "form", "validering", "formulär"]
+        },
+        {
+            "name": "FValidationGroup",
+            "description": "Grupperar fält för validering.",
+            "tags": ["validation", "group", "validering", "fältgrupp"]
+        },
+        {
+            "name": "FWizard",
+            "description": "Vägleder användaren genom flera steg.",
+            "tags": ["wizard", "guide", "steg", "flöde"]
+        },
+        {
+            "name": "FWizardStep",
+            "description": "Ett steg i ett flerstegsflöde.",
+            "tags": ["wizard", "step", "steg", "flöde"]
+        }
+    ]
+}

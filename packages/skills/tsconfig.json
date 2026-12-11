@@ -1,0 +1,11 @@
+{
+    "extends": "@fkui/tsconfig/recommended",
+    "compilerOptions": {
+        "target": "es2025",
+        "lib": ["es2025", "dom", "dom.iterable"],
+        "types": ["node"],
+        "emitDeclarationOnly": true,
+        "allowImportingTsExtensions": true
+    },
+    "include": ["src/**/*.ts"]
+}
