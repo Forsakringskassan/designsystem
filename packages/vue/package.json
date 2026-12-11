@@ -68,7 +68,7 @@
     "@fkui/logic": "7.0.1",
     "@fkui/test-utils": "7.0.1",
     "@fkui/theme-default": "7.0.1",
-    "@forsakringskassan/vite-lib-config": "7.0.1",
+    "@forsakringskassan/vite-lib-config": "7.0.2",
     "@forsakringskassan/vitest-config-jsdom": "5.2.0",
     "@types/punycode": "2.1.4",
     "@vue/test-utils": "2.6.0",
