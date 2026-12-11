@@ -5388,7 +5388,7 @@ input[type=search]:focus-visible,
   cursor: default;
 }
 .radio-button.disabled .radio-button__label::before, .radio-button.disabled .radio-button__label::after {
-  background: var(--fkds-color-text-disabled);
+  background: var(--fkds-color-background-disabled);
   border: var(--f-border-width-medium) solid var(--fkds-color-border-disabled);
   cursor: default;
 }
@@ -5397,8 +5397,8 @@ input[type=search]:focus-visible,
     border: var(--f-border-width-medium) solid GrayText;
   }
 }
-.radio-button.disabled .radio-button__label::before {
-  background: var(--fkds-color-background-primary);
+.radio-button.disabled .radio-button__label::after {
+  background: var(--fkds-color-text-disabled);
 }
 .radio-button input[type=radio] + label::after {
   opacity: 0;
