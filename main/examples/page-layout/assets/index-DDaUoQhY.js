@@ -23668,9 +23668,9 @@ var RouterViewImpl = /*#__PURE__*/ defineComponent({
 			};
 			const routePropsOption = matchedRoute.props[currentName];
 			const component = h(ViewComponent, assign({}, routePropsOption ? routePropsOption === true ? route.params : typeof routePropsOption === "function" ? routePropsOption(route) : routePropsOption : null, attrs, {
-				onVnodeUnmounted: (vnode) => {
+				onVnodeUnmounted: (0, (vnode) => {
 					if (vnode.component.isUnmounted) matchedRoute.instances[currentName] = null;
-				},
+				}),
 				onVnodeMounted: onVnodeSettled,
 				onVnodeUpdated: onVnodeSettled,
 				ref: viewRef
