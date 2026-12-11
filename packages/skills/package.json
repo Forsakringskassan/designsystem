@@ -1,0 +1,46 @@
+{
+  "name": "@fkui/skills",
+  "version": "7.0.0",
+  "description": "Agent skills for FKUI",
+  "keywords": [
+    "fkui",
+    "designsystem",
+    "agent-skills"
+  ],
+  "homepage": "https://designsystem.forsakringskassan.se/",
+  "bugs": "https://github.com/Forsakringskassan/designsystem/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Forsakringskassan/designsystem.git",
+    "directory": "packages/skills"
+  },
+  "license": "MIT",
+  "author": "Försäkringskassan",
+  "type": "module",
+  "bin": {
+    "fkui-install-skills": "./bin/fkui-install-skills.mjs"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "skills"
+  ],
+  "scripts": {
+    "prebuild": "tsc",
+    "build": "node build.mjs",
+    "prepack": "npm run build",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@typescript/native": "npm:typescript@7.0.2",
+    "esbuild": "0.28.2",
+    "memfs": "4.80.1",
+    "stream-buffers": "3.0.3",
+    "typescript": "npm:@typescript/typescript6@6.0.2"
+  },
+  "engines": {
+    "node": "^22.16 || >= 24",
+    "npm": ">= 7"
+  }
+}
