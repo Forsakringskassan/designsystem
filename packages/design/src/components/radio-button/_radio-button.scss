@@ -96,8 +96,8 @@ $radio_button_label_offset: 0.1rem;
                 }
             }
 
-            &::before {
-                background: var(--fkds-color-background-primary);
+            &::after {
+                background: $radio-button-color-background-selected-disabled;
             }
         }
     }
