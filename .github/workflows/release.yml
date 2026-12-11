@@ -13,7 +13,7 @@ permissions:
 jobs:
     release:
         name: Release
-        uses: Forsakringskassan/.github/.github/workflows/npm-release.yaml@1c8b290ebd7bd260f75ccca9841cf9372221e231 # main
+        uses: Forsakringskassan/.github/.github/workflows/npm-release.yaml@28e041c5b1e7332e63b70e96dff5600562549468 # main
         with:
             app-id: ${{ vars.RELEASE_APP_ID }}
             config-preset: "@forsakringskassan/semantic-release-monorepo-config"
