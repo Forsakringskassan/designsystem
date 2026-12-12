@@ -32,7 +32,8 @@ Ett steg ska innehålla en eller några få enkla val eller kortfattad informati
 Fokusera på en huvudfråga eller ett tydligt område.
 Ett steg bör ha en kort och konkret rubrik.
 
-Innehåll och frågor som inte passar under en och samma rubrik ska inte placeras i samma steg. Om innehållet i ett steg behöver delas upp med underrubriker bör du antagligen dela upp steget i flera steg.
+Innehåll och frågor som inte passar under en och samma rubrik ska inte placeras i samma steg.
+Om innehållet i ett steg behöver delas upp med underrubriker bör du antagligen dela upp steget i flera steg.
 
 ## När steg för steg inte passar
 
