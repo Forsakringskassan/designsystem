@@ -7673,13 +7673,13 @@
         <div class="docs-badge-list">
             
             
-            <a class="docs-badge docs-badge--component docs-badge-link" href="https://github.com/Forsakringskassan/designsystem/blob/95cab57c7e7c1a08fe1bab235a6e3b8e767461a9/packages/vue/src/components/FWizard/FWizard.vue">
+            <a class="docs-badge docs-badge--component docs-badge-link" href="https://github.com/Forsakringskassan/designsystem/blob/60f10e3ecde3b0067d7660c292ced97f4d377bf4/packages/vue/src/components/FWizard/FWizard.vue">
                 FWizard
             </a>
             
             
             
-            <a class="docs-badge docs-badge--component docs-badge-link" href="https://github.com/Forsakringskassan/designsystem/blob/95cab57c7e7c1a08fe1bab235a6e3b8e767461a9/packages/vue/src/components/FWizard/FWizardStep.vue">
+            <a class="docs-badge docs-badge--component docs-badge-link" href="https://github.com/Forsakringskassan/designsystem/blob/60f10e3ecde3b0067d7660c292ced97f4d377bf4/packages/vue/src/components/FWizard/FWizardStep.vue">
                 FWizardStep
             </a>
             
@@ -7834,7 +7834,8 @@ Då kan användaren fokusera på en sak i taget istället för att bli överöst
 <h2 id="stegens_storlek_och_omfattning" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#stegens_storlek_och_omfattning">Stegens storlek och omfattning</a></h2><p class="docs-paragraph">Ett steg ska innehålla en eller några få enkla val eller kortfattad information.
 Fokusera på en huvudfråga eller ett tydligt område.
 Ett steg bör ha en kort och konkret rubrik.</p>
-<p class="docs-paragraph">Innehåll och frågor som inte passar under en och samma rubrik ska inte placeras i samma steg. Om innehållet i ett steg behöver delas upp med underrubriker bör du antagligen dela upp steget i flera steg.</p>
+<p class="docs-paragraph">Innehåll och frågor som inte passar under en och samma rubrik ska inte placeras i samma steg.
+Om innehållet i ett steg behöver delas upp med underrubriker bör du antagligen dela upp steget i flera steg.</p>
 <h2 id="nar_steg_for_steg_inte_passar" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#nar_steg_for_steg_inte_passar">När steg för steg inte passar</a></h2><ul>
 <li>När uppgifterna vi presenterar inte har en naturlig följd.</li>
 <li>När vi har väldigt omfattande uppgifter som resulterar i många och långa steg.</li>
@@ -7856,7 +7857,7 @@ Om det är svårt att skriva en lämplig rubrik på grund av att innehållet spr
 <h2 id="for_utvecklare" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#for_utvecklare">För utvecklare</a></h2><p class="docs-paragraph">En guide består av <code>&lt;f-wizard&gt;</code> och en eller fler guidesteg <code>&lt;f-wizard-step&gt;</code>.</p>
 
                 <div
-                    id="example-9903dd"
+                    id="example-5ab358"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -7873,7 +7874,7 @@ Om det är svårt att skriva en lämplig rubrik på grund av att innehållet spr
             <p class="docs-paragraph">Lägg till <code>focus-initial-step</code> för att sätta fokus på det första steget när guiden öppnas:</p>
 
                 <div
-                    id="example-36b2a4"
+                    id="example-48685e"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -7888,7 +7889,7 @@ Om det är svårt att skriva en lämplig rubrik på grund av att innehållet spr
             <p class="docs-paragraph">Lägg till <code>use-error-list</code> på ett guidesteg för att visa en fellista när steget innehåller valideringsfel:</p>
 
                 <div
-                    id="example-e2482c"
+                    id="example-969997"
                     class="code-preview code-preview--default"
                     
                     
@@ -7906,7 +7907,7 @@ Om det är svårt att skriva en lämplig rubrik på grund av att innehållet spr
             <p class="docs-paragraph">Inmatningsfälten valideras redan med vanlig validering, men om du behöver utföra extra validering (manuella steg, korsvalidering eller validering på backend osv) så kan du använda beforeSubmit:</p>
 
                 <div
-                    id="example-12be62"
+                    id="example-cf04b8"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -7926,7 +7927,7 @@ Om det är svårt att skriva en lämplig rubrik på grund av att innehållet spr
 I <code>onBeforeNext</code> har du möjlighet att sätta nya valideringsfel på inmatningsfält:</p>
 
                 <div
-                    id="example-949b02"
+                    id="example-b1de80"
                     class="code-preview code-preview--default"
                     
                     
@@ -7941,7 +7942,7 @@ I <code>onBeforeNext</code> har du möjlighet att sätta nya valideringsfel på 
             <p class="docs-paragraph">Vi rekommenderar att alla fel är kopplade till ett specifikt inmatningsfält men om du istället vill avbryta inskicket och presentera ett fel med exempelvis en meddeladeruta kan du returnera <code>FWizardStepAction.CANCEL</code> från <code>onBeforeNext</code>:</p>
 
                 <div
-                    id="example-5a1378"
+                    id="example-b354fd"
                     class="code-preview code-preview--default"
                     
                     
@@ -7955,7 +7956,7 @@ I <code>onBeforeNext</code> har du möjlighet att sätta nya valideringsfel på 
                 </div>
             <h3 id="lagga_till_steg_dynamiskt" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#lagga_till_steg_dynamiskt">Lägga till steg dynamiskt</a></h3>
             <div
-                id="example-4e014f"
+                id="example-d67c27"
                 class="code-preview code-preview--default"
                 data-test="add-step"
                 
@@ -8670,9 +8671,9 @@ When cancelled, the consumer is responsible to indicate why this happened.</p>
         <a class="docs-footer__anchor" href="../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">renovate/html-validate-11.x</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/95cab57c7e7c1a08fe1bab235a6e3b8e767461a9">95cab57</a>)<br />
+<div class="version"><span class="version-text-block">renovate/html-validate-11.x</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/60f10e3ecde3b0067d7660c292ced97f4d377bf4">60f10e3</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1964">PR 1964</a><br />
-       <span class="version-text-block">2026-12-12 21:09</span>
+       <span class="version-text-block">2026-12-12 21:46</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">
