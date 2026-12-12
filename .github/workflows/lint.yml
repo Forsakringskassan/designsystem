@@ -23,7 +23,7 @@ jobs:
               uses: Forsakringskassan/prettier-config@7a4abc32602684b83d1bbdf54e393f1fe2fabed0 # v3.7.17
             - name: ESLint
               if: success() || failure()
-              uses: Forsakringskassan/eslint-config@039b7a86bcebd27a2f799423a25a5a1763a2d244 # v15.14.9
+              uses: Forsakringskassan/eslint-config@2e78f7581d812d34facb5b5e133f89004de54d22 # v15.14.10
             - name: HTML Validate
               if: success() || failure()
               run: npm run html-validate -- --max-warnings 0 || false
