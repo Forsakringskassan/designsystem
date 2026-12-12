@@ -37,7 +37,7 @@
     "cssnano": "9.9.0",
     "postcss-scss": "4.0.9",
     "sass": "1.108.2",
-    "yargs": "18.2.0"
+    "yargs": "18.2.1"
   },
   "devDependencies": {
     "@html-validate/release-scripts": "7.8.0",
