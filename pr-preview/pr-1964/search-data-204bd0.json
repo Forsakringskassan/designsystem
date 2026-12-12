@@ -1,0 +1,3802 @@
+{
+  "terms": [
+    "Försäkringskassans designsystem",
+    "Färger",
+    "semantiska",
+    "färgpalett",
+    "Densitet",
+    "kompakt utseende",
+    "luftigt utseende",
+    "densify",
+    "Högkontrast",
+    "forcedcolors",
+    "högkontrast",
+    "kontrasttema",
+    "Grid",
+    "responsiv",
+    "container",
+    "marginal",
+    "mellanrum",
+    "gutter",
+    "rader",
+    "kolumner",
+    "brytpunkter",
+    "placering",
+    "dynamisk placering",
+    "dynamisk ordning",
+    "Ikoner",
+    "Tema",
+    "scss",
+    "css",
+    "theme",
+    "Typografi",
+    "rubrik",
+    "rubriknivå",
+    "paragraf",
+    "textformatering",
+    "textelement",
+    "teckenstorlek",
+    "Korsvalidering",
+    "datumperiod",
+    "Felmeddelande - anpassat",
+    "eget felmeddelande",
+    "Validator - anpassad",
+    "egen validator",
+    "Längdvalidering",
+    "maxlängd",
+    "maxlength",
+    "validator",
+    "attribut",
+    "Validering och felhantering",
+    "obligatoriska fält",
+    "submit",
+    "Formaterare och parser - anpassad",
+    "formaterare",
+    "formatter",
+    "parser",
+    "vyvärde",
+    "vy-värde",
+    "viewValue",
+    "modellvärde",
+    "modell-värde",
+    "modelValue",
+    "Formatering och parsning",
+    "formaterare",
+    "formatter",
+    "parser",
+    "vyvärde",
+    "vy-värde",
+    "viewValue",
+    "modellvärde",
+    "modell-värde",
+    "modelValue",
+    "Hjälp och support",
+    "Installera agent skills",
+    "agents",
+    "skills",
+    "fkui-install-skills",
+    "Ta fram applikation",
+    "tema",
+    "sass",
+    "scss",
+    "css",
+    "ikonbibliotek",
+    "Kom igång",
+    "designer",
+    "utvecklare",
+    "utvecklingsverktyg",
+    "Skapa eget ikonbibliotek",
+    "icons",
+    "icon-lib-builder",
+    "Anpassa och översätt text",
+    "translate",
+    "translation",
+    "översättning",
+    "översätta",
+    "i18n",
+    "textnycklar",
+    "Fieldset migreringsguide",
+    "FTable migreringsguide",
+    "Version 5 migreringsguide",
+    "Vue 3",
+    "Mappning av palettfärger",
+    "Version 7 migreringsguide: @fkui/design",
+    "Version 7 migreringsguide",
+    "Version 7 migreringsguide: @fkui/theme-builder",
+    "Version 7 migreringsguide: @fkui/theme-default",
+    "Version 7 migreringsguide: @fkui/theme-desktop",
+    "Version 7 migreringsguide: Cypress",
+    "Cypress",
+    "PageObject",
+    "Version 7 migreringsguide: FConfirmModal",
+    "Version 7 migreringsguide: FCrudButton",
+    "Version 7 migreringsguide: FCrudDataset",
+    "Version 7 migreringsguide: FDataTable",
+    "Version 7 migreringsguide: FFormModal",
+    "Version 7 migreringsguide: FInteractiveTable",
+    "Version 7 migreringsguide: FModal",
+    "Version 7 migreringsguide: FSortFilterDataset",
+    "Version 7 migreringsguide: FTable",
+    "Version 7 migreringsguide: FValidationForm",
+    "Version 7 migreringsguide: FWizard",
+    "Version 7 migreringsguide: getLegacyInternalKey()",
+    "Version 7 migreringsguide: IPopup",
+    "Version 6 migreringsguide: Cypress Pageobjects",
+    "Version 6 migreringsguide: @fkui/design",
+    "Version 6 migreringsguide: @fkui/logic",
+    "Version 6 migreringsguide",
+    "Version 6 migreringsguide: @fkui/vue",
+    "Checklista vid publicering",
+    "personuppgifter",
+    "Riktlinjer för kod",
+    "Commits och commitmeddelanden",
+    "För utvecklare",
+    "installation",
+    "kommandon",
+    "kodstandard",
+    "lintning",
+    "paketering",
+    "commit",
+    "commit-meddelande",
+    "Releaseprocess",
+    "implementation",
+    "branch",
+    "branchnamn",
+    "commits",
+    "brytande ändringar",
+    "pull request",
+    "releaseanteckningar",
+    "release",
+    "Testverktyg",
+    "testfall",
+    "jest",
+    "enhetstest",
+    "cypress",
+    "komponenttest",
+    "e2e-test",
+    "statisk kodanalys",
+    "lintning",
+    "eslint",
+    "prettier",
+    "html-validate",
+    "styleint",
+    "pnr-scanner",
+    "Designsystemet",
+    "status",
+    "produktionsklar",
+    "beta",
+    "experimentell",
+    "Releaseanteckningar",
+    "version",
+    "Releaser",
+    "deprekering",
+    "borttagna komponenter",
+    "På gång",
+    "pågående arbete",
+    "planerat arbete",
+    "framtid",
+    "Konfiguration",
+    "knappordning bekräftelsemodal",
+    "buttonOrder",
+    "teleportTarget",
+    "popupContainer",
+    "production",
+    "globala inställningar",
+    "config",
+    "Typsnittspaket",
+    "Logotyp-paket",
+    "@fkui/tsconfig",
+    "konfiguration TypeScript",
+    "Jest",
+    "testverktyg",
+    "jest",
+    "Generella funktioner",
+    "automatiska testfall",
+    "testverktyg",
+    "Om testverktyg",
+    "automatiska testfall",
+    "Vitest",
+    "Jest",
+    "Cypress",
+    "Vitest",
+    "testverktyg",
+    "vitest",
+    "Vue.js",
+    "testverktyg",
+    "cypress",
+    "DensityWrapper",
+    "EventBus",
+    "EventBus",
+    "services",
+    "densify() function",
+    "densitet",
+    "sass",
+    "focus-indicator() mixin",
+    "fokus",
+    "fokusindikator",
+    "sass",
+    "Error Plugin",
+    "ErrorPlugin",
+    "FErrorHandlingApp",
+    "generell felsida",
+    "egen felsida",
+    "captureWarnings",
+    "logToConsole",
+    "errorHandler",
+    "Format Plugin",
+    "formateringsdirektiv",
+    "v-format",
+    "radbrytning",
+    "bankgiro",
+    "datum",
+    "nummer",
+    "organisationsnummer",
+    "personnummer",
+    "plusgiro",
+    "postnummer",
+    "text",
+    "Test Plugin",
+    "data-test",
+    "testautomation",
+    "enhetstest",
+    "e2e-test",
+    "Translation Plugin",
+    "översätta textnycklar globalt",
+    "TranslationService",
+    "Validation Plugin",
+    "validering",
+    "v-validation",
+    "ValidationService",
+    "valideringsdirektiv",
+    "inaktivera validering",
+    "revalidera fält",
+    "serverfel",
+    "inaktiva fält",
+    "XFileDragdrop",
+    "XFileDragdrop",
+    "XRelativeTime",
+    "XRelativeTime",
+    "XSortFilterDatasetNg",
+    "XSortFilterDatasetNg",
+    "Tidsinmatning",
+    "XTimeTextField",
+    "Om FKUI Vue Labs",
+    "I18nextProvider",
+    "TranslationService",
+    "i18nextProvider",
+    "TranslationService",
+    "i18next",
+    "TranslationService",
+    "Skärmläsare",
+    "NVDA",
+    "Hjälpklasser",
+    "helpers",
+    "h-no-margin",
+    "h-root-size",
+    "h-display-flex",
+    "assertRef() function",
+    "assertSet() function",
+    "dispatchComponentValidityEvent",
+    "handleKeyboardFocusNavigation",
+    "includeItem",
+    "itemEquals",
+    "MaybeComponent",
+    "mountComponent",
+    "removeTableRows() function",
+    "table",
+    "tabell",
+    "row",
+    "rad",
+    "renderSlotText",
+    "tableScrollClasses",
+    "TableScroll",
+    "useAreaData() composable",
+    "useDetailsPanel() composable",
+    "detaljpanel",
+    "useModal() composable",
+    "openModal",
+    "confirmModal",
+    "formModal",
+    "composition API",
+    "useResize() composable",
+    "justerbar yta",
+    "confirmModal() function",
+    "modalfunktion",
+    "bekräftelsemodal",
+    "options API",
+    "formModal() function",
+    "modalfunktion",
+    "formulärsmodal",
+    "options API",
+    "openModal",
+    "modalfunktion",
+    "options API",
+    "findElementFromVueRef",
+    "DOM-funktion",
+    "findHTMLElementFromVueRef",
+    "DOM-funktion",
+    "findParentByName",
+    "DOM-funktion",
+    "focus",
+    "DOM-funktion",
+    "focusTarget",
+    "getElementFromVueRef",
+    "DOM-funktion",
+    "getElementsFromVueRef",
+    "DOM-funktion",
+    "getHTMLElementFromVueRef",
+    "DOM-funktion",
+    "getHTMLElementsFromVueRef",
+    "DOM-funktion",
+    "getInputElement",
+    "DOM-funktion",
+    "getParentByName",
+    "DOM-funktion",
+    "hasParentByName",
+    "DOM-funktion",
+    "hasSlot() function",
+    "DOM-funktion",
+    "refIsElementArray",
+    "DOM-funktion",
+    "refIsElement",
+    "DOM-funktion",
+    "refIsHTMLElementArray",
+    "DOM-funktion",
+    "refIsVueArray",
+    "DOM-funktion",
+    "refIsVue",
+    "DOM-funktion",
+    "ValidationErrorMessageBuilder: build() method",
+    "feltext",
+    "validator",
+    "ValidationErrorMessageBuilder: create() function",
+    "feltext",
+    "validator",
+    "ValidationErrorMessageBuilder: mapCombined() method",
+    "feltext",
+    "validator",
+    "ValidationErrorMessageBuilder: map() method",
+    "feltext",
+    "validator",
+    "clamp() function",
+    "datum",
+    "FYear: next() method",
+    "FYear: previous() method",
+    "FYear: addYears() method",
+    "FYear: compare() function",
+    "FYear: equals() method",
+    "FYear: fromDate() function",
+    "FYear: fromYear() function",
+    "FYear: isAfter() method",
+    "FYear: isBefore() method",
+    "FYear: isValid() method",
+    "FYear: now() function",
+    "FYear: toJSON() method",
+    "FYear: toString() method",
+    "FYear: value property",
+    "FYear",
+    "årtal",
+    "FDefinitionListPageObject",
+    "cypress",
+    "FExpandableParagraphPageObject",
+    "cypress",
+    "FListPageObject",
+    "cypress",
+    "FPaginatorPageObject",
+    "cypress",
+    "FTablePageObject",
+    "cypress",
+    "FProgressbarPageObject: el() method",
+    "FProgressbarPageObject: progressStatus() method",
+    "FProgressbarPageObject: value() method",
+    "FProgressbarPageObject: FProgressbarPageObject() constructor",
+    "cypress",
+    "FMinimizablePanelPageObject: content() method",
+    "FMinimizablePanelPageObject: el() method",
+    "FMinimizablePanelPageObject: footer() method",
+    "FMinimizablePanelPageObject: header() method",
+    "FMinimizablePanelPageObject: toggleButton() method",
+    "FMinimizablePanelPageObject: constructor",
+    "cypress",
+    "FLabelPageObject: description() method",
+    "FLabelPageObject: errorIcon() method",
+    "FLabelPageObject: errorMessage() method",
+    "FLabelPageObject: formatDescription() method",
+    "FLabelPageObject: FLabelPageObject() constructor",
+    "cypress",
+    "FInteractiveTablePageObject: cell() method",
+    "FInteractiveTablePageObject: header() method",
+    "FInteractiveTablePageObject: selectable() method",
+    "FFileItemPageObject: fileName() method",
+    "FFileItemPageObject: typeOfFile() method",
+    "FFileItemPageObject: FFileItemPageObject() constructor",
+    "cypress",
+    "FDetailsPanelPageObject: closeButton() method",
+    "FDetailsPanelPageObject: content() method",
+    "FDetailsPanelPageObject: el() method",
+    "FDetailsPanelPageObject: footer() method",
+    "FDetailsPanelPageObject: header() method",
+    "FDetailsPanelPageObject: FDetailsPanelPageObject() constructor",
+    "cypress",
+    "FFileItemPageObject: inverted() method",
+    "FFileItemPageObject: status() method",
+    "FBadgePageObject: FBadgePageObject() constructor",
+    "cypress",
+    "Bricka",
+    "FBadge",
+    "Kalender",
+    "FCalendar",
+    "FCalendarDay",
+    "valbara dagar",
+    "dagkomponent",
+    "kalenderdag",
+    "Kort",
+    "FCard",
+    "Kontextmeny",
+    "FContextMenu",
+    "menyval",
+    "Definitionslista",
+    "FDefinitionList",
+    "<dl>",
+    "definition",
+    "lista",
+    "presentation",
+    "Dialogträd",
+    "FDialogueTree",
+    "Ikon",
+    "FIcon",
+    "spritesheet",
+    "Etikett",
+    "FLabel",
+    "feltext",
+    "Logotyp",
+    "FLogo",
+    "Meddelanderuta",
+    "FMessageBox",
+    "informationsmeddelande",
+    "varningsmeddelande",
+    "felmeddelande",
+    "banner",
+    "Offline",
+    "FOffline",
+    "Tooltip",
+    "FTooltip",
+    "Steg för steg-guide",
+    "FWizard",
+    "FWizardStep",
+    "guidesteg",
+    "formulär",
+    "Knapp",
+    "FButton",
+    "Chip",
+    "chip",
+    "Paginering",
+    "FPaginateDataset",
+    "FPaginator",
+    "Fellista",
+    "FErrorList",
+    "validering",
+    "Valideringsformulär",
+    "FValidationForm",
+    "felhantering",
+    "submit",
+    "servervalidering",
+    "Validering samlad",
+    "FValidationGroup",
+    "Formaterare och parsers",
+    "bankgiro",
+    "clearingnummer",
+    "datum",
+    "kontonummer",
+    "nummer",
+    "organisationsnummer",
+    "personnummer",
+    "plusgiro",
+    "postnummer",
+    "procent",
+    "Validatorer",
+    "identisk",
+    "matches",
+    "maxlängd",
+    "maxLength",
+    "minlängd",
+    "minLength",
+    "obligatorisk",
+    "required",
+    "tillåtna tecken",
+    "whitelist",
+    "val från lista",
+    "allowList",
+    "datum",
+    "date",
+    "datumformat",
+    "dateFormat",
+    "inte valbara datum",
+    "invalidDates",
+    "inte valbara veckodagar",
+    "invalidWeekdays",
+    "maxdatum",
+    "maxDate",
+    "mindatum",
+    "minDate",
+    "nummer",
+    "number",
+    "heltal",
+    "integer",
+    "decimaltal",
+    "decimal",
+    "maxvärde",
+    "maxValue",
+    "minvärde",
+    "minValue",
+    "mindre än",
+    "lessThan",
+    "större än",
+    "greaterThan",
+    "procent",
+    "percent",
+    "valutabelopp",
+    "currency",
+    "organisationsnummer",
+    "personnummer",
+    "personnummerFormat",
+    "checksumma",
+    "personnummerLuhn",
+    "personnummerNotSame",
+    "personnummerOlder",
+    "personnummerYounger",
+    "mejladress",
+    "epost",
+    "email",
+    "postnummer",
+    "postalCode",
+    "telefonnummer",
+    "phoneNumber",
+    "bankgiro",
+    "clearingnummer",
+    "clearingNumber",
+    "kontonummer",
+    "bankAccountNumber",
+    "plusgiro",
+    "Datamängdredigerare",
+    "FCrudDataset",
+    "redigera",
+    "redigering",
+    "ändra",
+    "ta bort",
+    "lägg till",
+    "Lista",
+    "FList",
+    "Datamängdsorterare",
+    "FSortFilterDataset",
+    "sortera",
+    "filtrera",
+    "Datatabell och interaktiv tabell",
+    "FDataTable",
+    "FInteractiveTable",
+    "FTableButton",
+    "FTableColumn",
+    "Åtgärdsknappar och länkar i tabell",
+    "tabell",
+    "Tabell (kod)",
+    "visa data",
+    "kolumn",
+    "rad",
+    "kolumnrubrik",
+    "radrubrik",
+    "kolumntyper",
+    "tnum",
+    "tabulära nummer",
+    "Lägga till och ta bort rader i tabell (kod)",
+    "tabell",
+    "Lägga till och ta bort rader i tabell",
+    "tabell",
+    "Redigera innehåll i tabell (kod)",
+    "tabell",
+    "Redigera innehåll i tabell",
+    "tabell",
+    "Expandera rader i tabell (kod)",
+    "tabell",
+    "Expandera rader i tabell",
+    "tabell",
+    "Tabell",
+    "FTable",
+    "navigera i tabell",
+    "tangentbordsnavigering",
+    "kolumn",
+    "rad",
+    "kolumnrubrik",
+    "radrubrik",
+    "kolumntyper",
+    "Navigera i tabell",
+    "tangentbord",
+    "tangentbordsnavigering",
+    "Paginera i tabell (kod)",
+    "tabell",
+    "Paginera i tabell",
+    "tabell",
+    "Välja rader i tabell (kod)",
+    "tabell",
+    "Välja rader i tabell",
+    "tabell",
+    "Sortera och filtrera i tabell (kod)",
+    "tabell",
+    "Sortera och filtrera i tabell",
+    "tabell",
+    "Sätta kolumnbredd i tabell (kod)",
+    "kolumnbredd",
+    "tabell",
+    "Sätta kolumnbredd i tabell",
+    "kolumnbredd",
+    "tabell",
+    "Kolumntyp länk i tabell",
+    "tabell",
+    "anchor",
+    "Kolumntyp knapp i tabell",
+    "tabell",
+    "button",
+    "Kolumntyp kryssruta i tabell",
+    "tabell",
+    "kryssruta",
+    "checkbox",
+    "Kolumntyp kontextmeny i tabell",
+    "menu",
+    "Kolumntyper i tabell",
+    "tabell",
+    "Anpassa egen kolumntyp i tabell",
+    "tabell",
+    "render",
+    "eget innehåll",
+    "Kolumntyp radrubrik i tabell",
+    "tabell",
+    "rowheader",
+    "Kolumntyp dropplista i tabell",
+    "select",
+    "Kolumntyp kontonummer i tabell",
+    "text:bankAccountNumber",
+    "Kolumntyp bankgiro i tabell",
+    "text:bankgiro",
+    "Kolumntyp clearingnummer i tabell",
+    "text:clearingNumber",
+    "Kolumntyp valuta i tabell",
+    "text:currency",
+    "Kolumntyp datum i tabell",
+    "text:date",
+    "datum",
+    "Kolumntyp mejladress i tabell",
+    "text:email",
+    "mejladress",
+    "Kolumntyp textfält i tabell",
+    "text",
+    "radbrytning",
+    "Kolumntyp numeriskt i tabell",
+    "text:number",
+    "Kolumntyp organisationsnummer i tabell",
+    "text:organisationsnummer",
+    "Kolumntyp procent i tabell",
+    "text:percent",
+    "Kolumntyp personnummer i tabell",
+    "text:personnummer",
+    "Kolumntyp telefonnummer i tabell",
+    "text:phoneNumber",
+    "Kolumntyp plusgiro i tabell",
+    "text:plusgiro",
+    "Kolumntyp postnummer i tabell",
+    "text:postalCode",
+    "postnummer",
+    "Presentationsfält - dynamiskt",
+    "FOutputField",
+    "Presentationsfält - statiskt",
+    "FStaticField",
+    "Detaljpanel",
+    "FDetailsPanel",
+    "Fixerad yta",
+    "FFixedPane",
+    "Minimerbar panel",
+    "FMinimizablePanel",
+    "Navigeringsmeny",
+    "FNavigationMenu",
+    "Sidhuvud",
+    "FPageHeader",
+    "skiplink",
+    "Applikationsmall",
+    "FPageLayout",
+    "landmärken",
+    "Justerbar yta",
+    "FResizePane",
+    "Applikationslayout",
+    "FLayoutApplicationTemplate",
+    "FLayoutLeftPanel",
+    "FLayoutRightPanel",
+    "Bekräftelsemodal",
+    "FConfirmModal",
+    "Formulärsmodal",
+    "FFormModal",
+    "Modal dialogruta",
+    "FModal",
+    "FModalSize",
+    "modalSizes",
+    "Laddningsindikator",
+    "FLoader",
+    "ladda",
+    "laddning",
+    "Förloppsindikator",
+    "FProgressbar",
+    "ladda",
+    "laddning",
+    "Länk",
+    "anchor",
+    "Startpunkt",
+    "entrypoint",
+    "länk",
+    "Kryssruta",
+    "FFieldset",
+    "FCheckboxField",
+    "Datumväljare",
+    "FDatepickerField",
+    "Radioknapp",
+    "FFieldset",
+    "FRadioField",
+    "Dropplista",
+    "FSelectField",
+    "Inmatningsfält",
+    "FTextField",
+    "validation",
+    "formatering",
+    "parsning",
+    "inline",
+    "Flerradigt inmatningsfält",
+    "FTextareaField",
+    "Kombobox",
+    "FTextField",
+    "Specialiserade inmatningsfält",
+    "bankgiro",
+    "clearingnummer",
+    "kontonummer",
+    "mejladress",
+    "numeriskt",
+    "organisationsnummer",
+    "personnummer",
+    "plusgiro",
+    "postnummer",
+    "procent",
+    "sökfält",
+    "telefonnummer",
+    "valuta",
+    "Fältgruppering",
+    "FFieldset",
+    "inmatningskomponenter",
+    "kryssruta",
+    "radioknapp",
+    "gruppera",
+    "gruppering",
+    "Komponentgrupp",
+    "group",
+    "gruppera",
+    "gruppering",
+    "Animerad expandering",
+    "IAnimateExpand",
+    "Kalendermånad",
+    "ICalendarMonth",
+    "Kalenderrutnät",
+    "ICalendarMonthGrid",
+    "Kalendernavigering",
+    "ICalendarNavbar",
+    "Stängknapp",
+    "ICloseButton",
+    "Flexibel positionering",
+    "IFlex",
+    "Flex Item",
+    "IFlexItem",
+    "Popup",
+    "IPopup",
+    "PopupError",
+    "IPopupError",
+    "Popup-meny",
+    "IPopupMenu",
+    "Gå till innehåll",
+    "ISkipLink",
+    "Om ramverkskomponenter",
+    "Filpresentatör",
+    "FFileItem",
+    "Filväljare",
+    "FFileSelector",
+    "Expanderbart innehåll",
+    "FExpand",
+    "Expanderbar panel",
+    "FExpandablePanel",
+    "Expanderbart stycke",
+    "FExpandableParagraph",
+    "CHANGELOG v5",
+    "CHANGELOG",
+    "Bidra till designsystemet",
+    "Automatisk testning"
+  ],
+  "results": [
+    {
+      "url": "index.html",
+      "title": "Försäkringskassans designsystem",
+      "terms": []
+    },
+    {
+      "url": "styles/colors.html",
+      "title": "Färger",
+      "terms": [
+        "semantiska",
+        "färgpalett"
+      ]
+    },
+    {
+      "url": "styles/density.html",
+      "title": "Densitet",
+      "terms": [
+        "kompakt utseende",
+        "luftigt utseende",
+        "densify"
+      ]
+    },
+    {
+      "url": "styles/forcedcolors.html",
+      "title": "Högkontrast",
+      "terms": [
+        "forcedcolors",
+        "högkontrast",
+        "kontrasttema"
+      ]
+    },
+    {
+      "url": "styles/grid.html",
+      "title": "Grid",
+      "terms": [
+        "responsiv",
+        "container",
+        "marginal",
+        "mellanrum",
+        "gutter",
+        "rader",
+        "kolumner",
+        "brytpunkter",
+        "placering",
+        "dynamisk placering",
+        "dynamisk ordning"
+      ]
+    },
+    {
+      "url": "styles/icons.html",
+      "title": "Ikoner",
+      "terms": []
+    },
+    {
+      "url": "styles/theme.html",
+      "title": "Tema",
+      "terms": [
+        "scss",
+        "css",
+        "theme"
+      ]
+    },
+    {
+      "url": "styles/typography.html",
+      "title": "Typografi",
+      "terms": [
+        "rubrik",
+        "rubriknivå",
+        "paragraf",
+        "textformatering",
+        "textelement",
+        "teckenstorlek"
+      ]
+    },
+    {
+      "url": "guides/validation-and-error-handling/cross-validation.html",
+      "title": "Korsvalidering",
+      "terms": [
+        "datumperiod"
+      ]
+    },
+    {
+      "url": "guides/validation-and-error-handling/custom-error-message.html",
+      "title": "Felmeddelande - anpassat",
+      "terms": [
+        "eget felmeddelande"
+      ]
+    },
+    {
+      "url": "guides/validation-and-error-handling/custom-validator.html",
+      "title": "Validator - anpassad",
+      "terms": [
+        "egen validator"
+      ]
+    },
+    {
+      "url": "guides/validation-and-error-handling/length-validation.html",
+      "title": "Längdvalidering",
+      "terms": [
+        "maxlängd",
+        "maxlength",
+        "validator",
+        "attribut"
+      ]
+    },
+    {
+      "url": "guides/validation-and-error-handling/validation.html",
+      "title": "Validering och felhantering",
+      "terms": [
+        "obligatoriska fält",
+        "submit"
+      ]
+    },
+    {
+      "url": "guides/formatting-and-parsing/custom-formatter-parser.html",
+      "title": "Formaterare och parser - anpassad",
+      "terms": [
+        "formaterare",
+        "formatter",
+        "parser",
+        "vyvärde",
+        "vy-värde",
+        "viewValue",
+        "modellvärde",
+        "modell-värde",
+        "modelValue"
+      ]
+    },
+    {
+      "url": "guides/formatting-and-parsing/formatter-parser.html",
+      "title": "Formatering och parsning",
+      "terms": [
+        "formaterare",
+        "formatter",
+        "parser",
+        "vyvärde",
+        "vy-värde",
+        "viewValue",
+        "modellvärde",
+        "modell-värde",
+        "modelValue"
+      ]
+    },
+    {
+      "url": "gettingstarted/help-and-support.html",
+      "title": "Hjälp och support",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/use-design-system/agent-skills.html",
+      "title": "Installera agent skills",
+      "terms": [
+        "agents",
+        "skills",
+        "fkui-install-skills"
+      ]
+    },
+    {
+      "url": "gettingstarted/use-design-system/getting-started-application.html",
+      "title": "Ta fram applikation",
+      "terms": [
+        "tema",
+        "sass",
+        "scss",
+        "css",
+        "ikonbibliotek"
+      ]
+    },
+    {
+      "url": "gettingstarted/use-design-system/getting-started.html",
+      "title": "Kom igång",
+      "terms": [
+        "designer",
+        "utvecklare",
+        "utvecklingsverktyg"
+      ]
+    },
+    {
+      "url": "gettingstarted/use-design-system/icon-library.html",
+      "title": "Skapa eget ikonbibliotek",
+      "terms": [
+        "icons",
+        "icon-lib-builder"
+      ]
+    },
+    {
+      "url": "gettingstarted/use-design-system/translate-text.html",
+      "title": "Anpassa och översätt text",
+      "terms": [
+        "translate",
+        "translation",
+        "översättning",
+        "översätta",
+        "i18n",
+        "textnycklar"
+      ]
+    },
+    {
+      "url": "gettingstarted/migration/migrating-to-fieldset.html",
+      "title": "Fieldset migreringsguide",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/migration/migrating-to-ftable.html",
+      "title": "FTable migreringsguide",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/migration/migrating-to-v5.html",
+      "title": "Version 5 migreringsguide",
+      "terms": [
+        "Vue 3"
+      ]
+    },
+    {
+      "url": "gettingstarted/migration/migrating-to-v7/color-palette.html",
+      "title": "Mappning av palettfärger",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/migration/migrating-to-v7/design.html",
+      "title": "Version 7 migreringsguide: @fkui/design",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/migration/migrating-to-v7/overview.html",
+      "title": "Version 7 migreringsguide",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/migration/migrating-to-v7/theme-builder.html",
+      "title": "Version 7 migreringsguide: @fkui/theme-builder",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/migration/migrating-to-v7/theme-default.html",
+      "title": "Version 7 migreringsguide: @fkui/theme-default",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/migration/migrating-to-v7/theme-desktop.html",
+      "title": "Version 7 migreringsguide: @fkui/theme-desktop",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/migration/migrating-to-v7/vue/cypress.html",
+      "title": "Version 7 migreringsguide: Cypress",
+      "terms": [
+        "Cypress",
+        "PageObject"
+      ]
+    },
+    {
+      "url": "gettingstarted/migration/migrating-to-v7/vue/fconfirmmodal.html",
+      "title": "Version 7 migreringsguide: FConfirmModal",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/migration/migrating-to-v7/vue/fcrudbutton.html",
+      "title": "Version 7 migreringsguide: FCrudButton",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/migration/migrating-to-v7/vue/fcruddataset.html",
+      "title": "Version 7 migreringsguide: FCrudDataset",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/migration/migrating-to-v7/vue/fdatatable.html",
+      "title": "Version 7 migreringsguide: FDataTable",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/migration/migrating-to-v7/vue/fformmodal.html",
+      "title": "Version 7 migreringsguide: FFormModal",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/migration/migrating-to-v7/vue/finteractivetable.html",
+      "title": "Version 7 migreringsguide: FInteractiveTable",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/migration/migrating-to-v7/vue/fmodal.html",
+      "title": "Version 7 migreringsguide: FModal",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/migration/migrating-to-v7/vue/fsortfilterdataset.html",
+      "title": "Version 7 migreringsguide: FSortFilterDataset",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/migration/migrating-to-v7/vue/ftable.html",
+      "title": "Version 7 migreringsguide: FTable",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/migration/migrating-to-v7/vue/fvalidationform.html",
+      "title": "Version 7 migreringsguide: FValidationForm",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/migration/migrating-to-v7/vue/fwizard.html",
+      "title": "Version 7 migreringsguide: FWizard",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/migration/migrating-to-v7/vue/getlegacyinternalkey.html",
+      "title": "Version 7 migreringsguide: getLegacyInternalKey()",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/migration/migrating-to-v7/vue/ipopup.html",
+      "title": "Version 7 migreringsguide: IPopup",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/migration/migrating-to-v6/cypress-pageobjects.html",
+      "title": "Version 6 migreringsguide: Cypress Pageobjects",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/migration/migrating-to-v6/design.html",
+      "title": "Version 6 migreringsguide: @fkui/design",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/migration/migrating-to-v6/logic.html",
+      "title": "Version 6 migreringsguide: @fkui/logic",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/migration/migrating-to-v6/overview.html",
+      "title": "Version 6 migreringsguide",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/migration/migrating-to-v6/vue.html",
+      "title": "Version 6 migreringsguide: @fkui/vue",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/contribute-to-fkds/checklist-publication.html",
+      "title": "Checklista vid publicering",
+      "terms": [
+        "personuppgifter"
+      ]
+    },
+    {
+      "url": "gettingstarted/contribute-to-fkds/code-guidelines.html",
+      "title": "Riktlinjer för kod",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/contribute-to-fkds/commits.html",
+      "title": "Commits och commitmeddelanden",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/contribute-to-fkds/contributing-developers.html",
+      "title": "För utvecklare",
+      "terms": [
+        "installation",
+        "kommandon",
+        "kodstandard",
+        "lintning",
+        "paketering",
+        "commit",
+        "commit-meddelande"
+      ]
+    },
+    {
+      "url": "gettingstarted/contribute-to-fkds/release.html",
+      "title": "Releaseprocess",
+      "terms": [
+        "implementation",
+        "branch",
+        "branchnamn",
+        "commits",
+        "brytande ändringar",
+        "pull request",
+        "releaseanteckningar",
+        "release"
+      ]
+    },
+    {
+      "url": "gettingstarted/contribute-to-fkds/testverktyg.html",
+      "title": "Testverktyg",
+      "terms": [
+        "testfall",
+        "jest",
+        "enhetstest",
+        "cypress",
+        "komponenttest",
+        "e2e-test",
+        "statisk kodanalys",
+        "lintning",
+        "eslint",
+        "prettier",
+        "html-validate",
+        "styleint",
+        "pnr-scanner"
+      ]
+    },
+    {
+      "url": "gettingstarted/about/index.html",
+      "title": "Designsystemet",
+      "terms": [
+        "status",
+        "produktionsklar",
+        "beta",
+        "experimentell"
+      ]
+    },
+    {
+      "url": "gettingstarted/about/release-notes.html",
+      "title": "Releaseanteckningar",
+      "terms": [
+        "version"
+      ]
+    },
+    {
+      "url": "gettingstarted/about/releases.html",
+      "title": "Releaser",
+      "terms": [
+        "deprekering",
+        "borttagna komponenter"
+      ]
+    },
+    {
+      "url": "gettingstarted/about/roadmap.html",
+      "title": "På gång",
+      "terms": [
+        "pågående arbete",
+        "planerat arbete",
+        "framtid"
+      ]
+    },
+    {
+      "url": "functions/config.html",
+      "title": "Konfiguration",
+      "terms": [
+        "knappordning bekräftelsemodal",
+        "buttonOrder",
+        "teleportTarget",
+        "popupContainer",
+        "production",
+        "globala inställningar",
+        "config"
+      ]
+    },
+    {
+      "url": "functions/font-default.html",
+      "title": "Typsnittspaket",
+      "terms": []
+    },
+    {
+      "url": "functions/logo-default.html",
+      "title": "Logotyp-paket",
+      "terms": []
+    },
+    {
+      "url": "functions/tsconfig.html",
+      "title": "@fkui/tsconfig",
+      "terms": [
+        "konfiguration TypeScript"
+      ]
+    },
+    {
+      "url": "functions/test-utils/jest.html",
+      "title": "Jest",
+      "terms": [
+        "testverktyg",
+        "jest"
+      ]
+    },
+    {
+      "url": "functions/test-utils/lib.html",
+      "title": "Generella funktioner",
+      "terms": [
+        "automatiska testfall",
+        "testverktyg"
+      ]
+    },
+    {
+      "url": "functions/test-utils/index.html",
+      "title": "Om testverktyg",
+      "terms": [
+        "automatiska testfall",
+        "Vitest",
+        "Jest",
+        "Cypress"
+      ]
+    },
+    {
+      "url": "functions/test-utils/vitest.html",
+      "title": "Vitest",
+      "terms": [
+        "testverktyg",
+        "vitest"
+      ]
+    },
+    {
+      "url": "functions/test-utils/vue.html",
+      "title": "Vue.js",
+      "terms": [
+        "testverktyg",
+        "cypress",
+        "DensityWrapper"
+      ]
+    },
+    {
+      "url": "functions/services/event-bus.html",
+      "title": "EventBus",
+      "terms": [
+        "services",
+        "EventBus"
+      ]
+    },
+    {
+      "url": "functions/sass/densify.html",
+      "title": "densify() function",
+      "terms": [
+        "densitet",
+        "sass"
+      ]
+    },
+    {
+      "url": "functions/sass/focus-indicator.html",
+      "title": "focus-indicator() mixin",
+      "terms": [
+        "fokus",
+        "fokusindikator",
+        "sass"
+      ]
+    },
+    {
+      "url": "functions/plugins/errorplugin.html",
+      "title": "Error Plugin",
+      "terms": [
+        "generell felsida",
+        "egen felsida",
+        "captureWarnings",
+        "logToConsole",
+        "errorHandler",
+        "ErrorPlugin",
+        "FErrorHandlingApp"
+      ]
+    },
+    {
+      "url": "functions/plugins/formatplugin.html",
+      "title": "Format Plugin",
+      "terms": [
+        "formateringsdirektiv",
+        "v-format",
+        "radbrytning",
+        "bankgiro",
+        "datum",
+        "nummer",
+        "organisationsnummer",
+        "personnummer",
+        "plusgiro",
+        "postnummer",
+        "text"
+      ]
+    },
+    {
+      "url": "functions/plugins/testplugin.html",
+      "title": "Test Plugin",
+      "terms": [
+        "data-test",
+        "testautomation",
+        "enhetstest",
+        "e2e-test"
+      ]
+    },
+    {
+      "url": "functions/plugins/translationplugin.html",
+      "title": "Translation Plugin",
+      "terms": [
+        "översätta textnycklar globalt",
+        "TranslationService"
+      ]
+    },
+    {
+      "url": "functions/plugins/validationplugin.html",
+      "title": "Validation Plugin",
+      "terms": [
+        "validering",
+        "v-validation",
+        "ValidationService",
+        "valideringsdirektiv",
+        "inaktivera validering",
+        "revalidera fält",
+        "serverfel",
+        "inaktiva fält"
+      ]
+    },
+    {
+      "url": "functions/labs/xfiledragdrop.html",
+      "title": "XFileDragdrop",
+      "terms": [
+        "XFileDragdrop"
+      ]
+    },
+    {
+      "url": "functions/labs/xrelativetime.html",
+      "title": "XRelativeTime",
+      "terms": [
+        "XRelativeTime"
+      ]
+    },
+    {
+      "url": "functions/labs/xsortfilterdatasetng.html",
+      "title": "XSortFilterDatasetNg",
+      "terms": [
+        "XSortFilterDatasetNg"
+      ]
+    },
+    {
+      "url": "functions/labs/xtimetextfield.html",
+      "title": "Tidsinmatning",
+      "terms": [
+        "XTimeTextField"
+      ]
+    },
+    {
+      "url": "functions/labs/index.html",
+      "title": "Om FKUI Vue Labs",
+      "terms": []
+    },
+    {
+      "url": "functions/i18next-translate/i18next-provider-interface.html",
+      "title": "I18nextProvider",
+      "terms": [
+        "TranslationService"
+      ]
+    },
+    {
+      "url": "functions/i18next-translate/i18next-provider.html",
+      "title": "i18nextProvider",
+      "terms": [
+        "TranslationService"
+      ]
+    },
+    {
+      "url": "functions/i18next-translate/i18next.html",
+      "title": "i18next",
+      "terms": [
+        "TranslationService"
+      ]
+    },
+    {
+      "url": "functions/helpers/accessibility.html",
+      "title": "Skärmläsare",
+      "terms": [
+        "NVDA"
+      ]
+    },
+    {
+      "url": "functions/helpers/index.html",
+      "title": "Hjälpklasser",
+      "terms": [
+        "helpers",
+        "h-no-margin",
+        "h-root-size",
+        "h-display-flex"
+      ]
+    },
+    {
+      "url": "functions/functions/assert-ref.html",
+      "title": "assertRef() function",
+      "terms": []
+    },
+    {
+      "url": "functions/functions/assert-set.html",
+      "title": "assertSet() function",
+      "terms": []
+    },
+    {
+      "url": "functions/functions/dispatch-component-validity-event.html",
+      "title": "dispatchComponentValidityEvent",
+      "terms": []
+    },
+    {
+      "url": "functions/functions/handle-keyboard-focus-navigation.html",
+      "title": "handleKeyboardFocusNavigation",
+      "terms": []
+    },
+    {
+      "url": "functions/functions/include-item.html",
+      "title": "includeItem",
+      "terms": []
+    },
+    {
+      "url": "functions/functions/item-equals.html",
+      "title": "itemEquals",
+      "terms": []
+    },
+    {
+      "url": "functions/functions/maybe-component.html",
+      "title": "MaybeComponent",
+      "terms": []
+    },
+    {
+      "url": "functions/functions/mount-component.html",
+      "title": "mountComponent",
+      "terms": []
+    },
+    {
+      "url": "functions/functions/remove-table-rows.html",
+      "title": "removeTableRows() function",
+      "terms": [
+        "table",
+        "tabell",
+        "row",
+        "rad"
+      ]
+    },
+    {
+      "url": "functions/functions/render-slot-text.html",
+      "title": "renderSlotText",
+      "terms": []
+    },
+    {
+      "url": "functions/functions/table-scroll-classes.html",
+      "title": "tableScrollClasses",
+      "terms": []
+    },
+    {
+      "url": "functions/functions/table-scroll.html",
+      "title": "TableScroll",
+      "terms": []
+    },
+    {
+      "url": "functions/functions/use-area-data.html",
+      "title": "useAreaData() composable",
+      "terms": []
+    },
+    {
+      "url": "functions/functions/use-details-panel.html",
+      "title": "useDetailsPanel() composable",
+      "terms": [
+        "detaljpanel"
+      ]
+    },
+    {
+      "url": "functions/functions/use-modal.html",
+      "title": "useModal() composable",
+      "terms": [
+        "openModal",
+        "confirmModal",
+        "formModal",
+        "composition API"
+      ]
+    },
+    {
+      "url": "functions/functions/use-resize.html",
+      "title": "useResize() composable",
+      "terms": [
+        "justerbar yta"
+      ]
+    },
+    {
+      "url": "functions/functions/modal-functions/confirm-modal.html",
+      "title": "confirmModal() function",
+      "terms": [
+        "modalfunktion",
+        "bekräftelsemodal",
+        "options API"
+      ]
+    },
+    {
+      "url": "functions/functions/modal-functions/form-modal.html",
+      "title": "formModal() function",
+      "terms": [
+        "modalfunktion",
+        "formulärsmodal",
+        "options API"
+      ]
+    },
+    {
+      "url": "functions/functions/modal-functions/open-modal.html",
+      "title": "openModal",
+      "terms": [
+        "modalfunktion",
+        "options API"
+      ]
+    },
+    {
+      "url": "functions/functions/dom-functions/find-element-from-vue-ref.html",
+      "title": "findElementFromVueRef",
+      "terms": [
+        "DOM-funktion"
+      ]
+    },
+    {
+      "url": "functions/functions/dom-functions/find-html-element-from-vue-ref.html",
+      "title": "findHTMLElementFromVueRef",
+      "terms": [
+        "DOM-funktion"
+      ]
+    },
+    {
+      "url": "functions/functions/dom-functions/find-parent-by-name.html",
+      "title": "findParentByName",
+      "terms": [
+        "DOM-funktion"
+      ]
+    },
+    {
+      "url": "functions/functions/dom-functions/focus.html",
+      "title": "focus",
+      "terms": [
+        "DOM-funktion",
+        "focusTarget"
+      ]
+    },
+    {
+      "url": "functions/functions/dom-functions/get-element-from-vue-ref.html",
+      "title": "getElementFromVueRef",
+      "terms": [
+        "DOM-funktion"
+      ]
+    },
+    {
+      "url": "functions/functions/dom-functions/get-elements-from-vue-ref.html",
+      "title": "getElementsFromVueRef",
+      "terms": [
+        "DOM-funktion"
+      ]
+    },
+    {
+      "url": "functions/functions/dom-functions/get-html-element-from-vue-ref.html",
+      "title": "getHTMLElementFromVueRef",
+      "terms": [
+        "DOM-funktion"
+      ]
+    },
+    {
+      "url": "functions/functions/dom-functions/get-html-elements-from-vue-ref.html",
+      "title": "getHTMLElementsFromVueRef",
+      "terms": [
+        "DOM-funktion"
+      ]
+    },
+    {
+      "url": "functions/functions/dom-functions/get-input-element.html",
+      "title": "getInputElement",
+      "terms": [
+        "DOM-funktion"
+      ]
+    },
+    {
+      "url": "functions/functions/dom-functions/get-parent-by-name.html",
+      "title": "getParentByName",
+      "terms": [
+        "DOM-funktion"
+      ]
+    },
+    {
+      "url": "functions/functions/dom-functions/has-parent-by-name.html",
+      "title": "hasParentByName",
+      "terms": [
+        "DOM-funktion"
+      ]
+    },
+    {
+      "url": "functions/functions/dom-functions/has-slot.html",
+      "title": "hasSlot() function",
+      "terms": [
+        "DOM-funktion"
+      ]
+    },
+    {
+      "url": "functions/functions/dom-functions/ref-is-element-array.html",
+      "title": "refIsElementArray",
+      "terms": [
+        "DOM-funktion"
+      ]
+    },
+    {
+      "url": "functions/functions/dom-functions/ref-is-element.html",
+      "title": "refIsElement",
+      "terms": [
+        "DOM-funktion"
+      ]
+    },
+    {
+      "url": "functions/functions/dom-functions/ref-is-html-element-array.html",
+      "title": "refIsHTMLElementArray",
+      "terms": [
+        "DOM-funktion"
+      ]
+    },
+    {
+      "url": "functions/functions/dom-functions/ref-is-vue-array.html",
+      "title": "refIsVueArray",
+      "terms": [
+        "DOM-funktion"
+      ]
+    },
+    {
+      "url": "functions/functions/dom-functions/ref-is-vue.html",
+      "title": "refIsVue",
+      "terms": [
+        "DOM-funktion"
+      ]
+    },
+    {
+      "url": "functions/functions/ValidationErrorMessageBuilder/build.html",
+      "title": "ValidationErrorMessageBuilder: build() method",
+      "terms": [
+        "feltext",
+        "validator"
+      ]
+    },
+    {
+      "url": "functions/functions/ValidationErrorMessageBuilder/create.html",
+      "title": "ValidationErrorMessageBuilder: create() function",
+      "terms": [
+        "feltext",
+        "validator"
+      ]
+    },
+    {
+      "url": "functions/functions/ValidationErrorMessageBuilder/map-combined.html",
+      "title": "ValidationErrorMessageBuilder: mapCombined() method",
+      "terms": [
+        "feltext",
+        "validator"
+      ]
+    },
+    {
+      "url": "functions/functions/ValidationErrorMessageBuilder/map.html",
+      "title": "ValidationErrorMessageBuilder: map() method",
+      "terms": [
+        "feltext",
+        "validator"
+      ]
+    },
+    {
+      "url": "functions/date/clamp.html",
+      "title": "clamp() function",
+      "terms": [
+        "datum"
+      ]
+    },
+    {
+      "url": "functions/date/f-year/f-date-next.html",
+      "title": "FYear: next() method",
+      "terms": []
+    },
+    {
+      "url": "functions/date/f-year/f-date-previous.html",
+      "title": "FYear: previous() method",
+      "terms": []
+    },
+    {
+      "url": "functions/date/f-year/add-years.html",
+      "title": "FYear: addYears() method",
+      "terms": []
+    },
+    {
+      "url": "functions/date/f-year/compare.html",
+      "title": "FYear: compare() function",
+      "terms": []
+    },
+    {
+      "url": "functions/date/f-year/equals.html",
+      "title": "FYear: equals() method",
+      "terms": []
+    },
+    {
+      "url": "functions/date/f-year/from-date.html",
+      "title": "FYear: fromDate() function",
+      "terms": []
+    },
+    {
+      "url": "functions/date/f-year/from-year.html",
+      "title": "FYear: fromYear() function",
+      "terms": []
+    },
+    {
+      "url": "functions/date/f-year/is-after.html",
+      "title": "FYear: isAfter() method",
+      "terms": []
+    },
+    {
+      "url": "functions/date/f-year/is-before.html",
+      "title": "FYear: isBefore() method",
+      "terms": []
+    },
+    {
+      "url": "functions/date/f-year/is-valid.html",
+      "title": "FYear: isValid() method",
+      "terms": []
+    },
+    {
+      "url": "functions/date/f-year/now.html",
+      "title": "FYear: now() function",
+      "terms": []
+    },
+    {
+      "url": "functions/date/f-year/tojson.html",
+      "title": "FYear: toJSON() method",
+      "terms": []
+    },
+    {
+      "url": "functions/date/f-year/tostring.html",
+      "title": "FYear: toString() method",
+      "terms": []
+    },
+    {
+      "url": "functions/date/f-year/value.html",
+      "title": "FYear: value property",
+      "terms": []
+    },
+    {
+      "url": "functions/date/f-year/index.html",
+      "title": "FYear",
+      "terms": [
+        "årtal"
+      ]
+    },
+    {
+      "url": "functions/cypress/pageobjects/fdefinitionlistpageobject.html",
+      "title": "FDefinitionListPageObject",
+      "terms": [
+        "cypress"
+      ]
+    },
+    {
+      "url": "functions/cypress/pageobjects/fexpandableparagraphpageobject.html",
+      "title": "FExpandableParagraphPageObject",
+      "terms": [
+        "cypress"
+      ]
+    },
+    {
+      "url": "functions/cypress/pageobjects/flistpageobject.html",
+      "title": "FListPageObject",
+      "terms": [
+        "cypress"
+      ]
+    },
+    {
+      "url": "functions/cypress/pageobjects/fpaginatorpageobject.html",
+      "title": "FPaginatorPageObject",
+      "terms": [
+        "cypress"
+      ]
+    },
+    {
+      "url": "functions/cypress/pageobjects/ftablepageobject.html",
+      "title": "FTablePageObject",
+      "terms": [
+        "cypress"
+      ]
+    },
+    {
+      "url": "functions/cypress/pageobjects/FProgressbarPageObject/el.html",
+      "title": "FProgressbarPageObject: el() method",
+      "terms": []
+    },
+    {
+      "url": "functions/cypress/pageobjects/FProgressbarPageObject/progress-status.html",
+      "title": "FProgressbarPageObject: progressStatus() method",
+      "terms": []
+    },
+    {
+      "url": "functions/cypress/pageobjects/FProgressbarPageObject/value.html",
+      "title": "FProgressbarPageObject: value() method",
+      "terms": []
+    },
+    {
+      "url": "functions/cypress/pageobjects/FProgressbarPageObject/index.html",
+      "title": "FProgressbarPageObject: FProgressbarPageObject() constructor",
+      "terms": [
+        "cypress"
+      ]
+    },
+    {
+      "url": "functions/cypress/pageobjects/FMinimizablePanel/fminimizablepanelpageobject-content.html",
+      "title": "FMinimizablePanelPageObject: content() method",
+      "terms": []
+    },
+    {
+      "url": "functions/cypress/pageobjects/FMinimizablePanel/fminimizablepanelpageobject-el.html",
+      "title": "FMinimizablePanelPageObject: el() method",
+      "terms": []
+    },
+    {
+      "url": "functions/cypress/pageobjects/FMinimizablePanel/fminimizablepanelpageobject-footer.html",
+      "title": "FMinimizablePanelPageObject: footer() method",
+      "terms": []
+    },
+    {
+      "url": "functions/cypress/pageobjects/FMinimizablePanel/fminimizablepanelpageobject-header.html",
+      "title": "FMinimizablePanelPageObject: header() method",
+      "terms": []
+    },
+    {
+      "url": "functions/cypress/pageobjects/FMinimizablePanel/fminimizablepanelpageobject-toggle-button.html",
+      "title": "FMinimizablePanelPageObject: toggleButton() method",
+      "terms": []
+    },
+    {
+      "url": "functions/cypress/pageobjects/FMinimizablePanel/fminimizablepanelpageobject.html",
+      "title": "FMinimizablePanelPageObject: constructor",
+      "terms": [
+        "cypress"
+      ]
+    },
+    {
+      "url": "functions/cypress/pageobjects/FLabelPageObject/description.html",
+      "title": "FLabelPageObject: description() method",
+      "terms": []
+    },
+    {
+      "url": "functions/cypress/pageobjects/FLabelPageObject/error-icon.html",
+      "title": "FLabelPageObject: errorIcon() method",
+      "terms": []
+    },
+    {
+      "url": "functions/cypress/pageobjects/FLabelPageObject/error-message.html",
+      "title": "FLabelPageObject: errorMessage() method",
+      "terms": []
+    },
+    {
+      "url": "functions/cypress/pageobjects/FLabelPageObject/format-description.html",
+      "title": "FLabelPageObject: formatDescription() method",
+      "terms": []
+    },
+    {
+      "url": "functions/cypress/pageobjects/FLabelPageObject/index.html",
+      "title": "FLabelPageObject: FLabelPageObject() constructor",
+      "terms": [
+        "cypress"
+      ]
+    },
+    {
+      "url": "functions/cypress/pageobjects/FInteractiveTablePageObject/cell.html",
+      "title": "FInteractiveTablePageObject: cell() method",
+      "terms": []
+    },
+    {
+      "url": "functions/cypress/pageobjects/FInteractiveTablePageObject/header.html",
+      "title": "FInteractiveTablePageObject: header() method",
+      "terms": []
+    },
+    {
+      "url": "functions/cypress/pageobjects/FInteractiveTablePageObject/selectable.html",
+      "title": "FInteractiveTablePageObject: selectable() method",
+      "terms": []
+    },
+    {
+      "url": "functions/cypress/pageobjects/FFileItemPageObject/filename.html",
+      "title": "FFileItemPageObject: fileName() method",
+      "terms": []
+    },
+    {
+      "url": "functions/cypress/pageobjects/FFileItemPageObject/typeoffile.html",
+      "title": "FFileItemPageObject: typeOfFile() method",
+      "terms": []
+    },
+    {
+      "url": "functions/cypress/pageobjects/FFileItemPageObject/index.html",
+      "title": "FFileItemPageObject: FFileItemPageObject() constructor",
+      "terms": [
+        "cypress"
+      ]
+    },
+    {
+      "url": "functions/cypress/pageobjects/FDetailsPanelPageObject/close-button.html",
+      "title": "FDetailsPanelPageObject: closeButton() method",
+      "terms": []
+    },
+    {
+      "url": "functions/cypress/pageobjects/FDetailsPanelPageObject/content.html",
+      "title": "FDetailsPanelPageObject: content() method",
+      "terms": []
+    },
+    {
+      "url": "functions/cypress/pageobjects/FDetailsPanelPageObject/el.html",
+      "title": "FDetailsPanelPageObject: el() method",
+      "terms": []
+    },
+    {
+      "url": "functions/cypress/pageobjects/FDetailsPanelPageObject/footer.html",
+      "title": "FDetailsPanelPageObject: footer() method",
+      "terms": []
+    },
+    {
+      "url": "functions/cypress/pageobjects/FDetailsPanelPageObject/header.html",
+      "title": "FDetailsPanelPageObject: header() method",
+      "terms": []
+    },
+    {
+      "url": "functions/cypress/pageobjects/FDetailsPanelPageObject/index.html",
+      "title": "FDetailsPanelPageObject: FDetailsPanelPageObject() constructor",
+      "terms": [
+        "cypress"
+      ]
+    },
+    {
+      "url": "functions/cypress/pageobjects/FBadgePageObject/is-inverted.html",
+      "title": "FFileItemPageObject: inverted() method",
+      "terms": []
+    },
+    {
+      "url": "functions/cypress/pageobjects/FBadgePageObject/status.html",
+      "title": "FFileItemPageObject: status() method",
+      "terms": []
+    },
+    {
+      "url": "functions/cypress/pageobjects/FBadgePageObject/index.html",
+      "title": "FBadgePageObject: FBadgePageObject() constructor",
+      "terms": [
+        "cypress"
+      ]
+    },
+    {
+      "url": "components/fbadge.html",
+      "title": "Bricka",
+      "terms": [
+        "FBadge"
+      ]
+    },
+    {
+      "url": "components/fcalendar.html",
+      "title": "Kalender",
+      "terms": [
+        "valbara dagar",
+        "dagkomponent",
+        "kalenderdag",
+        "FCalendar",
+        "FCalendarDay"
+      ]
+    },
+    {
+      "url": "components/fcard.html",
+      "title": "Kort",
+      "terms": [
+        "FCard"
+      ]
+    },
+    {
+      "url": "components/fcontextmenu.html",
+      "title": "Kontextmeny",
+      "terms": [
+        "menyval",
+        "FContextMenu"
+      ]
+    },
+    {
+      "url": "components/fdefinitionlist.html",
+      "title": "Definitionslista",
+      "terms": [
+        "<dl>",
+        "definition",
+        "lista",
+        "presentation",
+        "FDefinitionList"
+      ]
+    },
+    {
+      "url": "components/fdialoguetree.html",
+      "title": "Dialogträd",
+      "terms": [
+        "FDialogueTree"
+      ]
+    },
+    {
+      "url": "components/ficon.html",
+      "title": "Ikon",
+      "terms": [
+        "spritesheet",
+        "FIcon"
+      ]
+    },
+    {
+      "url": "components/flabel.html",
+      "title": "Etikett",
+      "terms": [
+        "feltext",
+        "FLabel"
+      ]
+    },
+    {
+      "url": "components/flogo.html",
+      "title": "Logotyp",
+      "terms": [
+        "FLogo"
+      ]
+    },
+    {
+      "url": "components/fmessagebox.html",
+      "title": "Meddelanderuta",
+      "terms": [
+        "informationsmeddelande",
+        "varningsmeddelande",
+        "felmeddelande",
+        "banner",
+        "FMessageBox"
+      ]
+    },
+    {
+      "url": "components/foffline.html",
+      "title": "Offline",
+      "terms": [
+        "FOffline"
+      ]
+    },
+    {
+      "url": "components/ftooltip.html",
+      "title": "Tooltip",
+      "terms": [
+        "FTooltip"
+      ]
+    },
+    {
+      "url": "components/fwizard.html",
+      "title": "Steg för steg-guide",
+      "terms": [
+        "guidesteg",
+        "formulär",
+        "FWizard",
+        "FWizardStep"
+      ]
+    },
+    {
+      "url": "components/button.html",
+      "title": "Knapp",
+      "terms": [
+        "FButton"
+      ]
+    },
+    {
+      "url": "components/chip.html",
+      "title": "Chip",
+      "terms": [
+        "chip"
+      ]
+    },
+    {
+      "url": "components/pagination.html",
+      "title": "Paginering",
+      "terms": [
+        "FPaginateDataset",
+        "FPaginator"
+      ]
+    },
+    {
+      "url": "components/validation/ferrorlist.html",
+      "title": "Fellista",
+      "terms": [
+        "validering",
+        "FErrorList"
+      ]
+    },
+    {
+      "url": "components/validation/fvalidationform.html",
+      "title": "Valideringsformulär",
+      "terms": [
+        "felhantering",
+        "submit",
+        "servervalidering",
+        "FValidationForm"
+      ]
+    },
+    {
+      "url": "components/validation/fvalidationgroup.html",
+      "title": "Validering samlad",
+      "terms": [
+        "FValidationGroup"
+      ]
+    },
+    {
+      "url": "components/validation/formatters-and-parsers.html",
+      "title": "Formaterare och parsers",
+      "terms": [
+        "bankgiro",
+        "clearingnummer",
+        "datum",
+        "kontonummer",
+        "nummer",
+        "organisationsnummer",
+        "personnummer",
+        "plusgiro",
+        "postnummer",
+        "procent"
+      ]
+    },
+    {
+      "url": "components/validation/validators.html",
+      "title": "Validatorer",
+      "terms": [
+        "identisk",
+        "matches",
+        "maxlängd",
+        "maxLength",
+        "minlängd",
+        "minLength",
+        "obligatorisk",
+        "required",
+        "tillåtna tecken",
+        "whitelist",
+        "val från lista",
+        "allowList",
+        "datum",
+        "date",
+        "datumformat",
+        "dateFormat",
+        "inte valbara datum",
+        "invalidDates",
+        "inte valbara veckodagar",
+        "invalidWeekdays",
+        "maxdatum",
+        "maxDate",
+        "mindatum",
+        "minDate",
+        "nummer",
+        "number",
+        "heltal",
+        "integer",
+        "decimaltal",
+        "decimal",
+        "maxvärde",
+        "maxValue",
+        "minvärde",
+        "minValue",
+        "mindre än",
+        "lessThan",
+        "större än",
+        "greaterThan",
+        "procent",
+        "percent",
+        "valutabelopp",
+        "currency",
+        "organisationsnummer",
+        "personnummer",
+        "personnummerFormat",
+        "checksumma",
+        "personnummerLuhn",
+        "personnummerNotSame",
+        "personnummerOlder",
+        "personnummerYounger",
+        "mejladress",
+        "epost",
+        "email",
+        "postnummer",
+        "postalCode",
+        "telefonnummer",
+        "phoneNumber",
+        "bankgiro",
+        "clearingnummer",
+        "clearingNumber",
+        "kontonummer",
+        "bankAccountNumber",
+        "plusgiro"
+      ]
+    },
+    {
+      "url": "components/table-and-list/fcruddataset.html",
+      "title": "Datamängdredigerare",
+      "terms": [
+        "redigera",
+        "redigering",
+        "ändra",
+        "ta bort",
+        "lägg till",
+        "FCrudDataset"
+      ]
+    },
+    {
+      "url": "components/table-and-list/flist.html",
+      "title": "Lista",
+      "terms": [
+        "FList"
+      ]
+    },
+    {
+      "url": "components/table-and-list/fsortfilterdataset.html",
+      "title": "Datamängdsorterare",
+      "terms": [
+        "sortera",
+        "filtrera",
+        "FSortFilterDataset"
+      ]
+    },
+    {
+      "url": "components/table-and-list/legacytable.html",
+      "title": "Datatabell och interaktiv tabell",
+      "terms": [
+        "FDataTable",
+        "FInteractiveTable",
+        "FTableButton",
+        "FTableColumn"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/action-button-link.html",
+      "title": "Åtgärdsknappar och länkar i tabell",
+      "terms": [
+        "tabell"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/code.html",
+      "title": "Tabell (kod)",
+      "terms": [
+        "visa data",
+        "kolumn",
+        "rad",
+        "kolumnrubrik",
+        "radrubrik",
+        "kolumntyper",
+        "tnum",
+        "tabulära nummer"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/create-delete-rows-code.html",
+      "title": "Lägga till och ta bort rader i tabell (kod)",
+      "terms": [
+        "tabell"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/create-delete-rows.html",
+      "title": "Lägga till och ta bort rader i tabell",
+      "terms": [
+        "tabell"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/edit-code.html",
+      "title": "Redigera innehåll i tabell (kod)",
+      "terms": [
+        "tabell"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/edit.html",
+      "title": "Redigera innehåll i tabell",
+      "terms": [
+        "tabell"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/expand-rows-code.html",
+      "title": "Expandera rader i tabell (kod)",
+      "terms": [
+        "tabell"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/expand-rows.html",
+      "title": "Expandera rader i tabell",
+      "terms": [
+        "tabell"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/index.html",
+      "title": "Tabell",
+      "terms": [
+        "navigera i tabell",
+        "tangentbordsnavigering",
+        "kolumn",
+        "rad",
+        "kolumnrubrik",
+        "radrubrik",
+        "kolumntyper",
+        "FTable"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/navigate.html",
+      "title": "Navigera i tabell",
+      "terms": [
+        "tangentbord",
+        "tangentbordsnavigering"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/paginate-code.html",
+      "title": "Paginera i tabell (kod)",
+      "terms": [
+        "tabell"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/paginate.html",
+      "title": "Paginera i tabell",
+      "terms": [
+        "tabell"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/select-rows-code.html",
+      "title": "Välja rader i tabell (kod)",
+      "terms": [
+        "tabell"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/select-rows.html",
+      "title": "Välja rader i tabell",
+      "terms": [
+        "tabell"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/sort-filter-code.html",
+      "title": "Sortera och filtrera i tabell (kod)",
+      "terms": [
+        "tabell"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/sort-filter.html",
+      "title": "Sortera och filtrera i tabell",
+      "terms": [
+        "tabell"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/width-code.html",
+      "title": "Sätta kolumnbredd i tabell (kod)",
+      "terms": [
+        "kolumnbredd",
+        "tabell"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/width.html",
+      "title": "Sätta kolumnbredd i tabell",
+      "terms": [
+        "kolumnbredd",
+        "tabell"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/column-types/anchor.html",
+      "title": "Kolumntyp länk i tabell",
+      "terms": [
+        "tabell",
+        "anchor"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/column-types/button.html",
+      "title": "Kolumntyp knapp i tabell",
+      "terms": [
+        "tabell",
+        "button"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/column-types/checkbox.html",
+      "title": "Kolumntyp kryssruta i tabell",
+      "terms": [
+        "tabell",
+        "kryssruta",
+        "checkbox"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/column-types/contextmenu.html",
+      "title": "Kolumntyp kontextmeny i tabell",
+      "terms": [
+        "menu"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/column-types/index.html",
+      "title": "Kolumntyper i tabell",
+      "terms": [
+        "tabell"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/column-types/render.html",
+      "title": "Anpassa egen kolumntyp i tabell",
+      "terms": [
+        "tabell",
+        "render",
+        "eget innehåll"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/column-types/rowheader.html",
+      "title": "Kolumntyp radrubrik i tabell",
+      "terms": [
+        "tabell",
+        "rowheader"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/column-types/select.html",
+      "title": "Kolumntyp dropplista i tabell",
+      "terms": [
+        "select"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/column-types/text/bank-account-number.html",
+      "title": "Kolumntyp kontonummer i tabell",
+      "terms": [
+        "text:bankAccountNumber"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/column-types/text/bankgiro.html",
+      "title": "Kolumntyp bankgiro i tabell",
+      "terms": [
+        "text:bankgiro"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/column-types/text/clearing-number.html",
+      "title": "Kolumntyp clearingnummer i tabell",
+      "terms": [
+        "text:clearingNumber"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/column-types/text/currency.html",
+      "title": "Kolumntyp valuta i tabell",
+      "terms": [
+        "text:currency"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/column-types/text/date.html",
+      "title": "Kolumntyp datum i tabell",
+      "terms": [
+        "text:date",
+        "datum"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/column-types/text/email.html",
+      "title": "Kolumntyp mejladress i tabell",
+      "terms": [
+        "text:email",
+        "mejladress"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/column-types/text/index.html",
+      "title": "Kolumntyp textfält i tabell",
+      "terms": [
+        "text",
+        "radbrytning"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/column-types/text/number.html",
+      "title": "Kolumntyp numeriskt i tabell",
+      "terms": [
+        "text:number"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/column-types/text/organisationsnummer.html",
+      "title": "Kolumntyp organisationsnummer i tabell",
+      "terms": [
+        "text:organisationsnummer"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/column-types/text/percent.html",
+      "title": "Kolumntyp procent i tabell",
+      "terms": [
+        "text:percent"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/column-types/text/personnummer.html",
+      "title": "Kolumntyp personnummer i tabell",
+      "terms": [
+        "text:personnummer"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/column-types/text/phone-number.html",
+      "title": "Kolumntyp telefonnummer i tabell",
+      "terms": [
+        "text:phoneNumber"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/column-types/text/plusgiro.html",
+      "title": "Kolumntyp plusgiro i tabell",
+      "terms": [
+        "text:plusgiro"
+      ]
+    },
+    {
+      "url": "components/table-and-list/table/column-types/text/postal-code.html",
+      "title": "Kolumntyp postnummer i tabell",
+      "terms": [
+        "text:postalCode",
+        "postnummer"
+      ]
+    },
+    {
+      "url": "components/presentation/foutputfield.html",
+      "title": "Presentationsfält - dynamiskt",
+      "terms": [
+        "FOutputField"
+      ]
+    },
+    {
+      "url": "components/presentation/fstaticfield.html",
+      "title": "Presentationsfält - statiskt",
+      "terms": [
+        "FStaticField"
+      ]
+    },
+    {
+      "url": "components/page-layout/fdetailspanel.html",
+      "title": "Detaljpanel",
+      "terms": [
+        "FDetailsPanel"
+      ]
+    },
+    {
+      "url": "components/page-layout/ffixedpane.html",
+      "title": "Fixerad yta",
+      "terms": [
+        "FFixedPane"
+      ]
+    },
+    {
+      "url": "components/page-layout/fminimizablepanel.html",
+      "title": "Minimerbar panel",
+      "terms": [
+        "FMinimizablePanel"
+      ]
+    },
+    {
+      "url": "components/page-layout/fnavigationmenu.html",
+      "title": "Navigeringsmeny",
+      "terms": [
+        "FNavigationMenu"
+      ]
+    },
+    {
+      "url": "components/page-layout/fpageheader.html",
+      "title": "Sidhuvud",
+      "terms": [
+        "skiplink",
+        "FPageHeader"
+      ]
+    },
+    {
+      "url": "components/page-layout/fpagelayout.html",
+      "title": "Applikationsmall",
+      "terms": [
+        "landmärken",
+        "FPageLayout"
+      ]
+    },
+    {
+      "url": "components/page-layout/fresizepane.html",
+      "title": "Justerbar yta",
+      "terms": [
+        "FResizePane"
+      ]
+    },
+    {
+      "url": "components/page-layout/application-layout.html",
+      "title": "Applikationslayout",
+      "terms": [
+        "FLayoutApplicationTemplate",
+        "FLayoutLeftPanel",
+        "FLayoutRightPanel"
+      ]
+    },
+    {
+      "url": "components/modal/fconfirmmodal.html",
+      "title": "Bekräftelsemodal",
+      "terms": [
+        "FConfirmModal"
+      ]
+    },
+    {
+      "url": "components/modal/fformmodal.html",
+      "title": "Formulärsmodal",
+      "terms": [
+        "FFormModal"
+      ]
+    },
+    {
+      "url": "components/modal/fmodal.html",
+      "title": "Modal dialogruta",
+      "terms": [
+        "FModalSize",
+        "modalSizes",
+        "FModal"
+      ]
+    },
+    {
+      "url": "components/load/floader.html",
+      "title": "Laddningsindikator",
+      "terms": [
+        "ladda",
+        "laddning",
+        "FLoader"
+      ]
+    },
+    {
+      "url": "components/load/fprogressbar.html",
+      "title": "Förloppsindikator",
+      "terms": [
+        "ladda",
+        "laddning",
+        "FProgressbar"
+      ]
+    },
+    {
+      "url": "components/links/anchor.html",
+      "title": "Länk",
+      "terms": [
+        "anchor"
+      ]
+    },
+    {
+      "url": "components/links/entrypoint.html",
+      "title": "Startpunkt",
+      "terms": [
+        "länk",
+        "entrypoint"
+      ]
+    },
+    {
+      "url": "components/input/fcheckboxfield.html",
+      "title": "Kryssruta",
+      "terms": [
+        "FFieldset",
+        "FCheckboxField"
+      ]
+    },
+    {
+      "url": "components/input/fdatepickerfield.html",
+      "title": "Datumväljare",
+      "terms": [
+        "FDatepickerField"
+      ]
+    },
+    {
+      "url": "components/input/fradiofield.html",
+      "title": "Radioknapp",
+      "terms": [
+        "FFieldset",
+        "FRadioField"
+      ]
+    },
+    {
+      "url": "components/input/fselectfield.html",
+      "title": "Dropplista",
+      "terms": [
+        "FSelectField"
+      ]
+    },
+    {
+      "url": "components/input/ftextfield.html",
+      "title": "Inmatningsfält",
+      "terms": [
+        "validation",
+        "formatering",
+        "parsning",
+        "inline",
+        "FTextField"
+      ]
+    },
+    {
+      "url": "components/input/ftextareafield.html",
+      "title": "Flerradigt inmatningsfält",
+      "terms": [
+        "FTextareaField"
+      ]
+    },
+    {
+      "url": "components/input/combobox.html",
+      "title": "Kombobox",
+      "terms": [
+        "FTextField"
+      ]
+    },
+    {
+      "url": "components/input/textfield-specialized.html",
+      "title": "Specialiserade inmatningsfält",
+      "terms": [
+        "bankgiro",
+        "clearingnummer",
+        "kontonummer",
+        "mejladress",
+        "numeriskt",
+        "organisationsnummer",
+        "personnummer",
+        "plusgiro",
+        "postnummer",
+        "procent",
+        "sökfält",
+        "telefonnummer",
+        "valuta"
+      ]
+    },
+    {
+      "url": "components/group/ffieldset.html",
+      "title": "Fältgruppering",
+      "terms": [
+        "inmatningskomponenter",
+        "kryssruta",
+        "radioknapp",
+        "gruppera",
+        "gruppering",
+        "FFieldset"
+      ]
+    },
+    {
+      "url": "components/group/index.html",
+      "title": "Komponentgrupp",
+      "terms": [
+        "gruppera",
+        "gruppering",
+        "group"
+      ]
+    },
+    {
+      "url": "components/framework/ianimateexpand.html",
+      "title": "Animerad expandering",
+      "terms": [
+        "IAnimateExpand"
+      ]
+    },
+    {
+      "url": "components/framework/icalendarmonth.html",
+      "title": "Kalendermånad",
+      "terms": [
+        "ICalendarMonth"
+      ]
+    },
+    {
+      "url": "components/framework/icalendarmonthgrid.html",
+      "title": "Kalenderrutnät",
+      "terms": [
+        "ICalendarMonthGrid"
+      ]
+    },
+    {
+      "url": "components/framework/icalendarnavbar.html",
+      "title": "Kalendernavigering",
+      "terms": [
+        "ICalendarNavbar"
+      ]
+    },
+    {
+      "url": "components/framework/iclosebutton.html",
+      "title": "Stängknapp",
+      "terms": [
+        "ICloseButton"
+      ]
+    },
+    {
+      "url": "components/framework/iflex.html",
+      "title": "Flexibel positionering",
+      "terms": [
+        "IFlex"
+      ]
+    },
+    {
+      "url": "components/framework/iflexitem.html",
+      "title": "Flex Item",
+      "terms": [
+        "IFlexItem"
+      ]
+    },
+    {
+      "url": "components/framework/ipopup.html",
+      "title": "Popup",
+      "terms": [
+        "IPopup"
+      ]
+    },
+    {
+      "url": "components/framework/ipopuperror.html",
+      "title": "PopupError",
+      "terms": [
+        "IPopupError"
+      ]
+    },
+    {
+      "url": "components/framework/ipopupmenu.html",
+      "title": "Popup-meny",
+      "terms": [
+        "IPopupMenu"
+      ]
+    },
+    {
+      "url": "components/framework/iskiplink.html",
+      "title": "Gå till innehåll",
+      "terms": [
+        "ISkipLink"
+      ]
+    },
+    {
+      "url": "components/framework/about.html",
+      "title": "Om ramverkskomponenter",
+      "terms": []
+    },
+    {
+      "url": "components/file-upload/ffileitem.html",
+      "title": "Filpresentatör",
+      "terms": [
+        "FFileItem"
+      ]
+    },
+    {
+      "url": "components/file-upload/ffileselector.html",
+      "title": "Filväljare",
+      "terms": [
+        "FFileSelector"
+      ]
+    },
+    {
+      "url": "components/expandable/fexpand.html",
+      "title": "Expanderbart innehåll",
+      "terms": [
+        "FExpand"
+      ]
+    },
+    {
+      "url": "components/expandable/fexpandablepanel.html",
+      "title": "Expanderbar panel",
+      "terms": [
+        "FExpandablePanel"
+      ]
+    },
+    {
+      "url": "components/expandable/fexpandableparagraph.html",
+      "title": "Expanderbart stycke",
+      "terms": [
+        "FExpandableParagraph"
+      ]
+    },
+    {
+      "url": "changelog/v5.html",
+      "title": "CHANGELOG v5",
+      "terms": []
+    },
+    {
+      "url": "changelog.html",
+      "title": "CHANGELOG",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/contribute-to-fkds/index.html",
+      "title": "Bidra till designsystemet",
+      "terms": []
+    },
+    {
+      "url": "gettingstarted/contribute-to-fkds/testing.html",
+      "title": "Automatisk testning",
+      "terms": []
+    }
+  ],
+  "mapping": {
+    "0": 0,
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 2,
+    "5": 2,
+    "6": 2,
+    "7": 2,
+    "8": 3,
+    "9": 3,
+    "10": 3,
+    "11": 3,
+    "12": 4,
+    "13": 4,
+    "14": 4,
+    "15": 4,
+    "16": 4,
+    "17": 4,
+    "18": 4,
+    "19": 4,
+    "20": 4,
+    "21": 4,
+    "22": 4,
+    "23": 4,
+    "24": 5,
+    "25": 6,
+    "26": 6,
+    "27": 6,
+    "28": 6,
+    "29": 7,
+    "30": 7,
+    "31": 7,
+    "32": 7,
+    "33": 7,
+    "34": 7,
+    "35": 7,
+    "36": 8,
+    "37": 8,
+    "38": 9,
+    "39": 9,
+    "40": 10,
+    "41": 10,
+    "42": 11,
+    "43": 11,
+    "44": 11,
+    "45": 11,
+    "46": 11,
+    "47": 12,
+    "48": 12,
+    "49": 12,
+    "50": 13,
+    "51": 13,
+    "52": 13,
+    "53": 13,
+    "54": 13,
+    "55": 13,
+    "56": 13,
+    "57": 13,
+    "58": 13,
+    "59": 13,
+    "60": 14,
+    "61": 14,
+    "62": 14,
+    "63": 14,
+    "64": 14,
+    "65": 14,
+    "66": 14,
+    "67": 14,
+    "68": 14,
+    "69": 14,
+    "70": 15,
+    "71": 16,
+    "72": 16,
+    "73": 16,
+    "74": 16,
+    "75": 17,
+    "76": 17,
+    "77": 17,
+    "78": 17,
+    "79": 17,
+    "80": 17,
+    "81": 18,
+    "82": 18,
+    "83": 18,
+    "84": 18,
+    "85": 19,
+    "86": 19,
+    "87": 19,
+    "88": 20,
+    "89": 20,
+    "90": 20,
+    "91": 20,
+    "92": 20,
+    "93": 20,
+    "94": 20,
+    "95": 21,
+    "96": 22,
+    "97": 23,
+    "98": 23,
+    "99": 24,
+    "100": 25,
+    "101": 26,
+    "102": 27,
+    "103": 28,
+    "104": 29,
+    "105": 30,
+    "106": 30,
+    "107": 30,
+    "108": 31,
+    "109": 32,
+    "110": 33,
+    "111": 34,
+    "112": 35,
+    "113": 36,
+    "114": 37,
+    "115": 38,
+    "116": 39,
+    "117": 40,
+    "118": 41,
+    "119": 42,
+    "120": 43,
+    "121": 44,
+    "122": 45,
+    "123": 46,
+    "124": 47,
+    "125": 48,
+    "126": 49,
+    "127": 49,
+    "128": 50,
+    "129": 51,
+    "130": 52,
+    "131": 52,
+    "132": 52,
+    "133": 52,
+    "134": 52,
+    "135": 52,
+    "136": 52,
+    "137": 52,
+    "138": 53,
+    "139": 53,
+    "140": 53,
+    "141": 53,
+    "142": 53,
+    "143": 53,
+    "144": 53,
+    "145": 53,
+    "146": 53,
+    "147": 54,
+    "148": 54,
+    "149": 54,
+    "150": 54,
+    "151": 54,
+    "152": 54,
+    "153": 54,
+    "154": 54,
+    "155": 54,
+    "156": 54,
+    "157": 54,
+    "158": 54,
+    "159": 54,
+    "160": 54,
+    "161": 55,
+    "162": 55,
+    "163": 55,
+    "164": 55,
+    "165": 55,
+    "166": 56,
+    "167": 56,
+    "168": 57,
+    "169": 57,
+    "170": 57,
+    "171": 58,
+    "172": 58,
+    "173": 58,
+    "174": 58,
+    "175": 59,
+    "176": 59,
+    "177": 59,
+    "178": 59,
+    "179": 59,
+    "180": 59,
+    "181": 59,
+    "182": 59,
+    "183": 60,
+    "184": 61,
+    "185": 62,
+    "186": 62,
+    "187": 63,
+    "188": 63,
+    "189": 63,
+    "190": 64,
+    "191": 64,
+    "192": 64,
+    "193": 65,
+    "194": 65,
+    "195": 65,
+    "196": 65,
+    "197": 65,
+    "198": 66,
+    "199": 66,
+    "200": 66,
+    "201": 67,
+    "202": 67,
+    "203": 67,
+    "204": 67,
+    "205": 68,
+    "206": 68,
+    "207": 68,
+    "208": 69,
+    "209": 69,
+    "210": 69,
+    "211": 70,
+    "212": 70,
+    "213": 70,
+    "214": 70,
+    "215": 71,
+    "216": 71,
+    "217": 71,
+    "218": 71,
+    "219": 71,
+    "220": 71,
+    "221": 71,
+    "222": 71,
+    "223": 72,
+    "224": 72,
+    "225": 72,
+    "226": 72,
+    "227": 72,
+    "228": 72,
+    "229": 72,
+    "230": 72,
+    "231": 72,
+    "232": 72,
+    "233": 72,
+    "234": 72,
+    "235": 73,
+    "236": 73,
+    "237": 73,
+    "238": 73,
+    "239": 73,
+    "240": 74,
+    "241": 74,
+    "242": 74,
+    "243": 75,
+    "244": 75,
+    "245": 75,
+    "246": 75,
+    "247": 75,
+    "248": 75,
+    "249": 75,
+    "250": 75,
+    "251": 75,
+    "252": 76,
+    "253": 76,
+    "254": 77,
+    "255": 77,
+    "256": 78,
+    "257": 78,
+    "258": 79,
+    "259": 79,
+    "260": 80,
+    "261": 81,
+    "262": 81,
+    "263": 82,
+    "264": 82,
+    "265": 83,
+    "266": 83,
+    "267": 84,
+    "268": 84,
+    "269": 85,
+    "270": 85,
+    "271": 85,
+    "272": 85,
+    "273": 85,
+    "274": 86,
+    "275": 87,
+    "276": 88,
+    "277": 89,
+    "278": 90,
+    "279": 91,
+    "280": 92,
+    "281": 93,
+    "282": 94,
+    "283": 94,
+    "284": 94,
+    "285": 94,
+    "286": 94,
+    "287": 95,
+    "288": 96,
+    "289": 97,
+    "290": 98,
+    "291": 99,
+    "292": 99,
+    "293": 100,
+    "294": 100,
+    "295": 100,
+    "296": 100,
+    "297": 100,
+    "298": 101,
+    "299": 101,
+    "300": 102,
+    "301": 102,
+    "302": 102,
+    "303": 102,
+    "304": 103,
+    "305": 103,
+    "306": 103,
+    "307": 103,
+    "308": 104,
+    "309": 104,
+    "310": 104,
+    "311": 105,
+    "312": 105,
+    "313": 106,
+    "314": 106,
+    "315": 107,
+    "316": 107,
+    "317": 108,
+    "318": 108,
+    "319": 108,
+    "320": 109,
+    "321": 109,
+    "322": 110,
+    "323": 110,
+    "324": 111,
+    "325": 111,
+    "326": 112,
+    "327": 112,
+    "328": 113,
+    "329": 113,
+    "330": 114,
+    "331": 114,
+    "332": 115,
+    "333": 115,
+    "334": 116,
+    "335": 116,
+    "336": 117,
+    "337": 117,
+    "338": 118,
+    "339": 118,
+    "340": 119,
+    "341": 119,
+    "342": 120,
+    "343": 120,
+    "344": 121,
+    "345": 121,
+    "346": 122,
+    "347": 122,
+    "348": 122,
+    "349": 123,
+    "350": 123,
+    "351": 123,
+    "352": 124,
+    "353": 124,
+    "354": 124,
+    "355": 125,
+    "356": 125,
+    "357": 125,
+    "358": 126,
+    "359": 126,
+    "360": 127,
+    "361": 128,
+    "362": 129,
+    "363": 130,
+    "364": 131,
+    "365": 132,
+    "366": 133,
+    "367": 134,
+    "368": 135,
+    "369": 136,
+    "370": 137,
+    "371": 138,
+    "372": 139,
+    "373": 140,
+    "374": 141,
+    "375": 141,
+    "376": 142,
+    "377": 142,
+    "378": 143,
+    "379": 143,
+    "380": 144,
+    "381": 144,
+    "382": 145,
+    "383": 145,
+    "384": 146,
+    "385": 146,
+    "386": 147,
+    "387": 148,
+    "388": 149,
+    "389": 150,
+    "390": 150,
+    "391": 151,
+    "392": 152,
+    "393": 153,
+    "394": 154,
+    "395": 155,
+    "396": 156,
+    "397": 156,
+    "398": 157,
+    "399": 158,
+    "400": 159,
+    "401": 160,
+    "402": 161,
+    "403": 161,
+    "404": 162,
+    "405": 163,
+    "406": 164,
+    "407": 165,
+    "408": 166,
+    "409": 167,
+    "410": 167,
+    "411": 168,
+    "412": 169,
+    "413": 170,
+    "414": 171,
+    "415": 172,
+    "416": 173,
+    "417": 173,
+    "418": 174,
+    "419": 175,
+    "420": 176,
+    "421": 176,
+    "422": 177,
+    "423": 177,
+    "424": 178,
+    "425": 178,
+    "426": 178,
+    "427": 178,
+    "428": 178,
+    "429": 178,
+    "430": 179,
+    "431": 179,
+    "432": 180,
+    "433": 180,
+    "434": 180,
+    "435": 181,
+    "436": 181,
+    "437": 181,
+    "438": 181,
+    "439": 181,
+    "440": 181,
+    "441": 182,
+    "442": 182,
+    "443": 183,
+    "444": 183,
+    "445": 183,
+    "446": 184,
+    "447": 184,
+    "448": 184,
+    "449": 185,
+    "450": 185,
+    "451": 186,
+    "452": 186,
+    "453": 186,
+    "454": 186,
+    "455": 186,
+    "456": 186,
+    "457": 187,
+    "458": 187,
+    "459": 188,
+    "460": 188,
+    "461": 189,
+    "462": 189,
+    "463": 189,
+    "464": 189,
+    "465": 189,
+    "466": 190,
+    "467": 190,
+    "468": 191,
+    "469": 191,
+    "470": 192,
+    "471": 192,
+    "472": 192,
+    "473": 193,
+    "474": 193,
+    "475": 193,
+    "476": 194,
+    "477": 194,
+    "478": 194,
+    "479": 194,
+    "480": 194,
+    "481": 195,
+    "482": 195,
+    "483": 196,
+    "484": 196,
+    "485": 196,
+    "486": 196,
+    "487": 196,
+    "488": 196,
+    "489": 196,
+    "490": 196,
+    "491": 196,
+    "492": 196,
+    "493": 196,
+    "494": 197,
+    "495": 197,
+    "496": 197,
+    "497": 197,
+    "498": 197,
+    "499": 197,
+    "500": 197,
+    "501": 197,
+    "502": 197,
+    "503": 197,
+    "504": 197,
+    "505": 197,
+    "506": 197,
+    "507": 197,
+    "508": 197,
+    "509": 197,
+    "510": 197,
+    "511": 197,
+    "512": 197,
+    "513": 197,
+    "514": 197,
+    "515": 197,
+    "516": 197,
+    "517": 197,
+    "518": 197,
+    "519": 197,
+    "520": 197,
+    "521": 197,
+    "522": 197,
+    "523": 197,
+    "524": 197,
+    "525": 197,
+    "526": 197,
+    "527": 197,
+    "528": 197,
+    "529": 197,
+    "530": 197,
+    "531": 197,
+    "532": 197,
+    "533": 197,
+    "534": 197,
+    "535": 197,
+    "536": 197,
+    "537": 197,
+    "538": 197,
+    "539": 197,
+    "540": 197,
+    "541": 197,
+    "542": 197,
+    "543": 197,
+    "544": 197,
+    "545": 197,
+    "546": 197,
+    "547": 197,
+    "548": 197,
+    "549": 197,
+    "550": 197,
+    "551": 197,
+    "552": 197,
+    "553": 197,
+    "554": 197,
+    "555": 197,
+    "556": 197,
+    "557": 197,
+    "558": 198,
+    "559": 198,
+    "560": 198,
+    "561": 198,
+    "562": 198,
+    "563": 198,
+    "564": 198,
+    "565": 199,
+    "566": 199,
+    "567": 200,
+    "568": 200,
+    "569": 200,
+    "570": 200,
+    "571": 201,
+    "572": 201,
+    "573": 201,
+    "574": 201,
+    "575": 201,
+    "576": 202,
+    "577": 202,
+    "578": 203,
+    "579": 203,
+    "580": 203,
+    "581": 203,
+    "582": 203,
+    "583": 203,
+    "584": 203,
+    "585": 203,
+    "586": 203,
+    "587": 204,
+    "588": 204,
+    "589": 205,
+    "590": 205,
+    "591": 206,
+    "592": 206,
+    "593": 207,
+    "594": 207,
+    "595": 208,
+    "596": 208,
+    "597": 209,
+    "598": 209,
+    "599": 210,
+    "600": 210,
+    "601": 210,
+    "602": 210,
+    "603": 210,
+    "604": 210,
+    "605": 210,
+    "606": 210,
+    "607": 210,
+    "608": 211,
+    "609": 211,
+    "610": 211,
+    "611": 212,
+    "612": 212,
+    "613": 213,
+    "614": 213,
+    "615": 214,
+    "616": 214,
+    "617": 215,
+    "618": 215,
+    "619": 216,
+    "620": 216,
+    "621": 217,
+    "622": 217,
+    "623": 218,
+    "624": 218,
+    "625": 218,
+    "626": 219,
+    "627": 219,
+    "628": 219,
+    "629": 220,
+    "630": 220,
+    "631": 220,
+    "632": 221,
+    "633": 221,
+    "634": 221,
+    "635": 222,
+    "636": 222,
+    "637": 222,
+    "638": 222,
+    "639": 223,
+    "640": 223,
+    "641": 224,
+    "642": 224,
+    "643": 225,
+    "644": 225,
+    "645": 225,
+    "646": 225,
+    "647": 226,
+    "648": 226,
+    "649": 226,
+    "650": 227,
+    "651": 227,
+    "652": 228,
+    "653": 228,
+    "654": 229,
+    "655": 229,
+    "656": 230,
+    "657": 230,
+    "658": 231,
+    "659": 231,
+    "660": 232,
+    "661": 232,
+    "662": 232,
+    "663": 233,
+    "664": 233,
+    "665": 233,
+    "666": 234,
+    "667": 234,
+    "668": 234,
+    "669": 235,
+    "670": 235,
+    "671": 236,
+    "672": 236,
+    "673": 237,
+    "674": 237,
+    "675": 238,
+    "676": 238,
+    "677": 239,
+    "678": 239,
+    "679": 240,
+    "680": 240,
+    "681": 241,
+    "682": 241,
+    "683": 241,
+    "684": 242,
+    "685": 242,
+    "686": 243,
+    "687": 243,
+    "688": 244,
+    "689": 244,
+    "690": 245,
+    "691": 245,
+    "692": 246,
+    "693": 246,
+    "694": 247,
+    "695": 247,
+    "696": 248,
+    "697": 248,
+    "698": 248,
+    "699": 249,
+    "700": 249,
+    "701": 249,
+    "702": 250,
+    "703": 250,
+    "704": 251,
+    "705": 251,
+    "706": 251,
+    "707": 251,
+    "708": 252,
+    "709": 252,
+    "710": 253,
+    "711": 253,
+    "712": 254,
+    "713": 254,
+    "714": 254,
+    "715": 254,
+    "716": 255,
+    "717": 255,
+    "718": 255,
+    "719": 255,
+    "720": 256,
+    "721": 256,
+    "722": 256,
+    "723": 256,
+    "724": 257,
+    "725": 257,
+    "726": 258,
+    "727": 258,
+    "728": 258,
+    "729": 259,
+    "730": 259,
+    "731": 259,
+    "732": 260,
+    "733": 260,
+    "734": 261,
+    "735": 261,
+    "736": 261,
+    "737": 262,
+    "738": 262,
+    "739": 263,
+    "740": 263,
+    "741": 263,
+    "742": 263,
+    "743": 263,
+    "744": 263,
+    "745": 264,
+    "746": 264,
+    "747": 265,
+    "748": 265,
+    "749": 266,
+    "750": 266,
+    "751": 266,
+    "752": 266,
+    "753": 266,
+    "754": 266,
+    "755": 266,
+    "756": 266,
+    "757": 266,
+    "758": 266,
+    "759": 266,
+    "760": 266,
+    "761": 266,
+    "762": 266,
+    "763": 267,
+    "764": 267,
+    "765": 267,
+    "766": 267,
+    "767": 267,
+    "768": 267,
+    "769": 267,
+    "770": 268,
+    "771": 268,
+    "772": 268,
+    "773": 268,
+    "774": 269,
+    "775": 269,
+    "776": 270,
+    "777": 270,
+    "778": 271,
+    "779": 271,
+    "780": 272,
+    "781": 272,
+    "782": 273,
+    "783": 273,
+    "784": 274,
+    "785": 274,
+    "786": 275,
+    "787": 275,
+    "788": 276,
+    "789": 276,
+    "790": 277,
+    "791": 277,
+    "792": 278,
+    "793": 278,
+    "794": 279,
+    "795": 279,
+    "796": 280,
+    "797": 281,
+    "798": 281,
+    "799": 282,
+    "800": 282,
+    "801": 283,
+    "802": 283,
+    "803": 284,
+    "804": 284,
+    "805": 285,
+    "806": 285,
+    "807": 286,
+    "808": 287,
+    "809": 288,
+    "810": 289
+  }
+}
