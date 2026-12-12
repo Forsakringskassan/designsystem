@@ -51,7 +51,7 @@
     "@fkui/icon-lib-default": "7.0.1",
     "@fkui/theme-default": "7.0.1",
     "autoprefixer": "10.7.1",
-    "cssnano": "9.9.0",
+    "cssnano": "10.0.2",
     "postcss": "8.5.34",
     "postcss-verify-variables": "1.2.2"
   },
