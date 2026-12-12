@@ -155,3 +155,55 @@ it("should show format error message when v-model has wrong value upon mount", (
         .invoke("trim")
         .should("equal", "Du har fyllt i ett ogiltigt tecken. Fyll i siffror.");
 });
+
+it("should have 20 characters max length as default", () => {
+    const data: { value: string | number } = { value: "" };
+    const TestComponent = defineComponent({
+        name: "TestComponent",
+        template: /* HTML */ `
+            <f-numeric-text-field v-model="value" v-test="'textField'">
+                Test
+            </f-numeric-text-field>
+        `,
+        components: { FNumericTextField },
+        data() {
+            return data;
+        },
+    });
+    cy.mount(TestComponent);
+
+    textField.input().type("10000000000000000000000000000000");
+    textField.input().should("have.value", "10000000000000000000");
+    textField
+        .input()
+        .blur()
+        .then(() => expect(data.value).equal(10_000_000_000_000_000_000));
+});
+
+it("should allow max length", () => {
+    const data: { value: string | number } = { value: "" };
+    const TestComponent = defineComponent({
+        name: "TestComponent",
+        template: /* HTML */ `
+            <f-numeric-text-field
+                v-model="value"
+                v-test="'textField'"
+                :maxlength="4"
+            >
+                Test
+            </f-numeric-text-field>
+        `,
+        components: { FNumericTextField },
+        data() {
+            return data;
+        },
+    });
+    cy.mount(TestComponent);
+
+    textField.input().type("123456789");
+    textField.input().should("have.value", "1234");
+    textField
+        .input()
+        .blur()
+        .then(() => expect(data.value).equal(1234));
+});
