@@ -15,7 +15,7 @@ function rowKey(row: unknown): ItemIdentifier {
 
 /** @internal */
 export function useSelectable<T>(options: {
-    selectable?: "single" | "multi";
+    selectable: MaybeRefOrGetter<"single" | "multi" | undefined>;
     selectedRows: Ref<T[]>;
     rows: MaybeRefOrGetter<T[]>;
 }): {
@@ -26,15 +26,6 @@ export function useSelectable<T>(options: {
 } {
     const { selectable, selectedRows, rows } = options;
 
-    if (!selectable) {
-        return {
-            selectableHeaderState: () => false,
-            toggleSelectableHeader: () => undefined,
-            selectableRowState: () => false,
-            toggleSelectableRow: () => undefined,
-        };
-    }
-
     const headerState = ref<boolean | "indeterminate">(false);
 
     function selectableHeaderState(): boolean | "indeterminate" {
@@ -43,6 +34,11 @@ export function useSelectable<T>(options: {
 
     // `selectedRows` update resolves new `headerState`
     watchEffect(() => {
+        if (toValue(selectable) !== "multi") {
+            headerState.value = false;
+            return;
+        }
+
         switch (selectedRows.value.length) {
             case 0:
                 headerState.value = false;
@@ -57,6 +53,10 @@ export function useSelectable<T>(options: {
     });
 
     function toggleSelectableHeader(): void {
+        if (toValue(selectable) !== "multi") {
+            return;
+        }
+
         // if empty table, just toggle visual state (don't resolve from `selectedRows`)
         if (toValue(rows).length === 0) {
             headerState.value = headerState.value !== true;
@@ -73,20 +73,29 @@ export function useSelectable<T>(options: {
     function toggleSelectableRow(row: T): void {
         assertRef(selectedRows);
 
-        if (selectable === "single") {
-            selectedRows.value = [row];
-        } else {
-            const index = selectedRows.value.indexOf(row);
+        const selectionMode = toValue(selectable);
+        if (!selectionMode) {
+            return;
+        }
 
-            if (index === -1) {
-                selectedRows.value.push(row);
-            } else {
-                selectedRows.value.splice(index, 1);
-            }
+        if (selectionMode === "single") {
+            selectedRows.value = [row];
+            return;
+        }
+
+        const index = selectedRows.value.indexOf(row);
+        if (index === -1) {
+            selectedRows.value.push(row);
+        } else {
+            selectedRows.value.splice(index, 1);
         }
     }
 
     function selectableRowState(row: T): boolean {
+        if (!toValue(selectable)) {
+            return false;
+        }
+
         const key = rowKey(row);
         return selectedRows.value.some(
             (selectedRow) => rowKey(selectedRow) === key,
@@ -94,8 +103,25 @@ export function useSelectable<T>(options: {
     }
 
     watch(
+        () => toValue(selectable),
+        () => {
+            headerState.value = false;
+
+            if (selectedRows.value.length === 0) {
+                return;
+            }
+
+            selectedRows.value = [];
+        },
+    );
+
+    watch(
         () => toValue(rows),
         (newValue) => {
+            if (!toValue(selectable)) {
+                return;
+            }
+
             selectedRows.value = selectedRows.value.filter((it) =>
                 newValue.includes(it),
             );

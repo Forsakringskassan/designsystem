@@ -374,3 +374,106 @@ describe("7.7 Dataset change updates selection", () => {
         expect(selectableRowState(toValue(rows)[1])).toBeTruthy();
     });
 });
+
+describe("selectable changed", () => {
+    it("should use the correct selection mode", async () => {
+        expect.assertions(2);
+        const rows: Row[] = [{ id: 1 }, { id: 2 }];
+        setItemIdentifiers(rows);
+        const selectable = ref<"single" | "multi" | undefined>("multi");
+        const selectedRows = ref<Row[]>([]);
+
+        const { toggleSelectableRow } = useSelectable({
+            selectable,
+            selectedRows,
+            rows,
+        });
+
+        selectable.value = "single";
+        await flushPromises();
+        toggleSelectableRow(rows[0]);
+        toggleSelectableRow(rows[1]);
+        expect(selectedRows.value).toEqual([rows[1]]);
+
+        selectable.value = "multi";
+        await flushPromises();
+        toggleSelectableRow(rows[0]);
+        toggleSelectableRow(rows[1]);
+        expect(selectedRows.value).toEqual([rows[0], rows[1]]);
+    });
+
+    it("should clear selected rows when selectable mode changes", async () => {
+        expect.assertions(4);
+        const rows = ref<Row[]>([{ id: 1 }, { id: 2 }]);
+        setItemIdentifiers(rows.value);
+        const selectable = ref<"single" | "multi" | undefined>("multi");
+        const selectedRows = ref<Row[]>([...rows.value]);
+
+        const { toggleSelectableRow } = useSelectable({
+            selectable,
+            selectedRows,
+            rows,
+        });
+        await flushPromises();
+        expect(selectedRows.value).toHaveLength(2);
+
+        selectable.value = "single";
+        await flushPromises();
+        expect(selectedRows.value).toEqual([]);
+
+        toggleSelectableRow(toValue(rows)[1]);
+        expect(selectedRows.value).toEqual([toValue(rows)[1]]);
+
+        selectable.value = "multi";
+        await flushPromises();
+        expect(selectedRows.value).toEqual([]);
+    });
+
+    it("should update selectableHeaderState", async () => {
+        expect.assertions(4);
+        const rows = ref<Row[]>([{ id: 1 }, { id: 2 }]);
+        setItemIdentifiers(rows.value);
+        const selectable = ref<"single" | "multi" | undefined>(undefined);
+        const selectedRows = ref<Row[]>([...rows.value]);
+
+        const { selectableHeaderState } = useSelectable({
+            selectable,
+            selectedRows,
+            rows,
+        });
+        await flushPromises();
+        expect(selectableHeaderState()).toBeFalsy();
+
+        selectable.value = "multi";
+        await flushPromises();
+        expect(selectableHeaderState()).toBeFalsy();
+
+        selectedRows.value = [...rows.value];
+        await flushPromises();
+        expect(selectableHeaderState()).toBeTruthy();
+
+        selectable.value = "single";
+        await flushPromises();
+        expect(selectableHeaderState()).toBeFalsy();
+    });
+
+    it("should select all rows with header toggle after enabling multi select", async () => {
+        expect.assertions(1);
+        const rows: Row[] = [{ id: 1 }, { id: 2 }];
+        setItemIdentifiers(rows);
+        const selectable = ref<"single" | "multi" | undefined>(undefined);
+        const selectedRows = ref<Row[]>([]);
+
+        const { toggleSelectableHeader } = useSelectable({
+            selectable,
+            selectedRows,
+            rows,
+        });
+
+        selectable.value = "multi";
+        await flushPromises();
+        toggleSelectableHeader();
+        await flushPromises();
+        expect(selectedRows.value).toHaveLength(2);
+    });
+});
