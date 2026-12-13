@@ -36,7 +36,7 @@
     "@forsakringskassan/sass-module-importer": "3.0.0",
     "cssnano": "9.9.0",
     "postcss-scss": "4.0.9",
-    "sass": "1.108.2",
+    "sass": "1.109.0",
     "yargs": "18.2.0"
   },
   "devDependencies": {
