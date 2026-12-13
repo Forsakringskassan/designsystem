@@ -101,7 +101,7 @@
     "@forsakringskassan/eslint-config": "15.14.9",
     "@forsakringskassan/eslint-config-cli": "15.14.7",
     "@forsakringskassan/eslint-config-cypress": "15.14.10",
-    "@forsakringskassan/eslint-config-jest": "15.14.2",
+    "@forsakringskassan/eslint-config-jest": "15.14.11",
     "@forsakringskassan/eslint-config-typescript": "15.14.0",
     "@forsakringskassan/eslint-config-typescript-typeinfo": "15.14.0",
     "@forsakringskassan/eslint-config-vitest": "15.14.1",
