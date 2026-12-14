@@ -5355,6 +5355,9 @@ input[type=search]:focus-visible,
     border: var(--f-border-width-medium) solid GrayText;
   }
 }
+.radio-button.disabled .radio-button__label::after {
+  background: var(--fkds-color-text-disabled);
+}
 .radio-button input[type=radio] + label::after {
   opacity: 0;
 }
