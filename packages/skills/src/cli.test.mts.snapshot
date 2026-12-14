@@ -1,0 +1,45 @@
+exports[`installs skills to a custom target 1`] = `
+Installed FKUI skills to "custom/skills"
+
+`;
+
+exports[`installs skills to the default target 1`] = `
+Installed FKUI skills to ".agents/skills"
+
+`;
+
+exports[`rejects a target symlink into the bundled skills 1`] = `
+The target directory must not overlap the bundled skills directory.
+
+`;
+
+exports[`rejects an overlapping target 1`] = `
+The target directory must not overlap the bundled skills directory.
+
+`;
+
+exports[`rejects unknown options 1`] = `
+Unknown option '--unknown'
+Usage: fkui-install-skills [options]
+
+Options:
+  -t, --target <directory>  Install skills to this directory (default: .agents/skills)
+  -v, --version             Show version
+  -h, --help                Show help
+
+`;
+
+exports[`shows help and version 1`] = `
+Usage: fkui-install-skills [options]
+
+Options:
+  -t, --target <directory>  Install skills to this directory (default: .agents/skills)
+  -v, --version             Show version
+  -h, --help                Show help
+
+`;
+
+exports[`shows help and version 2`] = `
+fkui-install-skills test-version
+
+`;
