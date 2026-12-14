@@ -48,10 +48,10 @@
             
         ></script><link
     rel="preload"
-    href="../search-data-d8ff48.json"
+    href="../search-data-204bd0.json"
     as="fetch"
     crossorigin
-    integrity="sha384-6EiUqhaED+G/zySlo72HeAPANF3HX5/Ly3jUM+Lok7rmIWSigAbj72RlMZ+J01Rf"
+    integrity="sha384-g28yB8coj5LMqt7c61MBdy69XkzYvuah+Xera9psCafcBwGHXpsm30cbc1yvGoMk"
     id="search-data"
 />
 <script>
@@ -218,6 +218,8 @@
                 
                     
                 
+                    
+                
 
                 
                 
@@ -262,6 +264,19 @@
             
         >
             Anpassa och översätt text
+        </a>
+    </li>
+
+<li class="link ">
+        <a
+            href="../gettingstarted/use-design-system/agent-skills.html"
+            
+            
+            
+            data-path="gettingstarted/use-design-system/agent-skills.html"
+            
+        >
+            Installera agent skills
         </a>
     </li>
 
@@ -6404,9 +6419,11 @@ Om du använder en avvikande bakgrundsfärg för att skilja ut ett element eller
 </code></pre>
                 </div>
             <p class="docs-paragraph">I <a href="../components/modal/fmodal.html">modalen</a> används en transparent <code>outline</code> för att säkra att modalen syns tydligt mot bakgrunden.</p>
-<p class="docs-paragraph"><img src="../assets/images/e98a0c899e28019118b3e1d64bbe22a2.png" alt="FKDS modal i Windows kontrasttema Natthimmel. Modalen flyter ihop med bakgrunden eftersom allt har samma svarta bakgrund."><br>
+<p class="docs-paragraph"><img src="../assets/images/e98a0c899e28019118b3e1d64bbe22a2.png" alt="FKDS modal i Windows kontrasttema Natthimmel.
+Modalen flyter ihop med bakgrunden eftersom allt har samma svarta bakgrund.">
 Tidigare syntes inte designsystemets modal mot bakgrunden eftersom alla bakgrundsfärger sätts till svart i Windows kontrasttema Natthimmel.</p>
-<p class="docs-paragraph"><img src="../assets/images/5ec99b694b9007c95610dd7e8ceadc7e.png" alt="FKDS modal i Windows kontrasttema Natthimmel. Modalen syns tydligt mot den svarta bakgrunden tack vare en vit kantlinje runt modalen."><br>
+<p class="docs-paragraph"><img src="../assets/images/5ec99b694b9007c95610dd7e8ceadc7e.png" alt="FKDS modal i Windows kontrasttema Natthimmel.
+Modalen syns tydligt mot den svarta bakgrunden tack vare en vit kantlinje runt modalen.">
 Med en transparent outline får modalen en tydlig kantlinje när forcedcolors är aktivt.</p>
 <h2 id="visuella_effekter_som_feedback_till_anvandaren" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#visuella_effekter_som_feedback_till_anvandaren">Visuella effekter som feedback till användaren</a></h2><h3 id="muspekaren_fors_over_ett_element" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#muspekaren_fors_over_ett_element">Muspekaren förs över ett element</a></h3><p class="docs-paragraph">I FKDS ändras ofta en komponents bakgrundsfärg för att visa användaren att muspekaren förs över ett interaktivt element.</p>
 <p class="docs-paragraph">Exempel:</p>
@@ -6416,11 +6433,11 @@ Med en transparent outline får modalen en tydlig kantlinje när forcedcolors ä
 </ul>
 <p class="docs-paragraph">Den här typen av visuell effekt försvinner i högkontrast eftersom alla element får samma bakgrundsfärg.</p>
 <p class="docs-paragraph">I dessa fall använder komponenter i FKDS en media-query för att sätta elements kantlinje (border eller outline) till <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/system-color">systemfärgen</a> highlight.</p>
-<p class="docs-paragraph"><img src="../assets/images/c264e4052d8486a61386d9083c9e0e6c.png" alt="Ett datum i kalendern visas med en lila ram som hover-effekt i högkontrast."><br>
+<p class="docs-paragraph"><img src="../assets/images/c264e4052d8486a61386d9083c9e0e6c.png" alt="Ett datum i kalendern visas med en lila ram som hover-effekt i högkontrast.">
 Hover-effekt för en dag i kalendern i Windows kontrasttema Natthimmel.</p>
 
                 <div
-                    id="example-9e03b2"
+                    id="example-b8938d"
                     class="code-preview code-preview--default"
                     
                     
@@ -6439,7 +6456,7 @@ I FKDS ändras till exempel tjockleken på länkars understrykning när använda
 En design som fungerar även i högkontrast, utan justeringar.</p>
 
             <div
-                id="example-944a93"
+                id="example-30c37f"
                 class="code-preview code-preview--default"
                 
                 
@@ -6482,7 +6499,11 @@ En design som fungerar även i högkontrast, utan justeringar.</p>
 Eventuell text som visas i förgrunden får systemfärgen <code>highlightText</code>.</p>
 <p class="docs-paragraph">När en bakgrund färgläggs med en systemfärg lägger webbläsare till en bakgrund bakom texten för att säkra tillräcklig kontrast.
 Genom att använda <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/forced-color-adjust">forced-color-adjust: none</a> kan du ta full kontroll över presentationen i högkontrastläget.</p>
-<p class="docs-paragraph"><img src="../assets/images/69a9bfbc2402c523cd7f7d01d32fc415.png" alt="3 exempel som visar ett markerat alternativ i en lista i komboboxen. I alla exempel är det valda alternativets bakgrund satt till highglight. Exempel 1 har oförändrad textfärg. I exempel 2 är textens färg highlighttext. I tredje exempel är texten satt till highlighttext och forced-color-adjust är satt till none "><br>
+<p class="docs-paragraph"><img src="../assets/images/69a9bfbc2402c523cd7f7d01d32fc415.png" alt="3 exempel som visar ett markerat alternativ i en lista i komboboxen.
+I alla exempel är det valda alternativets bakgrund satt till highglight.
+Exempel 1 har oförändrad textfärg.
+I exempel 2 är textens färg highlighttext.
+I tredje exempel är texten satt till highlighttext och forced-color-adjust är satt till none ">
 De tre exemplen visar ett valt alternativ i komboboxens lista där bakgrundsfärgen är satt till <code>highlight</code>.
 I första exemmplet är textens färg oförändrad.
 I andra exemplet är textfärgen <code>highlightText</code>.
@@ -6490,7 +6511,7 @@ I både första och andra exemplet har browsern lagt en svart bakgrund bakom tex
 I tredje exemplet används <code>highlightText</code> och <code>forced-color-adjust: none</code>.</p>
 
                 <div
-                    id="example-1d917f"
+                    id="example-9d09f3"
                     class="code-preview code-preview--default"
                     
                     
@@ -6519,7 +6540,7 @@ Till exempel kommer en ikon som används i en knapp alltid att följa knappens t
 <p class="docs-paragraph">I de fall en ikon används som en knapp utan någon relaterad text sätts ikonen till systemfärgen <code>buttonBorder</code>.</p>
 
                 <div
-                    id="example-c73820"
+                    id="example-1c7d2b"
                     class="code-preview code-preview--default"
                     
                     
@@ -6606,9 +6627,9 @@ Kantlinjen till en <a href="../components/page-layout/fresizepane.html">Justerba
         <a class="docs-footer__anchor" href="../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">SFKUI-8407-missing-styling-active-and-inactive-radioBtn</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/e804bb6045a5111510f0f1202bff06b50cff3829">e804bb6</a>)<br />
+<div class="version"><span class="version-text-block">SFKUI-8407-missing-styling-active-and-inactive-radioBtn</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/1976ed828fbd92846ddad9b9067594e9213e631e">1976ed8</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1939">PR 1939</a><br />
-       <span class="version-text-block">2026-12-11 13:26</span>
+       <span class="version-text-block">2026-12-14 09:03</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">
