@@ -30,9 +30,78 @@ function unregisterTab(id: string): void {
     }
 }
 
-function selectTab(event: PointerEvent, tab: TabInfo): void {
-    activeTabId.value = tab.id;
-    scrollTabIntoView(event.target as Element);
+function onKeydown(event: KeyboardEvent): void {
+    const tabs = Array.from(tablist.value.children) as HTMLButtonElement[];
+
+    switch (event.key) {
+        case "ArrowLeft":
+            moveSelectedTab(event.target as HTMLElement, -1);
+            break;
+        case "ArrowRight":
+            moveSelectedTab(event.target as HTMLElement, 1);
+            break;
+        case "Home": {
+            const tab = tabs.at(0);
+            if (!tab) {
+                return;
+            }
+            const tabInfo = findTabInfo(tab);
+            if (!tabInfo) {
+                return;
+            }
+            selectTab(tab, tabInfo);
+            break;
+        }
+        case "End": {
+            const tab = tabs.at(-1);
+            if (!tab) {
+                return;
+            }
+            const tabInfo = findTabInfo(tab);
+            if (!tabInfo) {
+                return;
+            }
+            selectTab(tab, tabInfo);
+            break;
+        }
+
+        default:
+            return;
+    }
+
+    event.preventDefault();
+    event.stopPropagation();
+}
+
+function moveSelectedTab(currentTab: HTMLElement, direction: -1 | 1): void {
+    const siblingTab = direction === -1 ? currentTab.previousElementSibling : currentTab.nextElementSibling;
+
+    if (!siblingTab) {
+        return;
+    }
+
+    const tabInfo = findTabInfo(siblingTab);
+
+    if (!tabInfo) {
+        return;
+    }
+
+    selectTab(siblingTab as HTMLElement, tabInfo);
+}
+
+function findTabInfo(tab: Element): TabInfo | undefined {
+    const id = tab.id.slice(4); // Removes "tab-"
+    return tabs.value.find((tab) => tab.id === id);
+}
+
+function clickTab(event: PointerEvent, tabInfo: TabInfo): void {
+    selectTab(event.target as HTMLElement, tabInfo);
+}
+
+function selectTab(tab: HTMLElement, tabInfo: TabInfo): void {
+    activeTabId.value = tabInfo.id;
+    tab.focus();
+    scrollTabIntoView(tab);
 }
 
 function scrollTabIntoView(tab: Element): void {
@@ -150,7 +219,8 @@ provide(tabsContextKey, {
                     :aria-controls="`panel-${tab.id}`"
                     :aria-selected="activeTabId === tab.id"
                     :tabindex="activeTabId === tab.id ? undefined : -1"
-                    @click="selectTab($event, tab)"
+                    @click="clickTab($event, tab)"
+                    @keydown="onKeydown"
                 >
                     {{ tab.title }}
                 </button>
