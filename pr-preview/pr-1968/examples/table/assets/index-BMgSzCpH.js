@@ -46810,6 +46810,7 @@ var require_core = __commonJS({ "node_modules/highlight.js/lib/core.js"(exports,
 } });
 var DURATION = 400;
 var ClassNames = {
+	EXPANDED: "expanded",
 	EXPANDING: "expanding",
 	COLLAPSING: "collapsing"
 };
@@ -46841,10 +46842,10 @@ function expandAnimation(element) {
 			}
 			if (isOpen.value) {
 				isOpen.value = false;
-				element.setAttribute("aria-expanded", "false");
+				element.classList.remove(ClassNames.EXPANDED);
 			} else {
 				isOpen.value = true;
-				element.setAttribute("aria-expanded", "true");
+				element.classList.add(ClassNames.EXPANDED);
 			}
 		}
 	};
@@ -46869,10 +46870,8 @@ function expandAnimation(element) {
 	function open() {
 		let currentHeight = 0;
 		if (animation) currentHeight = element.getBoundingClientRect().height;
-		element.setAttribute("aria-expanded", "true");
-		window.requestAnimationFrame(() => {
-			expand(currentHeight);
-		});
+		element.classList.add(ClassNames.EXPANDED);
+		expand(currentHeight);
 	}
 	function expand(currentHeight) {
 		isExpanding = true;
@@ -46896,7 +46895,7 @@ function expandAnimation(element) {
 		});
 	}
 	function onAnimationFinish(open2) {
-		element.setAttribute("aria-expanded", open2 ? "true" : "false");
+		element.classList.toggle(ClassNames.EXPANDED, open2);
 		animation = null;
 		isClosing = false;
 		isExpanding = false;
