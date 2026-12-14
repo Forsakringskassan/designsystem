@@ -97,7 +97,7 @@
     "@forsakringskassan/cypress-config": "1.11.2",
     "@forsakringskassan/cypress-visual-regression": "5.2.0",
     "@forsakringskassan/docs-generator": "3.32.0",
-    "@forsakringskassan/docs-live-example": "3.0.4",
+    "@forsakringskassan/docs-live-example": "3.0.5",
     "@forsakringskassan/eslint-config": "15.14.13",
     "@forsakringskassan/eslint-config-cli": "15.14.7",
     "@forsakringskassan/eslint-config-cypress": "15.14.10",
