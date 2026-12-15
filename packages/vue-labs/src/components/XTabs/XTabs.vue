@@ -185,8 +185,6 @@ function isTabCutOffRight(tabListRect: DOMRect, tab: Element): boolean {
 }
 
 function updateOverflowButtonsVisibility(): void {
-    console.log("kakwfkaf");
-
     if (!leftOverflowButton.value || !rightOverflowButton.value) {
         return;
     }
