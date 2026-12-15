@@ -284,6 +284,7 @@ gettingstarted/migration/migrating-to-v7/vue/fvalidationform.html
 gettingstarted/migration/migrating-to-v7/vue/fwizard.html
 gettingstarted/migration/migrating-to-v7/vue/getlegacyinternalkey.html
 gettingstarted/migration/migrating-to-v7/vue/ipopup.html
+gettingstarted/use-design-system/agent-skills.html
 gettingstarted/use-design-system/getting-started-application.html
 gettingstarted/use-design-system/getting-started.html
 gettingstarted/use-design-system/icon-library.html

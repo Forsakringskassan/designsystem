@@ -82,7 +82,7 @@ jobs:
                   base-artifact: base-size
                   current-artifact: current-size
             - name: Post sticky PR comment
-              uses: marocchino/sticky-pull-request-comment@v3
+              uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c # v4.0.0
               with:
                   header: artifact-size-analyzer
                   message: |

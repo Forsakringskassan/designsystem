@@ -21,6 +21,7 @@ export default defineConfig({
             "!packages/design",
             "!packages/font-default",
             "!packages/logo-default",
+            "!packages/skills",
             "!packages/theme-builder",
         ],
     }),
