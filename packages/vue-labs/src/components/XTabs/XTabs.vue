@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { type ShallowRef, nextTick, onMounted, provide, ref, useTemplateRef } from "vue";
+import { type ShallowRef, nextTick, onMounted, onUnmounted, provide, ref, useTemplateRef } from "vue";
 import { FIcon } from "@fkui/vue";
 import { type TabInfo, tabsContextKey } from "./tabs-context";
 
@@ -10,9 +10,19 @@ const rightOverflowButton = useTemplateRef("rightOverflowButton");
 const tabs = ref<TabInfo[]>([]);
 const activeTabId = ref<string>("");
 
+let resizeObserver: ResizeObserver;
+
 onMounted(async () => {
     await nextTick();
+
+    resizeObserver = new ResizeObserver(updateOverflowButtonsVisibility);
+    resizeObserver.observe(tablist.value);
+
     updateOverflowButtonsVisibility();
+});
+
+onUnmounted(() => {
+    resizeObserver.disconnect();
 });
 
 function registerTab(tab: TabInfo): void {
@@ -175,6 +185,8 @@ function isTabCutOffRight(tabListRect: DOMRect, tab: Element): boolean {
 }
 
 function updateOverflowButtonsVisibility(): void {
+    console.log("kakwfkaf");
+
     if (!leftOverflowButton.value || !rightOverflowButton.value) {
         return;
     }
