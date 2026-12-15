@@ -17,6 +17,11 @@ $radio_button_label_offset: 0.1rem;
         margin-right: 0;
     }
 
+    // Add bottom spacing to non-final radio buttons, except the chips option.
+    .radio-button:not(:last-child):not(:has(> .radio-button__input[name="chips"])) {
+        margin-bottom: size.$margin-100;
+    }
+
     &__input {
         appearance: none;
         outline: none;

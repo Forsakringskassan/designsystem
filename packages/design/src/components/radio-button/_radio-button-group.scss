@@ -20,7 +20,8 @@
             @include bp.breakpoint-down(sm) {
                 flex-direction: column;
 
-                .radio-button:not(:last-child) {
+                // check to make sure mb appears on radio buttons but not on chips.
+                .radio-button:not(:last-child):not(:has(> .radio-button__input[name="chips"])) {
                     margin-bottom: size.$margin-100;
                 }
             }
