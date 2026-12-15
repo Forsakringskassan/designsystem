@@ -2,7 +2,7 @@
 
 <template>
     <nav class="top-nav">
-        <span class="test-label">⚠️ Endast för intern testning</span>
+        <span class="test-label">⚠️ Endast för intern test</span>
         <div class="nav-links">
             <router-link class="anchor anchor--block" :to="{ name: 'FTableNavigationExample' }"
                 >Navigation</router-link
