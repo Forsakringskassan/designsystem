@@ -5384,7 +5384,7 @@ input[type=search]:focus-visible,
   .radio-button-group--horizontal .radio-button-group__content {
     flex-direction: column;
   }
-  .radio-button-group--horizontal .radio-button-group__content .radio-button:not(:last-child) {
+  .radio-button-group--horizontal .radio-button-group__content .radio-button {
     margin-bottom: 1rem;
   }
 }
