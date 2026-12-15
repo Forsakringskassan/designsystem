@@ -3,7 +3,6 @@ import { getAbsolutePosition } from "./get-absolute-position";
 
 const elementId = "#test-el";
 
-const CYPRESS_MARGIN = 8;
 const LEFT = 10;
 const TOP = 20;
 const WIDTH = 150;
@@ -11,7 +10,7 @@ const HEIGHT = 200;
 
 const TestComponent = defineComponent({
     template: /* HTML */ `
-        <div style="position: relative">
+        <div style="position: fixed; top: 0; left: 0">
             <div id="test-el" :style></div>
         </div>
     `,
@@ -34,8 +33,8 @@ it("should return accurate values for element", () => {
     cy.get(elementId).then((el) => {
         const testElement = el.get(0);
         const result = getAbsolutePosition(testElement);
-        expect(result.x).to.equal(LEFT + CYPRESS_MARGIN);
-        expect(result.y).to.equal(TOP + CYPRESS_MARGIN);
+        expect(result.x).to.equal(LEFT);
+        expect(result.y).to.equal(TOP);
         expect(result.width).to.equal(WIDTH);
         expect(result.height).to.equal(HEIGHT);
     });
