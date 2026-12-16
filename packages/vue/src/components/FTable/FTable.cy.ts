@@ -3088,9 +3088,10 @@ describe("with wrapping text cell values", () => {
         const columns = defineTableColumns<typeof row>([
             {
                 type: "text",
-                header: "Wrapped text",
+                header: "This long header text should wrap onto several lines in the narrow table.",
                 key: "text",
                 wrap: true,
+                size: "shrink",
             },
             {
                 type: "text",
@@ -3117,6 +3118,7 @@ describe("with wrapping text cell values", () => {
             range.selectNodeContents($element[0]);
             expect(range.getClientRects().length).to.be.greaterThan(1);
         });
+        table.el().toMatchScreenshot();
     });
 });
 
