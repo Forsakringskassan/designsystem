@@ -60,9 +60,9 @@ var isDate = (val) => toTypeString(val) === "[object Date]";
 var isFunction = (val) => typeof val === "function";
 var isString$1 = (val) => typeof val === "string";
 var isSymbol = (val) => typeof val === "symbol";
-var isObject$2 = (val) => val !== null && typeof val === "object";
+var isObject = (val) => val !== null && typeof val === "object";
 var isPromise = (val) => {
-	return (isObject$2(val) || isFunction(val)) && isFunction(val.then) && isFunction(val.catch);
+	return (isObject(val) || isFunction(val)) && isFunction(val.then) && isFunction(val.catch);
 };
 var objectToString = Object.prototype.toString;
 var toTypeString = (value) => objectToString.call(value);
@@ -114,10 +114,6 @@ var looseToNumber = (val) => {
 	const n = parseFloat(val);
 	return isNaN(n) ? val : n;
 };
-var toNumber = (val) => {
-	const n = isString$1(val) ? Number(val) : NaN;
-	return isNaN(n) ? val : n;
-};
 var _globalThis;
 var getGlobalThis = () => {
 	return _globalThis || (_globalThis = typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : {});
@@ -131,7 +127,7 @@ function normalizeStyle(value) {
 			if (normalized) for (const key in normalized) res[key] = normalized[key];
 		}
 		return res;
-	} else if (isString$1(value) || isObject$2(value)) return value;
+	} else if (isString$1(value) || isObject(value)) return value;
 }
 var listDelimiterRE = /;(?![^(]*\))/g;
 var propertyDelimiterRE = /:([^]+)/;
@@ -153,7 +149,7 @@ function normalizeClass(value) {
 		const normalized = normalizeClass(value[i]);
 		if (normalized) res += normalized + " ";
 	}
-	else if (isObject$2(value)) {
+	else if (isObject(value)) {
 		for (const name in value) if (value[name]) res += name + " ";
 	}
 	return res.trim();
@@ -229,8 +225,8 @@ function looseEqual(a, b, seen) {
 	aValidType = isArray$1(a);
 	bValidType = isArray$1(b);
 	if (aValidType || bValidType) return aValidType && bValidType ? looseCompareNested(a, b, seen, looseCompareArrays) : false;
-	aValidType = isObject$2(a);
-	bValidType = isObject$2(b);
+	aValidType = isObject(a);
+	bValidType = isObject(b);
 	if (aValidType || bValidType) {
 		if (!aValidType || !bValidType) return false;
 		return looseCompareNested(a, b, seen, looseCompareObjects);
@@ -247,7 +243,7 @@ var isRef$1 = (val) => {
 	return !!(val && val["__v_isRef"] === true);
 };
 var toDisplayString = (val) => {
-	return isString$1(val) ? val : val == null ? "" : isArray$1(val) || isObject$2(val) && (val.toString === objectToString || !isFunction(val.toString)) ? isRef$1(val) ? toDisplayString(val.value) : JSON.stringify(val, replacer, 2) : String(val);
+	return isString$1(val) ? val : val == null ? "" : isArray$1(val) || isObject(val) && (val.toString === objectToString || !isFunction(val.toString)) ? isRef$1(val) ? toDisplayString(val.value) : JSON.stringify(val, replacer, 2) : String(val);
 };
 var replacer = (_key, val) => {
 	if (isRef$1(val)) return replacer(_key, val.value);
@@ -257,7 +253,7 @@ var replacer = (_key, val) => {
 	}, {}) };
 	else if (isSet$1(val)) return { [`Set(${val.size})`]: [...val.values()].map((v) => stringifySymbol(v)) };
 	else if (isSymbol(val)) return stringifySymbol(val);
-	else if (isObject$2(val) && !isArray$1(val) && !isPlainObject(val)) return String(val);
+	else if (isObject(val) && !isArray$1(val) && !isPlainObject(val)) return String(val);
 	return val;
 };
 var stringifySymbol = (v, i = "") => {
@@ -399,9 +395,6 @@ var EffectScope = class {
 		}
 	}
 };
-function effectScope(detached) {
-	return new EffectScope(detached);
-}
 function getCurrentScope() {
 	return activeEffectScope;
 }
@@ -1049,9 +1042,9 @@ var BaseReactiveHandler = class {
 		if (isShallow2) return res;
 		if (/* @__PURE__ */ isRef(res)) {
 			const value = targetIsArray && isIntegerKey(key) ? res : res.value;
-			return isReadonly2 && isObject$2(value) ? /* @__PURE__ */ readonly(value) : value;
+			return isReadonly2 && isObject(value) ? /* @__PURE__ */ readonly(value) : value;
 		}
-		if (isObject$2(res)) return isReadonly2 ? /* @__PURE__ */ readonly(res) : /* @__PURE__ */ reactive(res);
+		if (isObject(res)) return isReadonly2 ? /* @__PURE__ */ readonly(res) : /* @__PURE__ */ reactive(res);
 		return res;
 	}
 };
@@ -1292,7 +1285,7 @@ function readonly(target) {
 	return createReactiveObject(target, true, readonlyHandlers, readonlyCollectionHandlers, readonlyMap);
 }
 function createReactiveObject(target, isReadonly2, baseHandlers, collectionHandlers, proxyMap) {
-	if (!isObject$2(target)) return target;
+	if (!isObject(target)) return target;
 	if (target["__v_raw"] && !(isReadonly2 && target["__v_isReactive"])) return target;
 	if (target["__v_skip"] || !Object.isExtensible(target)) return target;
 	const existingProxy = proxyMap.get(target);
@@ -1329,8 +1322,8 @@ function markRaw(value) {
 	if (!hasOwn(value, "__v_skip") && Object.isExtensible(value)) def(value, "__v_skip", true);
 	return value;
 }
-var toReactive = (value) => isObject$2(value) ? /* @__PURE__ */ reactive(value) : value;
-var toReadonly = (value) => isObject$2(value) ? /* @__PURE__ */ readonly(value) : value;
+var toReactive = (value) => isObject(value) ? /* @__PURE__ */ reactive(value) : value;
+var toReadonly = (value) => isObject(value) ? /* @__PURE__ */ readonly(value) : value;
 // @__NO_SIDE_EFFECTS__
 function isRef(r) {
 	return r ? r["__v_isRef"] === true : false;
@@ -1390,25 +1383,6 @@ var shallowUnwrapHandlers = {
 function proxyRefs(objectWithRefs) {
 	return /* @__PURE__ */ isReactive(objectWithRefs) ? objectWithRefs : new Proxy(objectWithRefs, shallowUnwrapHandlers);
 }
-var CustomRefImpl = class {
-	constructor(factory) {
-		this["__v_isRef"] = true;
-		this._value = void 0;
-		const dep = this.dep = new Dep();
-		const { get, set } = factory(dep.track.bind(dep), dep.trigger.bind(dep));
-		this._get = get;
-		this._set = set;
-	}
-	get value() {
-		return this._value = this._get();
-	}
-	set value(newVal) {
-		this._set(newVal);
-	}
-};
-function customRef(factory) {
-	return new CustomRefImpl(factory);
-}
 var ObjectRefImpl = class {
 	constructor(_object, key, _defaultValue) {
 		this._object = _object;
@@ -1458,7 +1432,7 @@ var GetterRefImpl = class {
 function toRef(source, key, defaultValue) {
 	if (/* @__PURE__ */ isRef(source)) return source;
 	else if (isFunction(source)) return new GetterRefImpl(source);
-	else if (isObject$2(source) && arguments.length > 1) return propertyToRef(source, key, defaultValue);
+	else if (isObject(source) && arguments.length > 1) return propertyToRef(source, key, defaultValue);
 	else return /* @__PURE__ */ ref(source);
 }
 function propertyToRef(source, key, defaultValue) {
@@ -1666,7 +1640,7 @@ function watch$1(source, cb, options = EMPTY_OBJ) {
 	return watchHandle;
 }
 function traverse(value, depth = 1e400, seen) {
-	if (depth <= 0 || !isObject$2(value) || value["__v_skip"]) return value;
+	if (depth <= 0 || !isObject(value) || value["__v_skip"]) return value;
 	seen = seen || /* @__PURE__ */ new Map();
 	if ((seen.get(value) || 0) >= depth) return value;
 	seen.set(value, depth);
@@ -1993,9 +1967,6 @@ var useSSRContext = () => {
 function watchEffect(effect, options) {
 	return doWatch(effect, null, options);
 }
-function watchSyncEffect(effect, options) {
-	return doWatch(effect, null, { flush: "sync" });
-}
 function watch(source, cb, options) {
 	return doWatch(source, cb, options);
 }
@@ -2084,7 +2055,7 @@ function createPathGetter(ctx, path) {
 var pendingMounts = /* @__PURE__ */ new WeakMap();
 var TeleportEndKey = /* @__PURE__ */ Symbol("_vte");
 var isTeleport = (type) => type.__isTeleport;
-var isTeleportDisabled$1 = (props) => props && (props.disabled || props.disabled === "");
+var isTeleportDisabled = (props) => props && (props.disabled || props.disabled === "");
 var isTeleportDeferred = (props) => props && (props.defer || props.defer === "");
 var isTargetSVG = (target) => typeof SVGElement !== "undefined" && target instanceof SVGElement;
 var isTargetMathML = (target) => typeof MathMLElement === "function" && target instanceof MathMLElement;
@@ -2100,13 +2071,13 @@ var TeleportImpl = {
 	__isTeleport: true,
 	process(n1, n2, container, anchor, parentComponent, parentSuspense, namespace, slotScopeIds, optimized, internals) {
 		const { mc: mountChildren, pc: patchChildren, pbc: patchBlockChildren, o: { insert, querySelector, createText, createComment, parentNode } } = internals;
-		const disabled = isTeleportDisabled$1(n2.props);
+		const disabled = isTeleportDisabled(n2.props);
 		let { dynamicChildren } = n2;
 		const mount = (vnode, container2, anchor2) => {
 			if (vnode.shapeFlag & 16) mountChildren(vnode.children, container2, anchor2, parentComponent, parentSuspense, namespace, slotScopeIds, optimized);
 		};
 		const mountToTarget = (vnode = n2) => {
-			const disabled2 = isTeleportDisabled$1(vnode.props);
+			const disabled2 = isTeleportDisabled(vnode.props);
 			const target = vnode.target = resolveTarget(vnode.props, querySelector);
 			const targetAnchor = prepareAnchor(target, vnode, createText, insert);
 			if (target) {
@@ -2123,7 +2094,7 @@ var TeleportImpl = {
 			const mountJob = () => {
 				if (pendingMounts.get(vnode) !== mountJob) return;
 				pendingMounts.delete(vnode);
-				if (isTeleportDisabled$1(vnode.props)) {
+				if (isTeleportDisabled(vnode.props)) {
 					const mountContainer = parentNode(vnode.el) || container;
 					mount(vnode, mountContainer, vnode.anchor);
 					updateCssVars(vnode, true);
@@ -2160,7 +2131,7 @@ var TeleportImpl = {
 			n2.targetStart = n1.targetStart;
 			const target = n2.target = n1.target;
 			const targetAnchor = n2.targetAnchor = n1.targetAnchor;
-			const wasDisabled = isTeleportDisabled$1(n1.props);
+			const wasDisabled = isTeleportDisabled(n1.props);
 			const currentContainer = wasDisabled ? container : target;
 			const currentAnchor = wasDisabled ? mainAnchor : targetAnchor;
 			if (namespace === "svg" || isTargetSVG(target)) namespace = "svg";
@@ -2184,7 +2155,7 @@ var TeleportImpl = {
 	},
 	remove(vnode, parentComponent, parentSuspense, { um: unmount, o: { remove: hostRemove } }, doRemove) {
 		const { shapeFlag, children, anchor, targetStart, targetAnchor, target, props } = vnode;
-		const disabled = isTeleportDisabled$1(props);
+		const disabled = isTeleportDisabled(props);
 		const shouldRemove = doRemove || !disabled;
 		const pendingMount = pendingMounts.get(vnode);
 		if (pendingMount) {
@@ -2213,7 +2184,7 @@ function moveTeleport(vnode, container, parentAnchor, { o: { insert }, m: move }
 	const { el, anchor, shapeFlag, children, props } = vnode;
 	const isReorder = moveType === 2;
 	if (isReorder) insert(el, container, parentAnchor);
-	if (!pendingMounts.has(vnode) && (!isReorder || isTeleportDisabled$1(props))) {
+	if (!pendingMounts.has(vnode) && (!isReorder || isTeleportDisabled(props))) {
 		if (shapeFlag & 16) for (let i = 0; i < children.length; i++) move(children[i], container, parentAnchor, 2);
 	}
 	if (isReorder) insert(anchor, container, parentAnchor);
@@ -2237,7 +2208,7 @@ function hydrateTeleport(node, vnode, parentComponent, parentSuspense, slotScope
 		vnode2.anchor = hydrateChildren(nextSibling(node2), vnode2, parentNode(node2), parentComponent, parentSuspense, slotScopeIds, optimized);
 	}
 	const target = vnode.target = resolveTarget(vnode.props, querySelector);
-	const disabled = isTeleportDisabled$1(vnode.props);
+	const disabled = isTeleportDisabled(vnode.props);
 	if (target) {
 		const targetNode = target._lpa || target.firstChild;
 		if (vnode.shapeFlag & 16) {
@@ -2282,101 +2253,6 @@ function prepareAnchor(target, vnode, createText, insert, anchor = null) {
 	return targetAnchor;
 }
 var leaveCbKey = /* @__PURE__ */ Symbol("_leaveCb");
-var enterCbKey = /* @__PURE__ */ Symbol("_enterCb");
-function useTransitionState() {
-	const state = {
-		isMounted: false,
-		isLeaving: false,
-		isUnmounting: false,
-		leavingVNodes: /* @__PURE__ */ new Map()
-	};
-	onMounted(() => {
-		state.isMounted = true;
-	});
-	onBeforeUnmount(() => {
-		state.isUnmounting = true;
-	});
-	return state;
-}
-var TransitionHookValidator = [Function, Array];
-var BaseTransitionPropsValidators = {
-	mode: String,
-	appear: Boolean,
-	persisted: Boolean,
-	onBeforeEnter: TransitionHookValidator,
-	onEnter: TransitionHookValidator,
-	onAfterEnter: TransitionHookValidator,
-	onEnterCancelled: TransitionHookValidator,
-	onBeforeLeave: TransitionHookValidator,
-	onLeave: TransitionHookValidator,
-	onAfterLeave: TransitionHookValidator,
-	onLeaveCancelled: TransitionHookValidator,
-	onBeforeAppear: TransitionHookValidator,
-	onAppear: TransitionHookValidator,
-	onAfterAppear: TransitionHookValidator,
-	onAppearCancelled: TransitionHookValidator
-};
-var BaseTransitionImpl = {
-	name: `BaseTransition`,
-	props: BaseTransitionPropsValidators,
-	setup(props, { slots }) {
-		const instance = getCurrentInstance();
-		const state = useTransitionState();
-		return () => {
-			const children = slots.default && getTransitionRawChildren(slots.default(), true);
-			const child = children && children.length ? findNonCommentChild(children) : instance.subTree ? createCommentVNode() : void 0;
-			if (!child) return;
-			const rawProps = /* @__PURE__ */ toRaw(props);
-			const { mode } = rawProps;
-			if (state.isLeaving) return emptyPlaceholder(child);
-			const innerChild = getInnerChild$1(child);
-			if (!innerChild) return emptyPlaceholder(child);
-			const enterHooks = resolveTransitionHooks(innerChild, rawProps, state, instance);
-			if (innerChild.type !== Comment) setTransitionHooks(innerChild, enterHooks);
-			let oldInnerChild = instance.subTree && getInnerChild$1(instance.subTree);
-			if (oldInnerChild && oldInnerChild.type !== Comment && !isSameVNodeType(oldInnerChild, innerChild) && getTransitionRoot(instance.subTree)) {
-				let leavingHooks = resolveTransitionHooks(oldInnerChild, rawProps, state, instance);
-				setTransitionHooks(oldInnerChild, leavingHooks);
-				if (mode === "out-in" && innerChild.type !== Comment) {
-					state.isLeaving = true;
-					leavingHooks.afterLeave = () => {
-						state.isLeaving = false;
-						if (!(instance.job.flags & 8)) {
-							if (instance.effect.flags & 2) {
-								const job = () => {
-									if (!(instance.job.flags & 8)) instance.update();
-								};
-								job.i = instance;
-								queueJob(job);
-							} else instance.update();
-						}
-						delete leavingHooks.afterLeave;
-						oldInnerChild = void 0;
-					};
-					return emptyPlaceholder(child);
-				} else if (mode === "in-out" && innerChild.type !== Comment) leavingHooks.delayLeave = (el, earlyRemove, delayedLeave) => {
-					const leavingVNodesCache = getLeavingNodesForType(state, oldInnerChild);
-					leavingVNodesCache[String(oldInnerChild.key)] = oldInnerChild;
-					el[leaveCbKey] = () => {
-						earlyRemove();
-						el[leaveCbKey] = void 0;
-						delete enterHooks.delayedLeave;
-						delete leavingHooks.delayLeave;
-						oldInnerChild = void 0;
-					};
-					enterHooks.delayedLeave = () => {
-						delayedLeave();
-						delete enterHooks.delayedLeave;
-						delete leavingHooks.delayLeave;
-						oldInnerChild = void 0;
-					};
-				};
-				else oldInnerChild = void 0;
-			} else if (oldInnerChild) oldInnerChild = void 0;
-			return child;
-		};
-	}
-};
 function findNonCommentChild(children) {
 	let child = children[0];
 	if (children.length > 1) {
@@ -2386,123 +2262,6 @@ function findNonCommentChild(children) {
 		}
 	}
 	return child;
-}
-var BaseTransition = BaseTransitionImpl;
-function getLeavingNodesForType(state, vnode) {
-	const { leavingVNodes } = state;
-	let leavingVNodesCache = leavingVNodes.get(vnode.type);
-	if (!leavingVNodesCache) {
-		leavingVNodesCache = /* @__PURE__ */ Object.create(null);
-		leavingVNodes.set(vnode.type, leavingVNodesCache);
-	}
-	return leavingVNodesCache;
-}
-function resolveTransitionHooks(vnode, props, state, instance) {
-	const { appear, mode, persisted = false, onBeforeEnter, onEnter, onAfterEnter, onEnterCancelled, onBeforeLeave, onLeave, onAfterLeave, onLeaveCancelled, onBeforeAppear, onAppear, onAfterAppear, onAppearCancelled } = props;
-	const key = String(vnode.key);
-	const leavingVNodesCache = getLeavingNodesForType(state, vnode);
-	const callHook = (hook, args) => {
-		hook && callWithAsyncErrorHandling(hook, instance, 9, args);
-	};
-	const callAsyncHook = (hook, args) => {
-		const done = args[1];
-		callHook(hook, args);
-		if (isArray$1(hook)) {
-			if (hook.every((hook2) => hook2.length <= 1)) done();
-		} else if (hook.length <= 1) done();
-	};
-	const hooks = {
-		mode,
-		persisted,
-		beforeEnter(el) {
-			let hook = onBeforeEnter;
-			if (!state.isMounted) {
-				if (appear) hook = onBeforeAppear || onBeforeEnter;
-				else return;
-			}
-			if (el[leaveCbKey]) el[leaveCbKey](true);
-			const leavingVNode = leavingVNodesCache[key];
-			if (leavingVNode && isSameVNodeType(vnode, leavingVNode)) {
-				let leavingCb = leavingVNode.el[leaveCbKey];
-				if (!leavingCb) {
-					const leavingRoot = getTransitionRoot(leavingVNode);
-					leavingCb = leavingRoot && leavingRoot.el[leaveCbKey];
-				}
-				if (leavingCb) leavingCb();
-			}
-			callHook(hook, [el]);
-		},
-		enter(el) {
-			if (el[leaveCbKey]) {
-				if (hooks.delayedLeave) hooks.delayedLeave();
-				return;
-			}
-			let hook = onEnter;
-			let afterHook = onAfterEnter;
-			let cancelHook = onEnterCancelled;
-			if (!state.isMounted) {
-				if (appear) {
-					hook = onAppear || onEnter;
-					afterHook = onAfterAppear || onAfterEnter;
-					cancelHook = onAppearCancelled || onEnterCancelled;
-				} else return;
-			}
-			let called = false;
-			el[enterCbKey] = (cancelled) => {
-				if (called) return;
-				called = true;
-				if (cancelled) callHook(cancelHook, [el]);
-				else callHook(afterHook, [el]);
-				if (hooks.delayedLeave) hooks.delayedLeave();
-				el[enterCbKey] = void 0;
-			};
-			const done = el[enterCbKey].bind(null, false);
-			if (hook) callAsyncHook(hook, [el, done]);
-			else done();
-		},
-		leave(el, remove) {
-			const key2 = String(vnode.key);
-			if (el[enterCbKey]) el[enterCbKey](true);
-			if (state.isUnmounting) return remove();
-			callHook(onBeforeLeave, [el]);
-			let called = false;
-			el[leaveCbKey] = (cancelled) => {
-				if (called) return;
-				called = true;
-				remove();
-				if (cancelled) callHook(onLeaveCancelled, [el]);
-				else callHook(onAfterLeave, [el]);
-				el[leaveCbKey] = void 0;
-				if (leavingVNodesCache[key2] === vnode) delete leavingVNodesCache[key2];
-			};
-			const done = el[leaveCbKey].bind(null, false);
-			leavingVNodesCache[key2] = vnode;
-			if (onLeave) callAsyncHook(onLeave, [el, done]);
-			else done();
-		},
-		clone(vnode2) {
-			const cloned = resolveTransitionHooks(vnode2, props, state, instance);
-			cloned.afterLeave = () => {
-				if (hooks.afterLeave) hooks.afterLeave();
-			};
-			cloned.delayLeave = (el, earlyRemove, delayedLeave) => {
-				if (hooks.delayLeave) hooks.delayLeave(el, earlyRemove, delayedLeave);
-				else delayedLeave();
-			};
-			cloned.delayedLeave = () => {
-				if (hooks.delayedLeave) hooks.delayedLeave();
-			};
-			return cloned;
-		}
-	};
-	return hooks;
-}
-function emptyPlaceholder(vnode) {
-	if (isKeepAlive(vnode)) {
-		vnode = cloneVNode(vnode);
-		vnode.children = null;
-		return vnode;
-	}
 }
 function getInnerChild$1(vnode) {
 	if (!isKeepAlive(vnode)) {
@@ -2537,20 +2296,6 @@ function setTransitionHooks(vnode, hooks) {
 			if (child) setTransitionHooks(child, hooks);
 		}
 	}
-}
-function getTransitionRawChildren(children, keepComment = false, parentKey) {
-	let ret = [];
-	let keyedFragmentCount = 0;
-	for (let i = 0; i < children.length; i++) {
-		let child = children[i];
-		const key = parentKey == null ? child.key : String(parentKey) + String(child.key != null ? child.key : i);
-		if (child.type === Fragment) {
-			if (child.patchFlag & 128) keyedFragmentCount++;
-			ret = ret.concat(getTransitionRawChildren(child.children, keepComment, key));
-		} else if (keepComment || child.type !== Comment) ret.push(key != null ? cloneVNode(child, { key }) : child);
-	}
-	if (keyedFragmentCount > 1) for (let i = 0; i < ret.length; i++) ret[i].patchFlag = -2;
-	return ret;
 }
 function getTransitionRoot(vnode) {
 	if (vnode.component) return getTransitionRoot(vnode.component.subTree);
@@ -2738,13 +2483,13 @@ function onErrorCaptured(hook, target = currentInstance) {
 	injectHook("ec", hook, target);
 }
 var COMPONENTS = "components";
+var DIRECTIVES = "directives";
 function resolveComponent(name, maybeSelfReference) {
 	return resolveAsset(COMPONENTS, name, true, maybeSelfReference) || name;
 }
 var NULL_DYNAMIC_COMPONENT = /* @__PURE__ */ Symbol.for("v-ndc");
-function resolveDynamicComponent(component) {
-	if (isString$1(component)) return resolveAsset(COMPONENTS, component, false) || component;
-	else return component || NULL_DYNAMIC_COMPONENT;
+function resolveDirective(name) {
+	return resolveAsset(DIRECTIVES, name);
 }
 function resolveAsset(type, name, warnMissing = true, maybeSelfReference = false) {
 	const instance = currentRenderingInstance || currentInstance;
@@ -2783,7 +2528,7 @@ function renderList(source, renderItem, cache, index) {
 			ret = new Array(source);
 			for (let i = 0; i < source; i++) ret[i] = renderItem(i + 1, i, void 0, cached && cached[i]);
 		}
-	} else if (isObject$2(source)) {
+	} else if (isObject(source)) {
 		if (source[Symbol.iterator]) ret = Array.from(source, (item, i) => renderItem(item, i, void 0, cached && cached[i]));
 		else {
 			const keys = Object.keys(source);
@@ -2796,6 +2541,18 @@ function renderList(source, renderItem, cache, index) {
 	} else ret = [];
 	if (cache) cache[index] = ret;
 	return ret;
+}
+function createSlots(slots, dynamicSlots) {
+	for (let i = 0; i < dynamicSlots.length; i++) {
+		const slot = dynamicSlots[i];
+		if (isArray$1(slot)) for (let j = 0; j < slot.length; j++) slots[slot[j].name] = slot[j].fn;
+		else if (slot) slots[slot.name] = slot.key ? (...args) => {
+			const res = slot.fn(...args);
+			if (res) res.key = slot.key;
+			return res;
+		} : slot.fn;
+	}
+	return slots;
 }
 function renderSlot(slots, name, props, fallback, noSlotted, branchKey) {
 	if (props == null) props = {};
@@ -2916,20 +2673,8 @@ var PublicInstanceProxyHandlers = {
 		return Reflect.defineProperty(target, key, descriptor);
 	}
 };
-function useSlots() {
-	return getContext("useSlots").slots;
-}
-function getContext(calledFunctionName) {
-	const i = getCurrentInstance();
-	return i.setupContext || (i.setupContext = createSetupContext(i));
-}
 function normalizePropsOrEmits(props) {
 	return isArray$1(props) ? props.reduce((normalized, p) => (normalized[p] = null, normalized), {}) : props;
-}
-function mergeModels(a, b) {
-	if (!a || !b) return a || b;
-	if (isArray$1(a) && isArray$1(b)) return a.concat(b);
-	return extend({}, normalizePropsOrEmits(a), normalizePropsOrEmits(b));
 }
 var shouldCacheAccess = true;
 function applyOptions(instance) {
@@ -2947,7 +2692,7 @@ function applyOptions(instance) {
 	}
 	if (dataOptions) {
 		const data = dataOptions.call(publicThis, publicThis);
-		if (!isObject$2(data)) {} else instance.data = /* @__PURE__ */ reactive(data);
+		if (!isObject(data)) {} else instance.data = /* @__PURE__ */ reactive(data);
 	}
 	shouldCacheAccess = true;
 	if (computedOptions) for (const key in computedOptions) {
@@ -3010,7 +2755,7 @@ function resolveInjections(injectOptions, ctx, checkDuplicateProperties = NOOP) 
 	for (const key in injectOptions) {
 		const opt = injectOptions[key];
 		let injected;
-		if (isObject$2(opt)) {
+		if (isObject(opt)) {
 			if ("default" in opt) injected = inject(opt.from || key, opt.default, true);
 			else injected = inject(opt.from || key);
 		} else injected = inject(opt);
@@ -3032,7 +2777,7 @@ function createWatcher(raw, ctx, publicThis, key) {
 		const handler = ctx[raw];
 		if (isFunction(handler)) watch(getter, handler);
 	} else if (isFunction(raw)) watch(getter, raw.bind(publicThis));
-	else if (isObject$2(raw)) {
+	else if (isObject(raw)) {
 		if (isArray$1(raw)) raw.forEach((r) => createWatcher(r, ctx, publicThis, key));
 		else {
 			const handler = isFunction(raw.handler) ? raw.handler.bind(publicThis) : ctx[raw.handler];
@@ -3053,7 +2798,7 @@ function resolveMergedOptions(instance) {
 		if (globalMixins.length) globalMixins.forEach((m) => mergeOptions$1(resolved, m, optionMergeStrategies, true));
 		mergeOptions$1(resolved, base, optionMergeStrategies);
 	}
-	if (isObject$2(base)) cache.set(base, resolved);
+	if (isObject(base)) cache.set(base, resolved);
 	return resolved;
 }
 function mergeOptions$1(to, from, strats, asMixin = false) {
@@ -3154,7 +2899,7 @@ var uid$1 = 0;
 function createAppAPI(render, hydrate) {
 	return function createApp(rootComponent, rootProps = null) {
 		if (!isFunction(rootComponent)) rootComponent = extend({}, rootComponent);
-		if (rootProps != null && !isObject$2(rootProps)) rootProps = null;
+		if (rootProps != null && !isObject(rootProps)) rootProps = null;
 		const context = createAppContext();
 		const installedPlugins = /* @__PURE__ */ new WeakSet();
 		const pluginCleanupFns = [];
@@ -3237,55 +2982,6 @@ function createAppAPI(render, hydrate) {
 	};
 }
 var currentApp = null;
-function useModel(props, name, options = EMPTY_OBJ) {
-	const i = getCurrentInstance();
-	const camelizedName = camelize(name);
-	const hyphenatedName = hyphenate(name);
-	const modifiers = getModelModifiers(props, camelizedName);
-	const res = customRef((track, trigger) => {
-		let localValue;
-		let prevSetValue = EMPTY_OBJ;
-		let prevEmittedValue;
-		watchSyncEffect(() => {
-			const propValue = props[camelizedName];
-			if (hasChanged(localValue, propValue)) {
-				localValue = propValue;
-				trigger();
-			}
-		});
-		return {
-			get() {
-				track();
-				return options.get ? options.get(localValue) : localValue;
-			},
-			set(value) {
-				const emittedValue = options.set ? options.set(value) : value;
-				if (!hasChanged(emittedValue, localValue) && !(prevSetValue !== EMPTY_OBJ && hasChanged(value, prevSetValue))) return;
-				const rawProps = i.vnode.props;
-				const hasVModel = !!(rawProps && (name in rawProps || camelizedName in rawProps || hyphenatedName in rawProps) && (`onUpdate:${name}` in rawProps || `onUpdate:${camelizedName}` in rawProps || `onUpdate:${hyphenatedName}` in rawProps));
-				if (!hasVModel) {
-					localValue = value;
-					trigger();
-				}
-				i.emit(`update:${name}`, emittedValue);
-				if (hasChanged(value, prevSetValue) && (hasChanged(value, emittedValue) && !hasChanged(emittedValue, prevEmittedValue) || hasVModel && prevSetValue !== EMPTY_OBJ && !hasChanged(emittedValue, localValue))) trigger();
-				prevSetValue = value;
-				prevEmittedValue = emittedValue;
-			}
-		};
-	});
-	res[Symbol.iterator] = () => {
-		let i2 = 0;
-		return { next() {
-			if (i2 < 2) return {
-				value: i2++ ? modifiers || EMPTY_OBJ : res,
-				done: false
-			};
-			else return { done: true };
-		} };
-	};
-	return res;
-}
 var getModelModifiers = (props, modelName) => {
 	return modelName === "modelValue" || modelName === "model-value" ? props.modelModifiers : props[`${modelName}Modifiers`] || props[`${camelize(modelName)}Modifiers`] || props[`${hyphenate(modelName)}Modifiers`];
 };
@@ -3332,12 +3028,12 @@ function normalizeEmitsOptions(comp, appContext, asMixin = false) {
 		if (comp.mixins) comp.mixins.forEach(extendEmits);
 	}
 	if (!raw && !hasExtends) {
-		if (isObject$2(comp)) cache.set(comp, null);
+		if (isObject(comp)) cache.set(comp, null);
 		return null;
 	}
 	if (isArray$1(raw)) raw.forEach((key) => normalized[key] = null);
 	else extend(normalized, raw);
-	if (isObject$2(comp)) cache.set(comp, normalized);
+	if (isObject(comp)) cache.set(comp, normalized);
 	return normalized;
 }
 function isEmitListener(options, key) {
@@ -3454,7 +3150,7 @@ function hasPropsChanged(prevProps, nextProps, emitsOptions) {
 function hasPropValueChanged(nextProps, prevProps, key) {
 	const nextProp = nextProps[key];
 	const prevProp = prevProps[key];
-	if (key === "style" && isObject$2(nextProp) && isObject$2(prevProp)) return !looseEqual(nextProp, prevProp);
+	if (key === "style" && isObject(nextProp) && isObject(prevProp)) return !looseEqual(nextProp, prevProp);
 	return nextProp !== prevProp;
 }
 function updateHOCHostEl({ vnode, parent, suspense }, el) {
@@ -3603,7 +3299,7 @@ function normalizePropsOptions(comp, appContext, asMixin = false) {
 		if (comp.mixins) comp.mixins.forEach(extendProps);
 	}
 	if (!raw && !hasExtends) {
-		if (isObject$2(comp)) cache.set(comp, EMPTY_ARR);
+		if (isObject(comp)) cache.set(comp, EMPTY_ARR);
 		return EMPTY_ARR;
 	}
 	if (isArray$1(raw)) for (let i = 0; i < raw.length; i++) {
@@ -3633,7 +3329,7 @@ function normalizePropsOptions(comp, appContext, asMixin = false) {
 		}
 	}
 	const res = [normalized, needCastKeys];
-	if (isObject$2(comp)) cache.set(comp, res);
+	if (isObject(comp)) cache.set(comp, res);
 	return res;
 }
 function validatePropName(key) {
@@ -4551,12 +4247,12 @@ function _createVNode(type, props = null, children = null, patchFlag = 0, dynami
 		props = guardReactiveProps(props);
 		let { class: klass, style } = props;
 		if (klass && !isString$1(klass)) props.class = normalizeClass(klass);
-		if (isObject$2(style)) {
+		if (isObject(style)) {
 			if (/* @__PURE__ */ isProxy(style) && !isArray$1(style)) style = extend({}, style);
 			props.style = normalizeStyle(style);
 		}
 	}
-	const shapeFlag = isString$1(type) ? 1 : isSuspense(type) ? 128 : isTeleport(type) ? 64 : isObject$2(type) ? 4 : isFunction(type) ? 2 : 0;
+	const shapeFlag = isString$1(type) ? 1 : isSuspense(type) ? 128 : isTeleport(type) ? 64 : isObject(type) ? 4 : isFunction(type) ? 2 : 0;
 	return createBaseVNode(type, props, children, patchFlag, dynamicProps, shapeFlag, isBlockNode, true);
 }
 function guardReactiveProps(props) {
@@ -4840,7 +4536,7 @@ function handleSetupResult(instance, setupResult, isSSR) {
 	if (isFunction(setupResult)) {
 		if (instance.type.__ssrInlineRender) instance.ssrRender = setupResult;
 		else instance.render = setupResult;
-	} else if (isObject$2(setupResult)) instance.setupState = proxyRefs(setupResult);
+	} else if (isObject(setupResult)) instance.setupState = proxyRefs(setupResult);
 	finishComponentSetup(instance, isSSR);
 }
 function finishComponentSetup(instance, isSSR, skipOptions) {
@@ -4899,7 +4595,7 @@ function h(type, propsOrChildren, children) {
 		setBlockTracking(-1);
 		const l = arguments.length;
 		if (l === 2) {
-			if (isObject$2(propsOrChildren) && !isArray$1(propsOrChildren)) {
+			if (isObject(propsOrChildren) && !isArray$1(propsOrChildren)) {
 				if (isVNode(propsOrChildren)) return createVNode(type, null, [propsOrChildren]);
 				return createVNode(type, propsOrChildren);
 			} else return createVNode(type, null, propsOrChildren);
@@ -4975,233 +4671,7 @@ var nodeOps = {
 		return [before ? before.nextSibling : parent.firstChild, anchor ? anchor.previousSibling : parent.lastChild];
 	}
 };
-var TRANSITION = "transition";
-var ANIMATION = "animation";
 var vtcKey = /* @__PURE__ */ Symbol("_vtc");
-var DOMTransitionPropsValidators = {
-	name: String,
-	type: String,
-	css: {
-		type: Boolean,
-		default: true
-	},
-	duration: [
-		String,
-		Number,
-		Object
-	],
-	enterFromClass: String,
-	enterActiveClass: String,
-	enterToClass: String,
-	appearFromClass: String,
-	appearActiveClass: String,
-	appearToClass: String,
-	leaveFromClass: String,
-	leaveActiveClass: String,
-	leaveToClass: String
-};
-var TransitionPropsValidators = /* @__PURE__ */ extend({}, BaseTransitionPropsValidators, DOMTransitionPropsValidators);
-var decorate$1 = (t) => {
-	t.displayName = "Transition";
-	t.props = TransitionPropsValidators;
-	return t;
-};
-var Transition = /* @__PURE__ */ decorate$1((props, { slots }) => h(BaseTransition, resolveTransitionProps(props), slots));
-var callHook = (hook, args = []) => {
-	if (isArray$1(hook)) hook.forEach((h2) => h2(...args));
-	else if (hook) hook(...args);
-};
-var hasExplicitCallback = (hook) => {
-	return hook ? isArray$1(hook) ? hook.some((h2) => h2.length > 1) : hook.length > 1 : false;
-};
-function resolveTransitionProps(rawProps) {
-	const baseProps = {};
-	for (const key in rawProps) if (!(key in DOMTransitionPropsValidators)) baseProps[key] = rawProps[key];
-	if (rawProps.css === false) return baseProps;
-	const { name = "v", type, duration, enterFromClass = `${name}-enter-from`, enterActiveClass = `${name}-enter-active`, enterToClass = `${name}-enter-to`, appearFromClass = enterFromClass, appearActiveClass = enterActiveClass, appearToClass = enterToClass, leaveFromClass = `${name}-leave-from`, leaveActiveClass = `${name}-leave-active`, leaveToClass = `${name}-leave-to` } = rawProps;
-	const durations = normalizeDuration(duration);
-	const enterDuration = durations && durations[0];
-	const leaveDuration = durations && durations[1];
-	const { onBeforeEnter, onEnter, onEnterCancelled, onLeave, onLeaveCancelled, onBeforeAppear = onBeforeEnter, onAppear = onEnter, onAppearCancelled = onEnterCancelled } = baseProps;
-	const finishEnter = (el, isAppear, done, isCancelled) => {
-		el._enterResolve = void 0;
-		el._enterCancelled = isCancelled;
-		removeTransitionClass(el, isAppear ? appearToClass : enterToClass);
-		removeTransitionClass(el, isAppear ? appearActiveClass : enterActiveClass);
-		done && done();
-	};
-	const finishLeave = (el, done) => {
-		el._leaveResolve = void 0;
-		el._isLeaving = false;
-		removeTransitionClass(el, leaveFromClass);
-		removeTransitionClass(el, leaveToClass);
-		removeTransitionClass(el, leaveActiveClass);
-		done && done();
-	};
-	const makeEnterHook = (isAppear) => {
-		return (el, done) => {
-			const hook = isAppear ? onAppear : onEnter;
-			const resolve = () => {
-				if (el._enterResolve === resolve) finishEnter(el, isAppear, done);
-			};
-			el._enterResolve = resolve;
-			callHook(hook, [el, resolve]);
-			nextFrame(() => {
-				removeTransitionClass(el, isAppear ? appearFromClass : enterFromClass);
-				if (el._enterResolve !== resolve) return;
-				addTransitionClass(el, isAppear ? appearToClass : enterToClass);
-				if (!hasExplicitCallback(hook)) whenTransitionEnds(el, type, enterDuration, resolve);
-			});
-		};
-	};
-	return extend(baseProps, {
-		onBeforeEnter(el) {
-			callHook(onBeforeEnter, [el]);
-			addTransitionClass(el, enterFromClass);
-			addTransitionClass(el, enterActiveClass);
-		},
-		onBeforeAppear(el) {
-			callHook(onBeforeAppear, [el]);
-			addTransitionClass(el, appearFromClass);
-			addTransitionClass(el, appearActiveClass);
-		},
-		onEnter: makeEnterHook(false),
-		onAppear: makeEnterHook(true),
-		onLeave(el, done) {
-			el._isLeaving = true;
-			const resolve = () => {
-				if (el._leaveResolve === resolve) finishLeave(el, done);
-			};
-			el._leaveResolve = resolve;
-			addTransitionClass(el, leaveFromClass);
-			if (!el._enterCancelled) {
-				forceReflow(el);
-				addTransitionClass(el, leaveActiveClass);
-			} else {
-				addTransitionClass(el, leaveActiveClass);
-				forceReflow(el);
-			}
-			nextFrame(() => {
-				if (el._leaveResolve !== resolve) return;
-				removeTransitionClass(el, leaveFromClass);
-				addTransitionClass(el, leaveToClass);
-				if (!hasExplicitCallback(onLeave)) whenTransitionEnds(el, type, leaveDuration, resolve);
-			});
-			callHook(onLeave, [el, resolve]);
-		},
-		onEnterCancelled(el) {
-			finishEnter(el, false, void 0, true);
-			callHook(onEnterCancelled, [el]);
-		},
-		onAppearCancelled(el) {
-			finishEnter(el, true, void 0, true);
-			callHook(onAppearCancelled, [el]);
-		},
-		onLeaveCancelled(el) {
-			finishLeave(el);
-			callHook(onLeaveCancelled, [el]);
-		}
-	});
-}
-function normalizeDuration(duration) {
-	if (duration == null) return null;
-	else if (isObject$2(duration)) return [NumberOf(duration.enter), NumberOf(duration.leave)];
-	else {
-		const n = NumberOf(duration);
-		return [n, n];
-	}
-}
-function NumberOf(val) {
-	return toNumber(val);
-}
-function addTransitionClass(el, cls) {
-	cls.split(/\s+/).forEach((c) => c && el.classList.add(c));
-	(el[vtcKey] || (el[vtcKey] = /* @__PURE__ */ new Set())).add(cls);
-}
-function removeTransitionClass(el, cls) {
-	cls.split(/\s+/).forEach((c) => c && el.classList.remove(c));
-	const _vtc = el[vtcKey];
-	if (_vtc) {
-		_vtc.delete(cls);
-		if (!_vtc.size) el[vtcKey] = void 0;
-	}
-}
-function nextFrame(cb) {
-	requestAnimationFrame(() => {
-		requestAnimationFrame(cb);
-	});
-}
-var endId = 0;
-function whenTransitionEnds(el, expectedType, explicitTimeout, resolve) {
-	const id = el._endId = ++endId;
-	const resolveIfNotStale = () => {
-		if (id === el._endId) resolve();
-	};
-	if (explicitTimeout != null) return setTimeout(resolveIfNotStale, explicitTimeout);
-	const { type, timeout, propCount } = getTransitionInfo(el, expectedType);
-	if (!type) return resolve();
-	const endEvent = type + "end";
-	let ended = 0;
-	const end = () => {
-		el.removeEventListener(endEvent, onEnd);
-		resolveIfNotStale();
-	};
-	const onEnd = (e) => {
-		if (e.target === el && ++ended >= propCount) end();
-	};
-	setTimeout(() => {
-		if (ended < propCount) end();
-	}, timeout + 1);
-	el.addEventListener(endEvent, onEnd);
-}
-function getTransitionInfo(el, expectedType) {
-	const styles = window.getComputedStyle(el);
-	const getStyleProperties = (key) => (styles[key] || "").split(", ");
-	const transitionDelays = getStyleProperties(`${TRANSITION}Delay`);
-	const transitionDurations = getStyleProperties(`${TRANSITION}Duration`);
-	const transitionTimeout = getTimeout(transitionDelays, transitionDurations);
-	const animationDelays = getStyleProperties(`${ANIMATION}Delay`);
-	const animationDurations = getStyleProperties(`${ANIMATION}Duration`);
-	const animationTimeout = getTimeout(animationDelays, animationDurations);
-	let type = null;
-	let timeout = 0;
-	let propCount = 0;
-	if (expectedType === TRANSITION) {
-		if (transitionTimeout > 0) {
-			type = TRANSITION;
-			timeout = transitionTimeout;
-			propCount = transitionDurations.length;
-		}
-	} else if (expectedType === ANIMATION) {
-		if (animationTimeout > 0) {
-			type = ANIMATION;
-			timeout = animationTimeout;
-			propCount = animationDurations.length;
-		}
-	} else {
-		timeout = Math.max(transitionTimeout, animationTimeout);
-		type = timeout > 0 ? transitionTimeout > animationTimeout ? TRANSITION : ANIMATION : null;
-		propCount = type ? type === TRANSITION ? transitionDurations.length : animationDurations.length : 0;
-	}
-	const hasTransform = type === TRANSITION && /\b(?:transform|all)(?:,|$)/.test(getStyleProperties(`${TRANSITION}Property`).toString());
-	return {
-		type,
-		timeout,
-		propCount,
-		hasTransform
-	};
-}
-function getTimeout(delays, durations) {
-	while (delays.length < durations.length) delays = delays.concat(delays);
-	return Math.max(...durations.map((d, i) => toMs(d) + toMs(delays[i])));
-}
-function toMs(s) {
-	if (s === "auto") return 0;
-	return Number(s.slice(0, -1).replace(",", ".")) * 1e3;
-}
-function forceReflow(el) {
-	return (el ? el.ownerDocument : document).body.offsetHeight;
-}
 function patchClass(el, value, isSVG) {
 	const transitionClasses = el[vtcKey];
 	if (transitionClasses) value = (value ? [value, ...transitionClasses] : [...transitionClasses]).join(" ");
@@ -5484,6 +4954,62 @@ var vModelText = {
 		el.value = newValue;
 	}
 };
+var vModelCheckbox = {
+	deep: true,
+	created(el, _, vnode) {
+		el[assignKey] = getModelAssigner(vnode);
+		addEventListener(el, "change", () => {
+			const modelValue = el._modelValue;
+			const elementValue = getValue(el);
+			const checked = el.checked;
+			const assign = el[assignKey];
+			if (isArray$1(modelValue)) {
+				const index = looseIndexOf(modelValue, elementValue);
+				const found = index !== -1;
+				if (checked && !found) assign(modelValue.concat(elementValue));
+				else if (!checked && found) {
+					const filtered = [...modelValue];
+					filtered.splice(index, 1);
+					assign(filtered);
+				}
+			} else if (isSet$1(modelValue)) {
+				const cloned = new Set(modelValue);
+				if (checked) cloned.add(elementValue);
+				else cloned.delete(elementValue);
+				assign(cloned);
+			} else assign(getCheckboxValue(el, checked));
+		});
+	},
+	mounted: setChecked,
+	beforeUpdate(el, binding, vnode) {
+		el[assignKey] = getModelAssigner(vnode);
+		setChecked(el, binding, vnode);
+	}
+};
+function setChecked(el, { value, oldValue }, vnode) {
+	el._modelValue = value;
+	let checked;
+	if (isArray$1(value)) checked = looseIndexOf(value, vnode.props.value) > -1;
+	else if (isSet$1(value)) checked = value.has(vnode.props.value);
+	else {
+		if (value === oldValue) return;
+		checked = looseEqual(value, getCheckboxValue(el, true));
+	}
+	if (el.checked !== checked) el.checked = checked;
+}
+var vModelRadio = {
+	created(el, { value }, vnode) {
+		el.checked = looseEqual(value, vnode.props.value);
+		el[assignKey] = getModelAssigner(vnode);
+		addEventListener(el, "change", () => {
+			el[assignKey](getValue(el));
+		});
+	},
+	beforeUpdate(el, { value, oldValue }, vnode) {
+		el[assignKey] = getModelAssigner(vnode);
+		if (value !== oldValue) el.checked = looseEqual(value, vnode.props.value);
+	}
+};
 var vModelSelect = {
 	deep: true,
 	created(el, { value, modifiers: { number } }, vnode) {
@@ -5548,6 +5074,39 @@ function setSelected(el, value, number = false) {
 }
 function getValue(el) {
 	return "_value" in el ? el._value : el.value;
+}
+function getCheckboxValue(el, checked) {
+	const key = checked ? "_trueValue" : "_falseValue";
+	return key in el ? el[key] : checked;
+}
+var vModelDynamic = {
+	created(el, binding, vnode) {
+		callModelHook(el, binding, vnode, null, "created");
+	},
+	mounted(el, binding, vnode) {
+		callModelHook(el, binding, vnode, null, "mounted");
+	},
+	beforeUpdate(el, binding, vnode, prevVNode) {
+		callModelHook(el, binding, vnode, prevVNode, "beforeUpdate");
+	},
+	updated(el, binding, vnode, prevVNode) {
+		callModelHook(el, binding, vnode, prevVNode, "updated");
+	}
+};
+function resolveDynamicModel(tagName, type) {
+	switch (tagName) {
+		case "SELECT": return vModelSelect;
+		case "TEXTAREA": return vModelText;
+		default: switch (type) {
+			case "checkbox": return vModelCheckbox;
+			case "radio": return vModelRadio;
+			default: return vModelText;
+		}
+	}
+}
+function callModelHook(el, binding, vnode, prevVNode, hook) {
+	const fn = resolveDynamicModel(el.tagName, vnode.props && vnode.props.type)[hook];
+	fn && fn(el, binding, vnode, prevVNode);
 }
 var systemModifiers = [
 	"ctrl",
@@ -5681,76 +5240,6 @@ function isSet(value) {
 */
 function isString(value) {
 	return typeof value === "string" || value instanceof String;
-}
-/**
-* An error indicating that a mandatory value is not set.
-*
-* @public
-*/
-var MissingValueError = class MissingValueError extends Error {
-	constructor(message) {
-		super(message);
-		this.name = "MissingValueError";
-		Object.setPrototypeOf(this, MissingValueError.prototype);
-	}
-};
-/**
-* [Assertion function][ts-handbook] to assert that a nullable Vue ref holds a
-* non-null value. Typically used with template refs but any nullable ref can be
-* used.
-*
-* Throws {@link MissingValueError} if the ref holds `null` or `undefined`, or
-* the ref itself is `null` or `undefined`.
-*
-* [ts-handbook]: https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html#assertion-functions
-*
-*  @example
-*
-* ```ts
-* const element = useTemplateRef("my-template-ref");
-* //    ^?   Readonly<ShallowRef<HTMLElement | null>>
-*
-* assertRef(element);
-*
-* // element is now guaranteed to be a HTMLElement ref
-* ```
-*
-* @public
-* @since v6.15.0
-* @param ref - the value asserted to be a ref.
-* @param message - an optional exception message to use if the check fails.
-* @throws {@link MissingValueError} if value is not set.
-*/
-function assertRef(ref, message = "Expected ref to have a non-null value, but it did not") {
-	if (!isSet(ref?.value)) throw new MissingValueError(message);
-}
-/**
-* [Assertion function][ts-handbook] to assert that a value is set.
-* Any value that is not null or undefined is considered set including falsy values such as 0 or "".
-*
-* Throws {@link MissingValueError} if value is not set.
-*
-* [ts-handbook]: https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html#assertion-functions
-*
-*  @example
-*
-* ```ts
-* const value = getValue();
-* //    ^?   string | null
-*
-* assertSet(value);
-*
-* // value is now guaranteed to be non-null
-* ```
-*
-* @public
-* @since v6.15.0
-* @param value - the value asserted to be set.
-* @param message - an optional exception message to use if the check fails.
-* @throws {@link MissingValueError} if value is not set.
-*/
-function assertSet(value, message = "Expected value to be set, but it was not") {
-	if (!isSet(value)) throw new MissingValueError(message);
 }
 /**
 * @public
@@ -8180,23 +7669,6 @@ function replaceCommaWithDot(str) {
 function replaceMinusSignWithDash(str) {
 	return str.replace("−", "-");
 }
-function replaceDotWithComma(str) {
-	return str.replace(".", ",");
-}
-function formatSwedishNotation(value, decimals) {
-	if (decimals !== void 0) value = Number(value.toFixed(decimals));
-	return replaceDotWithComma(value.toLocaleString("sv-SE", { minimumFractionDigits: decimals }));
-}
-/**
-* Format number with thousand separator and use comma as decimal separator.
-*
-* @public
-*/
-function formatNumber(value, decimals) {
-	if (typeof value === "string") value = parseNumber(value) ?? "";
-	if (typeof value !== "number" || Number.isNaN(value)) return;
-	return formatSwedishNotation(value, decimals);
-}
 /**
 * @public
 */
@@ -8285,16 +7757,6 @@ function parsePersonnummerLuhn(value) {
 	return parsed;
 }
 /**
-* Formats personnummer to a 10-digit string.
-*
-* @public
-*/
-function formatPersonnummer(value) {
-	if (!isSet(value)) return;
-	if (FDate.now().year - Number(value.slice(0, 4)) >= 100) return value.slice(2).replace("-", "+");
-	return value.slice(2);
-}
-/**
 * Formats personnummer to a 8-digit date.
 *
 * @public
@@ -8358,223 +7820,6 @@ function parseOrganisationsnummer(value) {
 	if (!match) return;
 	if (!testLuhnChecksum(`${match[1]}${match[2]}`)) return;
 	return `${match[1]}-${match[2]}`;
-}
-/**
-* Check if an element is visible in the dom
-*
-* @public
-*/
-function isVisible$1(element) {
-	return Boolean(element.offsetWidth || element.offsetHeight || element.getClientRects().length > 0);
-}
-var FRAMERATE = 60;
-function easeInEaseOut(a, b, s) {
-	return a + (b - a) * (1 + Math.cos(Math.PI + s * Math.PI)) / 2;
-}
-function elementTop(element) {
-	const rect = element.getBoundingClientRect();
-	const scrollTop = window.pageYOffset;
-	const clientTop = document.documentElement.clientTop;
-	return rect.top + scrollTop - clientTop;
-}
-function scrollTo(element, arg = 0) {
-	if (typeof arg === "number") {
-		const offset = arg;
-		const bodyRect = document.body.getBoundingClientRect();
-		const scroll = element.getBoundingClientRect().top - bodyRect.top - offset;
-		window.scrollTo({
-			top: scroll,
-			behavior: "smooth"
-		});
-		return Promise.resolve();
-	}
-	return scrollToSlow(element, arg.duration ?? 500, arg.offset ?? 0);
-}
-/**
-* Scroll to element with given duration
-*
-* @param element - Element to scroll into view
-* @param duration - Duration in milliseconds
-* @param offset - Set vertical offset, default 0px
-*/
-function scrollToSlow(element, duration, offset = 0) {
-	const steps = duration / 1e3 * FRAMERATE;
-	const interval = duration / steps;
-	const target = elementTop(element) - offset;
-	const scrollRange = target - window.pageYOffset;
-	function tween(s) {
-		return target - easeInEaseOut(scrollRange, 0, s);
-	}
-	return new Promise((resolve) => {
-		let stepsLeft = steps;
-		const requestAnimationFrame = setInterval(() => {
-			if (stepsLeft-- > 0) {
-				const top = tween(1 - stepsLeft / steps);
-				window.scrollTo({
-					top,
-					left: 0
-				});
-			} else {
-				clearInterval(requestAnimationFrame);
-				resolve();
-			}
-		}, interval);
-	});
-}
-var sym$1 = /* @__PURE__ */ Symbol("focus-stack");
-var _stackHandleCounter = 0;
-var _focusElementStack = [];
-var TABBABLE_ELEMENT_SELECTOR = /* @__PURE__ */ [
-	"a[href]",
-	"area[href]",
-	"input",
-	"select",
-	"textarea",
-	"button",
-	"iframe",
-	"object",
-	"embed",
-	"*[contenteditable]",
-	"*[tabindex]:not([tabindex=\"-1\"])"
-].join(", ");
-function isHTMLElement(element) {
-	return Boolean(element && element instanceof HTMLElement);
-}
-/**
-* Give focus to a given element.
-*
-* For convenience it will ignore `null` and `undefined` as element parameter.
-*
-* If in a Vue context, please refer to the `focus` method included in `@fkui/vue`.
-*
-* @public
-* @param element - Element to focus.
-* @param options - Focus options. If you pass boolean `true` or `false` it sets the `force` option.
-*/
-function focus$1(element, options = {}) {
-	if (typeof options === "boolean") options = { force: options };
-	if (!isHTMLElement(element)) return;
-	if (options.force && !isFocusable(element)) element.setAttribute("tabindex", "-1");
-	const { force, scrollToTop, ...params } = options;
-	element.focus(params);
-	if (scrollToTop) {
-		element.focus({
-			...params,
-			preventScroll: true
-		});
-		scrollTo(element);
-	} else element.focus(params);
-}
-/**
-* Check if an element is focusable (visible and either interactive or with
-* tabindex). This includes programatically focusable elements.
-*
-* @public
-* @param element - An `Element` for which to test focusability.
-* @returns `true` if the element is focusable, otherwise `false`.
-*/
-function isFocusable(element) {
-	const visible = element instanceof HTMLElement ? isVisible$1(element) : false;
-	return isTabbable(element) || visible && element.matches("*[tabindex=\"-1\"]");
-}
-/**
-* Check if an element is disabled.
-*
-* @public
-* @param element - An `Element`to test disabled.
-* @returns `true`if the element is disabled.
-*
-*/
-function isDisabled(element) {
-	return Boolean(element.disabled);
-}
-/**
-* Check if an element is tabbable (visible and either interactive or
-* non-negative tabindex). This does not include programatically focusable
-* elements.
-*
-* @public
-* @param element - An `Element` for which to test focusability.
-* @returns `true` if the element is focusable, otherwise `false`.
-*/
-function isTabbable(element) {
-	const tabindexAttr = element instanceof HTMLElement ? element.tabIndex : 0;
-	const visible = element instanceof HTMLElement ? isVisible$1(element) : false;
-	return !isDisabled(element) && tabindexAttr !== -1 && visible && element.matches(TABBABLE_ELEMENT_SELECTOR);
-}
-/**
-* Find all visible and tabbable elements.
-*
-* @public
-* @param root - Element or document to find tabbable elements in.
-* @returns List of matching elements
-*/
-function findTabbableElements(root) {
-	const selector = TABBABLE_ELEMENT_SELECTOR;
-	const nodes = root.querySelectorAll(selector);
-	return Array.from(nodes).filter(isTabbable);
-}
-/**
-* Save current active element focus on the stack and set focus on element
-*
-* @public
-* @param element - The element to set focus on
-*/
-function pushFocus(element) {
-	const stackFrame = {
-		id: _stackHandleCounter++,
-		element: document.activeElement
-	};
-	_focusElementStack.push(stackFrame);
-	focus$1(element);
-	return { [sym$1]: stackFrame.id };
-}
-/**
-* Restore the focus on the last element from the stack
-*
-* @public
-* @param handle - The stack handle returned from the corresponding `pushFocus` call.
-* @param options - Options for `popFocus`.
-* @throws Error when pop is called on an empty focus stack
-* @throws Error when pop is called without a valid StackHandle
-*/
-function popFocus(handle, options = {}) {
-	const { restoreFocus = true } = options;
-	if (_focusElementStack.length === 0) {
-		const emptyStackErrorMsg = "Can not call pop on an empty focus stack";
-		if (configLogic.production) {
-			console.error(emptyStackErrorMsg);
-			return;
-		}
-		throw new Error(emptyStackErrorMsg);
-	}
-	const top = _focusElementStack.pop();
-	if (top?.id !== handle[sym$1]) {
-		const outOfOrderErrorMsg = `push/pop called out-of-order. Expected stack handle id: ${String(top?.id)} but got ${String(handle[sym$1])}`;
-		if (configLogic.production) {
-			console.error(outOfOrderErrorMsg);
-			return;
-		}
-		throw new Error(outOfOrderErrorMsg);
-	}
-	if (restoreFocus) focus$1(top?.element);
-}
-/**
-* Handle tab focus between given containers focusable elements
-*
-* @public
-* @param event - tab KeyboardEvent
-* @param container - containing focusable elements
-*/
-function handleTab(event, container) {
-	const elements = findTabbableElements(container);
-	let targetIndex = elements.indexOf(event.target);
-	if (event.shiftKey) targetIndex--;
-	else targetIndex++;
-	if (targetIndex < 0) targetIndex = elements.length - 1;
-	else if (targetIndex >= elements.length) targetIndex = 0;
-	focus$1(elements[targetIndex]);
-	event.preventDefault();
 }
 /**
 * Check if element is of type radiobutton or checkbox
@@ -9224,7 +8469,7 @@ var bankgiroValidator = {
 		return isEmpty(value) || isSet(parseBankgiro(value));
 	}
 };
-function toArray$1(value) {
+function toArray(value) {
 	if (Array.isArray(value)) return value;
 	return [value];
 }
@@ -9232,7 +8477,7 @@ var blacklistValidator = {
 	name: "blacklist",
 	validation(value, _element, config) {
 		if (!config.values) throw new Error("config.exclude must have values");
-		return !toArray$1(config.values).some((it) => String(it) === value);
+		return !toArray(config.values).some((it) => String(it) === value);
 	}
 };
 var clearingNumberValidator = {
@@ -11671,10 +10916,6 @@ function translate(key, defaultValueOrArgs, args) {
 	const { provider } = TranslationService;
 	return provider.translate(key, defaultValueOrArgs, args);
 }
-/**
-* @public
-*/
-var TranslationMixin = { methods: { $t: translate } };
 /**
 * Translation function.
 * @public
@@ -14289,51 +13530,6 @@ function dispatchComponentUnmountEvent(element) {
 	element.dispatchEvent(event);
 }
 require_es_iterator_map();
-/**
-* Verifies that a ref is a single `Element` and nothing else.
-*
-* @public
-* @param value - The value to type check.
-* @returns `true` if the ref is an `Element`, otherwise false.
-*/
-function refIsElement(value) {
-	return value instanceof Element;
-}
-/**
-* Verifies that a ref is a single Vue component and nothing else.
-*
-* @public
-* @param value - The value to type check.
-* @returns `true` if the ref is a `Vue` (component), otherwise false.
-*/
-function refIsVue(value) {
-	return value?.$el !== void 0;
-}
-/**
-* Find an `Element` from a ref, provided it is defined and not an array.
-*
-* @public
-* @param ref - The ref to extract the `Element` from.
-* @returns An `Element` if ref is `Vue` or `Element`. Otherwise `undefined`.
-*/
-function findElementFromVueRef(ref) {
-	if (refIsElement(ref)) return ref;
-	if (refIsVue(ref)) return ref.$el;
-}
-/**
-* Gets an `HTMLElement` a ref, provided it is defined and not an array.
-*
-* @public
-* @param ref - The ref to extract the `HTMLElement` from.
-* @returns An `HTMLElement` if ref is `Vue` or `Element`.
-* @throws An error if an `HTMLElement` could not be found.
-*/
-function getHTMLElementFromVueRef(ref) {
-	const element = findElementFromVueRef(ref);
-	if (!isSet(element)) throw new Error(`Unable to find element from ${String(ref)}.`);
-	if (element instanceof HTMLElement) return element;
-	throw new Error(`Not instance of HTMLELement ${String(ref)}.`);
-}
 var require_map_helpers = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var uncurryThis = require_function_uncurry_this();
 	var MapPrototype = Map.prototype;
@@ -14496,129 +13692,6 @@ function setRunningContext(app) {
 	var _it$event;
 	return (_it$event = it.event) !== null && _it$event !== void 0 ? _it$event : "";
 })];
-var GAP = [
-	"1x",
-	"2x",
-	"3x",
-	"4x",
-	"5x",
-	"6x",
-	"7x",
-	"8x"
-];
-var ALIGNMENT = [
-	"top",
-	"center",
-	"bottom"
-];
-var FLOAT = [
-	"left",
-	"center",
-	"right"
-];
-var IFlex_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
-	name: "IFlex",
-	inheritAttrs: true,
-	props: {
-		/**
-		* Set gap (gutter) between items.
-		*
-		* Must be one of:
-		*
-		* - `"1x"`
-		* - `"2x"`
-		* - `"3x"`
-		* - ...
-		* - `"8x"`
-		*
-		* Example: a value of `"3x"` corresponds to a gap of `3 * 0.25 = 0.75rem`.
-		*/
-		gap: {
-			type: String,
-			default: "",
-			validator(val) {
-				return val === "" || GAP.includes(val);
-			}
-		},
-		/**
-		* If set the IFlexItems will be fullwidth and
-		* stacked on top of each other when breakpoint is small (aka mobile).
-		*/
-		collapse: { type: Boolean },
-		/**
-		* If set the IFlexItems will wrap when out of space
-		*/
-		wrap: { type: Boolean },
-		/**
-		* Set how IFlexItems should float.
-		*
-		* Must be one of:
-		*
-		* - `"left"`
-		* - `"center"`
-		* - `"right"`
-		*/
-		float: {
-			type: String,
-			default: "",
-			validator(val) {
-				return val === "" || FLOAT.includes(val);
-			}
-		}
-	},
-	computed: { classList() {
-		const classes = [];
-		if (this.collapse) classes.push("iflex--collapse");
-		if (this.gap) classes.push(`iflex--gap-${this.gap}`);
-		if (this.wrap) classes.push(`iflex--wrap`);
-		if (this.float) classes.push(`iflex--float-${this.float}`);
-		return classes;
-	} }
-});
-function _sfc_render$47(_ctx, _cache, $props, $setup, $data, $options) {
-	return openBlock(), createElementBlock("div", { class: normalizeClass(["iflex", _ctx.classList]) }, [renderSlot(_ctx.$slots, "default")], 2);
-}
-var IFlex_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(IFlex_vue_vue_type_script_lang_default, [["render", _sfc_render$47]]);
-var IFlexItem_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
-	name: "IFlexItem",
-	inheritAttrs: true,
-	props: {
-		/**
-		* If set this item will grow to its largest possible size.
-		*/
-		grow: { type: Boolean },
-		/**
-		* If set this item will shrink to its smallest possible size.
-		*/
-		shrink: { type: Boolean },
-		/**
-		* Vertical positioning of content.
-		*
-		* Must be one of:
-		*
-		* - `"top"`
-		* - `"center"`
-		* - `"bottom"`
-		*/
-		align: {
-			type: String,
-			default: "top",
-			validator(val) {
-				return ALIGNMENT.includes(val);
-			}
-		}
-	},
-	computed: { classList() {
-		const classList = [`iflex--align-${this.align}`];
-		if (this.grow) classList.push("iflex--grow");
-		else if (this.shrink) classList.push("iflex--shrink");
-		return classList;
-	} }
-});
-function _sfc_render$46(_ctx, _cache, $props, $setup, $data, $options) {
-	return openBlock(), createElementBlock("div", { class: normalizeClass(["iflex__item", _ctx.classList]) }, [renderSlot(_ctx.$slots, "default")], 2);
-}
-var IFlexItem_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(IFlexItem_vue_vue_type_script_lang_default, [["render", _sfc_render$46]]);
 var require_es_iterator_every = /* @__PURE__ */ __commonJSMin((() => {
 	var $ = require_export();
 	var call = require_function_call();
@@ -14791,41 +13864,6 @@ require_es_iterator_for_each();
 require_es_array_buffer_detached();
 require_es_array_buffer_transfer();
 require_es_array_buffer_transfer_to_fixed_length();
-/**
-* @public
-*/
-var MenuAction = /* @__PURE__ */ function(MenuAction) {
-	MenuAction[MenuAction["MOVE_NEXT"] = 0] = "MOVE_NEXT";
-	MenuAction[MenuAction["MOVE_PREV"] = 1] = "MOVE_PREV";
-	MenuAction[MenuAction["MOVE_FIRST"] = 2] = "MOVE_FIRST";
-	MenuAction[MenuAction["MOVE_LAST"] = 3] = "MOVE_LAST";
-	MenuAction[MenuAction["ACTIVATE"] = 4] = "ACTIVATE";
-	return MenuAction;
-}({});
-/**
-* @internal
-*/
-function actionFromKeyboardEvent(event) {
-	switch (event.key) {
-		case "End": return MenuAction.MOVE_LAST;
-		case "Home": return MenuAction.MOVE_FIRST;
-		case "Up":
-		case "ArrowUp": return MenuAction.MOVE_PREV;
-		case "Down":
-		case "ArrowDown": return MenuAction.MOVE_NEXT;
-		case "Left":
-		case "ArrowLeft": return MenuAction.MOVE_PREV;
-		case "Right":
-		case "ArrowRight": return MenuAction.MOVE_NEXT;
-		case "Tab":
-			if (event.shiftKey) return MenuAction.MOVE_PREV;
-			return MenuAction.MOVE_NEXT;
-		case " ":
-		case "Spacebar":
-		case "Enter": return MenuAction.ACTIVATE;
-		default: return null;
-	}
-}
 function getAbsolutePosition(src) {
 	if (!src) return;
 	if (src.isSameNode(document.documentElement)) return {
@@ -14841,88 +13879,6 @@ function getAbsolutePosition(src) {
 		width: Math.floor(rect.width),
 		height: Math.floor(rect.height)
 	};
-}
-var sym = Symbol("item-identifier");
-var internalIndex = 0;
-function isObject$1(value) {
-	return Boolean(value && typeof value === "object");
-}
-/**
-* Get an identifier previously set by a call to `setItemIdentifier()` or `undefined`
-* if no identifier was set.
-*
-* @public
-* @since v6.34.0
-* @param item - An item to get identifier from.
-*/
-function findItemIdentifier(item) {
-	if (isObject$1(item) && Object.prototype.hasOwnProperty.call(item, sym)) return item[sym];
-}
-/**
-* Get an identifier previously set by a call to `setItemIdentifier()` or throws an error
-* if no identifier was set.
-*
-* @public
-* @since v6.34.0
-* @param item - An item to get key from.
-*/
-function getItemIdentifier(item) {
-	const identifier = findItemIdentifier(item);
-	if (identifier !== void 0) return identifier;
-	throw new TypeError("Expected item to have an internal key but no key was set");
-}
-/**
-* Set or generate an identifier for given item. The identifier should be unique
-* within your set of data.
-*
-* If an identifier already exists it will *not* be overwritten.
-*
-* @public
-* @since v6.34.0
-* @param item - An item to set the identifier on.
-* @param value - Specific identifier to use instead of generated one.
-*/
-function setItemIdentifier(item, value) {
-	if (findItemIdentifier(item) !== void 0) return;
-	Object.defineProperty(item, sym, {
-		value: value !== null && value !== void 0 ? value : internalIndex++,
-		enumerable: false,
-		writable: true
-	});
-}
-/**
-* Recursively assigns identifiers to items (and optionally to nested items).
-*
-* @public
-* @param items - The array of items to process. Items are mutated in place.
-* @param attribute - Optional property on each item whose value should be used as the identifier. If omitted, an identifier is generated.
-* @param expandableAttribute - Optional property key on each item whose value is expected to be an array of nested items to process recursively.
-*
-* @throws Error If an item is missing or has an invalid value for `attribute` when `attribute` is provided.
-* @throws Error If a duplicate `attribute` value is encountered when `attribute` is provided.
-* @returns The same `items` array (with items mutated to include identifiers).
-*/
-function setItemIdentifiers(items, attribute, expandableAttribute) {
-	const seenValues = /* @__PURE__ */ new Set();
-	const process = (items) => {
-		return items.map((item, index) => {
-			const value = attribute ? item[attribute] : void 0;
-			if (attribute) ensureUniqueKey(attribute, value, index, seenValues);
-			setItemIdentifier(item, value);
-			if (expandableAttribute !== void 0) {
-				const nestedItem = item[expandableAttribute];
-				if (Array.isArray(nestedItem)) process(nestedItem);
-			}
-			return item;
-		});
-	};
-	return process(items);
-}
-function ensureUniqueKey(attribute, value, index, seenValues) {
-	const keyString = String(attribute);
-	if (value === void 0 || value === null || String(value).length === 0) throw new Error(`Key [${keyString}] is missing or has invalid value in item index ${String(index)}`);
-	if (seenValues.has(value)) throw new Error(`Expected each item to have identifier [${keyString}] with unique value but encountered duplicate of "${String(value)}" in item index ${String(index)}.`);
-	seenValues.add(value);
 }
 function getValidatableElement(element) {
 	if (isValidatableHTMLElement(element)) return element;
@@ -16692,304 +15648,24 @@ require_web_url_search_params_size();
 require_es_iterator_reduce();
 require_es_weak_map_get_or_insert();
 require_es_weak_map_get_or_insert_computed();
-/**
-* Call onScopeDispose() if it's inside an effect scope lifecycle, if not, do nothing
-*
-* @param fn
-*/
-function tryOnScopeDispose(fn, failSilently) {
-	if (getCurrentScope()) {
-		onScopeDispose(fn, failSilently);
-		return true;
-	}
-	return false;
-}
 var isClient = typeof window !== "undefined" && typeof document !== "undefined";
 typeof WorkerGlobalScope !== "undefined" && globalThis instanceof WorkerGlobalScope;
-var notNullish = (val) => val != null;
-var toString = Object.prototype.toString;
-var isObject = (val) => toString.call(val) === "[object Object]";
-var noop$4 = () => {};
-function toArray(value) {
-	return Array.isArray(value) ? value : [value];
-}
-/**
-* Shorthand for watching value with {immediate: true}
-*
-* @see https://vueuse.org/watchImmediate
-*/
-function watchImmediate(source, cb, options) {
-	return watch(source, cb, {
-		...options,
-		immediate: true
-	});
-}
-var defaultWindow = isClient ? window : void 0;
 isClient && window.document;
 isClient && window.navigator;
 isClient && window.location;
 /**
-* Get the dom element of a ref of element or Vue component instance
+* Uses event listener while the underlying component is mounted.
+* Currently there is no support for replacing the `target` element.
 *
-* @param elRef
+* @internal
 */
-function unrefElement(elRef) {
-	var _$el;
-	const plain = toValue(elRef);
-	return (_$el = plain === null || plain === void 0 ? void 0 : plain.$el) !== null && _$el !== void 0 ? _$el : plain;
-}
-function useEventListener$1(...args) {
-	const register = (el, event, listener, options) => {
-		el.addEventListener(event, listener, options);
-		return () => el.removeEventListener(event, listener, options);
-	};
-	const firstParamTargets = computed(() => {
-		const test = toArray(toValue(args[0])).filter((e) => e != null);
-		return test.every((e) => typeof e !== "string") ? test : void 0;
+function useEventListener(target, event, callback) {
+	onMounted(() => {
+		toValue(target)?.addEventListener(event, callback);
 	});
-	return watchImmediate(() => {
-		var _firstParamTargets$va, _firstParamTargets$va2;
-		return [
-			(_firstParamTargets$va = (_firstParamTargets$va2 = firstParamTargets.value) === null || _firstParamTargets$va2 === void 0 ? void 0 : _firstParamTargets$va2.map((e) => unrefElement(e))) !== null && _firstParamTargets$va !== void 0 ? _firstParamTargets$va : [defaultWindow].filter((e) => e != null),
-			toArray(toValue(firstParamTargets.value ? args[1] : args[0])),
-			toArray(unref(firstParamTargets.value ? args[2] : args[1])),
-			toValue(firstParamTargets.value ? args[3] : args[2])
-		];
-	}, ([raw_targets, raw_events, raw_listeners, raw_options], _, onCleanup) => {
-		if (!(raw_targets === null || raw_targets === void 0 ? void 0 : raw_targets.length) || !(raw_events === null || raw_events === void 0 ? void 0 : raw_events.length) || !(raw_listeners === null || raw_listeners === void 0 ? void 0 : raw_listeners.length)) return;
-		const optionsClone = isObject(raw_options) ? { ...raw_options } : raw_options;
-		const cleanups = raw_targets.flatMap((el) => raw_events.flatMap((event) => raw_listeners.map((listener) => register(el, event, listener, optionsClone))));
-		onCleanup(() => {
-			cleanups.forEach((fn) => fn());
-		});
-	}, { flush: "post" });
-}
-/**
-* Mounted state in ref.
-*
-* @see https://vueuse.org/useMounted
-*
-* @__NO_SIDE_EFFECTS__
-*/
-function useMounted() {
-	const isMounted = /* @__PURE__ */ shallowRef(false);
-	const instance = getCurrentInstance();
-	if (instance) onMounted(() => {
-		isMounted.value = true;
-	}, instance);
-	return isMounted;
-}
-/* @__NO_SIDE_EFFECTS__ */
-function useSupported(callback) {
-	const isMounted = useMounted();
-	return computed(() => {
-		isMounted.value;
-		return Boolean(callback());
+	onUnmounted(() => {
+		toValue(target)?.removeEventListener(event, callback);
 	});
-}
-/**
-* Watch for changes being made to the DOM tree.
-*
-* @see https://vueuse.org/useMutationObserver
-* @see https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver MutationObserver MDN
-* @param target
-* @param callback
-* @param options
-*/
-function useMutationObserver(target, callback, options = {}) {
-	const { window = defaultWindow, ...mutationOptions } = options;
-	let observer;
-	const isSupported = /* @__PURE__ */ useSupported(() => window && "MutationObserver" in window);
-	const cleanup = () => {
-		if (observer) {
-			observer.disconnect();
-			observer = void 0;
-		}
-	};
-	const stopWatch = watch(computed(() => {
-		const items = toArray(toValue(target)).map(unrefElement).filter(notNullish);
-		return new Set(items);
-	}), (newTargets) => {
-		cleanup();
-		if (isSupported.value && newTargets.size) {
-			observer = new MutationObserver(callback);
-			newTargets.forEach((el) => observer.observe(el, mutationOptions));
-		}
-	}, {
-		immediate: true,
-		flush: "post"
-	});
-	const takeRecords = () => {
-		return observer === null || observer === void 0 ? void 0 : observer.takeRecords();
-	};
-	const stop = () => {
-		stopWatch();
-		cleanup();
-	};
-	tryOnScopeDispose(stop);
-	return {
-		isSupported,
-		stop,
-		takeRecords
-	};
-}
-/**
-* Fires when the element or any element containing it is removed.
-*
-* @param target
-* @param callback
-* @param options
-*/
-function onElementRemoval(target, callback, options = {}) {
-	const { window = defaultWindow, document = window === null || window === void 0 ? void 0 : window.document, flush = "sync" } = options;
-	if (!window || !document) return noop$4;
-	let stopFn;
-	const cleanupAndUpdate = (fn) => {
-		stopFn === null || stopFn === void 0 || stopFn();
-		stopFn = fn;
-	};
-	const stopWatch = watchEffect(() => {
-		const el = unrefElement(target);
-		if (el) {
-			const { stop } = useMutationObserver(document, (mutationsList) => {
-				if (mutationsList.map((mutation) => [...mutation.removedNodes]).flat().some((node) => node === el || node.contains(el))) callback(mutationsList);
-			}, {
-				window,
-				childList: true,
-				subtree: true
-			});
-			cleanupAndUpdate(stop);
-		}
-	}, { flush });
-	const stopHandle = () => {
-		stopWatch();
-		cleanupAndUpdate();
-	};
-	tryOnScopeDispose(stopHandle);
-	return stopHandle;
-}
-/**
-* Reactive `document.activeElement`
-*
-* @see https://vueuse.org/useActiveElement
-* @param options
-*
-* @__NO_SIDE_EFFECTS__
-*/
-function useActiveElement(options = {}) {
-	var _options$document;
-	const { window = defaultWindow, deep = true, triggerOnRemoval = false } = options;
-	const document = (_options$document = options.document) !== null && _options$document !== void 0 ? _options$document : window === null || window === void 0 ? void 0 : window.document;
-	const getDeepActiveElement = () => {
-		let element = document === null || document === void 0 ? void 0 : document.activeElement;
-		if (deep) {
-			var _element$shadowRoot;
-			while (element === null || element === void 0 ? void 0 : element.shadowRoot) element = element === null || element === void 0 || (_element$shadowRoot = element.shadowRoot) === null || _element$shadowRoot === void 0 ? void 0 : _element$shadowRoot.activeElement;
-		}
-		return element;
-	};
-	const activeElement = /* @__PURE__ */ shallowRef();
-	const trigger = () => {
-		activeElement.value = getDeepActiveElement();
-	};
-	if (window) {
-		const listenerOptions = {
-			capture: true,
-			passive: true
-		};
-		useEventListener$1(window, "blur", (event) => {
-			if (event.relatedTarget !== null) return;
-			trigger();
-		}, listenerOptions);
-		useEventListener$1(window, "focus", trigger, listenerOptions);
-	}
-	if (triggerOnRemoval) onElementRemoval(activeElement, trigger, { document });
-	trigger();
-	return activeElement;
-}
-function useElementHover(el, options = {}) {
-	const { delayEnter = 0, delayLeave = 0, triggerOnRemoval = false, window = defaultWindow } = options;
-	const isHovered = /* @__PURE__ */ shallowRef(false);
-	let timer;
-	const toggle = (entering) => {
-		const delay = entering ? delayEnter : delayLeave;
-		if (timer) {
-			clearTimeout(timer);
-			timer = void 0;
-		}
-		if (delay) timer = setTimeout(() => isHovered.value = entering, delay);
-		else isHovered.value = entering;
-	};
-	if (!window) return isHovered;
-	useEventListener$1(el, "mouseenter", () => toggle(true), { passive: true });
-	useEventListener$1(el, "mouseleave", () => toggle(false), { passive: true });
-	if (triggerOnRemoval) onElementRemoval(computed(() => unrefElement(el)), () => toggle(false));
-	return isHovered;
-}
-var EVENT_FOCUS_IN = "focusin";
-var EVENT_FOCUS_OUT = "focusout";
-var PSEUDO_CLASS_FOCUS_WITHIN = ":focus-within";
-/**
-* Track if focus is contained within the target element
-*
-* @see https://vueuse.org/useFocusWithin
-* @param target The target element to track
-* @param options Focus within options
-*/
-function useFocusWithin(target, options = {}) {
-	const { window = defaultWindow } = options;
-	const targetElement = computed(() => unrefElement(target));
-	const _focused = /* @__PURE__ */ shallowRef(false);
-	const focused = computed(() => _focused.value);
-	const activeElement = useActiveElement(options);
-	if (!window || !activeElement.value) return { focused };
-	const listenerOptions = { passive: true };
-	useEventListener$1(targetElement, EVENT_FOCUS_IN, () => _focused.value = true, listenerOptions);
-	useEventListener$1(targetElement, EVENT_FOCUS_OUT, () => {
-		var _targetElement$value$, _targetElement$value, _targetElement$value$2;
-		return _focused.value = (_targetElement$value$ = (_targetElement$value = targetElement.value) === null || _targetElement$value === void 0 || (_targetElement$value$2 = _targetElement$value.matches) === null || _targetElement$value$2 === void 0 ? void 0 : _targetElement$value$2.call(_targetElement$value, PSEUDO_CLASS_FOCUS_WITHIN)) !== null && _targetElement$value$ !== void 0 ? _targetElement$value$ : false;
-	}, listenerOptions);
-	return { focused };
-}
-/**
-* @public
-*/
-function useSlotUtils() {
-	const $slots = useSlots();
-	return { hasSlot(...args) {
-		return hasSlot({ $slots }, ...args);
-	} };
-}
-/**
-* Get container element from one of the following sources (in order):
-*
-* 1. An explicit element given by the container prop.
-* 2. A parent marked as a popup container.
-* 3. Default configured popup container element (e.g. `<body>`).
-*/
-function getContainer(element, prop) {
-	if (prop) return prop;
-	const parent = element.closest(".popup__container");
-	if (parent) return parent;
-	return config.popupContainer;
-}
-function getFocusableElement(rootElement, focus) {
-	var _elements$;
-	if (!focus) return null;
-	if (typeof focus === "function") return focus();
-	return (_elements$ = findTabbableElements(getHTMLElementFromVueRef(rootElement))[0]) !== null && _elements$ !== void 0 ? _elements$ : null;
-}
-function offset(page, el) {
-	const rect = el.getBoundingClientRect();
-	return {
-		top: rect.top + page.pageYOffset,
-		left: rect.left + page.pageXOffset
-	};
-}
-function getElement(anchor) {
-	if (!anchor) return null;
-	if (typeof anchor === "string") return document.querySelector(`#${anchor}`);
-	return anchor;
 }
 /**
 * @public
@@ -17247,21 +15923,6 @@ function fitInsideArea(options) {
 	};
 }
 /**
-* When opening poupup inline this metod
-* calculates the need scroll to get the
-* popup within the viewport.
-*/
-function getScrollToPopup(param) {
-	const popupOffset = offset({
-		pageXOffset: 0,
-		pageYOffset: param.scrollTop
-	}, param.popup);
-	const popupHeight = param.popup.offsetHeight;
-	const neededScroll = popupOffset.top - param.windowInnerHeight + popupHeight + param.spacing;
-	if (neededScroll > param.scrollTop) return neededScroll;
-	return param.scrollTop;
-}
-/**
 * Get the fallback position coordinates
 * try to align with anchor.x if there is room for the target
 * if target is outside the clippedArea, use no horizontal alignment
@@ -17280,334 +15941,6 @@ function getFallbackPosition(anchor, target, clippedArea, spacing) {
 		y
 	};
 }
-/**
-* @internal
-*/
-function isTeleportDisabled(options) {
-	const { window, placement, forceInline, forceOverlay } = options;
-	const isMobileSize = window.innerWidth < 640;
-	let disableTeleport = isMobileSize || placement === Placement.Fallback;
-	if (forceInline) disableTeleport = true;
-	else if (forceOverlay) disableTeleport = false;
-	else if (placement === Placement.NotCalculated && !isMobileSize) disableTeleport = false;
-	return disableTeleport;
-}
-var IPopup_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
-	name: "IPopup",
-	inheritAttrs: false,
-	props: {
-		/**
-		* Toggle open/closed popup.
-		*/
-		isOpen: {
-			type: Boolean,
-			required: true
-		},
-		/**
-		* DOM element or element id to position popup at.
-		*/
-		anchor: {
-			type: [HTMLElement, String],
-			required: false,
-			default: void 0
-		},
-		/**
-		* Type of inline behaviour.
-		* - `"auto"` changes between overlay or inline depending on window size.
-		* - `"always"` forces the popup to always be inline.
-		* - `"never"` forces the popup to never be inline.
-		*/
-		inline: {
-			type: String,
-			required: false,
-			validator(value) {
-				return [
-					"always",
-					"never",
-					"auto"
-				].includes(value);
-			},
-			default: "auto"
-		},
-		/**
-		* Controls whether the popup may overlap its anchor.
-		* - `"allow"` allows placements that overlap the anchor.
-		* - `"never"` excludes placement candidates that overlap the anchor.
-		*/
-		anchorOverlap: {
-			type: String,
-			required: false,
-			validator(value) {
-				return ["allow", "never"].includes(value);
-			},
-			default: "allow"
-		},
-		/**
-		* Which element to use as container.
-		*/
-		container: {
-			type: HTMLElement,
-			required: false,
-			default: void 0
-		},
-		/**
-		* Which element to use as viewport.
-		*/
-		viewport: {
-			type: HTMLElement,
-			required: false,
-			default() {
-				return document.documentElement;
-			}
-		},
-		/**
-		* Prevents tabbing outside of component.
-		*/
-		keyboardTrap: {
-			type: Boolean,
-			required: false
-		},
-		/**
-		* Automatically move focus when popup is opened.
-		*
-		* - When set to `true` it focuses on the first tabbable element.
-		* - When omitted or set to `false` focus management is disabled.
-		* - When set to a function it focuses on the returned element; `null` leaves focus unchanged.
-		*
-		* When an element is focused, the previous focus is restored when the popup closes.
-		*/
-		focus: {
-			type: [Function, Boolean],
-			required: false,
-			default: false
-		}
-	},
-	emits: ["open", "close"],
-	data() {
-		return {
-			teleportDisabled: false,
-			placement: Placement.NotCalculated,
-			focusHandle: null,
-			anchorOffset: null
-		};
-	},
-	computed: {
-		popupClasses() {
-			return ["popup", ...this.isInline ? ["popup--inline"] : ["popup--overlay"]];
-		},
-		isInline() {
-			let isInline = this.teleportDisabled || this.placement === Placement.Fallback;
-			if (this.forceInline) isInline = true;
-			else if (this.forceOverlay) isInline = false;
-			else if (this.placement === Placement.NotCalculated && !this.isMobileSize()) isInline = false;
-			return isInline;
-		},
-		forceInline() {
-			return this.inline === "always";
-		},
-		forceOverlay() {
-			return this.inline === "never";
-		},
-		teleportTarget() {
-			return config.teleportTarget;
-		}
-	},
-	watch: {
-		isOpen: {
-			immediate: true,
-			handler(value) {
-				this.toggleIsOpen(value);
-				if (value) {
-					const { placement, forceInline, forceOverlay } = this;
-					this.teleportDisabled = isTeleportDisabled({
-						window,
-						placement,
-						forceInline,
-						forceOverlay
-					});
-					setTimeout(() => {
-						if (!this.isOpen) return;
-						document.addEventListener("click", this.onDocumentClickHandler);
-						window.addEventListener("resize", this.onWindowResizeDebounced);
-						window.addEventListener("scroll", this.onScrollEvent, { capture: true });
-					}, 0);
-				} else {
-					document.removeEventListener("click", this.onDocumentClickHandler);
-					window.removeEventListener("resize", this.onWindowResizeDebounced);
-					window.removeEventListener("scroll", this.onScrollEvent, { capture: true });
-				}
-			}
-		},
-		anchorOverlap() {
-			if (this.isOpen && this.placement !== Placement.NotCalculated) this.recalculatePlacement();
-		}
-	},
-	created() {
-		this.onWindowResizeDebounced = debounce(this.onWindowResize, 100).bind(this);
-		this.onScrollDebounced = debounce(this.onScroll, 100).bind(this);
-	},
-	unmounted() {
-		document.removeEventListener("click", this.onDocumentClickHandler);
-		window.removeEventListener("resize", this.onWindowResizeDebounced);
-		window.removeEventListener("scroll", this.onScrollEvent, { capture: true });
-	},
-	methods: {
-		async toggleIsOpen(isOpen) {
-			if (!isOpen) {
-				this.placement = Placement.NotCalculated;
-				this.anchorOffset = null;
-				if (this.focusHandle) {
-					popFocus(this.focusHandle);
-					this.focusHandle = null;
-				}
-				return;
-			}
-			await this.$nextTick();
-			await this.calculatePlacement();
-			this.applyFocus();
-			this.$emit("open");
-		},
-		async calculatePlacement(options) {
-			const popup = getHTMLElementFromVueRef(this.$refs.popup);
-			const wrapper = getHTMLElementFromVueRef(this.$refs.wrapper);
-			const anchor = getElement(this.anchor);
-			if (!anchor) throw new Error("No anchor element found");
-			if (this.forceOverlay || !(this.isMobileSize() || this.forceInline)) {
-				const result = fitInsideArea({
-					area: getContainer(popup, this.container),
-					anchor,
-					target: wrapper,
-					viewport: this.viewport,
-					spacing: 20,
-					candidateOrder: CandidateOrder.Default,
-					allowAnchorOverlap: this.anchorOverlap === "allow"
-				});
-				this.placement = result.placement;
-				if (this.forceOverlay || result.placement !== Placement.Fallback) {
-					wrapper.style.left = `${String(result.x)}px`;
-					if (options?.horizontalOnly) return;
-					wrapper.style.top = `${String(result.y)}px`;
-					if (this.anchorOverlap === "never") this.saveAnchorOffset(wrapper, anchor);
-					return;
-				}
-			}
-			this.teleportDisabled = true;
-			wrapper.style.removeProperty("left");
-			wrapper.style.removeProperty("top");
-			await new Promise((resolve) => setTimeout(resolve, 200));
-			const scrollTarget = popup.closest(".scroll-target");
-			const hasScrollTarget = scrollTarget !== null;
-			const scrollOptions = {
-				top: getScrollToPopup({
-					popup: wrapper,
-					windowInnerHeight: window.innerHeight,
-					scrollTop: hasScrollTarget ? scrollTarget.scrollTop : window.scrollY,
-					spacing: 20
-				}),
-				behavior: "smooth"
-			};
-			if (hasScrollTarget) scrollTarget.scrollTo(scrollOptions);
-			else window.scrollTo(scrollOptions);
-		},
-		applyFocus() {
-			if (!this.focus) return;
-			const wrapper = this.$refs.wrapper;
-			if (!wrapper) return;
-			const focusableElement = getFocusableElement(wrapper, this.focus);
-			if (focusableElement) this.focusHandle = pushFocus(focusableElement);
-		},
-		isMobileSize() {
-			return window.innerWidth < 640;
-		},
-		onDocumentClickHandler() {
-			this.$emit("close", "click-outside");
-		},
-		onWindowResizeDebounced() {},
-		onScrollDebounced(event) {},
-		async onScrollEvent(event) {
-			if (this.anchorOverlap === "never") await this.onScroll(event);
-			else this.onScrollDebounced(event);
-		},
-		async onWindowResize() {
-			await this.recalculatePlacement();
-		},
-		async onScroll(event) {
-			if (!this.isOpen || this.isInline) return;
-			if (event.target instanceof HTMLElement && Boolean(event.target.closest(".popup"))) return;
-			if (this.anchorOverlap === "never") {
-				this.followAnchor();
-				return;
-			}
-			await this.recalculatePlacement({ horizontalOnly: true });
-		},
-		saveAnchorOffset(wrapper, anchor) {
-			const wrapperPosition = getAbsolutePosition(wrapper);
-			const anchorPosition = getAbsolutePosition(anchor);
-			this.anchorOffset = {
-				x: wrapperPosition.x - anchorPosition.x,
-				y: wrapperPosition.y - anchorPosition.y
-			};
-		},
-		followAnchor() {
-			if (!this.anchorOffset) return;
-			const wrapper = getHTMLElementFromVueRef(this.$refs.wrapper);
-			const anchor = getElement(this.anchor);
-			if (!anchor) throw new Error("No anchor element found");
-			const anchorPosition = getAbsolutePosition(anchor);
-			const offsetParent = wrapper.offsetParent?.getBoundingClientRect();
-			const offsetLeft = offsetParent ? offsetParent.left + window.pageXOffset : 0;
-			const offsetTop = offsetParent ? offsetParent.top + window.pageYOffset : 0;
-			wrapper.style.left = `${String(anchorPosition.x + this.anchorOffset.x - offsetLeft)}px`;
-			wrapper.style.top = `${String(anchorPosition.y + this.anchorOffset.y - offsetTop)}px`;
-		},
-		async recalculatePlacement(options) {
-			if (!this.isOpen) return;
-			if (this.forceInline) return;
-			if (this.isInline && this.isMobileSize()) return;
-			if (this.isInline) {
-				this.placement = Placement.NotCalculated;
-				this.teleportDisabled = false;
-				await this.$nextTick();
-			}
-			await this.calculatePlacement(options);
-			const { placement, forceInline, forceOverlay } = this;
-			this.teleportDisabled = isTeleportDisabled({
-				window,
-				placement,
-				forceInline,
-				forceOverlay
-			});
-		},
-		onPopupClickHandler(event) {
-			event.stopPropagation();
-		},
-		onKeyEsc() {
-			this.$emit("close", "escape");
-		},
-		onKeyTab(event) {
-			if (!this.keyboardTrap) return;
-			handleTab(event, getHTMLElementFromVueRef(this.$refs.wrapper));
-		}
-	}
-});
-function _sfc_render$34(_ctx, _cache, $props, $setup, $data, $options) {
-	return _ctx.isOpen ? (openBlock(), createBlock(Teleport, {
-		key: 0,
-		to: _ctx.teleportTarget,
-		disabled: _ctx.teleportDisabled
-	}, [createBaseVNode("div", mergeProps({ ref: "popup" }, _ctx.$attrs, { class: _ctx.popupClasses }), [createBaseVNode("div", {
-		ref: "wrapper",
-		role: "none",
-		class: "popup__wrapper",
-		onClick: _cache[0] || (_cache[0] = (...args) => _ctx.onPopupClickHandler && _ctx.onPopupClickHandler(...args)),
-		onKeyup: _cache[1] || (_cache[1] = withKeys(withModifiers((...args) => _ctx.onKeyEsc && _ctx.onKeyEsc(...args), ["stop"]), ["esc"])),
-		onKeydown: _cache[2] || (_cache[2] = withKeys((...args) => _ctx.onKeyTab && _ctx.onKeyTab(...args), ["tab"]))
-	}, [renderSlot(_ctx.$slots, "default", normalizeProps(guardReactiveProps({
-		toggleIsOpen: _ctx.toggleIsOpen,
-		placement: _ctx.placement
-	})))], 544)], 16)], 8, ["to", "disabled"])) : createCommentVNode("v-if", true);
-}
-var IPopup_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(IPopup_vue_vue_type_script_lang_default, [["render", _sfc_render$34]]);
 function computeArrowOffset(placement, inputIconRect, wrapperRect) {
 	switch (placement) {
 		case Placement.A: return {
@@ -17782,61 +16115,641 @@ var IPopupError_default = /* @__PURE__ */ defineComponent({
 	}
 });
 /**
+* Calculates the number of whole items which fits into this height. The result
+* is clamped to a maximum of 7 items.
+*
+* @internal
+*/
+function numItems(itemHeight, availableHeight, verticalSpacing) {
+	const itemsFit = Math.floor((availableHeight - verticalSpacing) / itemHeight);
+	return Math.min(itemsFit, 7);
+}
+/**
+* @internal
+*/
+function tryBelow(itemHeight, numOfItems, anchor, viewport, verticalSpacing) {
+	const itemsFit = numItems(itemHeight, viewport.y + viewport.height - (anchor.y + anchor.height), verticalSpacing);
+	if (itemsFit < 3) return;
+	const fittedHeight = itemHeight * Math.min(numOfItems, itemsFit);
+	return {
+		left: anchor.x,
+		top: anchor.y + anchor.height,
+		width: anchor.width,
+		height: fittedHeight
+	};
+}
+/**
+* @internal
+*/
+function tryAbove(itemHeight, numOfItems, anchor, viewport, verticalSpacing) {
+	const p1 = viewport.y;
+	const itemsFit = numItems(itemHeight, anchor.y - p1, verticalSpacing);
+	if (itemsFit < 3) return;
+	const fittedHeight = itemHeight * Math.min(numOfItems, itemsFit);
+	return {
+		left: anchor.x,
+		top: anchor.y - fittedHeight - verticalSpacing,
+		width: anchor.width,
+		height: fittedHeight
+	};
+}
+/**
+* @internal
+*/
+function computeListboxRect(anchor, options, root = document.documentElement, { scrollY, scrollX } = window) {
+	const { itemHeight, numOfItems, verticalSpacing } = options;
+	const rect = anchor.getBoundingClientRect();
+	const anchorRect = {
+		x: Math.floor(rect.x + scrollX),
+		y: Math.floor(rect.top + scrollY),
+		width: Math.floor(rect.width),
+		height: Math.floor(rect.height)
+	};
+	const viewportRect = {
+		y: scrollY,
+		height: root.clientHeight
+	};
+	const below = tryBelow(itemHeight, numOfItems, anchorRect, viewportRect, verticalSpacing);
+	if (below) return below;
+	const above = tryAbove(itemHeight, numOfItems, anchorRect, viewportRect, verticalSpacing);
+	if (above) return above;
+}
+var _hoisted_1$66 = ["onKeyup"];
+var _hoisted_2$46 = { ref: "content" };
+var teleportDisabled = false;
+var IPopupListbox_default = /* @__PURE__ */ defineComponent({
+	__name: "IPopupListbox",
+	props: {
+		isOpen: { type: Boolean },
+		anchor: {},
+		numOfItems: {},
+		itemHeight: { default: () => void 0 },
+		activeElement: { default: () => void 0 }
+	},
+	emits: ["close"],
+	setup(__props, { emit: __emit }) {
+		const emit = __emit;
+		const wrapperRef = useTemplateRef("wrapper");
+		const contentRef = useTemplateRef("content");
+		const popupClasses = ["popup", "popup--overlay"];
+		const teleportTarget = computed(() => config.teleportTarget);
+		const debouncedOnResize = debounce(onResize, 100);
+		const debouncedOnScroll = debounce(onScroll, 100);
+		let guessedItemHeight = void 0;
+		let verticalSpacing = void 0;
+		useEventListener(__props.anchor, "keyup", onKeyEsc);
+		watchEffect(() => {
+			if (!wrapperRef.value || __props.activeElement === void 0) return;
+			const centerPosition = __props.activeElement.offsetTop - (wrapperRef.value.getBoundingClientRect().height - __props.activeElement.getBoundingClientRect().height) / 2;
+			if (!isElementInsideViewport(wrapperRef.value)) wrapperRef.value.scrollIntoView({
+				behavior: "instant",
+				block: "nearest"
+			});
+			wrapperRef.value.scrollTo({
+				top: centerPosition,
+				behavior: "instant"
+			});
+		});
+		function addListeners() {
+			document.addEventListener("click", onDocumentClickHandler);
+			window.addEventListener("resize", debouncedOnResize);
+			window.addEventListener("scroll", debouncedOnScroll, { capture: true });
+		}
+		function removeListeners() {
+			document.removeEventListener("click", onDocumentClickHandler);
+			window.removeEventListener("resize", debouncedOnResize);
+			window.removeEventListener("scroll", debouncedOnScroll, { capture: true });
+		}
+		function isElementInsideViewport(element) {
+			const rect = element.getBoundingClientRect();
+			const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+			const windowWidth = window.innerWidth || document.documentElement.clientWidth;
+			const insideX = rect.left >= 0 && rect.left + rect.width <= windowWidth;
+			const insideY = rect.top >= 0 && rect.top + rect.height <= windowHeight;
+			return insideX && insideY;
+		}
+		watchEffect(() => {
+			if (__props.isOpen) {
+				calculatePosition();
+				setTimeout(() => {
+					if (__props.isOpen) addListeners();
+				}, 0);
+			} else removeListeners();
+		});
+		watch(() => __props.numOfItems, (oldValue, newValue) => {
+			if (oldValue !== newValue && __props.isOpen) calculatePosition();
+		});
+		onUnmounted(removeListeners);
+		function onDocumentClickHandler() {
+			emit("close");
+		}
+		function onResize() {
+			if (__props.isOpen) calculatePosition();
+		}
+		function onScroll(event) {
+			if (event.target instanceof HTMLElement && Boolean(event.target.closest(".popup"))) return;
+			calculatePosition({ horizontalOnly: true });
+		}
+		function onKeyEsc(event) {
+			if (event.key === "Escape") emit("close");
+		}
+		function guessItemHeight(numOfItems, contentWrapper) {
+			return Math.ceil(contentWrapper.clientHeight / numOfItems);
+		}
+		function calculatePosition(options) {
+			var _offsetRect$x, _offsetRect$top;
+			const wrapperElement = wrapperRef.value;
+			const contentWrapper = contentRef.value;
+			if (!__props.anchor || !wrapperElement || !contentWrapper) return;
+			let contentItemHeigth = __props.itemHeight;
+			if (!contentItemHeigth) {
+				if (!guessedItemHeight) guessedItemHeight = guessItemHeight(__props.numOfItems, contentWrapper);
+				contentItemHeigth = guessedItemHeight;
+			}
+			if (verticalSpacing === void 0) {
+				const absWrapper = getAbsolutePosition(wrapperElement);
+				const { marginTop, marginBottom } = getComputedStyle(wrapperElement);
+				const marginTotal = Number.parseInt(marginTop, 10) + Number.parseInt(marginBottom, 10);
+				verticalSpacing = Math.ceil(absWrapper.height - contentItemHeigth * __props.numOfItems) + marginTotal;
+			}
+			wrapperElement.style.overflowY = "auto";
+			wrapperElement.style.overflowX = "hidden";
+			wrapperElement.style.left = "0px";
+			const rect = computeListboxRect(__props.anchor, {
+				itemHeight: contentItemHeigth,
+				numOfItems: __props.numOfItems,
+				verticalSpacing
+			});
+			if (!rect) return;
+			const { top, left, width, height } = rect;
+			const offsetRect = wrapperElement.offsetParent?.getBoundingClientRect();
+			const offsetLeft = Math.floor(((_offsetRect$x = offsetRect?.x) !== null && _offsetRect$x !== void 0 ? _offsetRect$x : 0) + window.scrollX);
+			const offSetTop = Math.floor(((_offsetRect$top = offsetRect?.top) !== null && _offsetRect$top !== void 0 ? _offsetRect$top : 0) + window.scrollY);
+			wrapperElement.style.left = `${String(left - offsetLeft)}px`;
+			if (options?.horizontalOnly) return;
+			wrapperElement.style.top = `${String(top - offSetTop)}px`;
+			wrapperElement.style.width = `${String(width)}px`;
+			contentWrapper.style.maxHeight = `${String(height)}px`;
+			contentWrapper.style.width = `${String(width)}px`;
+		}
+		return (_ctx, _cache) => {
+			return __props.isOpen ? (openBlock(), createBlock(Teleport, {
+				key: 0,
+				to: teleportTarget.value,
+				disabled: teleportDisabled
+			}, [createBaseVNode("div", {
+				ref: "popup",
+				class: normalizeClass(popupClasses)
+			}, [createBaseVNode("div", mergeProps({ ref: "wrapper" }, _ctx.$attrs, {
+				class: "popup__wrapper",
+				tabindex: "0",
+				onKeyup: withKeys(withModifiers(onKeyEsc, ["stop"]), ["esc"]),
+				onClick: _cache[0] || (_cache[0] = withModifiers(() => {}, ["stop"]))
+			}), [createBaseVNode("div", _hoisted_2$46, [renderSlot(_ctx.$slots, "default")], 512)], 16, _hoisted_1$66)], 512)], 8, ["to"])) : createCommentVNode("v-if", true);
+		};
+	}
+});
+function filterOptions(options, filter, selectMode) {
+	if (isEmpty(filter) || selectMode) return options;
+	const filterLowerCased = filter.toLowerCase();
+	return options.filter((it) => it.toLowerCase().includes(filterLowerCased));
+}
+var $t$1 = useTranslate();
+/**
+* @public
+*/
+function useCombobox(inputRef, options, onOptionSelected) {
+	if (options.value === void 0) return {
+		dropdownId: "",
+		dropdownIsOpen: /* @__PURE__ */ ref(false),
+		dropdownOptions: /* @__PURE__ */ ref([]),
+		activeOptionId: "",
+		activeOption: /* @__PURE__ */ ref(null),
+		toggleDropdown() {},
+		selectOption() {},
+		closeDropdown() {}
+	};
+	useEventListener(inputRef, "click", onInputClick);
+	useEventListener(inputRef, "focus", onInputFocus);
+	useEventListener(inputRef, "keydown", onInputKeyDown);
+	useEventListener(inputRef, "keyup", onInputKeyUp);
+	const dropdownId = ElementIdService.generateElementId();
+	const dropdownIsOpen = /* @__PURE__ */ ref(false);
+	const activeOptionId = ElementIdService.generateElementId();
+	const activeOption = /* @__PURE__ */ ref(null);
+	const filter = /* @__PURE__ */ ref("");
+	const selectMode = /* @__PURE__ */ ref(false);
+	const selectedOption = /* @__PURE__ */ ref(null);
+	const dropdownOptions = computed(() => {
+		var _options$value;
+		return filterOptions((_options$value = options.value) !== null && _options$value !== void 0 ? _options$value : [], filter.value, selectMode.value);
+	});
+	const hasOptions = computed(() => {
+		return dropdownOptions.value.length > 0;
+	});
+	const hasMultipleOptions = computed(() => {
+		return dropdownOptions.value.length > 1;
+	});
+	watchEffect(() => {
+		if (!inputRef.value) return;
+		inputRef.value.setAttribute("aria-expanded", String(dropdownIsOpen.value));
+		if (dropdownIsOpen.value) inputRef.value.setAttribute("aria-controls", dropdownId);
+		else inputRef.value.removeAttribute("aria-controls");
+	});
+	watchEffect(() => {
+		if (!inputRef.value) return;
+		if (activeOption.value) inputRef.value.setAttribute("aria-activedescendant", activeOptionId);
+		else inputRef.value.removeAttribute("aria-activedescendant");
+	});
+	watchEffect(() => {
+		if (!inputRef.value) return;
+		let description = selectMode.value ? `${$t$1("fkui.combobox.selected", "Valt förslag")} ` : "";
+		if (isEmpty(filter.value) || selectMode.value) description += $t$1("fkui.combobox.listDetails", `Det finns {{ count }} förslag. Använd uppåtpil och nedåtpil för att navigera bland förslagen.`, { count: options.value ? options.value.length : 0 });
+		else if (hasOptions.value) description += $t$1("fkui.combobox.matchesListDetails", `Det finns {{ count }} förslag som matchar. Använd uppåtpil och nedåtpil för att navigera bland förslagen.`, { count: dropdownOptions.value.length });
+		else description = $t$1("fkui.combobox.noMatchesListDetails", "Det finns inga förslag som matchar.");
+		inputRef.value.setAttribute("aria-description", description);
+	});
+	onMounted(() => {
+		if (!inputRef.value) throw new Error("missing input ref");
+		filter.value = inputRef.value.value;
+		inputRef.value.setAttribute("role", "combobox");
+		inputRef.value.setAttribute("aria-autocomplete", "list");
+	});
+	return {
+		dropdownId,
+		dropdownIsOpen,
+		dropdownOptions,
+		activeOptionId,
+		activeOption,
+		toggleDropdown,
+		selectOption,
+		closeDropdown: close
+	};
+	function selectOption(value) {
+		selectedOption.value = value;
+		if (!selectedOption.value) return;
+		close();
+		filter.value = selectedOption.value;
+		selectMode.value = true;
+		if (onOptionSelected) onOptionSelected(value);
+	}
+	async function openSelected(fallback = null) {
+		if (!hasOptions.value) return;
+		dropdownIsOpen.value = true;
+		await nextTick();
+		if (selectMode.value) activeOption.value = filter.value;
+		else if (fallback === "first") activeOption.value = dropdownOptions.value[0];
+		else if (fallback === "last") activeOption.value = dropdownOptions.value.at(-1);
+		else activeOption.value = null;
+		inputRef.value?.focus();
+	}
+	function close() {
+		dropdownIsOpen.value = false;
+		activeOption.value = null;
+	}
+	function toggleDropdown() {
+		if (!dropdownIsOpen.value) {
+			const input = inputRef.value;
+			if (!input) return;
+			filter.value = input.value;
+			if (options.value) selectMode.value = options.value.includes(filter.value);
+			else selectMode.value = false;
+			openSelected();
+		} else close();
+	}
+	function setNextOption() {
+		if (activeOption.value && hasMultipleOptions.value) {
+			const index = dropdownOptions.value.indexOf(activeOption.value);
+			if (index === dropdownOptions.value.length - 1) activeOption.value = dropdownOptions.value[0];
+			else activeOption.value = dropdownOptions.value[index + 1];
+		} else activeOption.value = dropdownOptions.value[0];
+	}
+	function setPreviousOption() {
+		if (activeOption.value && hasMultipleOptions.value) {
+			const index = dropdownOptions.value.indexOf(activeOption.value);
+			if (index === 0) activeOption.value = dropdownOptions.value.at(-1);
+			else activeOption.value = dropdownOptions.value[index - 1];
+		} else activeOption.value = dropdownOptions.value.at(-1);
+	}
+	function onInputClick() {
+		toggleDropdown();
+	}
+	async function onInputFocus() {
+		var _inputRef$value$value;
+		await nextTick();
+		filter.value = (_inputRef$value$value = inputRef.value?.value) !== null && _inputRef$value$value !== void 0 ? _inputRef$value$value : "";
+		if (options.value) selectMode.value = options.value.includes(filter.value);
+		else selectMode.value = false;
+	}
+	function onInputKeyDown(event) {
+		if (event.ctrlKey || event.shiftKey) return;
+		let flag = false;
+		switch (event.key) {
+			case "Enter":
+				if (dropdownIsOpen.value) {
+					if (activeOption.value) {
+						inputRef.value?.dispatchEvent(new CustomEvent("optionSelect", {
+							bubbles: false,
+							detail: activeOption.value
+						}));
+						selectOption(activeOption.value);
+						flag = true;
+					}
+					close();
+				}
+				break;
+			case "Down":
+			case "ArrowDown":
+				if (dropdownIsOpen.value) setNextOption();
+				else openSelected("first");
+				flag = true;
+				break;
+			case "Up":
+			case "ArrowUp":
+				if (dropdownIsOpen.value) setPreviousOption();
+				else openSelected("last");
+				flag = true;
+				break;
+			case "Esc":
+			case "Escape":
+				if (dropdownIsOpen.value) close();
+				flag = true;
+				break;
+			case "Tab": if (dropdownIsOpen.value) close();
+		}
+		if (!flag) return;
+		event.stopPropagation();
+		event.preventDefault();
+	}
+	function onInputKeyUp() {
+		if (!inputRef.value) throw new Error("missing input ref");
+		if (filter.value === inputRef.value.value) return;
+		filter.value = inputRef.value.value;
+		activeOption.value = null;
+		selectMode.value = false;
+		if (!dropdownIsOpen.value) openSelected();
+		else if (!hasOptions.value) close();
+	}
+}
+var _hoisted_1$62 = { class: "combobox" };
+var _hoisted_2$44 = ["id"];
+var _hoisted_3$33 = [
+	"id",
+	"aria-selected",
+	"onClick"
+];
+var IComboboxDropdown_default = /* @__PURE__ */ defineComponent({
+	__name: "IComboboxDropdown",
+	props: {
+		id: {},
+		isOpen: { type: Boolean },
+		options: {},
+		activeOption: {},
+		activeOptionId: {},
+		inputNode: {}
+	},
+	emits: ["select", "close"],
+	setup(__props, { emit: __emit }) {
+		const emit = __emit;
+		const listboxRef = useTemplateRef("listbox");
+		const activeElement = /* @__PURE__ */ ref();
+		function isOptionActive(item) {
+			return item === __props.activeOption;
+		}
+		function onOptionClick(value) {
+			emit("select", value);
+		}
+		function onListboxClose() {
+			emit("close");
+		}
+		watchEffect(async () => {
+			if (__props.activeOption === null) return;
+			await nextTick();
+			const activeOptionNode = listboxRef.value?.querySelector(`#${__props.activeOptionId}`);
+			activeElement.value = activeOptionNode !== null && activeOptionNode !== void 0 ? activeOptionNode : void 0;
+		});
+		return (_ctx, _cache) => {
+			return openBlock(), createElementBlock("div", _hoisted_1$62, [createVNode(unref(IPopupListbox_default), {
+				"is-open": __props.isOpen,
+				anchor: __props.inputNode,
+				"num-of-items": __props.options.length,
+				"active-element": activeElement.value,
+				class: "combobox__listbox",
+				onClose: onListboxClose
+			}, {
+				default: withCtx(() => [createBaseVNode("ul", {
+					id: __props.id,
+					ref: "listbox",
+					role: "listbox",
+					"aria-label": "Förslag",
+					class: "combobox__listbox__list"
+				}, [(openBlock(true), createElementBlock(Fragment, null, renderList(__props.options, (item) => {
+					return openBlock(), createElementBlock("li", {
+						id: isOptionActive(item) ? __props.activeOptionId : void 0,
+						key: item,
+						role: "option",
+						"aria-selected": isOptionActive(item) ? "true" : void 0,
+						class: normalizeClass(["combobox__listbox__option", { "combobox__listbox__option--highlight": isOptionActive(item) }]),
+						onClick: withModifiers(($event) => onOptionClick(item), ["stop", "prevent"]),
+						onMousedown: _cache[0] || (_cache[0] = withModifiers(() => {}, ["stop", "prevent"]))
+					}, toDisplayString(item), 43, _hoisted_3$33);
+				}), 128))], 8, _hoisted_2$44)]),
+				_: 1
+			}, 8, [
+				"is-open",
+				"anchor",
+				"num-of-items",
+				"active-element"
+			])]);
+		};
+	}
+});
+var _hoisted_1$61 = ["aria-label"];
+var IComboboxToggleButton_default = /* @__PURE__ */ defineComponent({
+	__name: "IComboboxToggleButton",
+	props: { isOpen: { type: Boolean } },
+	emits: ["toggle"],
+	setup(__props, { emit: __emit }) {
+		const emit = __emit;
+		const ariaLabel = useTranslate()("fkui.combobox.toggle", "Öppna förslagen");
+		return (_ctx, _cache) => {
+			return openBlock(), createElementBlock("button", {
+				class: "combobox__button",
+				type: "button",
+				"aria-label": unref(ariaLabel),
+				tabindex: "-1",
+				onClick: _cache[0] || (_cache[0] = ($event) => emit("toggle"))
+			}, [createVNode(unref(FIcon_default), {
+				name: "arrow-down",
+				rotate: __props.isOpen ? "180" : void 0,
+				class: "text-field__icon"
+			}, null, 8, ["rotate"])], 8, _hoisted_1$61);
+		};
+	}
+});
+/**
 * @internal
 */
 var tooltipAttachTo = Symbol("tooltipAttachTo");
 TranslationService.provider.translate("fkui.tooltip.close", "Stäng");
-/**
-* @internal
-*/
-function* contentClasses(options) {
-	const { hasRadiobutton, hasCheckbox, contentClass } = options;
-	yield "fieldset__content";
-	if (hasRadiobutton) yield "radio-button-group__content";
-	if (hasCheckbox) yield "checkbox-group__content";
-	yield contentClass;
-}
-/**
-* @internal
-*/
-function* labelClasses(options) {
-	const { labelClass } = options;
-	yield "fieldset__label";
-	yield labelClass;
-}
-/**
-* @internal
-*/
-var injectionKeys = {
-	sharedName: Symbol("sharedName"),
-	showDetails: Symbol("showDetails"),
-	getFieldsetLabelText: Symbol("getFieldsetLabelText")
+var FLabel_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
+	name: "FLabel",
+	components: { FIcon: FIcon_default },
+	props: { 
+	/**
+	* The id for the form element the label is bound to.
+	*/
+for: {
+		type: String,
+		required: false,
+		default: void 0
+	} },
+	setup() {
+		provide(tooltipAttachTo, useTemplateRef("tooltipAttachTo"));
+	},
+	data() {
+		return {
+			descriptionClass: ["label__description"],
+			formatDescriptionClass: ["label__description", "label__description--format"]
+		};
+	},
+	computed: {
+		forProperty() {
+			return this.for;
+		},
+		hasDefaultSlot() {
+			return hasSlot(this, "default");
+		},
+		hasErrorMessageSlot() {
+			return hasSlot(this, "error-message");
+		},
+		hasDescriptionSlot() {
+			return hasSlot(this, "description");
+		}
+	}
+});
+var _hoisted_1$55 = { key: 0 };
+var _hoisted_2$39 = {
+	key: 0,
+	ref: "tooltipAttachTo"
 };
+var _hoisted_3$28 = ["for"];
+var _hoisted_4$22 = ["for"];
+var _hoisted_5$17 = {
+	key: 0,
+	class: "label__message label__message--error"
+};
+var _hoisted_6$14 = ["for"];
+var _hoisted_7$11 = {
+	key: 0,
+	class: "label__message label__message--error"
+};
+function _sfc_render$26(_ctx, _cache, $props, $setup, $data, $options) {
+	const _component_f_icon = resolveComponent("f-icon");
+	return _ctx.$slots.tooltip ? (openBlock(), createElementBlock("div", _hoisted_1$55, [
+		_ctx.hasDefaultSlot ? (openBlock(), createElementBlock("div", _hoisted_2$39, [createBaseVNode("label", {
+			class: "label",
+			for: _ctx.forProperty
+		}, [renderSlot(_ctx.$slots, "default")], 8, _hoisted_3$28)], 512)) : createCommentVNode("v-if", true),
+		_cache[2] || (_cache[2] = createTextVNode()),
+		renderSlot(_ctx.$slots, "tooltip"),
+		_cache[3] || (_cache[3] = createTextVNode()),
+		_ctx.hasDescriptionSlot || _ctx.hasErrorMessageSlot ? (openBlock(), createElementBlock("label", {
+			key: 1,
+			class: "label sr-separator",
+			for: _ctx.forProperty
+		}, [
+			renderSlot(_ctx.$slots, "description", {
+				descriptionClass: _ctx.descriptionClass,
+				formatDescriptionClass: _ctx.formatDescriptionClass
+			}),
+			_cache[1] || (_cache[1] = createTextVNode()),
+			_ctx.hasErrorMessageSlot ? (openBlock(), createElementBlock("span", _hoisted_5$17, [
+				createVNode(_component_f_icon, {
+					class: "label__icon--left",
+					name: "error"
+				}),
+				_cache[0] || (_cache[0] = createTextVNode()),
+				renderSlot(_ctx.$slots, "error-message")
+			])) : createCommentVNode("v-if", true)
+		], 8, _hoisted_4$22)) : createCommentVNode("v-if", true)
+	])) : (openBlock(), createElementBlock("label", {
+		key: 1,
+		class: "label",
+		for: _ctx.forProperty
+	}, [
+		renderSlot(_ctx.$slots, "default"),
+		_cache[5] || (_cache[5] = createTextVNode()),
+		renderSlot(_ctx.$slots, "description", {
+			descriptionClass: _ctx.descriptionClass,
+			formatDescriptionClass: _ctx.formatDescriptionClass
+		}),
+		_cache[6] || (_cache[6] = createTextVNode()),
+		_ctx.hasErrorMessageSlot ? (openBlock(), createElementBlock("span", _hoisted_7$11, [
+			createVNode(_component_f_icon, {
+				class: "label__icon--left",
+				name: "error"
+			}),
+			_cache[4] || (_cache[4] = createTextVNode()),
+			renderSlot(_ctx.$slots, "error-message")
+		])) : createCommentVNode("v-if", true)
+	], 8, _hoisted_6$14));
+}
+var FLabel_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(FLabel_vue_vue_type_script_lang_default, [["render", _sfc_render$26]]);
+String.fromCharCode;
+function resolveWidthClass(words, inline) {
+	return inline ? void 0 : words.split(" ").map((word) => `i-width-${word}`).join(" ");
+}
+function setCursorAtEnd(input) {
+	input.setSelectionRange(input.value.length, input.value.length);
+}
 /**
-* Inject the closest {@link FFieldset} API.
-*
-* If there is no `FFieldset` ancestor all injected calls return default values.
+* Setup logic used by `FTextField`.
+* Components extending `FTextField` reuse the same setup.
 *
 * @public
 */
-function useFieldset() {
+function useTextFieldSetup(props) {
+	const inputNode = useTemplateRef("input");
+	const textFieldTableMode = inject("textFieldTableMode", false);
+	const viewValue = /* @__PURE__ */ ref("");
+	async function onOptionSelected(value) {
+		if (!inputNode.value) return;
+		viewValue.value = value;
+		await nextTick();
+		inputNode.value.focus();
+		setCursorAtEnd(inputNode.value);
+		inputNode.value.dispatchEvent(new CustomEvent("pending-validity", { bubbles: false }));
+	}
+	const { dropdownId, dropdownIsOpen, dropdownOptions, activeOptionId, activeOption, toggleDropdown, selectOption, closeDropdown } = useCombobox(inputNode, /* @__PURE__ */ toRef(props, "options"), onOptionSelected);
 	return {
-		sharedName: inject(injectionKeys.sharedName, void 0),
-		showDetails: inject(injectionKeys.showDetails, "never"),
-		getFieldsetLabelText: inject(injectionKeys.getFieldsetLabelText, () => void 0)
+		textFieldTableMode,
+		viewValue,
+		onOptionSelected,
+		dropdownId,
+		dropdownIsOpen,
+		dropdownOptions,
+		activeOptionId,
+		activeOption,
+		toggleDropdown,
+		selectOption,
+		closeDropdown
 	};
 }
-function isEqual$1(a, b) {
-	if (a.length !== b.length) return false;
-	return a.every((_, i) => a[i] === b[i]);
-}
-var FFieldset_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
-	name: "FFieldset",
-	components: { FIcon: FIcon_default },
-	mixins: [TranslationMixin],
+var FTextField_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
+	name: "FTextField",
+	components: {
+		FLabel: FLabel_default,
+		FIcon: FIcon_default,
+		IPopupError: IPopupError_default,
+		IComboboxDropdown: IComboboxDropdown_default,
+		IComboboxToggleButton: IComboboxToggleButton_default
+	},
+	inheritAttrs: false,
 	props: {
 		/**
-		* The id for the fieldset id attribute.
+		* The id for the input id attribute.
+		* The id for the label for attribute.
 		* If the prop is not set a random value will be generated.
 		*/
 		id: {
@@ -17845,3398 +16758,461 @@ var FFieldset_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
 			default: () => ElementIdService.generateElementId()
 		},
 		/**
-		* Name provided to child content as `sharedName` for optional usage (it will not be set on the fieldset element).
-		* For radio inputs this is a shortcut to specify the shared name attribute at one place,
-		* instead of repeatedly setting the name attribute on each radio input.
+		* Show the component inline.
 		*/
-		name: {
+		inline: {
+			type: Boolean,
+			required: false
+		},
+		/**
+		* The value for the input.
+		* If the prop is not used or set to undefined
+		* or null then the default value will be used.
+		*/
+		modelValue: {
+			type: [
+				String,
+				Number,
+				null
+			],
+			required: false,
+			default: ""
+		},
+		/**
+		* The type used for the input.
+		* If the prop is not set text will be used.
+		*/
+		type: {
 			type: String,
+			required: false,
+			default: "text"
+		},
+		/**
+		* - The `formatter` function must only be used on a component that uses validation.
+		* - The `formatter` function acts differently depending on if the `parser` function is defined or not.
+		*
+		* | formatter without parser | formatter with parser |
+		* | ----- | -----|
+		* | modelvalue = parsed viewvalue using formatter function | modelvalue = parsed viewvalue using parser function |
+		* | viewvalue = modelvalue (where modelvalue is already parsed) | viewvalue = formatted modelvalue using formatter function (where modelvalue is already parsed) |
+		*/
+		formatter: {
+			type: Function,
 			required: false,
 			default: void 0
 		},
 		/**
-		* The CSS classes for the label, description and error-message slot.
-		*/
-		labelClass: {
-			type: String,
-			required: false,
-			default: ""
-		},
-		/**
-		* The CSS classes for the default slot.
-		*/
-		contentClass: {
-			type: String,
-			required: false,
-			default: ""
-		},
-		/**
-		* Aligns underlying items horizontally.
-		* Supported by radiobuttons and chip layout.
-		*/
-		horizontal: {
-			type: Boolean,
-			required: false
-		},
-		/**
-		* Displays radio and checkbox content with chip layout.
-		*/
-		chip: {
-			type: Boolean,
-			required: false
-		},
-		/**
-		* Displays a box with border around radiobuttons and checkboxes.
-		*/
-		border: {
-			type: Boolean,
-			required: false
-		},
-		/**
-		* Sets visibility behaviour for details slot in selectable child items. By default details slot is not rendered.
+		* - The `parser` function must only be used on a component that uses validation.
+		* - The `parser` function acts differently depending on if the `formatter` function is defined or not.
+		*   - For parser combined with formatter, refer to formatter prop doc.
 		*
-		* - `never` (default) - Never show item details.
-		* - `when-selected` - Show item details when selected.
-		* - `always` - Always show item details.
+		* | parser without formatter |
+		* | ----- |
+		* | modelvalue = parsed viewvalue using parser function |
+		* | viewvalue = never updated except when modelvalue differs from parsed viewvalue |
 		*/
-		showDetails: {
+		parser: {
+			type: Function,
+			required: false,
+			default: void 0
+		},
+		/**
+		* Set responsive width for label section.
+		*
+		* ```
+		* label-width="md-9 lg-6"
+		* ```
+		*/
+		labelWidth: {
 			type: String,
-			default: "never",
-			validator(value) {
-				return [
-					"never",
-					"when-selected",
-					"always"
-				].includes(value);
-			}
+			required: false,
+			default: "sm-12"
+		},
+		/**
+		* Set responsive width for input section that wraps input element and icons.
+		*
+		* ```
+		* input-width="md-6 lg-3"
+		* ```
+		*/
+		inputWidth: {
+			type: String,
+			required: false,
+			default: "sm-12"
+		},
+		/**
+		* List of options.
+		*
+		* When set, the user can select a value from the list of options and filter while typing.
+		*
+		* If options will be set at a later time, initially specify as an empty array.
+		*
+		* If a formatter is used by the component, make sure the options are formatted as well.
+		*/
+		options: {
+			type: Array,
+			required: false,
+			default: () => void 0
+		},
+		/**
+		* Disables the text field.
+		*/
+		disabled: {
+			type: Boolean,
+			required: false
 		}
 	},
+	emits: [
+		"blur",
+		"change",
+		"update:modelValue"
+	],
 	setup(props) {
-		const slots = useSlots();
-		provide(injectionKeys.sharedName, props.name);
-		provide(injectionKeys.showDetails, props.showDetails);
-		provide(injectionKeys.getFieldsetLabelText, () => {
-			return renderSlotText(slots.label);
-		});
-		provide(tooltipAttachTo, useTemplateRef("tooltipAttachTo"));
+		const { textFieldTableMode, viewValue, onOptionSelected, dropdownId, dropdownIsOpen, dropdownOptions, activeOptionId, activeOption, toggleDropdown, selectOption, closeDropdown } = useTextFieldSetup(props);
+		return {
+			textFieldTableMode,
+			viewValue,
+			onOptionSelected,
+			dropdownId,
+			dropdownIsOpen,
+			dropdownOptions,
+			activeOptionId,
+			activeOption,
+			toggleDropdown,
+			selectOption,
+			closeDropdown
+		};
 	},
 	data() {
 		return {
-			validity: { validityMode: "INITIAL" },
-			descriptionClass: ["label__description"],
-			formatDescriptionClass: ["label__description", "label__description--format"],
-			validityElement: null,
-			dispatchObject: {},
-			detail: {},
-			hasDocumentListener: false,
-			legendKey: 1,
-			oldMessage: "",
-			children: new Array(),
-			hasCheckbox: false,
-			hasRadiobutton: false
+			showErrorPopup: false,
+			lastModelValue: "",
+			validationMessage: "",
+			validityMode: "INITIAL",
+			isAfterInitialRender: false,
+			defaultText: "",
+			descriptionText: "",
+			descriptionScreenReaderText: "",
+			discreteDescriptionText: "",
+			discreteDescriptionScreenReaderText: "",
+			dropdownOpenedWithoutVisibleError: false
 		};
 	},
 	computed: {
+		showPopupError() {
+			return this.textFieldTableMode && this.hasError && this.showErrorPopup;
+		},
+		labelClass() {
+			return this.textFieldTableMode ? "sr-only" : "";
+		},
+		isValid() {
+			return this.validityMode === "VALID";
+		},
 		hasError() {
-			return this.validity.validityMode === "ERROR";
+			if (this.dropdownIsOpen && this.dropdownOpenedWithoutVisibleError) return false;
+			return this.validityMode === "ERROR";
 		},
-		hasErrorMessageSlot() {
-			return hasSlot(this, "error-message");
-		},
-		hasTooltipSlot() {
-			return Boolean(this.$slots.tooltip);
-		},
-		hasDescriptionSlot() {
-			return hasSlot(this, "description");
-		},
-		legendClass() {
-			return this.hasTooltipSlot ? ["sr-only"] : this.groupLabelClass;
-		},
-		groupLabelClass() {
-			return Array.from(labelClasses(this));
-		},
-		groupLabelClassTooltip() {
-			if (this.hasDescriptionSlot || this.hasErrorMessageSlot || this.hasError) return [];
-			return this.groupLabelClass;
-		},
-		groupContentClass() {
-			return Array.from(contentClasses(this));
-		},
-		classes() {
-			const { hasRadiobutton, hasCheckbox, horizontal, chip, border } = this;
+		rootClass() {
 			return {
-				"radio-button-group": hasRadiobutton,
-				"radio-button-group--chip": chip && hasRadiobutton,
-				"radio-button-group--horizontal": horizontal && hasRadiobutton,
-				"radio-button-group--border": border && hasRadiobutton,
-				"checkbox-group": hasCheckbox,
-				"checkbox-group--chip": chip && hasCheckbox,
-				"checkbox-group--horizontal": horizontal && hasCheckbox,
-				"checkbox-group--border": border && hasCheckbox
+				"text-field--error": this.hasError,
+				"text-field--inline": this.inline,
+				"text-field--table": this.textFieldTableMode
 			};
 		},
-		checkedChildren() {
-			return this.children.filter((child) => child.checked);
+		labelWrapperClass() {
+			return resolveWidthClass(this.labelWidth, this.inline);
 		},
-		debouncedUpdateChildren() {
-			return debounce(this.updateCheckboxChildren.bind(this), 150);
+		inputWrapperClass() {
+			return resolveWidthClass(this.inputWidth, this.inline);
 		},
-		numberOfCheckboxesScreenReaderText() {
-			return this.$t("fkui.checkbox-group.count", "Grupp med {{ count }} kryssrutor", { count: String(this.children.length) });
+		isModelUpdatedProgrammatically() {
+			return this.lastModelValue !== this.modelValue;
 		}
 	},
-	async mounted() {
-		await this.$nextTick();
-		const types = new Set(Array.from(this.$el.querySelectorAll(`input[type="checkbox"], input[type="radio"]`), (it) => it.getAttribute("type")));
-		this.hasCheckbox = types.has("checkbox");
-		this.hasRadiobutton = types.has("radio");
-		if (this.hasCheckbox) this.updateCheckboxChildren();
+	watch: {
+		modelValue: {
+			immediate: true,
+			handler() {
+				if (this.modelValue === void 0 || this.modelValue === null) {
+					this.viewValue = "";
+					return;
+				}
+				if (!this.isModelUpdatedProgrammatically) return;
+				this.setViewValueToFormattedValueOrFallbackToValue();
+				this.lastModelValue = this.modelValue;
+			}
+		},
+		dropdownIsOpen: { handler() {
+			if (this.dropdownIsOpen) this.dropdownOpenedWithoutVisibleError = this.validityMode === "INITIAL";
+		} }
 	},
-	updated() {
-		if (this.hasCheckbox) this.debouncedUpdateChildren();
+	beforeUpdate() {
+		this.isAfterInitialRender = true;
 	},
 	methods: {
+		onDropdownSelect(value) {
+			this.selectOption(value);
+			this.$emit("update:modelValue", value);
+			this.$emit("change", value);
+		},
+		onDropdownClose() {
+			this.closeDropdown();
+		},
+		onInputSelect(event) {
+			const targetEvent = event;
+			this.$emit("update:modelValue", targetEvent.detail);
+			this.$emit("change", targetEvent.detail);
+		},
+		getErrorPopupAnchor() {
+			return this.$refs.input;
+		},
+		closePopupError() {
+			this.showErrorPopup = false;
+		},
+		async onChange() {
+			if (!this.$refs.input) return;
+			const element = this.$refs.input;
+			if (Object.hasOwn(element.dataset, "validation")) return;
+			this.$emit("update:modelValue", this.viewValue);
+			await this.$nextTick();
+			this.$emit("change", this.viewValue);
+		},
+		onFocus() {
+			this.showErrorPopup = true;
+		},
+		async onBlur() {
+			this.showErrorPopup = false;
+			if (!this.$refs.input) return;
+			const element = this.$refs.input;
+			if (Object.hasOwn(element.dataset, "validation")) return;
+			this.$emit("update:modelValue", this.viewValue);
+			await this.$nextTick();
+			this.$emit("blur", this.viewValue);
+		},
 		async onValidity({ detail }) {
+			this.validationMessage = detail.validationMessage;
+			this.validityMode = detail.validityMode;
+			if (detail.nativeEvent === "change" || detail.nativeEvent === "blur") {
+				let newModelValue;
+				if (detail.isValid) newModelValue = this.resolveNewModelValue(this.viewValue);
+				else newModelValue = this.viewValue;
+				this.lastModelValue = newModelValue;
+				this.$emit("update:modelValue", newModelValue);
+				await this.$nextTick();
+				this.$emit(detail.nativeEvent, newModelValue);
+				if (detail.isValid) this.syncViewValueAfterModelUpdate(newModelValue);
+			}
+			this.triggerComponentValidityEvent(detail);
+		},
+		onPendingValidity() {
+			this.validityMode = "INITIAL";
+		},
+		async onValidationConfigUpdate() {
+			if (!this.isAfterInitialRender) return;
+			await this.$nextTick();
+			if (!this.$refs.input) return;
+			ValidationService.validateElement(this.$refs.input);
+		},
+		resolveNewModelValue(viewValue) {
+			const trimmedViewValue = viewValue.trim();
+			if (trimmedViewValue === "") return "";
+			if (isSet(this.parser)) {
+				var _this$parser;
+				return (_this$parser = this.parser(trimmedViewValue)) !== null && _this$parser !== void 0 ? _this$parser : trimmedViewValue;
+			}
+			if (isSet(this.formatter)) {
+				var _this$formatter;
+				return (_this$formatter = this.formatter(trimmedViewValue)) !== null && _this$formatter !== void 0 ? _this$formatter : trimmedViewValue;
+			}
+			return trimmedViewValue;
+		},
+		syncViewValueAfterModelUpdate(newModelValue) {
+			if (newModelValue === "") this.viewValue = "";
+			else if (isSet(this.parser)) {
+				if (isSet(this.formatter)) this.viewValue = this.formatter(newModelValue) || this.viewValue;
+			} else this.viewValue = String(newModelValue);
+		},
+		triggerComponentValidityEvent(validityEvent) {
 			var _renderSlotText;
-			if (detail.target !== this.$el) return;
-			this.detail = detail;
-			await this.$nextTick();
-			const errorMessage = (_renderSlotText = renderSlotText(this.$slots.label)) !== null && _renderSlotText !== void 0 ? _renderSlotText : "";
-			const firstFocusableElement = this.$el.querySelector("input:not(disabled), select:not(disabled), textarea:not(disabled)");
-			const focusElementId = firstFocusableElement ? firstFocusableElement.id : this.id;
-			this.validityElement = this.$el;
-			this.dispatchObject = {
-				...detail,
+			const errorMessage = (_renderSlotText = renderSlotText(this.$slots.default, {}, { stripClasses: [] })) !== null && _renderSlotText !== void 0 ? _renderSlotText : this.defaultText;
+			const element = this.$el.querySelector(`#${validityEvent.elementId}`);
+			if (element) dispatchComponentValidityEvent(element, {
+				...validityEvent,
 				errorMessage,
-				focusElementId
-			};
-			this.validity = this.detail;
-			if (this.validityElement) dispatchComponentValidityEvent(this.validityElement, this.dispatchObject);
-			const message = detail.validityMode === "INITIAL" ? "" : detail.validationMessage;
-			if (message === this.oldMessage) return;
-			this.forceLegendUpdate();
-			this.oldMessage = message;
+				focusElementId: validityEvent.elementId
+			});
 		},
-		/**
-		* Workaround for NVDA-bug. Force re rendering of legend element due to NVDA not recognizing innerHTML changes.
-		* NVDA has closed the bug as it is related to the browser (works in FF): https://github.com/nvaccess/nvda/issues/13162
-		*/
-		forceLegendUpdate() {
-			this.legendKey++;
-		},
-		async updateCheckboxChildren() {
-			await this.$nextTick();
-			const checkboxes = Array.from(this.$el.querySelectorAll("input[type=\"checkbox\"]"));
-			if (!isEqual$1(this.children, checkboxes)) this.children = checkboxes;
+		setViewValueToFormattedValueOrFallbackToValue() {
+			if (!isSet(this.formatter)) {
+				this.viewValue = String(this.modelValue);
+				return;
+			}
+			/**
+			* A formatter function expects a proper parsed value as input.
+			* If the modelvalue is a `string` type, it can be both valid or invalid.
+			* Otherwise it is expected to be a type understood by the formatter, i.e. `number`.
+			*/
+			const parsedValue = isSet(this.parser) && typeof this.modelValue === "string" ? this.parser(this.modelValue) : this.modelValue;
+			const formattedValue = isSet(parsedValue) ? this.formatter(parsedValue) : void 0;
+			this.viewValue = isSet(formattedValue) ? formattedValue : String(this.modelValue);
 		}
 	}
 });
-var _hoisted_1$59 = ["id"];
-var _hoisted_2$42 = {
+var _hoisted_1$39 = { key: 0 };
+var _hoisted_2$29 = {
 	key: 0,
 	class: "sr-only"
 };
-var _hoisted_3$31 = {
+var _hoisted_3$23 = {
 	key: 0,
-	class: "label__message label__message--error"
+	class: "sr-only"
 };
-var _hoisted_4$25 = { "aria-hidden": "true" };
-var _hoisted_5$19 = {
-	key: 0,
-	class: "label__message label__message--error"
+var _hoisted_4$18 = { class: "text-field__icon-wrapper" };
+var _hoisted_5$14 = [
+	"id",
+	"disabled",
+	"type"
+];
+var _hoisted_6$11 = {
+	key: 2,
+	class: "text-field__append-inner"
 };
-function _sfc_render$28(_ctx, _cache, $props, $setup, $data, $options) {
+var _hoisted_7$8 = {
+	key: 3,
+	class: "text-field__append-inner"
+};
+function _sfc_render$24(_ctx, _cache, $props, $setup, $data, $options) {
+	const _component_f_label = resolveComponent("f-label");
 	const _component_f_icon = resolveComponent("f-icon");
-	return openBlock(), createElementBlock("fieldset", {
-		id: _ctx.id,
-		class: normalizeClass(["fieldset", _ctx.classes]),
-		onValidity: _cache[0] || (_cache[0] = (...args) => _ctx.onValidity && _ctx.onValidity(...args))
-	}, [
-		(openBlock(), createElementBlock("legend", {
-			key: _ctx.legendKey,
-			class: normalizeClass(["label", _ctx.legendClass])
-		}, [
-			renderSlot(_ctx.$slots, "label"),
-			_cache[1] || (_cache[1] = createTextVNode()),
-			_ctx.hasCheckbox && _ctx.children.length > 1 ? (openBlock(), createElementBlock("span", _hoisted_2$42, [createBaseVNode("span", null, toDisplayString(_ctx.numberOfCheckboxesScreenReaderText), 1)])) : createCommentVNode("v-if", true),
-			_cache[2] || (_cache[2] = createTextVNode()),
-			renderSlot(_ctx.$slots, "description", {
-				descriptionClass: _ctx.descriptionClass,
-				formatDescriptionClass: _ctx.formatDescriptionClass
-			}),
-			_cache[3] || (_cache[3] = createTextVNode()),
-			renderSlot(_ctx.$slots, "error-message", normalizeProps(guardReactiveProps({
-				hasError: _ctx.hasError,
-				validationMessage: _ctx.validity.validationMessage
-			})), () => [_ctx.hasError ? (openBlock(), createElementBlock("span", _hoisted_3$31, [createVNode(_component_f_icon, {
-				class: "label__icon--left",
-				name: "error"
-			}), createTextVNode(" " + toDisplayString(_ctx.validity.validationMessage), 1)])) : createCommentVNode("v-if", true)])
-		], 2)),
-		_cache[7] || (_cache[7] = createTextVNode()),
-		_ctx.hasTooltipSlot ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-			createBaseVNode("div", {
-				ref: "tooltipAttachTo",
-				class: normalizeClass(["label", _ctx.groupLabelClassTooltip])
-			}, [createBaseVNode("span", _hoisted_4$25, [renderSlot(_ctx.$slots, "label")])], 2),
-			_cache[5] || (_cache[5] = createTextVNode()),
-			renderSlot(_ctx.$slots, "tooltip"),
-			_cache[6] || (_cache[6] = createTextVNode()),
-			_ctx.hasDescriptionSlot || _ctx.hasErrorMessageSlot || _ctx.hasError ? (openBlock(), createElementBlock("div", {
-				key: 0,
-				class: normalizeClass(["label", _ctx.groupLabelClass]),
-				"aria-hidden": "true"
-			}, [
-				renderSlot(_ctx.$slots, "description", {
-					descriptionClass: _ctx.descriptionClass,
-					formatDescriptionClass: _ctx.formatDescriptionClass
-				}),
-				_cache[4] || (_cache[4] = createTextVNode()),
-				renderSlot(_ctx.$slots, "error-message", normalizeProps(guardReactiveProps({
-					hasError: _ctx.hasError,
-					validationMessage: _ctx.validity.validationMessage
-				})), () => [_ctx.hasError ? (openBlock(), createElementBlock("span", _hoisted_5$19, [createVNode(_component_f_icon, {
-					class: "label__icon--left",
-					name: "error"
-				}), createTextVNode(" " + toDisplayString(_ctx.validity.validationMessage), 1)])) : createCommentVNode("v-if", true)])
-			], 2)) : createCommentVNode("v-if", true)
-		], 64)) : createCommentVNode("v-if", true),
-		_cache[8] || (_cache[8] = createTextVNode()),
-		createBaseVNode("div", { class: normalizeClass(_ctx.groupContentClass) }, [renderSlot(_ctx.$slots, "default")], 2)
-	], 42, _hoisted_1$59);
-}
-var FFieldset_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(FFieldset_vue_vue_type_script_lang_default, [["render", _sfc_render$28]]);
-/**
-* @internal
-*/
-function getNewItemIndexFromMenuAction$1(action, index, n) {
-	if (n <= 0) return 0;
-	let newIndex;
-	switch (action) {
-		case MenuAction.MOVE_NEXT:
-			newIndex = (index + 1) % n;
-			break;
-		case MenuAction.MOVE_PREV:
-			newIndex = (index - 1 + n) % n;
-			break;
-		case MenuAction.MOVE_FIRST:
-			newIndex = 0;
-			break;
-		case MenuAction.MOVE_LAST:
-			newIndex = Math.max(n - 1, 0);
-			break;
-		default: newIndex = index;
-	}
-	return newIndex;
-}
-/**
-* @internal
-*/
-function useMenuAction(options) {
-	const { currentFocusedItemIndex, popupItems, setFocusOnItem, activateItem } = options;
-	return { async doMenuAction(action) {
-		const itemsLength = toValue(popupItems).length;
-		const newFocusedItemIndex = getNewItemIndexFromMenuAction$1(action, toValue(currentFocusedItemIndex), itemsLength);
-		switch (action) {
-			case MenuAction.MOVE_NEXT:
-			case MenuAction.MOVE_PREV:
-			case MenuAction.MOVE_FIRST:
-			case MenuAction.MOVE_LAST:
-				await setFocusOnItem(newFocusedItemIndex);
-				break;
-			case MenuAction.ACTIVATE: await activateItem(newFocusedItemIndex);
-		}
-	} };
-}
-/**
-* @public
-*/
-function isContextMenuTextItem(value) {
-	return typeof value.key === "string";
-}
-/**
-* @public
-*/
-function isContextMenuSeparatorItem(value) {
-	return typeof value.separator === "boolean" && value.separator;
-}
-var _hoisted_1$57 = ["aria-label"];
-var _hoisted_2$40 = {
-	ref: "contextmenu",
-	role: "menu",
-	tabindex: "-1",
-	class: "contextmenu__list"
-};
-var _hoisted_3$29 = ["onClick"];
-var _hoisted_4$23 = ["tabindex"];
-var _hoisted_5$18 = {
-	key: 0,
-	class: "contextmenu__separator"
-};
-var FContextMenu_default = /* @__PURE__ */ defineComponent({
-	__name: "FContextMenu",
-	props: {
-		isOpen: { type: Boolean },
-		anchor: { default: () => void 0 },
-		items: {},
-		ariaLabel: { default: () => void 0 }
-	},
-	emits: ["close", "select"],
-	setup(__props, { emit: __emit }) {
-		const emit = __emit;
-		const $t = useTranslate();
-		const preventKeys = /* @__PURE__ */ new Set([
-			"Tab",
-			"Up",
-			"Down",
-			"ArrowUp",
-			"ArrowDown",
-			"Home",
-			"End",
-			" ",
-			"Spacebar",
-			"Enter",
-			"Escape"
-		]);
-		const keyUp = /* @__PURE__ */ new Set(["ArrowUp", "Up"]);
-		const contextmenuRef = useTemplateRef("contextmenu");
-		const itemElementsRef = useTemplateRef("items");
-		const selectedItem = /* @__PURE__ */ ref("");
-		const currentFocusedItemIndex = /* @__PURE__ */ ref(-1);
-		const popupItems = computed(() => __props.items.filter(isContextMenuTextItem));
-		const hasIcons = computed(() => __props.items.some((it) => isContextMenuTextItem(it) && it.icon));
-		let focusHandle = null;
-		const ariaLabel = computed(() => {
-			if (__props.ariaLabel) return __props.ariaLabel;
-			/** Skärmläsartext för `<nav>` elementet. Används bara när `ariaLabel`-propen inte är satt. */
-			return $t("fkui.contextmenu.aria-label", "Kontextmeny");
-		});
-		const separatorPositions = computed(() => {
-			const res = [];
-			if (__props.items.length > 1) __props.items.forEach((it, i) => {
-				if (!isContextMenuSeparatorItem(it)) return;
-				const pos = i - 1 - res.length;
-				if (pos >= 0 && pos < __props.items.length - 1) res.push(pos);
-			});
-			return res;
-		});
-		const { doMenuAction } = useMenuAction({
-			currentFocusedItemIndex,
-			popupItems,
-			setFocusOnItem,
-			activateItem
-		});
-		watch(() => __props.isOpen, (isOpen) => {
-			if (isOpen) {
-				currentFocusedItemIndex.value = -1;
-				selectedItem.value = "";
-			} else if (focusHandle) {
-				popFocus(focusHandle, { restoreFocus: true });
-				focusHandle = null;
-			}
-		}, { immediate: true });
-		function onPopupOpen() {
-			if (!contextmenuRef.value) return;
-			focusHandle = pushFocus(contextmenuRef.value);
-		}
-		function hasSeparatorAfterItemAt(index) {
-			return separatorPositions.value.includes(index);
-		}
-		function closePopup(reason) {
-			if (focusHandle) {
-				switch (reason) {
-					case "click-outside":
-						popFocus(focusHandle, { restoreFocus: false });
-						break;
-					default: popFocus(focusHandle, { restoreFocus: true });
-				}
-				focusHandle = null;
-			}
-			emit("close");
-		}
-		function onClickItem(item) {
-			if (!(isContextMenuTextItem(item) && item.key)) return;
-			selectedItem.value = item.key;
-			emit("select", selectedItem.value);
-			closePopup("select");
-		}
-		function tabIndex(index) {
-			return index === currentFocusedItemIndex.value ? 0 : -1;
-		}
-		function onKeyUp(event) {
-			if (preventKeys.has(event.key)) event.preventDefault();
-		}
-		async function onKeyDown(event) {
-			if (!preventKeys.has(event.key)) return;
-			if (event.key === "Escape") {
-				closePopup("escape");
-				return;
-			}
-			if (event.key === "Tab") {
-				event.preventDefault();
-				closePopup("tab");
-				return;
-			}
-			const action = actionFromKeyboardEvent(event);
-			if (action === null) return;
-			if (keyUp.has(event.key) && currentFocusedItemIndex.value === -1) currentFocusedItemIndex.value = popupItems.value.length > 0 ? popupItems.value.length : 1;
-			event.preventDefault();
-			await doMenuAction(action);
-		}
-		async function setFocusOnItem(index) {
-			var _itemElementsRef$valu;
-			if (index < 0 || index >= popupItems.value.length) return;
-			currentFocusedItemIndex.value = index;
-			await nextTick();
-			if (!__props.isOpen) return;
-			const items = (_itemElementsRef$valu = itemElementsRef.value) !== null && _itemElementsRef$valu !== void 0 ? _itemElementsRef$valu : [];
-			if (items.length === 0) return;
-			focus$1(items[index], { preventScroll: true });
-		}
-		async function activateItem(index) {
-			if (index < 0 || index >= popupItems.value.length) return;
-			if (index !== currentFocusedItemIndex.value) await setFocusOnItem(index);
-			onClickItem(popupItems.value[currentFocusedItemIndex.value]);
-		}
-		return (_ctx, _cache) => {
-			return openBlock(), createBlock(unref(IPopup_default), {
-				"is-open": __props.isOpen,
-				"keyboard-trap": false,
-				anchor: __props.anchor,
-				inline: "never",
-				onClose: _cache[0] || (_cache[0] = ($event) => closePopup($event)),
-				onOpen: onPopupOpen
-			}, {
-				default: withCtx(() => [createBaseVNode("nav", {
-					class: "contextmenu",
-					"aria-label": ariaLabel.value,
-					onKeyup: onKeyUp,
-					onKeydown: onKeyDown
-				}, [createBaseVNode("ul", _hoisted_2$40, [(openBlock(true), createElementBlock(Fragment, null, renderList(popupItems.value, (item, index) => {
-					return openBlock(), createElementBlock("li", {
-						key: item.key,
-						role: "menuitem",
-						onClick: ($event) => onClickItem(item)
-					}, [
-						createBaseVNode("div", {
-							ref_for: true,
-							ref: "items",
-							tabindex: tabIndex(index),
-							class: "contextmenu__list__item"
-						}, [
-							hasIcons.value ? (openBlock(), createBlock(unref(FIcon_default), {
-								key: 0,
-								class: "contextmenu__lefticon",
-								name: item.icon ? item.icon : "",
-								library: item.iconLibrary ? item.iconLibrary : "f"
-							}, null, 8, ["name", "library"])) : createCommentVNode("v-if", true),
-							_cache[1] || (_cache[1] = createTextVNode()),
-							createBaseVNode("a", {
-								ref_for: true,
-								ref: "anchors"
-							}, toDisplayString(item.label), 513)
-						], 8, _hoisted_4$23),
-						_cache[2] || (_cache[2] = createTextVNode()),
-						hasSeparatorAfterItemAt(index) ? (openBlock(), createElementBlock("hr", _hoisted_5$18)) : createCommentVNode("v-if", true)
-					], 8, _hoisted_3$29);
-				}), 128))], 512)], 40, _hoisted_1$57)]),
-				_: 1
-			}, 8, ["is-open", "anchor"]);
-		};
-	}
-});
-/**
-* Provided by `FCrudDataset`. Registers a presenter and returns a function
-* unregistering it.
-*
-* @internal
-*/
-var crudDatasetPresenterKey = Symbol("FCrudDataset:presenter");
-/**
-* Registers the calling component as presenter of the closest
-* `FCrudDataset`. Does nothing when not used inside a `FCrudDataset`.
-*
-* The presenter is unregistered when the component is unmounted.
-*
-* @public
-*/
-function useCrudDatasetPresenter(presenter) {
-	const register = inject(crudDatasetPresenterKey, void 0);
-	if (!register) return;
-	onBeforeUnmount(register(presenter));
-}
-/**
-* Empty dummy methods to be used when no FSortFilterDataset is used
-*
-* @public
-*/
-function FSortFilterDatasetInjected() {
-	return {
-		sort: inject("sort", () => void 0),
-		registerCallbackOnSort: inject("registerCallbackOnSort", () => void 0),
-		registerCallbackOnMount: inject("registerCallbackOnMount", () => void 0)
-	};
-}
-var _hoisted_1$53 = {
-	key: 0,
-	class: "table-ng__cell table-ng__cell--expand"
-};
-var _hoisted_2$38 = ["aria-label", "aria-expanded"];
-var _hoisted_3$27 = {
-	key: 1,
-	ref: "expandable",
-	tabindex: "-1",
-	class: "table-ng__cell table-ng__cell--expand"
-};
-var ITableExpandButton_default = /* @__PURE__ */ defineComponent({
-	__name: "ITableExpandButton",
-	props: {
-		isExpandable: { type: Boolean },
-		isExpanded: { type: Boolean },
-		rowKey: {}
-	},
-	emits: ["toggle"],
-	setup(__props, { expose: __expose, emit: __emit }) {
-		const emit = __emit;
-		const expandableRef = useTemplateRef("expandable");
-		const toggleIcon = computed(() => __props.isExpanded ? "arrow-down" : "arrow-right");
-		const expandLabel = computed(() => __props.isExpanded ? "Stäng rad" : "Expandera rad");
-		function onClick() {
-			assertRef(expandableRef);
-			expandableRef.value.tabIndex = 0;
-			emit("toggle", __props.rowKey);
-		}
-		__expose({ tabstopEl: expandableRef });
-		return (_ctx, _cache) => {
-			return __props.isExpandable ? (openBlock(), createElementBlock("td", _hoisted_1$53, [createBaseVNode("button", {
-				ref: "expandable",
-				tabindex: "-1",
-				"aria-label": expandLabel.value,
-				"aria-expanded": __props.isExpanded,
-				type: "button",
-				onClick
-			}, [createVNode(unref(FIcon_default), {
-				class: "button__icon",
-				name: toggleIcon.value
-			}, null, 8, ["name"])], 8, _hoisted_2$38)])) : (openBlock(), createElementBlock("td", _hoisted_3$27, null, 512));
-		};
-	}
-});
-var _hoisted_1$52 = ["colspan"];
-var ITableExpandable_default = /* @__PURE__ */ defineComponent({
-	__name: "ITableExpandable",
-	props: { colspan: {} },
-	setup(__props) {
-		return (_ctx, _cache) => {
-			return openBlock(), createElementBlock("td", {
-				class: "table-ng__cell--custom",
-				colspan: __props.colspan,
-				tabindex: "-1"
-			}, [renderSlot(_ctx.$slots, "default")], 8, _hoisted_1$52);
-		};
-	}
-});
-/**
-* @public
-*/
-var textTypes = [
-	"text:bankAccountNumber",
-	"text:bankgiro",
-	"text:clearingNumber",
-	"text:date",
-	"text:email",
-	"text:organisationsnummer",
-	"text:personnummer",
-	"text:phoneNumber",
-	"text:plusgiro",
-	"text:postalCode",
-	"text"
-];
-/**
-* @public
-*/
-var numberTypes = [
-	"text:currency",
-	"text:number",
-	"text:percent"
-];
-/**
-* @internal
-*/
-function isInputTypeNumber(value) {
-	return numberTypes.includes(value);
-}
-/**
-* @internal
-*/
-function isInputTypeText(value) {
-	return textTypes.includes(value);
-}
-/**
-* @internal
-*/
-var inputFieldConfig = {
-	"text:personnummer": {
-		formatter(value) {
-			return formatPersonnummer(parsePersonnummer(value));
-		},
-		parser(value) {
-			return parsePersonnummer(value);
-		},
-		validationConfig: {
-			maxLength: { length: 20 },
-			personnummerFormat: {},
-			personnummerLuhn: {}
-		},
-		attributes: () => {
-			return {
-				inputmode: "numeric",
-				maxlength: "23"
-			};
-		}
-	},
-	"text:bankAccountNumber": {
-		formatter(value) {
-			return value;
-		},
-		parser(value) {
-			return parseBankAccountNumber(value);
-		},
-		validationConfig: { bankAccountNumber: {} },
-		attributes: () => {
-			return {
-				inputmode: "numeric",
-				maxlength: "40"
-			};
-		}
-	},
-	"text:bankgiro": {
-		formatter(value) {
-			return parseBankgiro(value);
-		},
-		parser(value) {
-			return parseBankgiro(value);
-		},
-		validationConfig: {
-			maxLength: { length: 9 },
-			bankgiro: {}
-		},
-		attributes: () => {
-			return {
-				inputmode: "numeric",
-				maxlength: "40"
-			};
-		}
-	},
-	"text:clearingNumber": {
-		formatter(value) {
-			return parseClearingNumber(value.trim());
-		},
-		parser(value) {
-			return parseClearingNumber(value.trim());
-		},
-		validationConfig: { clearingNumber: {} },
-		attributes: () => {
-			return {
-				inputmode: "numeric",
-				maxlength: "16"
-			};
-		}
-	},
-	"text:currency": {
-		formatter(value) {
-			return formatNumber(value);
-		},
-		parser(value) {
-			return parseNumber(value);
-		},
-		validationConfig: {
-			currency: {},
-			integer: {}
-		},
-		attributes: () => {
-			return {
-				inputmode: "numeric",
-				maxlength: "20"
-			};
-		}
-	},
-	"text:date": {
-		formatter(value) {
-			return parseDate(value);
-		},
-		parser(value) {
-			return parseDate(value);
-		},
-		validationConfig: { date: {} },
-		attributes: () => {
-			return { type: "text" };
-		}
-	},
-	"text:email": {
-		formatter(value) {
-			return value;
-		},
-		parser(value) {
-			return value;
-		},
-		validationConfig: {
-			email: {},
-			maxLength: { length: 80 }
-		},
-		attributes: () => {
-			return {
-				type: "email",
-				maxlength: "80"
-			};
-		}
-	},
-	"text:number": {
-		formatter(value) {
-			var _this$decimals;
-			return formatNumber(value, (_this$decimals = this.decimals) !== null && _this$decimals !== void 0 ? _this$decimals : 2);
-		},
-		parser(value) {
-			var _this$decimals2;
-			return parseNumber(value, (_this$decimals2 = this.decimals) !== null && _this$decimals2 !== void 0 ? _this$decimals2 : 2);
-		},
-		validationConfig: { number: {} },
-		attributes: () => {
-			return {
-				inputmode: "numeric",
-				maxlength: "20"
-			};
-		}
-	},
-	"text:organisationsnummer": {
-		formatter(value) {
-			return parseOrganisationsnummer(value);
-		},
-		parser(value) {
-			return parseOrganisationsnummer(value);
-		},
-		validationConfig: {
-			maxLength: { length: 11 },
-			organisationsnummer: {}
-		},
-		attributes: () => {
-			return {
-				inputmode: "numeric",
-				maxlength: "20"
-			};
-		}
-	},
-	"text:percent": {
-		formatter(value) {
-			var _this$decimals3;
-			return formatNumber(value, (_this$decimals3 = this.decimals) !== null && _this$decimals3 !== void 0 ? _this$decimals3 : 2);
-		},
-		parser(value) {
-			var _this$decimals4;
-			return parseNumber(value, (_this$decimals4 = this.decimals) !== null && _this$decimals4 !== void 0 ? _this$decimals4 : 2);
-		},
-		validationConfig: {
-			percent: {},
-			minValue: { minValue: 0 },
-			maxValue: { maxValue: 999 }
-		},
-		attributes: (options) => {
-			return {
-				inputmode: options?.decimals ? "decimal" : "numeric",
-				maxlength: "10"
-			};
-		}
-	},
-	"text:phoneNumber": {
-		formatter(value) {
-			return value;
-		},
-		parser(value) {
-			return value;
-		},
-		validationConfig: {
-			maxLength: { length: 80 },
-			phoneNumber: {}
-		},
-		attributes: () => {
-			return {
-				maxlength: "80",
-				type: "tel"
-			};
-		}
-	},
-	"text:plusgiro": {
-		formatter(value) {
-			return parsePlusgiro(value);
-		},
-		parser(value) {
-			return parsePlusgiro(value);
-		},
-		validationConfig: {
-			maxLength: { length: 11 },
-			plusgiro: {}
-		},
-		attributes: () => {
-			return {
-				inputmode: "numeric",
-				maxlength: "16"
-			};
-		}
-	},
-	"text:postalCode": {
-		formatter(value) {
-			return formatPostalCode(value.trim());
-		},
-		parser(value) {
-			return formatPostalCode(value.trim());
-		},
-		validationConfig: {
-			maxLength: { length: 13 },
-			postalCode: {}
-		},
-		attributes: () => {
-			return {
-				inputmode: "numeric",
-				maxlength: "15"
-			};
-		}
-	},
-	text: {
-		formatter(value) {
-			return value;
-		},
-		parser(value) {
-			return value;
-		},
-		validationConfig: {},
-		attributes: () => {
-			return {};
-		}
-	}
-};
-var _hoisted_1$51 = ["aria-sort", "onKeydown"];
-var ITableHeader_default = /* @__PURE__ */ defineComponent({
-	__name: "ITableHeader",
-	props: {
-		column: {},
-		sortEnabled: { type: Boolean },
-		sortOrder: {}
-	},
-	emits: ["toggleSortOrder"],
-	setup(__props, { emit: __emit }) {
-		const emit = __emit;
-		const thElement = useTemplateRef("th");
-		const columnClasses = computed(() => {
-			let size;
-			if (__props.column.width !== void 0) size = "table-ng__column--fixed";
-			else size = __props.column.size.value === "shrink" ? "table-ng__column--shrink" : "table-ng__column--grow";
-			return ["table-ng__column", size];
-		});
-		const columnStyles = computed(() => {
-			const styles = {};
-			if (__props.column.width !== void 0) {
-				styles.width = __props.column.width;
-				styles.minWidth = __props.column.width;
-				styles.maxWidth = __props.column.width;
-			}
-			return styles;
-		});
-		const sortIconClass = computed(() => {
-			return {
-				"table-ng__column__sort-icon": true,
-				"table-ng__column__sort-icon--discrete": __props.sortOrder === "unsorted"
-			};
-		});
-		const sortIcon = computed(() => {
-			switch (__props.sortOrder) {
-				case "unsorted": return "sort";
-				case "ascending": return "caret-up";
-				case "descending": return "caret-down";
-				default: return "";
-			}
-		});
-		const sortValue = computed(() => {
-			switch (__props.sortOrder) {
-				case "ascending":
-				case "descending": return __props.sortOrder;
-				default: return;
-			}
-		});
-		function isAlignableColumn(column) {
-			if (column.type === void 0) return false;
-			return isInputTypeText(column.type) || isInputTypeNumber(column.type);
-		}
-		const alignment = computed(() => {
-			return isAlignableColumn(__props.column) ? __props.column.align : "left";
-		});
-		function onClickCell() {
-			assertRef(thElement);
-			thElement.value.tabIndex = 0;
-			if (!__props.column.sortable || !__props.sortEnabled) return;
-			emit("toggleSortOrder", String(__props.column.sortable));
-		}
-		return (_ctx, _cache) => {
-			return openBlock(), createElementBlock("th", {
-				ref: "th",
-				"aria-sort": sortValue.value,
-				class: normalizeClass(columnClasses.value),
-				style: normalizeStyle(columnStyles.value),
-				tabindex: "-1",
-				onKeydown: withKeys(withModifiers(onClickCell, ["prevent"]), ["enter", "space"]),
-				onClick: withModifiers(onClickCell, ["stop"])
-			}, [
-				createVNode(unref(IFlex_default), {
-					gap: "1x",
-					float: alignment.value
-				}, {
-					default: withCtx(() => [
-						createVNode(unref(IFlexItem_default), {
-							shrink: "",
-							class: "table-ng__column__title"
-						}, {
-							default: withCtx(() => [createTextVNode(toDisplayString(__props.column.header), 1)]),
-							_: 1
-						}),
-						_cache[0] || (_cache[0] = createTextVNode()),
-						__props.sortEnabled ? (openBlock(), createBlock(unref(IFlexItem_default), {
-							key: 0,
-							shrink: "",
-							align: "center"
-						}, {
-							default: withCtx(() => [createVNode(unref(FIcon_default), {
-								name: sortIcon.value,
-								class: normalizeClass(sortIconClass.value)
-							}, null, 8, ["name", "class"])]),
-							_: 1
-						})) : createCommentVNode("v-if", true)
-					]),
-					_: 1
-				}, 8, ["float"]),
-				_cache[1] || (_cache[1] = createTextVNode()),
-				__props.column.description.value ? (openBlock(), createBlock(unref(IFlex_default), {
+	const _component_i_popup_error = resolveComponent("i-popup-error");
+	const _component_i_combobox_toggle_button = resolveComponent("i-combobox-toggle-button");
+	const _component_i_combobox_dropdown = resolveComponent("i-combobox-dropdown");
+	return openBlock(), createElementBlock("div", { class: normalizeClass(["text-field", _ctx.rootClass]) }, [
+		createBaseVNode("div", { class: normalizeClass(_ctx.labelWrapperClass) }, [createVNode(_component_f_label, {
+			for: _ctx.id,
+			class: normalizeClass(_ctx.labelClass)
+		}, createSlots({
+			default: withCtx(() => [renderSlot(_ctx.$slots, "default", {}, () => [_ctx.defaultText !== "" ? (openBlock(), createElementBlock("span", _hoisted_1$39, toDisplayString(_ctx.defaultText), 1)) : createCommentVNode("v-if", true)])]),
+			description: withCtx(({ descriptionClass, formatDescriptionClass }) => [renderSlot(_ctx.$slots, "description", {
+				descriptionClass,
+				formatDescriptionClass
+			}, () => [
+				_ctx.descriptionText ? (openBlock(), createElementBlock("span", {
 					key: 0,
-					gap: "1x",
-					float: alignment.value,
-					class: "table-ng__column__description"
-				}, {
-					default: withCtx(() => [createVNode(unref(IFlexItem_default), { shrink: "" }, {
-						default: withCtx(() => [createTextVNode(toDisplayString(__props.column.description), 1)]),
-						_: 1
-					})]),
-					_: 1
-				}, 8, ["float"])) : createCommentVNode("v-if", true)
-			], 46, _hoisted_1$51);
-		};
-	}
-});
-var _hoisted_1$50 = {
-	scope: "col",
-	class: "table-ng__column table-ng__column--selectable table-ng__column--shrink"
-};
-var _hoisted_2$37 = [
-	"checked",
-	"indeterminate",
-	"aria-label"
-];
-var ITableHeaderSelectable_default = /* @__PURE__ */ defineComponent({
-	__name: "ITableHeaderSelectable",
-	props: {
-		selectable: {},
-		state: { type: [Boolean, String] }
-	},
-	emits: ["toggle"],
-	setup(__props, { expose: __expose, emit: __emit }) {
-		const emit = __emit;
-		const $t = useTranslate();
-		const indeterminate = computed(() => __props.state === "indeterminate");
-		const checked = computed(() => __props.state === "indeterminate" ? false : __props.state);
-		const expose = { tabstopEl: useTemplateRef("input") };
-		const ariaLabel = computed(() => {
-			if (!checked.value || indeterminate.value)
- /** Screenreader text for "toggle all" checkbox when not all rows are selected. */
-			return $t("fkui.ftable.select-all.aria-label", "Välj alla rader");
-			/** Screenreader text for "toggle all" checkbox when all rows are selected. */
-			return $t("fkui.ftable.unselect-all.aria-label", "Avmarkera alla rader");
-		});
-		__expose(expose);
-		return (_ctx, _cache) => {
-			return openBlock(), createElementBlock("th", _hoisted_1$50, [__props.selectable === "multi" ? (openBlock(), createElementBlock("input", {
-				key: 0,
-				ref: "input",
-				checked: checked.value,
-				indeterminate: indeterminate.value,
-				type: "checkbox",
-				"aria-label": ariaLabel.value,
-				tabindex: "-1",
-				onChange: _cache[0] || (_cache[0] = ($event) => emit("toggle"))
-			}, null, 40, _hoisted_2$37)) : createCommentVNode("v-if", true)]);
-		};
-	}
-});
-/**
-* @internal
-*/
-function isVisible(visible, row) {
-	return visible(row);
-}
-var _hoisted_1$49 = { class: "table-ng__cell table-ng__cell--checkbox" };
-var _hoisted_2$36 = ["checked", "aria-label"];
-var ITableCheckbox_default = /* @__PURE__ */ defineComponent({
-	__name: "ITableCheckbox",
-	props: {
-		column: {},
-		row: {}
-	},
-	setup(__props, { expose: __expose }) {
-		const targetElement = useTemplateRef("target");
-		const ariaLabel = computed(() => {
-			const value = __props.column.label(__props.row);
-			return value.length > 0 ? value : void 0;
-		});
-		const visible = computed(() => isVisible(__props.column.visible, __props.row));
-		function onChange(e) {
-			const checked = e.target.checked;
-			__props.column.update(__props.row, checked, !checked);
-		}
-		__expose({ tabstopEl: targetElement });
-		return (_ctx, _cache) => {
-			return openBlock(), createElementBlock("td", _hoisted_1$49, [visible.value ? (openBlock(), createElementBlock("input", {
-				key: 0,
-				ref: "target",
-				checked: Boolean(__props.column.checked(__props.row)),
-				type: "checkbox",
-				"aria-label": ariaLabel.value,
-				tabindex: "-1",
-				onChange
-			}, null, 40, _hoisted_2$36)) : createCommentVNode("v-if", true)]);
-		};
-	}
-});
-var _hoisted_1$48 = { class: "table-ng__cell table-ng__cell--radio" };
-var _hoisted_2$35 = ["checked", "aria-label"];
-var ITableRadio_default = /* @__PURE__ */ defineComponent({
-	__name: "ITableRadio",
-	props: {
-		column: {},
-		row: {}
-	},
-	setup(__props, { expose: __expose }) {
-		const inputElement = useTemplateRef("input");
-		const ariaLabel = computed(() => {
-			const value = __props.column.label(__props.row);
-			return value.length > 0 ? value : void 0;
-		});
-		const visible = computed(() => isVisible(__props.column.visible, __props.row));
-		function onChange(_e) {
-			assertRef(inputElement);
-			__props.column.update(__props.row, inputElement.value.checked, !inputElement.value.checked);
-		}
-		__expose({ tabstopEl: inputElement });
-		return (_ctx, _cache) => {
-			return openBlock(), createElementBlock("td", _hoisted_1$48, [visible.value ? (openBlock(), createElementBlock("input", {
-				key: 0,
-				ref: "input",
-				type: "radio",
-				checked: Boolean(__props.column.checked(__props.row)),
-				"aria-label": ariaLabel.value,
-				tabindex: "-1",
-				onChange
-			}, null, 40, _hoisted_2$35)) : createCommentVNode("v-if", true)]);
-		};
-	}
-});
-var _hoisted_1$47 = {
-	key: 0,
-	tabindex: "-1",
-	class: "table-ng__cell"
-};
-var ITableSelectable_default = /* @__PURE__ */ defineComponent({
-	__name: "ITableSelectable",
-	props: {
-		selectable: {},
-		row: {},
-		state: { type: Boolean },
-		level: { default: 1 }
-	},
-	emits: ["toggle"],
-	setup(__props, { expose: __expose, emit: __emit }) {
-		const emit = __emit;
-		const expose = {};
-		if (__props.level === 1) {
-			const childRef = useTemplateRef("child");
-			expose.tabstopEl = computed(() => {
-				var _childRef$value$tabst;
-				return (_childRef$value$tabst = childRef.value?.tabstopEl) !== null && _childRef$value$tabst !== void 0 ? _childRef$value$tabst : null;
-			});
-		}
-		__expose(expose);
-		const $t = useTranslate();
-		const multiSelectColumn = {
-			type: "checkbox",
-			id: Symbol("multi-select"),
-			header: /* @__PURE__ */ ref("selectable"),
-			description: /* @__PURE__ */ ref(null),
-			sortable: null,
-			size: /* @__PURE__ */ ref(null),
-			component: ITableCheckbox_default,
-			label() {
-				/** Screenreader text for checkbox in multi select table row. */
-				return $t("fkui.table.selectable.checkbox", "Välj rad");
-			},
-			checked() {
-				return __props.state;
-			},
-			update() {
-				emit("toggle", __props.row);
-			},
-			enabled: true,
-			visible: () => true
-		};
-		const singleSelectColumn = {
-			type: "radio",
-			id: Symbol("single-select"),
-			header: /* @__PURE__ */ ref("Välj en rad"),
-			description: /* @__PURE__ */ ref(null),
-			sortable: null,
-			size: /* @__PURE__ */ ref(null),
-			component: ITableRadio_default,
-			label() {
-				/** Screenreader text for radio button in single select table row. */
-				return $t("fkui.table.selectable.radio", "Välj rad");
-			},
-			checked() {
-				return __props.state;
-			},
-			update() {
-				emit("toggle", __props.row);
-			},
-			enabled: true,
-			visible: () => true
-		};
-		return (_ctx, _cache) => {
-			return __props.level > 1 ? (openBlock(), createElementBlock("td", _hoisted_1$47)) : __props.selectable === "multi" ? (openBlock(), createBlock(ITableCheckbox_default, {
-				key: 1,
-				ref: "child",
-				row: __props.row,
-				column: multiSelectColumn,
-				class: "table-ng__cell--selectable"
-			}, null, 8, ["row"])) : __props.selectable === "single" ? (openBlock(), createBlock(ITableRadio_default, {
-				key: 2,
-				ref: "child",
-				row: __props.row,
-				column: singleSelectColumn,
-				class: "table-ng__cell--selectable"
-			}, null, 8, ["row"])) : createCommentVNode("v-if", true);
-		};
-	}
-});
-/**
-* @internal
-*/
-function isFTableCellApi(value) {
-	return value !== null && typeof value === "object" && Boolean(value.tabstopEl);
-}
-/**
-* Key used on HTMLElement to store table cell api.
-*
-* @internal
-*/
-var tableCellApiSymbol = Symbol("table:cell-api");
-var navKeys = /* @__PURE__ */ new Set([
-	"ArrowLeft",
-	"ArrowRight",
-	"ArrowUp",
-	"ArrowDown",
-	"Home",
-	"End"
-]);
-var prevCellIndex = void 0;
-/** @internal */
-function getCellTarget(tableElement, rowIndex, cellIndex) {
-	return tableElement.rows[rowIndex].cells[cellIndex];
-}
-function getTr(td) {
-	return td.parentElement;
-}
-function getTable(tr) {
-	return tr.closest("table");
-}
-function getLastRowIndex(tableElement) {
-	return tableElement.rows.length - 1;
-}
-function getLastCellIndex(tableElement) {
-	return tableElement.rows[0].cells.length - 1;
-}
-/** @internal */
-function getVerticalNavIndex(table, from, to) {
-	const target = { ...to };
-	const currentMax = table.rows[from.row].cells.length - 1;
-	const targetMax = table.rows[to.row].cells.length - 1;
-	if (prevCellIndex && currentMax < targetMax) {
-		target.cell = prevCellIndex;
-		prevCellIndex = void 0;
-	} else target.cell = Math.min(targetMax, from.cell);
-	if (targetMax < from.cell) prevCellIndex = from.cell;
-	return target;
-}
-function isDefined(value) {
-	return value.row !== void 0 && value.cell !== void 0;
-}
-function navigate(e, table, from, last) {
-	if (!isDefined(from) || !isDefined(last)) return;
-	if (!navKeys.has(e.code)) return;
-	e.preventDefault();
-	if (e.code === "ArrowLeft") {
-		if (from.cell === 0) return;
-		prevCellIndex = void 0;
-		return {
-			row: from.row,
-			cell: from.cell - 1
-		};
-	}
-	if (e.code === "ArrowRight") {
-		if (from.cell === last.cell) return;
-		if (table.rows[from.row].cells.length - 1 <= from.cell) return;
-		prevCellIndex = void 0;
-		return {
-			row: from.row,
-			cell: from.cell + 1
-		};
-	}
-	if (e.code === "ArrowUp") {
-		if (from.row === 0) return;
-		return getVerticalNavIndex(table, from, {
-			row: from.row - 1,
-			cell: from.cell
-		});
-	}
-	if (e.code === "ArrowDown") {
-		if (from.row === last.row) return;
-		return getVerticalNavIndex(table, from, {
-			row: from.row + 1,
-			cell: from.cell
-		});
-	}
-	if (e.code === "Home") {
-		if (e.ctrlKey) return {
-			row: 1,
-			cell: 0
-		};
-		return {
-			row: from.row,
-			cell: 0
-		};
-	}
-	if (e.code !== "End") return;
-	if (e.ctrlKey) return {
-		row: last.row,
-		cell: table.rows[last.row].cells.length - 1
-	};
-	return {
-		row: from.row,
-		cell: table.rows[from.row].cells.length - 1
-	};
-}
-function getCell(element) {
-	const closest = element.closest("td, th");
-	if (!closest) throw new Error("expected th or td parent");
-	return closest;
-}
-/** @internal */
-async function setDefaultCellTarget(table) {
-	await nextTick();
-	if (!table.tHead) return null;
-	const target = getCellTarget(table, 1, 0);
-	activateCell(target, { focus: false });
-	return target;
-}
-function getHorizontalScrollParents(element) {
-	const scrollParents = [];
-	let parent = element.parentElement;
-	while (parent) {
-		const style = window.getComputedStyle(parent);
-		if ((style.overflowX === "auto" || style.overflowX === "scroll") && parent.scrollWidth > parent.clientWidth) scrollParents.push(parent);
-		parent = parent.parentElement;
-	}
-	return scrollParents;
-}
-function scrollCellIntoView(cell) {
-	cell.scrollIntoView({
-		block: "nearest",
-		inline: "nearest"
-	});
-}
-function isHorizontallyVisibleWithinContainer(element, container) {
-	const elementRect = element.getBoundingClientRect();
-	const containerRect = container.getBoundingClientRect();
-	return elementRect.left >= containerRect.left && elementRect.right <= containerRect.right;
-}
-function isHorizontallyVisibleWithinViewport(element) {
-	const rect = element.getBoundingClientRect();
-	return rect.left >= 0 && rect.right <= window.innerWidth;
-}
-function ensureCellVisible(cell) {
-	if (getHorizontalScrollParents(cell).every((scrollParent) => isHorizontallyVisibleWithinContainer(cell, scrollParent)) && isHorizontallyVisibleWithinViewport(cell)) return;
-	scrollCellIntoView(cell);
-}
-/** @internal */
-function maybeNavigateToCell(e) {
-	const cell = getCell(e.target);
-	const tr = getTr(cell);
-	const table = getTable(tr);
-	const navigateTo = navigate(e, table, {
-		row: tr.rowIndex,
-		cell: cell.cellIndex
-	}, {
-		row: getLastRowIndex(table),
-		cell: getLastCellIndex(table)
-	});
-	if (!navigateTo) return;
-	const newCellTarget = getCellTarget(table, navigateTo.row, navigateTo.cell);
-	activateCell(newCellTarget, { focus: true });
-	ensureCellVisible(newCellTarget);
-}
-/** @internal */
-function activateCell(element, options) {
-	var _toValue;
-	const targetEl = (_toValue = toValue(element[tableCellApiSymbol]?.tabstopEl)) !== null && _toValue !== void 0 ? _toValue : element;
-	targetEl.tabIndex = 0;
-	if (options?.focus) targetEl.focus();
-	return targetEl;
-}
-/** @internal */
-function stopEdit(element, reason) {
-	const td = getCell(element);
-	const tr = getTr(td);
-	const table = getTable(tr);
-	const rowIndex = tr.rowIndex;
-	const cellIndex = td.cellIndex;
-	const lastRowIndex = getLastRowIndex(table);
-	const lastCellIndex = getLastCellIndex(table);
-	let newCellTarget = td;
-	switch (reason) {
-		case "enter": {
-			const nextRowIndex = rowIndex + 1;
-			const hasFooter = Boolean(table.tFoot);
-			if (!(rowIndex === lastRowIndex) && !(hasFooter && nextRowIndex === lastRowIndex)) {
-				newCellTarget = getCellTarget(table, nextRowIndex, cellIndex);
-				activateCell(newCellTarget, { focus: true });
-			} else activateCell(newCellTarget, { focus: true });
-			return newCellTarget;
-		}
-		case "escape":
-			activateCell(newCellTarget, { focus: true });
-			return newCellTarget;
-		case "tab":
-			if (cellIndex === lastCellIndex && rowIndex === lastRowIndex) activateCell(newCellTarget, { focus: true });
-			else if (cellIndex === lastCellIndex) {
-				newCellTarget = getCellTarget(table, rowIndex + 1, 0);
-				activateCell(newCellTarget, { focus: true });
-			} else {
-				newCellTarget = getCellTarget(table, rowIndex, cellIndex + 1);
-				activateCell(newCellTarget, { focus: true });
-			}
-			return newCellTarget;
-		case "shift-tab":
-			if (cellIndex === 0 && rowIndex === 1) activateCell(newCellTarget, { focus: true });
-			else if (cellIndex === 0) {
-				newCellTarget = getCellTarget(table, rowIndex - 1, 0);
-				activateCell(newCellTarget, { focus: true });
-			} else {
-				newCellTarget = getCellTarget(table, rowIndex, cellIndex - 1);
-				activateCell(newCellTarget, { focus: true });
-			}
-			return newCellTarget;
-		case "blur": return newCellTarget;
-	}
-}
-/**
-* Get the nested rows of a row (if any).
-*
-* The nested rows may be of another type than the parent row (e.g. custom
-* expandable content) but are treated as rows when walking the table.
-*
-* @internal
-* @param row - The parent row.
-* @param key - Key of the property holding the nested rows.
-* @returns The nested rows or `undefined` if the property is not an array.
-*/
-function getNestedRows(row, key) {
-	const value = row[key];
-	return Array.isArray(value) ? value : void 0;
-}
-/**
-* Visits each item in an array and executes given callback.
-*
-* @internal
-* @param array - Array of items.
-* @param childKey - Key to check for nested items.
-* @param visit - Callback to execute on each item.
-* @param level - Nested level of current item (1 for root level).
-*/
-function walk(array, childKey, visit, level = 1) {
-	for (const [i, item] of array.entries()) {
-		if (!visit(item, level, array.length, i + 1) || !childKey) continue;
-		const children = getNestedRows(item, childKey);
-		if (children) walk(children, childKey, visit, level + 1);
-	}
-}
-/**
-* Return number of rows from array used to generate the rows in table body.
-*
-* @internal
-* @param rows - Array of rows to count.
-* @param childKey - Key to check for nested rows.
-* @returns Number of rows.
-*/
-function getBodyRowCount(rows, childKey) {
-	let count = 0;
-	walk(rows, childKey, () => {
-		count++;
-		return true;
-	});
-	return count;
-}
-function countDescendants(rows, expandableAttribute) {
-	let count = 0;
-	for (const row of rows) {
-		const children = getNestedRows(row, expandableAttribute);
-		count += 1;
-		if (children) count += countDescendants(children, expandableAttribute);
-	}
-	return count;
-}
-/**
-* @internal
-*/
-function getMetaRows(keyedRows, expandedKeys, expandableAttribute) {
-	if (expandableAttribute === void 0) return keyedRows.map((row, index) => ({
-		key: getItemIdentifier(row),
-		row,
-		rowindex: index + 1
-	}));
-	const array = [];
-	let nextRowindex = 1;
-	walk(keyedRows, expandableAttribute, (row, level, setsize, posinset) => {
-		const key = getItemIdentifier(row);
-		const children = getNestedRows(row, expandableAttribute);
-		const isExpandable = children !== void 0 && children.length > 0;
-		const isExpanded = isExpandable && expandedKeys.has(key);
-		const metarow = {
-			key,
-			row,
-			isExpandable,
-			isExpanded,
-			level,
-			setsize,
-			posinset,
-			rowindex: nextRowindex++
-		};
-		array.push(metarow);
-		if (!isExpanded && isExpandable) nextRowindex += countDescendants(children, expandableAttribute);
-		return isExpanded;
-	});
-	return array;
-}
-var selectableRowsKey = Symbol("fTableSelectableRows");
-var selectableRowsProvidedKey = Symbol("fTableSelectableRowsProvided");
-/**
-* Injects `SelectableRowSource`.
-*
-* @internal
-* @since v6.44.0
-*/
-function useSelectableRowSource() {
-	return {
-		rows: inject(selectableRowsKey, /* @__PURE__ */ ref([])),
-		isProvided: inject(selectableRowsProvidedKey, /* @__PURE__ */ ref(false))
-	};
-}
-/**
-* @internal
-*/
-var stopEditKey = Symbol();
-/**
-* @internal
-*/
-function useStartStopEdit() {
-	return { stopEdit: inject(stopEditKey, () => Promise.resolve()) };
-}
-var _hoisted_1$46 = ["target", "href"];
-var _hoisted_2$34 = {
-	key: 1,
-	ref: "target",
-	tabindex: "-1",
-	class: "table-ng__cell"
-};
-var ITableAnchor_default = /* @__PURE__ */ defineComponent({
-	__name: "ITableAnchor",
-	props: {
-		column: {},
-		row: {}
-	},
-	setup(__props, { expose: __expose }) {
-		const targetElement = useTemplateRef("target");
-		const visible = computed(() => isVisible(__props.column.visible, __props.row));
-		__expose({ tabstopEl: targetElement });
-		return (_ctx, _cache) => {
-			return __props.column.text(__props.row) ? (openBlock(), createElementBlock("td", {
-				key: 0,
-				class: "table-ng__cell table-ng__cell--anchor",
-				onKeydown: _cache[0] || (_cache[0] = withKeys(withModifiers(() => {}, ["prevent"]), ["space"]))
-			}, [visible.value ? (openBlock(), createElementBlock("a", {
-				key: 0,
-				ref: "target",
-				class: "anchor anchor--block",
-				target: __props.column.target,
-				href: __props.column.href(__props.row),
-				tabindex: "-1"
-			}, [
-				__props.column.iconLeft ? (openBlock(), createBlock(unref(FIcon_default), {
-					key: 0,
-					name: __props.column.iconLeft
-				}, null, 8, ["name"])) : createCommentVNode("v-if", true),
-				createTextVNode(" " + toDisplayString(__props.column.text(__props.row)) + " ", 1),
-				__props.column.iconRight ? (openBlock(), createBlock(unref(FIcon_default), {
+					class: normalizeClass(descriptionClass)
+				}, [
+					_ctx.descriptionScreenReaderText ? (openBlock(), createElementBlock("span", _hoisted_2$29, toDisplayString(_ctx.descriptionScreenReaderText), 1)) : createCommentVNode("v-if", true),
+					_cache[8] || (_cache[8] = createTextVNode()),
+					createBaseVNode("span", null, toDisplayString(_ctx.descriptionText), 1)
+				], 2)) : createCommentVNode("v-if", true),
+				_cache[10] || (_cache[10] = createTextVNode()),
+				_ctx.discreteDescriptionText ? (openBlock(), createElementBlock("span", {
 					key: 1,
-					name: __props.column.iconRight
-				}, null, 8, ["name"])) : createCommentVNode("v-if", true)
-			], 8, _hoisted_1$46)) : createCommentVNode("v-if", true)], 32)) : (openBlock(), createElementBlock("td", _hoisted_2$34, null, 512));
-		};
-	}
-});
-var _hoisted_1$45 = { class: "table-ng__cell table-ng__cell--button" };
-var _hoisted_2$33 = { class: "sr-only" };
-var ITableButton_default = /* @__PURE__ */ defineComponent({
-	__name: "ITableButton",
-	props: {
-		column: {},
-		row: {}
-	},
-	setup(__props, { expose: __expose }) {
-		const buttonElement = useTemplateRef("button");
-		const visible = computed(() => isVisible(__props.column.visible, __props.row));
-		function onClickButton() {
-			assertRef(buttonElement);
-			buttonElement.value.tabIndex = 0;
-			setTimeout(() => {
-				if (__props.column.onClick) __props.column.onClick(__props.row);
-			}, 0);
-		}
-		__expose({ tabstopEl: buttonElement });
-		return (_ctx, _cache) => {
-			return openBlock(), createElementBlock("td", _hoisted_1$45, [visible.value ? (openBlock(), createElementBlock("button", {
-				key: 0,
-				ref: "button",
-				class: "icon-button",
-				type: "button",
-				tabindex: "-1",
-				onClick: onClickButton
-			}, [
-				__props.column.icon ? (openBlock(), createBlock(unref(FIcon_default), {
+					class: normalizeClass(formatDescriptionClass)
+				}, [
+					_ctx.discreteDescriptionScreenReaderText ? (openBlock(), createElementBlock("span", _hoisted_3$23, toDisplayString(_ctx.discreteDescriptionScreenReaderText), 1)) : createCommentVNode("v-if", true),
+					_cache[9] || (_cache[9] = createTextVNode()),
+					createBaseVNode("span", null, toDisplayString(_ctx.discreteDescriptionText), 1)
+				], 2)) : createCommentVNode("v-if", true)
+			])]),
+			"error-message": withCtx(() => [renderSlot(_ctx.$slots, "error-message", normalizeProps(guardReactiveProps({
+				hasError: _ctx.hasError,
+				validationMessage: _ctx.validationMessage
+			})), () => [_ctx.hasError ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [createTextVNode(toDisplayString(_ctx.validationMessage), 1)], 64)) : createCommentVNode("v-if", true)])]),
+			_: 2
+		}, [_ctx.$slots.tooltip ? {
+			name: "tooltip",
+			fn: withCtx(() => [renderSlot(_ctx.$slots, "tooltip")]),
+			key: "0"
+		} : void 0]), 1032, ["for", "class"])], 2),
+		_cache[20] || (_cache[20] = createTextVNode()),
+		createBaseVNode("div", { class: normalizeClass(["text-field__input-wrapper", _ctx.inputWrapperClass]) }, [
+			renderSlot(_ctx.$slots, "input-left"),
+			_cache[18] || (_cache[18] = createTextVNode()),
+			createBaseVNode("div", _hoisted_4$18, [
+				withDirectives(createBaseVNode("input", mergeProps({
+					id: _ctx.id,
+					ref: "input",
+					"onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => _ctx.viewValue = $event),
+					disabled: _ctx.disabled,
+					type: _ctx.type,
+					class: "text-field__input"
+				}, _ctx.$attrs, {
+					"on:optionSelect": _cache[1] || (_cache[1] = (...args) => _ctx.onInputSelect && _ctx.onInputSelect(...args)),
+					onBlur: _cache[2] || (_cache[2] = (...args) => _ctx.onBlur && _ctx.onBlur(...args)),
+					onFocus: _cache[3] || (_cache[3] = (...args) => _ctx.onFocus && _ctx.onFocus(...args)),
+					onChange: _cache[4] || (_cache[4] = (...args) => _ctx.onChange && _ctx.onChange(...args)),
+					onValidationConfigUpdate: _cache[5] || (_cache[5] = (...args) => _ctx.onValidationConfigUpdate && _ctx.onValidationConfigUpdate(...args)),
+					onValidity: _cache[6] || (_cache[6] = (...args) => _ctx.onValidity && _ctx.onValidity(...args)),
+					onPendingValidity: _cache[7] || (_cache[7] = (...args) => _ctx.onPendingValidity && _ctx.onPendingValidity(...args))
+				}), null, 16, _hoisted_5$14), [[vModelDynamic, _ctx.viewValue]]),
+				_cache[14] || (_cache[14] = createTextVNode()),
+				_ctx.hasError && _ctx.textFieldTableMode ? (openBlock(), createBlock(_component_f_icon, {
 					key: 0,
-					library: __props.column.iconLibrary,
-					name: __props.column.icon
-				}, null, 8, ["library", "name"])) : createCommentVNode("v-if", true),
-				_cache[0] || (_cache[0] = createTextVNode()),
-				createBaseVNode("span", _hoisted_2$33, toDisplayString(__props.column.screenreaderText(__props.row)), 1)
-			], 512)) : createCommentVNode("v-if", true)]);
-		};
-	}
-});
-var _hoisted_1$44 = { class: "sr-only" };
-var ITableMenu_default = /* @__PURE__ */ defineComponent({
-	__name: "ITableMenu",
-	props: {
-		column: {},
-		row: {}
-	},
-	setup(__props, { expose: __expose }) {
-		const buttonRef = useTemplateRef("button");
-		const expose = { tabstopEl: buttonRef };
-		const isOpen = /* @__PURE__ */ ref(false);
-		function resolveLabel(label, row) {
-			return typeof label === "function" ? label(row) : label;
-		}
-		const actions = computed(() => {
-			return (typeof __props.column.actions === "function" ? __props.column.actions(__props.row) : __props.column.actions).map((it, index) => {
-				return {
-					...it,
-					label: resolveLabel(it.label, __props.row),
-					key: `item-${String(index + 1)}`
-				};
-			});
-		});
-		const menuitems = computed(() => {
-			return actions.value.map((it) => {
-				var _it$icon;
-				return {
-					label: it.label,
-					icon: (_it$icon = it.icon) !== null && _it$icon !== void 0 ? _it$icon : void 0,
-					key: it.key
-				};
-			});
-		});
-		const visible = computed(() => isVisible(__props.column.visible, __props.row));
-		function onToggle(event) {
-			event.stopPropagation();
-			isOpen.value = !isOpen.value;
-		}
-		function onClose() {
-			isOpen.value = false;
-		}
-		function onFocusout(event) {
-			const relatedTarget = event.relatedTarget;
-			const inPopup = event.relatedTarget && event.relatedTarget instanceof HTMLElement && Boolean(event.relatedTarget.closest(".popup"));
-			const isOwnButton = relatedTarget === buttonRef.value;
-			if (inPopup || isOwnButton) return;
-			isOpen.value = false;
-		}
-		function onSelect(key) {
-			actions.value.find((it) => it.key === key)?.onClick(__props.row);
-		}
-		__expose(expose);
-		return (_ctx, _cache) => {
-			var _buttonRef$value;
-			return openBlock(), createElementBlock("td", { class: normalizeClass(["table-ng__cell table-ng__cell--button", { "table-ng__cell--menu-open": isOpen.value }]) }, [visible.value ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-				createBaseVNode("button", {
-					ref: "button",
-					class: "icon-button",
-					type: "button",
-					tabindex: "-1",
-					"aria-haspopup": "menu",
-					onClick: onToggle
-				}, [
-					createVNode(unref(FIcon_default), {
-						library: __props.column.iconLibrary,
-						name: __props.column.icon
-					}, null, 8, ["library", "name"]),
-					_cache[0] || (_cache[0] = createTextVNode()),
-					createBaseVNode("span", _hoisted_1$44, toDisplayString(__props.column.screenreaderText(__props.row)), 1)
-				], 512),
-				_cache[1] || (_cache[1] = createTextVNode()),
-				createVNode(unref(FContextMenu_default), {
-					"is-open": isOpen.value,
-					items: menuitems.value,
-					anchor: (_buttonRef$value = buttonRef.value) !== null && _buttonRef$value !== void 0 ? _buttonRef$value : void 0,
-					onClose,
-					onSelect,
-					onFocusout
-				}, null, 8, [
-					"is-open",
-					"items",
-					"anchor"
-				])
-			], 64)) : createCommentVNode("v-if", true)], 2);
-		};
-	}
-});
-var _hoisted_1$43 = {
-	ref: "th",
-	class: "table-ng__cell table-ng__cell--rowheader",
-	scope: "row"
-};
-var ITableRowheader_default = /* @__PURE__ */ defineComponent({
-	__name: "ITableRowheader",
-	props: {
-		row: {},
-		column: {}
-	},
-	setup(__props) {
-		const visible = computed(() => isVisible(__props.column.visible, __props.row));
-		return (_ctx, _cache) => {
-			return openBlock(), createElementBlock("th", _hoisted_1$43, [visible.value ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [createTextVNode(toDisplayString(__props.column.text(__props.row)), 1)], 64)) : createCommentVNode("v-if", true)], 512);
-		};
-	}
-});
-var _hoisted_1$42 = ["id", "aria-invalid"];
-var _hoisted_2$32 = { class: "table-ng__select-wrapper" };
-var _hoisted_3$26 = [
-	"id",
-	"aria-label",
-	"aria-invalid",
-	"aria-required"
-];
-var _hoisted_4$21 = ["value"];
-var _hoisted_5$16 = { ref: "arrowAnchor" };
-var _hoisted_6$13 = {
-	key: 1,
-	tabindex: "-1",
-	class: "table-ng__cell table-ng__cell--static"
-};
-var _hoisted_7$10 = {
-	key: 0,
-	class: "table-ng__cell--static__text"
-};
-var ITableSelect_default = /* @__PURE__ */ defineComponent({
-	__name: "ITableSelect",
-	props: {
-		row: {},
-		column: {},
-		activeErrorAnchor: { default: () => void 0 }
-	},
-	emits: ["onError", "closeError"],
-	setup(__props, { expose: __expose, emit: __emit }) {
-		const emit = __emit;
-		const selectId = ElementIdService.generateElementId();
-		const selectElement = useTemplateRef("select");
-		const tdElement = useTemplateRef("td");
-		const arrowAnchorElement = useTemplateRef("arrowAnchor");
-		const isHovered = useElementHover(tdElement, { delayEnter: 200 });
-		const { focused } = useFocusWithin(tdElement);
-		const openPopupError = computed(() => {
-			if (!tdElement.value) return false;
-			return tdElement.value === __props.activeErrorAnchor;
-		});
-		const wrapperClasses = computed(() => ({
-			"table-ng__cell": true,
-			"table-ng__cell--select": true,
-			"table-ng__cell--valid": !hasError.value,
-			"table-ng__cell--error": hasError.value
-		}));
-		const viewValue = /* @__PURE__ */ ref(__props.column.selected(__props.row));
-		const cellId = ElementIdService.generateElementId();
-		const validity = /* @__PURE__ */ ref({
-			isValid: true,
-			validationMessage: "",
-			validityMode: "INITIAL"
-		});
-		const hasError = computed(() => validity.value.validityMode === "ERROR");
-		const viewModeAriaInvalid = computed(() => hasError.value || void 0);
-		const ariaLabel = computed(() => {
-			return __props.column.label(__props.row).trim() || unref(__props.column.header).trim() || void 0;
-		});
-		const visible = computed(() => isVisible(__props.column.visible, __props.row));
-		__expose({ tabstopEl: selectElement });
-		function onCellClick(event) {
-			if (event.target === selectElement.value) return;
-			selectElement.value?.focus();
-		}
-		async function onSelectChange(event) {
-			const select = event.target;
-			const value = select.value;
-			const oldValue = __props.column.selected(__props.row);
-			viewValue.value = value;
-			if (value !== oldValue) __props.column.update(__props.row, value, oldValue);
-			if (!__props.column.hasValidation) return;
-			await nextTick();
-			await ValidationService.validateElement(select);
-		}
-		function onValidity(event) {
-			const { isValid, validationMessage, validityMode } = event.detail;
-			validity.value = {
-				isValid,
-				validationMessage,
-				validityMode
-			};
-			if (!selectElement.value) return;
-			dispatchComponentValidityEvent(selectElement.value, {
-				...event.detail,
-				errorMessage: validationMessage,
-				focusElementId: cellId
-			});
-		}
-		function onPendingValidity() {
-			const select = selectElement.value;
-			if (select) viewValue.value = select.value;
-			validity.value = {
-				...validity.value,
-				validityMode: "INITIAL"
-			};
-		}
-		watch(() => __props.column.selected(__props.row), (value) => {
-			viewValue.value = value;
-		});
-		watch(selectElement, (element) => {
-			if (!element || !__props.column.hasValidation) return;
-			ValidationService.addValidatorsToElement(element, __props.column.validation);
-			nextTick().then(() => ValidationService.validateElement(element));
-		}, { flush: "post" });
-		watchEffect(() => {
-			if (hasError.value) {
-				var _tdElement$value, _arrowAnchorElement$v;
-				emit("onError", {
-					anchor: (_tdElement$value = tdElement.value) !== null && _tdElement$value !== void 0 ? _tdElement$value : void 0,
-					arrowAnchor: (_arrowAnchorElement$v = arrowAnchorElement.value) !== null && _arrowAnchorElement$v !== void 0 ? _arrowAnchorElement$v : void 0,
-					message: validity.value.validationMessage,
-					hasFocus: focused.value,
-					hasHover: isHovered.value,
-					inEdit: false
-				});
-			} else {
-				var _tdElement$value2, _arrowAnchorElement$v2;
-				emit("closeError", {
-					anchor: (_tdElement$value2 = tdElement.value) !== null && _tdElement$value2 !== void 0 ? _tdElement$value2 : void 0,
-					arrowAnchor: (_arrowAnchorElement$v2 = arrowAnchorElement.value) !== null && _arrowAnchorElement$v2 !== void 0 ? _arrowAnchorElement$v2 : void 0,
-					message: validity.value.validationMessage,
-					hasFocus: focused.value,
-					hasHover: isHovered.value,
-					inEdit: false
-				});
-			}
-		});
-		return (_ctx, _cache) => {
-			return __props.column.editable(__props.row) ? (openBlock(), createElementBlock("td", {
-				key: 0,
-				id: unref(cellId),
-				ref: "td",
-				class: normalizeClass(wrapperClasses.value),
-				"aria-invalid": viewModeAriaInvalid.value,
-				tabindex: "-1",
-				onClick: withModifiers(onCellClick, ["stop"])
-			}, [visible.value ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-				createBaseVNode("div", _hoisted_2$32, [
-					withDirectives(createBaseVNode("select", {
-						id: unref(selectId),
-						ref: "select",
-						"onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => viewValue.value = $event),
-						tabindex: "-1",
-						class: "table-ng__editable",
-						"aria-label": ariaLabel.value,
-						"aria-invalid": hasError.value ? true : void 0,
-						"aria-required": Boolean(__props.column.validation.required),
-						onChange: onSelectChange,
-						onValidity,
-						onPendingValidity
-					}, [(openBlock(true), createElementBlock(Fragment, null, renderList(__props.column.options(__props.row), (option) => {
-						return openBlock(), createElementBlock("option", {
-							key: option.value,
-							value: option.value
-						}, toDisplayString(option.label), 9, _hoisted_4$21);
-					}), 128))], 40, _hoisted_3$26), [[vModelSelect, viewValue.value]]),
-					_cache[1] || (_cache[1] = createTextVNode()),
-					createBaseVNode("span", _hoisted_5$16, null, 512)
-				]),
-				_cache[2] || (_cache[2] = createTextVNode()),
-				createVNode(unref(IPopupError_default), {
-					anchor: tdElement.value,
-					"is-open": openPopupError.value,
-					"error-message": validity.value.validationMessage,
-					"arrow-anchor": arrowAnchorElement.value,
-					layout: "f-table"
+					ref: "icon",
+					class: "text-field__icon input-icon text-field__append-inner text-field__error-popup-icon",
+					name: "error"
+				}, null, 512)) : createCommentVNode("v-if", true),
+				_cache[15] || (_cache[15] = createTextVNode()),
+				_ctx.textFieldTableMode ? (openBlock(), createBlock(_component_i_popup_error, {
+					key: 1,
+					anchor: _ctx.getErrorPopupAnchor(),
+					"is-open": _ctx.showPopupError,
+					"error-message": _ctx.validationMessage,
+					layout: "f-interactive-table",
+					onClose: _ctx.closePopupError
 				}, null, 8, [
 					"anchor",
 					"is-open",
 					"error-message",
-					"arrow-anchor"
-				])
-			], 64)) : createCommentVNode("v-if", true)], 10, _hoisted_1$42)) : (openBlock(), createElementBlock("td", _hoisted_6$13, [visible.value ? (openBlock(), createElementBlock("div", _hoisted_7$10, toDisplayString(__props.column.selected(__props.row)), 1)) : createCommentVNode("v-if", true)]));
-		};
-	}
-});
-/**
-* @internal
-*/
-function defaultTnumValue(type) {
-	return [
-		"text:bankAccountNumber",
-		"text:bankgiro",
-		"text:clearingNumber",
-		"text:currency",
-		"text:date",
-		"text:number",
-		"text:organisationsnummer",
-		"text:percent",
-		"text:personnummer",
-		"text:phoneNumber",
-		"text:plusgiro",
-		"text:postalCode"
-	].includes(type);
-}
-var defaultLabelFn = () => "";
-/**
-* @internal
-*/
-function getLabelFn(fn) {
-	if (fn) return fn;
-	return defaultLabelFn;
-}
-var defaultUpdateFn = () => void 0;
-/**
-* @internal
-*/
-function getUpdateFn(fn, key) {
-	if (fn) return fn;
-	if (key) return (row, value) => {
-		row[key] = value;
-	};
-	return defaultUpdateFn;
-}
-/**
-*  @internal
-*/
-function getValueFn(fn, key, coerce, defaultValue) {
-	if (fn) return fn;
-	if (key) return (row) => {
-		var _row$key;
-		return coerce((_row$key = row[key]) !== null && _row$key !== void 0 ? _row$key : defaultValue);
-	};
-	return () => defaultValue;
-}
-/**
-*  @internal
-*/
-function isColumnTypeNumber(column) {
-	const type = column.type;
-	return numberTypes.includes(type);
-}
-/** @internal */
-function addInputValidators(inputElement, type) {
-	ValidationService.addValidatorsToElement(inputElement, inputFieldConfig[type].validationConfig, true);
-}
-/**
-* @internal
-*/
-function isAlphanumeric(e) {
-	return e.key.length === 1 && !e.ctrlKey && !e.metaKey;
-}
-/** Highest positive signed 32-bit float value */
-var maxInt = 0x7fffffff;
-/** Bootstring parameters */
-var base = 36;
-var tMin = 1;
-var tMax = 26;
-var skew = 38;
-var damp = 700;
-var initialBias = 72;
-var initialN = 128;
-var delimiter = "-";
-/** Regular expressions */
-var regexPunycode = /^xn--/;
-var regexSeparators = /[\x2E\u3002\uFF0E\uFF61]/g;
-/** Error messages */
-var errors = {
-	"overflow": "Overflow: input needs wider integers to process",
-	"not-basic": "Illegal input >= 0x80 (not a basic code point)",
-	"invalid-input": "Invalid input"
-};
-/** Convenience shortcuts */
-var baseMinusTMin = 35;
-var floor = Math.floor;
-String.fromCharCode;
-/**
-* A generic error utility function.
-* @private
-* @param {String} type The error type.
-* @returns {Error} Throws a `RangeError` with the applicable error message.
-*/
-function error(type) {
-	throw new RangeError(errors[type]);
-}
-/**
-* A generic `Array#map` utility function.
-* @private
-* @param {Array} array The array to iterate over.
-* @param {Function} callback The function that gets called for every array
-* item.
-* @returns {Array} A new array of values returned by the callback function.
-*/
-function map(array, callback) {
-	const result = [];
-	let length = array.length;
-	while (length--) result[length] = callback(array[length]);
-	return result;
-}
-/**
-* A simple `Array#map`-like wrapper to work with domain name strings or email
-* addresses.
-* @private
-* @param {String} domain The domain name or email address.
-* @param {Function} callback The function that gets called for every
-* character.
-* @returns {String} A new string of characters returned by the callback
-* function.
-*/
-function mapDomain(domain, callback) {
-	const parts = domain.split("@");
-	let result = "";
-	if (parts.length > 1) {
-		result = parts[0] + "@";
-		domain = parts[1];
-	}
-	domain = domain.replace(regexSeparators, ".");
-	const encoded = map(domain.split("."), callback).join(".");
-	return result + encoded;
-}
-/**
-* Converts a basic code point into a digit/integer.
-* @see `digitToBasic()`
-* @private
-* @param {Number} codePoint The basic numeric code point value.
-* @returns {Number} The numeric value of a basic code point (for use in
-* representing integers) in the range `0` to `base - 1`, or `base` if
-* the code point does not represent a value.
-*/
-var basicToDigit = function(codePoint) {
-	if (codePoint >= 48 && codePoint < 58) return 26 + (codePoint - 48);
-	if (codePoint >= 65 && codePoint < 91) return codePoint - 65;
-	if (codePoint >= 97 && codePoint < 123) return codePoint - 97;
-	return base;
-};
-/**
-* Bias adaptation function as per section 3.4 of RFC 3492.
-* https://tools.ietf.org/html/rfc3492#section-3.4
-* @private
-*/
-var adapt = function(delta, numPoints, firstTime) {
-	let k = 0;
-	delta = firstTime ? floor(delta / damp) : delta >> 1;
-	delta += floor(delta / numPoints);
-	for (; delta > 455; k += base) delta = floor(delta / baseMinusTMin);
-	return floor(k + 36 * delta / (delta + skew));
-};
-/**
-* Converts a Punycode string of ASCII-only symbols to a string of Unicode
-* symbols.
-* @memberOf punycode
-* @param {String} input The Punycode string of ASCII-only symbols.
-* @returns {String} The resulting string of Unicode symbols.
-*/
-var decode$1 = function(input) {
-	const output = [];
-	const inputLength = input.length;
-	let i = 0;
-	let n = initialN;
-	let bias = initialBias;
-	let basic = input.lastIndexOf(delimiter);
-	if (basic < 0) basic = 0;
-	for (let j = 0; j < basic; ++j) {
-		if (input.charCodeAt(j) >= 128) error("not-basic");
-		output.push(input.charCodeAt(j));
-	}
-	for (let index = basic > 0 ? basic + 1 : 0; index < inputLength;) {
-		const oldi = i;
-		for (let w = 1, k = base;; k += base) {
-			if (index >= inputLength) error("invalid-input");
-			const digit = basicToDigit(input.charCodeAt(index++));
-			if (digit >= base) error("invalid-input");
-			if (digit > floor((maxInt - i) / w)) error("overflow");
-			i += digit * w;
-			const t = k <= bias ? tMin : k >= bias + tMax ? tMax : k - bias;
-			if (digit < t) break;
-			const baseMinusT = base - t;
-			if (w > floor(maxInt / baseMinusT)) error("overflow");
-			w *= baseMinusT;
-		}
-		const out = output.length + 1;
-		bias = adapt(i - oldi, out, oldi == 0);
-		if (floor(i / out) > maxInt - n) error("overflow");
-		n += floor(i / out);
-		i %= out;
-		output.splice(i++, 0, n);
-	}
-	return String.fromCodePoint(...output);
-};
-/**
-* Converts a Punycode string representing a domain name or an email address
-* to Unicode. Only the Punycoded parts of the input will be converted, i.e.
-* it doesn't matter if you call it on a string that has already been
-* converted to Unicode.
-* @memberOf punycode
-* @param {String} input The Punycoded domain name or email address to
-* convert to Unicode.
-* @returns {String} The Unicode representation of the given Punycode
-* string.
-*/
-var toUnicode = function(input) {
-	return mapDomain(input, function(string) {
-		return regexPunycode.test(string) ? decode$1(string.slice(4).toLowerCase()) : string;
-	});
-};
-/**
-* Converts punycode labels (`xn--`) in the domain part of an email address to
-* unicode, e.g. `a@xn--5ca.example` becomes `a@å.example`.
-*
-* Browsers differ in how they handle the domain of an `<input type="email">`.
-* Some (e.g. Chromium-based ones) convert it to punycode but the user expects
-* to see what they typed. Labels which cannot be decoded are left untouched.
-*
-* @internal
-*/
-function punycodeToUnicode(email) {
-	const at = email.lastIndexOf("@");
-	if (at === -1) return email;
-	return email.slice(0, at + 1) + email.slice(at + 1).split(".").map((label) => {
-		try {
-			return toUnicode(label);
-		} catch {
-			return label;
-		}
-	}).join(".");
-}
-var _hoisted_1$41 = ["id", "aria-invalid"];
-var _hoisted_2$31 = {
-	key: 0,
-	class: "sr-only"
-};
-var _hoisted_3$25 = [
-	"id",
-	"aria-label",
-	"aria-hidden"
-];
-var _hoisted_4$20 = {
-	ref: "arrowAnchor",
-	"aria-hidden": "true"
-};
-var ITableText_default = /* @__PURE__ */ defineComponent({
-	__name: "ITableText",
-	props: {
-		row: {},
-		column: {},
-		activeErrorAnchor: { default: () => void 0 }
-	},
-	emits: ["onError", "closeError"],
-	setup(__props, { emit: __emit }) {
-		const emit = __emit;
-		const viewValue = /* @__PURE__ */ ref("");
-		const inEdit = /* @__PURE__ */ ref(false);
-		const cellId = ElementIdService.generateElementId();
-		const inputId = ElementIdService.generateElementId();
-		const validity = /* @__PURE__ */ ref({
-			isValid: true,
-			validationMessage: "",
-			validityMode: "INITIAL"
-		});
-		let validationFacade = {
-			validateElement: () => Promise.resolve({
-				isValid: true,
-				error: "",
-				isSubmitted: false,
-				isTouched: false
-			}),
-			dispatchComponentValidityEvent: () => void 0
-		};
-		const hasError = computed(() => validity.value.validityMode === "ERROR");
-		const viewModeAriaInvalid = computed(() => !inEdit.value && hasError.value ? true : void 0);
-		const viewModeErrorMessage = computed(() => !inEdit.value && hasError.value ? validity.value.validationMessage : void 0);
-		let initialValidity = { ...validity.value };
-		const divClasses = computed(() => {
-			return {
-				"table-ng__editable": true,
-				"table-ng__editable__numeric": __props.column.tnum
-			};
-		});
-		const wrapperClasses = computed(() => {
-			return {
-				"table-ng__cell": true,
-				"table-ng__cell--text": true,
-				"table-ng__cell--valid": !hasError.value,
-				"table-ng__cell--error": hasError.value,
-				"table-ng__cell--align-left": __props.column.align === "left",
-				"table-ng__cell--align-right": __props.column.align === "right"
-			};
-		});
-		const staticClasses = computed(() => {
-			return {
-				"table-ng__cell": true,
-				"table-ng__cell--static": true,
-				"table-ng__cell--align-left": __props.column.align === "left",
-				"table-ng__cell--align-right": __props.column.align === "right",
-				"table-ng__cell--numeric": __props.column.tnum
-			};
-		});
-		const inputClasses = computed(() => {
-			return { "table-ng__textedit": true };
-		});
-		const ariaLabel = computed(() => {
-			let value = __props.column.label(__props.row);
-			if (hasError.value) value += ` ${validity.value.validationMessage}`;
-			return value.length > 0 ? value : void 0;
-		});
-		const columnAttributes = computed(() => {
-			if (__props.column.attributes && typeof __props.column.attributes === "function") return __props.column.attributes(__props.row);
-			return __props.column.attributes;
-		});
-		const configAttributes = computed(() => {
-			let decimals = void 0;
-			if (isColumnTypeNumber(__props.column)) decimals = __props.column.decimals;
-			return inputFieldConfig[__props.column.type].attributes({ decimals });
-		});
-		const visible = computed(() => isVisible(__props.column.visible, __props.row));
-		const tdElement = useTemplateRef("td");
-		const inputElement = useTemplateRef("input");
-		const arrowAnchorElement = useTemplateRef("arrowAnchor");
-		const { stopEdit } = useStartStopEdit();
-		const isHovered = useElementHover(tdElement, { delayEnter: 200 });
-		const { focused } = useFocusWithin(tdElement);
-		const openPopupError = computed(() => {
-			if (!tdElement.value) return false;
-			return tdElement.value === __props.activeErrorAnchor;
-		});
-		let initialViewValue = "";
-		let pendingStopEditReason = null;
-		function setUpValidation(el) {
-			addInputValidators(el, __props.column.type);
-			ValidationService.addValidatorsToElement(el, __props.column.validation);
-			validationFacade = {
-				validateElement: (el) => ValidationService.validateElement(el),
-				dispatchComponentValidityEvent
-			};
-		}
-		function setUpFakeValidation(el) {
-			assertRef(inputElement);
-			const input = inputElement.value;
-			function emitFakeValidity(nativeEvent) {
-				if (inputElement.value !== input) return;
-				onValidity(new CustomEvent("validity", { detail: {
-					isValid: true,
-					nativeEvent,
-					validityMode: "INITIAL",
-					validationMessage: "",
-					target: input,
-					elementId: String(input.id)
-				} }));
-			}
-			for (const nativeEvent of ["change", "blur"]) useEventListener$1(el, nativeEvent, () => {
-				emitFakeValidity(nativeEvent);
-			});
-			validationFacade = {
-				validateElement: () => {
-					emitFakeValidity("validate");
-					return Promise.resolve({
-						isValid: true,
-						error: "",
-						isSubmitted: false,
-						isTouched: false
-					});
-				},
-				dispatchComponentValidityEvent: () => void 0
-			};
-			useEventListener$1(el, "input", onPendingValidity);
-			useEventListener$1(el, "component-validity", (e) => {
-				e.stopPropagation();
-			});
-		}
-		let fakeValidationScope;
-		onScopeDispose(() => {
-			fakeValidationScope?.stop();
-		});
-		watch(inputElement, (el) => {
-			fakeValidationScope?.stop();
-			fakeValidationScope = void 0;
-			if (!el) return;
-			viewValue.value = fromColumnValue();
-			if (__props.column.hasValidation) setUpValidation(el);
-			else {
-				fakeValidationScope = effectScope();
-				fakeValidationScope.run(() => {
-					setUpFakeValidation(el);
-				});
-			}
-			nextTick().then(() => validationFacade.validateElement(el));
-		}, { flush: "post" });
-		watch(() => __props.column.value(__props.row), () => {
-			if (!inEdit.value) viewValue.value = fromColumnValue();
-		});
-		watchEffect(() => {
-			if (hasError.value) {
-				var _tdElement$value, _arrowAnchorElement$v;
-				emit("onError", {
-					anchor: (_tdElement$value = tdElement.value) !== null && _tdElement$value !== void 0 ? _tdElement$value : void 0,
-					arrowAnchor: (_arrowAnchorElement$v = arrowAnchorElement.value) !== null && _arrowAnchorElement$v !== void 0 ? _arrowAnchorElement$v : void 0,
-					message: validity.value.validationMessage,
-					hasFocus: focused.value,
-					hasHover: isHovered.value,
-					inEdit: inEdit.value
-				});
-			} else {
-				var _tdElement$value2, _arrowAnchorElement$v2;
-				emit("closeError", {
-					anchor: (_tdElement$value2 = tdElement.value) !== null && _tdElement$value2 !== void 0 ? _tdElement$value2 : void 0,
-					arrowAnchor: (_arrowAnchorElement$v2 = arrowAnchorElement.value) !== null && _arrowAnchorElement$v2 !== void 0 ? _arrowAnchorElement$v2 : void 0,
-					message: validity.value.validationMessage,
-					hasFocus: focused.value,
-					hasHover: isHovered.value,
-					inEdit: inEdit.value
-				});
-			}
-		});
-		function onStartEdit(value) {
-			if (inEdit.value) return;
-			inEdit.value = true;
-			assertRef(tdElement);
-			assertRef(inputElement);
-			const { width } = tdElement.value.getBoundingClientRect();
-			initialViewValue = viewValue.value;
-			initialValidity = { ...validity.value };
-			viewValue.value = value;
-			tdElement.value.style.setProperty("width", `${String(width)}px`);
-			inputElement.value.tabIndex = 0;
-			inputElement.value.focus();
-		}
-		function onStopEdit(options) {
-			const { reason } = options;
-			inEdit.value = false;
-			assertRef(inputElement);
-			inputElement.value.tabIndex = -1;
-			assertRef(tdElement);
-			tdElement.value.style.removeProperty("width");
-			if (reason === "blur") tdElement.value.tabIndex = 0;
-			else if (reason === "tab" || reason === "shift-tab") {
-				tdElement.value.tabIndex = 0;
-				nextTick().then(() => {
-					tdElement.value?.focus();
-				});
-			}
-			stopEdit(inputElement.value, reason);
-		}
-		function fromColumnValue() {
-			assertRef(validity);
-			const value = __props.column.value(__props.row);
-			if (validity.value.isValid) {
-				var _props$column$format;
-				return (_props$column$format = __props.column.formatter(value)) !== null && _props$column$format !== void 0 ? _props$column$format : value.toString();
-			}
-			return value.toString();
-		}
-		function displayValue() {
-			const value = fromColumnValue();
-			return __props.column.type === "text:email" ? punycodeToUnicode(value) : value;
-		}
-		function toColumnValue(value) {
-			assertRef(validity);
-			if (validity.value.isValid) {
-				var _props$column$parser;
-				return (_props$column$parser = __props.column.parser(value)) !== null && _props$column$parser !== void 0 ? _props$column$parser : value;
-			}
-			return value;
-		}
-		function updateColumnValue() {
-			const oldValue = __props.column.value(__props.row);
-			const newValue = toColumnValue(viewValue.value);
-			if (oldValue !== newValue) __props.column.update(__props.row, newValue, oldValue);
-		}
-		function onClickCell(event) {
-			assertRef(tdElement);
-			if (event.target && tdElement.value.contains(event.target)) onStartEdit(fromColumnValue());
-		}
-		function onViewingKeydown(event) {
-			if (isAlphanumeric(event)) {
-				event.stopPropagation();
-				onStartEdit("");
-			}
-			if (event.key !== "Enter") return;
-			event.preventDefault();
-			event.stopPropagation();
-			onStartEdit(fromColumnValue());
-		}
-		function onEditingKeydown(event) {
-			assertRef(inputElement);
-			event.stopPropagation();
-			switch (event.key) {
-				case "Enter":
-					event.preventDefault();
-					if (viewValue.value === initialViewValue) {
-						validity.value = { ...initialValidity };
-						onStopEdit({ reason: "enter" });
-					} else {
-						pendingStopEditReason = "enter";
-						validationFacade.validateElement(inputElement.value);
-					}
-					break;
-				case "Escape":
-					onStopEdit({ reason: "escape" });
-					viewValue.value = initialViewValue;
-					inputElement.value.value = initialViewValue;
-					validationFacade.validateElement(inputElement.value);
-					break;
-				case "Tab":
-					event.preventDefault();
-					pendingStopEditReason = event.shiftKey ? "shift-tab" : "tab";
-					validationFacade.validateElement(inputElement.value);
-			}
-		}
-		function onKeydown(event) {
-			if (document.activeElement === inputElement.value) onEditingKeydown(event);
-			else onViewingKeydown(event);
-		}
-		function updateValidity(eventDetail) {
-			const { isValid, validationMessage, validityMode } = eventDetail;
-			validity.value = {
-				isValid,
-				validationMessage,
-				validityMode
-			};
-			assertRef(inputElement);
-			validationFacade.dispatchComponentValidityEvent(inputElement.value, {
-				...eventDetail,
-				errorMessage: validationMessage,
-				focusElementId: cellId
-			});
-		}
-		function onValidity(event) {
-			const nativeEvent = event.detail.nativeEvent;
-			const reason = pendingStopEditReason !== null && pendingStopEditReason !== void 0 ? pendingStopEditReason : nativeEvent === "blur" ? "blur" : null;
-			pendingStopEditReason = null;
-			if (inEdit.value && reason) {
-				onStopEdit({ reason });
-				updateValidity(event.detail);
-				updateColumnValue();
-				return;
-			}
-			if (nativeEvent === "input") {
-				updateValidity(event.detail);
-				updateColumnValue();
-				return;
-			}
-			if (nativeEvent === "validate") updateValidity(event.detail);
-		}
-		function onPendingValidity() {
-			assertRef(validity);
-			validity.value.validityMode = "INITIAL";
-		}
-		return (_ctx, _cache) => {
-			return __props.column.editable(__props.row) ? (openBlock(), createElementBlock("td", {
-				key: 0,
-				id: unref(cellId),
-				ref: "td",
-				tabindex: "-1",
-				class: normalizeClass(wrapperClasses.value),
-				"aria-invalid": viewModeAriaInvalid.value,
-				onClick: withModifiers(onClickCell, ["stop"]),
-				onKeydown
-			}, [visible.value ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-				createBaseVNode("div", { class: normalizeClass(divClasses.value) }, [
-					createBaseVNode("span", { class: normalizeClass(["table-ng__editable__text", { "table-ng__editable__text--wrap": __props.column.wrap }]) }, toDisplayString(displayValue()), 3),
-					_cache[2] || (_cache[2] = createTextVNode()),
-					viewModeErrorMessage.value ? (openBlock(), createElementBlock("span", _hoisted_2$31, toDisplayString(viewModeErrorMessage.value), 1)) : createCommentVNode("v-if", true),
-					_cache[3] || (_cache[3] = createTextVNode()),
-					withDirectives(createBaseVNode("input", mergeProps({
-						id: unref(inputId),
-						ref: "input",
-						"onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => viewValue.value = $event),
-						class: inputClasses.value,
-						type: "text",
-						maxlength: "40",
-						tabindex: "-1",
-						"aria-label": ariaLabel.value
-					}, {
-						...configAttributes.value,
-						...columnAttributes.value
-					}, {
-						"aria-hidden": !inEdit.value,
-						onValidity,
-						onPendingValidity
-					}), null, 16, _hoisted_3$25), [[vModelText, viewValue.value]]),
-					_cache[4] || (_cache[4] = createTextVNode()),
-					createBaseVNode("span", _hoisted_4$20, null, 512)
-				], 2),
-				_cache[5] || (_cache[5] = createTextVNode()),
-				createVNode(unref(IPopupError_default), {
-					anchor: tdElement.value,
-					"is-open": openPopupError.value,
-					"error-message": validity.value.validationMessage,
-					"arrow-anchor": arrowAnchorElement.value,
-					layout: "f-table"
+					"onClose"
+				])) : createCommentVNode("v-if", true),
+				_cache[16] || (_cache[16] = createTextVNode()),
+				_ctx.$slots["append-inner"] ? (openBlock(), createElementBlock("div", _hoisted_6$11, [renderSlot(_ctx.$slots, "append-inner")])) : createCommentVNode("v-if", true),
+				_cache[17] || (_cache[17] = createTextVNode()),
+				_ctx.options ? (openBlock(), createElementBlock("div", _hoisted_7$8, [createVNode(_component_i_combobox_toggle_button, {
+					disabled: _ctx.disabled,
+					"is-open": _ctx.dropdownIsOpen,
+					"aria-controls": _ctx.dropdownIsOpen ? _ctx.dropdownId : void 0,
+					"aria-expanded": _ctx.dropdownIsOpen,
+					onToggle: _ctx.toggleDropdown
 				}, null, 8, [
-					"anchor",
+					"disabled",
 					"is-open",
-					"error-message",
-					"arrow-anchor"
-				])
-			], 64)) : createCommentVNode("v-if", true)], 42, _hoisted_1$41)) : (openBlock(), createElementBlock("td", {
-				key: 1,
-				ref: "td",
-				tabindex: "-1",
-				class: normalizeClass(staticClasses.value),
-				onKeydown: _cache[1] || (_cache[1] = withKeys(withModifiers(() => {}, ["prevent"]), ["space"]))
-			}, [visible.value ? (openBlock(), createElementBlock("div", {
-				key: 0,
-				class: normalizeClass(["table-ng__cell--static__text", { "table-ng__cell--static__text--wrap": __props.column.wrap }])
-			}, toDisplayString(displayValue()), 3)) : createCommentVNode("v-if", true)], 34));
-		};
-	}
-});
-/**
-* @internal
-*/
-function normalizeAnchorColumn(column) {
-	var _column$target;
-	return {
-		type: "anchor",
-		text: getValueFn(column.text, column.key, String, ""),
-		iconLeft: column.iconLeft,
-		iconRight: column.iconRight,
-		target: (_column$target = column.target) !== null && _column$target !== void 0 ? _column$target : "_blank",
-		href: typeof column.href === "function" ? column.href : () => String(column.href)
-	};
+					"aria-controls",
+					"aria-expanded",
+					"onToggle"
+				])])) : createCommentVNode("v-if", true)
+			]),
+			_cache[19] || (_cache[19] = createTextVNode()),
+			renderSlot(_ctx.$slots, "input-right")
+		], 2),
+		_cache[21] || (_cache[21] = createTextVNode()),
+		_ctx.options && _ctx.$refs.input ? (openBlock(), createBlock(_component_i_combobox_dropdown, {
+			key: 0,
+			id: _ctx.dropdownId,
+			"is-open": _ctx.dropdownIsOpen,
+			options: _ctx.dropdownOptions,
+			"active-option": _ctx.activeOption,
+			"active-option-id": _ctx.activeOptionId,
+			"input-node": _ctx.$refs.input,
+			onSelect: _ctx.onDropdownSelect,
+			onClose: _ctx.onDropdownClose
+		}, null, 8, [
+			"id",
+			"is-open",
+			"options",
+			"active-option",
+			"active-option-id",
+			"input-node",
+			"onSelect",
+			"onClose"
+		])) : createCommentVNode("v-if", true)
+	], 2);
 }
-/**
-* Determines the sortable value for a table column based on the sort property and key.
-*
-* @param column - An object with sort and key properties
-* @returns The key if sorting should be enabled, null otherwise
-*
-* @internal
-*/
-function getSortable(column) {
-	var _column$sort, _column$key;
-	return ((_column$sort = column.sort) !== null && _column$sort !== void 0 ? _column$sort : !!column.key) ? (_column$key = column.key) !== null && _column$key !== void 0 ? _column$key : null : null;
-}
-/**
-* @internal
-*/
-function normalizeBaseColumn(column) {
-	var _column$enabled, _column$visible;
-	const id = Symbol();
-	const header = /* @__PURE__ */ toRef(column.header);
-	const description = column.description !== void 0 ? /* @__PURE__ */ toRef(column.description) : /* @__PURE__ */ ref("");
-	const size = column.size !== void 0 ? /* @__PURE__ */ toRef(column.size) : /* @__PURE__ */ ref("grow");
-	return {
-		id,
-		header,
-		description,
-		sortable: getSortable(column),
-		size,
-		enabled: (_column$enabled = column.enabled) !== null && _column$enabled !== void 0 ? _column$enabled : true,
-		visible: (_column$visible = column.visible) !== null && _column$visible !== void 0 ? _column$visible : () => true,
-		width: column.width
-	};
-}
-/**
-* @internal
-*/
-function normalizeButtonColumn(column) {
-	var _column$icon;
-	return {
-		type: "button",
-		screenreaderText: getValueFn(column.screenreaderText, column.key, String, ""),
-		onClick: column.onClick,
-		icon: (_column$icon = column.icon) !== null && _column$icon !== void 0 ? _column$icon : null,
-		iconLibrary: column.iconLibrary
-	};
-}
-/**
-* @internal
-*/
-function normalizeCheckboxColumn(column) {
-	return {
-		type: "checkbox",
-		label: getLabelFn(column.label),
-		checked: getValueFn(column.checked, column.key, Boolean, false),
-		update: getUpdateFn(column.update, column.key)
-	};
-}
-function noop$2() {}
-/**
-* @internal
-*/
-function normalizeMenuAction(action) {
-	var _action$icon, _action$onClick;
-	return {
-		label: action.label,
-		icon: (_action$icon = action.icon) !== null && _action$icon !== void 0 ? _action$icon : null,
-		onClick: (_action$onClick = action.onClick) !== null && _action$onClick !== void 0 ? _action$onClick : noop$2
-	};
-}
-/**
-* @internal
-*/
-function normalizeMenuColumn(column) {
-	var _column$actions, _column$icon;
-	const actions = (_column$actions = column.actions) !== null && _column$actions !== void 0 ? _column$actions : [];
-	return {
-		type: "menu",
-		screenreaderText: getValueFn(column.screenreaderText, void 0, String, ""),
-		actions: typeof actions === "function" ? (row) => actions(row).map(normalizeMenuAction) : actions.map(normalizeMenuAction),
-		icon: (_column$icon = column.icon) !== null && _column$icon !== void 0 ? _column$icon : "bars",
-		iconLibrary: column.iconLibrary
-	};
-}
-/**
-* @internal
-*/
-function normalizeNumberColumn(column) {
-	var _column$parser, _column$formatter, _column$tnum, _column$wrap, _column$align, _column$validation;
-	const type = column.type;
-	const config = inputFieldConfig[type];
-	const parser = (_column$parser = column.parser) !== null && _column$parser !== void 0 ? _column$parser : config.parser.bind(column);
-	const formatter = (_column$formatter = column.formatter) !== null && _column$formatter !== void 0 ? _column$formatter : config.formatter.bind(column);
-	const decimals = type === "text:currency" ? 0 : column.decimals;
-	return {
-		type,
-		label: getLabelFn(column.label),
-		decimals,
-		tnum: (_column$tnum = column.tnum) !== null && _column$tnum !== void 0 ? _column$tnum : defaultTnumValue(type),
-		wrap: (_column$wrap = column.wrap) !== null && _column$wrap !== void 0 ? _column$wrap : false,
-		align: (_column$align = column.align) !== null && _column$align !== void 0 ? _column$align : "right",
-		attributes: column.attributes,
-		value: getValueFn(column.value, column.key, String, ""),
-		update: getUpdateFn(column.update, column.key),
-		editable: typeof column.editable === "function" ? column.editable : () => {
-			var _column$editable;
-			return Boolean((_column$editable = column.editable) !== null && _column$editable !== void 0 ? _column$editable : false);
-		},
-		validation: (_column$validation = column.validation) !== null && _column$validation !== void 0 ? _column$validation : {},
-		hasValidation: column.type.startsWith("text:") || Boolean(column.validation),
-		formatter,
-		parser
-	};
-}
-/**
-* @internal
-*/
-function normalizeRenderColumn(column) {
-	var _column$visible;
-	return {
-		type: void 0,
-		render: column.render,
-		sortable: null,
-		visible: (_column$visible = column.visible) !== null && _column$visible !== void 0 ? _column$visible : () => true
-	};
-}
-/**
-* @internal
-*/
-function normalizeRowHeaderColumn(column) {
-	return {
-		type: "rowheader",
-		text: getValueFn(column.text, column.key, String, "")
-	};
-}
-/**
-* @internal
-*/
-function normalizeSelectColumn(column) {
-	var _column$validation;
-	return {
-		type: "select",
-		label: getLabelFn(column.label),
-		selected: getValueFn(column.selected, column.key, String, ""),
-		update: getUpdateFn(column.update, column.key),
-		options: (row) => {
-			return (typeof column.options === "function" ? column.options(row) : column.options).map((option) => typeof option === "string" ? {
-				value: option,
-				label: option
-			} : option);
-		},
-		editable: typeof column.editable === "function" ? column.editable : () => {
-			var _column$editable;
-			return Boolean((_column$editable = column.editable) !== null && _column$editable !== void 0 ? _column$editable : true);
-		},
-		validation: (_column$validation = column.validation) !== null && _column$validation !== void 0 ? _column$validation : {},
-		hasValidation: Boolean(column.validation)
-	};
-}
-/**
-* @internal
-*/
-function normalizeSimpleColumn(column) {
-	var _column$wrap;
-	return {
-		type: "text",
-		label: () => "",
-		tnum: false,
-		wrap: (_column$wrap = column.wrap) !== null && _column$wrap !== void 0 ? _column$wrap : false,
-		align: "left",
-		value: getValueFn(column.value, column.key, String, ""),
-		update() {},
-		editable: () => false,
-		validation: {},
-		hasValidation: false,
-		formatter: (value) => value,
-		parser: (value) => value
-	};
-}
-/**
-* @internal
-*/
-function normalizeTextColumn(column) {
-	var _column$parser, _column$formatter, _column$tnum, _column$wrap, _column$align, _column$validation;
-	const type = column.type;
-	const config = inputFieldConfig[type];
-	const parser = (_column$parser = column.parser) !== null && _column$parser !== void 0 ? _column$parser : config.parser;
-	const formatter = (_column$formatter = column.formatter) !== null && _column$formatter !== void 0 ? _column$formatter : config.formatter;
-	return {
-		type,
-		tnum: (_column$tnum = column.tnum) !== null && _column$tnum !== void 0 ? _column$tnum : defaultTnumValue(type),
-		wrap: (_column$wrap = column.wrap) !== null && _column$wrap !== void 0 ? _column$wrap : false,
-		align: (_column$align = column.align) !== null && _column$align !== void 0 ? _column$align : "left",
-		attributes: column.attributes,
-		label: getLabelFn(column.label),
-		value: getValueFn(column.value, column.key, String, ""),
-		update: getUpdateFn(column.update, column.key),
-		editable: typeof column.editable === "function" ? column.editable : () => {
-			var _column$editable;
-			return Boolean((_column$editable = column.editable) !== null && _column$editable !== void 0 ? _column$editable : false);
-		},
-		validation: (_column$validation = column.validation) !== null && _column$validation !== void 0 ? _column$validation : {},
-		hasValidation: column.type.startsWith("text:") || Boolean(column.validation),
-		formatter,
-		parser
-	};
-}
-function normalizeTableColumn(column) {
-	const base = normalizeBaseColumn(column);
-	if ("render" in column) return Object.freeze({
-		...normalizeRenderColumn(column),
-		...base
-	});
-	switch (column.type) {
-		case "checkbox": return Object.freeze({
-			...normalizeCheckboxColumn(column),
-			...base,
-			component: ITableCheckbox_default
-		});
-		case "text:currency":
-		case "text:number":
-		case "text:percent": return Object.freeze({
-			...normalizeNumberColumn(column),
-			...base,
-			component: ITableText_default
-		});
-		case "text":
-		case "text:bankAccountNumber":
-		case "text:bankgiro":
-		case "text:clearingNumber":
-		case "text:date":
-		case "text:email":
-		case "text:organisationsnummer":
-		case "text:personnummer":
-		case "text:phoneNumber":
-		case "text:plusgiro":
-		case "text:postalCode": return Object.freeze({
-			...normalizeTextColumn(column),
-			...base,
-			component: ITableText_default
-		});
-		case "rowheader": return Object.freeze({
-			...normalizeRowHeaderColumn(column),
-			...base,
-			component: ITableRowheader_default
-		});
-		case "anchor": return Object.freeze({
-			...normalizeAnchorColumn(column),
-			...base,
-			component: ITableAnchor_default
-		});
-		case "button": return Object.freeze({
-			...normalizeButtonColumn(column),
-			...base,
-			component: ITableButton_default
-		});
-		case "select": return Object.freeze({
-			...normalizeSelectColumn(column),
-			...base,
-			component: ITableSelect_default
-		});
-		case "menu": return Object.freeze({
-			...normalizeMenuColumn(column),
-			...base,
-			component: ITableMenu_default
-		});
-		case void 0: return Object.freeze({
-			...normalizeSimpleColumn(column),
-			...base,
-			component: ITableText_default
-		});
-	}
-}
-/**
-* @public
-*/
-function defineTableColumns(columns) {
-	return columns;
-}
-/**
-* @internal
-*/
-function normalizeTableColumns(columns) {
-	return columns.map((column) => {
-		return normalizeTableColumn(column);
-	});
-}
-function usePopupError() {
-	const errorAnchor = /* @__PURE__ */ ref(void 0);
-	const errorArrowAnchor = /* @__PURE__ */ ref(void 0);
-	const errorMessage = /* @__PURE__ */ ref(void 0);
-	const activeErrorAnchor = /* @__PURE__ */ ref(void 0);
-	async function onPopupError(popupError) {
-		const { anchor, arrowAnchor, hasFocus, hasHover } = popupError;
-		if (!anchor || !arrowAnchor) return;
-		if (hasFocus || hasHover) await open(popupError);
-		else onClosePopupError(popupError);
-	}
-	async function open(popupError) {
-		const { message, anchor, arrowAnchor } = popupError;
-		if (!anchor || !arrowAnchor) return;
-		activeErrorAnchor.value = void 0;
-		errorMessage.value = message;
-		errorAnchor.value = anchor;
-		errorArrowAnchor.value = arrowAnchor;
-		await nextTick();
-		activeErrorAnchor.value = anchor;
-	}
-	function onClosePopupError(popupError) {
-		var _errorAnchor$value;
-		if (!popupError) return;
-		const { anchor } = popupError;
-		if (anchor?.isSameNode((_errorAnchor$value = errorAnchor.value) !== null && _errorAnchor$value !== void 0 ? _errorAnchor$value : null)) activeErrorAnchor.value = void 0;
-	}
-	return {
-		onPopupError,
-		onClosePopupError,
-		errorAnchor,
-		errorArrowAnchor,
-		errorMessage,
-		activeErrorAnchor
-	};
-}
-function rowKey(row) {
-	var _findItemIdentifier;
-	return (_findItemIdentifier = findItemIdentifier(row)) !== null && _findItemIdentifier !== void 0 ? _findItemIdentifier : "";
-}
-/** @internal */
-function useSelectable(options) {
-	const { selectable, selectedRows, rows } = options;
-	const headerState = /* @__PURE__ */ ref(false);
-	function selectableHeaderState() {
-		return headerState.value;
-	}
-	watchEffect(() => {
-		if (toValue(selectable) !== "multi") {
-			headerState.value = false;
-			return;
-		}
-		switch (selectedRows.value.length) {
-			case 0:
-				headerState.value = false;
-				break;
-			case toValue(rows).length:
-				headerState.value = true;
-				break;
-			default: headerState.value = "indeterminate";
-		}
-	});
-	function toggleSelectableHeader() {
-		if (toValue(selectable) !== "multi") return;
-		if (toValue(rows).length === 0) {
-			headerState.value = headerState.value !== true;
-			return;
-		}
-		if (headerState.value !== true) selectedRows.value = [...toValue(rows)];
-		else selectedRows.value = [];
-	}
-	function toggleSelectableRow(row) {
-		assertRef(selectedRows);
-		const selectionMode = toValue(selectable);
-		if (!selectionMode) return;
-		if (selectionMode === "single") {
-			selectedRows.value = [row];
-			return;
-		}
-		const index = selectedRows.value.indexOf(row);
-		if (index === -1) selectedRows.value.push(row);
-		else selectedRows.value.splice(index, 1);
-	}
-	function selectableRowState(row) {
-		if (!toValue(selectable)) return false;
-		const key = rowKey(row);
-		return selectedRows.value.some((selectedRow) => rowKey(selectedRow) === key);
-	}
-	watch(() => toValue(selectable), () => {
-		headerState.value = false;
-		if (selectedRows.value.length === 0) return;
-		selectedRows.value = [];
-	});
-	watch(() => toValue(rows), (newValue) => {
-		if (!toValue(selectable)) return;
-		selectedRows.value = selectedRows.value.filter((it) => newValue.includes(it));
-	}, {
-		deep: 1,
-		immediate: true
-	});
-	return {
-		toggleSelectableHeader,
-		toggleSelectableRow,
-		selectableHeaderState,
-		selectableRowState
-	};
-}
-/** @internal */
-function focusCell(cell) {
-	activateCell(cell, { focus: true });
-	cell.click();
-}
-function matching(needle) {
-	const id = getItemIdentifier(needle.row);
-	return (item) => getItemIdentifier(item.row) === id;
-}
-function findClosestRemainingRowIndex(oldRows, newRows, oldIndex, direction) {
-	const isMatchingRow = (candidate, index) => {
-		return (direction === "above" ? index < oldIndex : index > oldIndex) && newRows.some(matching(candidate));
-	};
-	const index = direction === "above" ? oldRows.findLastIndex(isMatchingRow) : oldRows.findIndex(isMatchingRow);
-	return index === -1 ? void 0 : index;
-}
-/**
-* A table composable responsible for setting new tabstop and focus when a table row
-* with tabstop is removed.
-*
-* Since a row removal can occur because of multiple reasons, the default behavior
-* is to fallback to the first data cell.
-*
-* During a known row removal operation it is possible to alter this behavior by using
-* the function `withTabstopBehaviour` provided from this composable.
-*
-* ```
-* const { withTabstopBehaviour } = useTemplateRef("table");
-* withTabstopBehaviour("row-removal", removeRowLogic);
-* ```
-*
-* @internal
-*/
-function useTabstop(tableRef, metaRows) {
-	let pendingRowRemoval = false;
-	const renderOptions = /* @__PURE__ */ ref({
-		fallbackToFirstCell: false,
-		focus: false
-	});
-	function fallbackToFirstCell(newRows, oldRows, focus) {
-		assertRef(tableRef);
-		const needle = newRows[0];
-		const newFirstRowOldIndex = oldRows.findIndex(matching(needle));
-		if (newFirstRowOldIndex !== -1) activateCell(getCellTarget(tableRef.value, newFirstRowOldIndex + 1, 0), { focus });
-		else {
-			renderOptions.value.focus = focus;
-			renderOptions.value.fallbackToFirstCell = true;
-		}
-	}
-	watch(metaRows, (newRows, oldRows) => {
-		const tabFallback = pendingRowRemoval ? "sticky" : "first-cell";
-		pendingRowRemoval = false;
-		assertRef(tableRef);
-		const oldTabstopElement = tableRef.value.querySelector(`[tabindex="0"]`);
-		if (!oldTabstopElement) {
-			renderOptions.value.fallbackToFirstCell = true;
-			renderOptions.value.focus = false;
-			return;
-		}
-		assertSet(oldTabstopElement);
-		const oldTabstopFocused = oldTabstopElement === document.activeElement;
-		if (oldTabstopElement.closest("th")) return;
-		if (oldRows.length === 0 || newRows.length === 0) {
-			renderOptions.value.fallbackToFirstCell = true;
-			renderOptions.value.focus = oldTabstopFocused;
-			return;
-		}
-		const oldTabstopTd = oldTabstopElement.closest("td");
-		assertSet(oldTabstopTd);
-		const oldTabstopTr = oldTabstopTd.parentElement;
-		const needle = oldRows[oldTabstopTr.rowIndex - 1];
-		const isBeingRemoved = !newRows.some(matching(needle));
-		if (oldTabstopFocused && !isBeingRemoved) return;
-		if (!isBeingRemoved) {
-			if (oldTabstopFocused) return;
-			fallbackToFirstCell(newRows, oldRows, false);
-			return;
-		}
-		if (tabFallback === "first-cell") {
-			fallbackToFirstCell(newRows, oldRows, oldTabstopFocused);
-			return;
-		}
-		const oldIndex = oldTabstopTr.rowIndex - 1;
-		const oldCellIndex = oldTabstopTd.cellIndex;
-		const rowAboveIndex = findClosestRemainingRowIndex(oldRows, newRows, oldIndex, "above");
-		const rowBelowIndex = findClosestRemainingRowIndex(oldRows, newRows, oldIndex, "below");
-		const targetRowIndex = rowAboveIndex !== null && rowAboveIndex !== void 0 ? rowAboveIndex : rowBelowIndex;
-		if (targetRowIndex !== void 0) activateCell(findClosestRemainingCell(tableRef.value, targetRowIndex + 1, oldCellIndex), { focus: oldTabstopFocused });
-		else fallbackToFirstCell(newRows, oldRows, oldTabstopFocused);
-	});
-	onUpdated(() => {
-		if (!renderOptions.value.fallbackToFirstCell) return;
-		assertRef(tableRef);
-		activateCell(getCellTarget(tableRef.value, 1, 0), { focus: renderOptions.value.focus });
-		renderOptions.value.fallbackToFirstCell = false;
-	});
-	async function withTabstopBehaviour(behaviour, action) {
-		if (behaviour === "row-removal") pendingRowRemoval = true;
-		try {
-			await action();
-		} finally {
-			pendingRowRemoval = false;
-		}
-	}
-	return {
-		withTabstopBehaviour,
-		focusCell(cell) {
-			focusCell(cell);
-		}
-	};
-}
-function findClosestRemainingCell(tableElement, rowIndex, oldCellIndex) {
-	const targetCells = tableElement.rows[rowIndex].cells;
-	return getCellTarget(tableElement, rowIndex, Math.min(oldCellIndex, targetCells.length - 1));
-}
-var _hoisted_1$40 = ["role", "aria-rowcount"];
-var _hoisted_2$30 = {
-	key: 0,
-	"data-test": "caption"
-};
-var _hoisted_3$24 = { key: 1 };
-var _hoisted_4$19 = ["aria-rowindex"];
-var _hoisted_5$15 = {
-	key: 0,
-	scope: "col",
-	tabindex: "-1",
-	class: "table-ng__column table-ng__column--expandable"
-};
-var _hoisted_6$12 = { key: 2 };
-var _hoisted_7$9 = {
-	key: 0,
-	class: "table-ng__row--empty"
-};
-var _hoisted_8$6 = ["colspan"];
-var _hoisted_9$4 = [
-	"aria-rowindex",
-	"aria-level",
-	"aria-setsize",
-	"aria-posinset",
-	"aria-selected"
-];
-var _hoisted_10$2 = { key: 3 };
-var _hoisted_11$2 = ["aria-rowindex"];
-var _hoisted_12$2 = ["colspan"];
-var FTable_default = /* @__PURE__ */ defineComponent({
-	__name: "FTable",
-	props: /*@__PURE__*/ mergeModels({
-		columns: {},
-		rows: {},
-		keyAttribute: { default: () => void 0 },
-		rowClass: {
-			type: Function,
-			default: void 0
-		},
-		striped: { type: Boolean },
-		disableDividers: { type: Boolean },
-		selectable: { default: () => void 0 },
-		expandableAttribute: { default: () => void 0 }
-	}, {
-		"selectedRows": { default: () => [] },
-		"selectedRowsModifiers": {}
-	}),
-	emits: ["update:selectedRows"],
-	setup(__props, { expose: __expose }) {
-		const selectedRows = useModel(__props, "selectedRows");
-		const sortFilterDatasetEvents = useSortFilterDatasetEvents();
-		const $t = useTranslate();
-		const { hasSlot } = useSlotUtils();
-		const tableRef = useTemplateRef("table");
-		const expandedKeys = /* @__PURE__ */ ref(/* @__PURE__ */ new Set());
-		const expandableAttributeName = computed(() => __props.expandableAttribute);
-		const keyedRows = computed(() => setItemIdentifiers(__props.rows, __props.keyAttribute, expandableAttributeName.value));
-		const { rows: selectableSourceRows, isProvided: isSelectableSourceProvided } = useSelectableRowSource();
-		const selectableRows = computed(() => {
-			if (!isSelectableSourceProvided.value) return keyedRows.value;
-			return setItemIdentifiers(selectableSourceRows.value, __props.keyAttribute, expandableAttributeName.value);
-		});
-		const metaRows = computed(() => getMetaRows(keyedRows.value, expandedKeys.value, expandableAttributeName.value));
-		const isTreegrid = computed(() => Boolean(expandableAttributeName.value));
-		const role = computed(() => isTreegrid.value ? "treegrid" : "grid");
-		const hasCaption = computed(() => {
-			return hasSlot("caption", {}, { stripClasses: [] });
-		});
-		const isEmpty = computed(() => {
-			return metaRows.value.length === 0;
-		});
-		const ariaRowcount = computed(() => {
-			if (!isTreegrid.value) return;
-			const footerRow = hasFooter.value ? 1 : 0;
-			if (!hasColumns.value) return footerRow;
-			return getBodyRowCount(keyedRows.value, expandableAttributeName.value) + 1 + footerRow;
-		});
-		const fullColspan = computed(() => {
-			if (!hasColumns.value) return 0;
-			let count = columns.value.length;
-			if (isTreegrid.value) count += 1;
-			if (__props.selectable) count += 1;
-			return count;
-		});
-		const expandedColspan = computed(() => {
-			return fullColspan.value - 1;
-		});
-		const hasFooter = computed(() => {
-			return hasSlot("footer");
-		});
-		const normalizedColumns = computed(() => normalizeTableColumns(__props.columns));
-		const columns = computed(() => normalizedColumns.value.filter((col) => toValue(col.enabled)));
-		const hasColumns = computed(() => columns.value.length > 0);
-		const tableClasses = computed(() => {
-			return ["table-ng", {
-				"table-ng--striped": __props.striped,
-				"table-ng--divided": !__props.disableDividers
-			}];
-		});
-		const slots = useSlots();
-		const hasExpandableSlot = computed(() => {
-			return Boolean(slots.expandable);
-		});
-		async function stopEditHandler(element, reason) {
-			stopEdit(element, reason);
-		}
-		provide(stopEditKey, stopEditHandler);
-		function getRowClass(row) {
-			return typeof __props.rowClass === "function" ? __props.rowClass(row) : void 0;
-		}
-		function onToggleExpanded(key) {
-			if (expandedKeys.value.has(key)) expandedKeys.value.delete(key);
-			else expandedKeys.value.add(key);
-		}
-		function onKeydown(e) {
-			maybeNavigateToCell(e);
-			if (e.defaultPrevented || e.key !== "Enter" && e.key !== " ") return;
-			if (!(e.target instanceof Element)) return;
-			const cell = e.target.closest("td, th");
-			if (!cell) return;
-			const targetEl = activateCell(cell, { focus: true });
-			if (e.key === " " && e.target === cell) e.preventDefault();
-			if (targetEl.contains(e.target)) return;
-			e.preventDefault();
-			targetEl.click();
-		}
-		function onClick(e) {
-			const cell = e.target.closest("td, th");
-			if (!cell) return;
-			const targetEl = activateCell(cell, { focus: true });
-			if (e.target instanceof Node && !targetEl.contains(e.target)) targetEl.click();
-		}
-		function onTableFocusin(e) {
-			assertRef(tableRef);
-			const target = e.target;
-			if (!(target instanceof HTMLElement)) return;
-			for (const it of tableRef.value.querySelectorAll(`[tabindex="0"]`)) if (it !== target) it.setAttribute("tabindex", "-1");
-			if (target instanceof HTMLSelectElement) target.tabIndex = 0;
-		}
-		function isInExpandable(el) {
-			if (!el.parentElement) return false;
-			return Boolean(el.parentElement.closest(".table-ng__custom-expandable"));
-		}
-		function onTableFocusout(e) {
-			const { target, relatedTarget } = e;
-			if (!(target instanceof HTMLElement && relatedTarget instanceof HTMLElement)) return;
-			if (isInExpandable(target)) return;
-			if (!tableRef.value) return;
-			if (!tableRef.value.contains(relatedTarget)) {
-				const cell = target.closest("td, th");
-				if (cell) activateCell(cell, { focus: false });
-			} else target.tabIndex = -1;
-		}
-		const { sort, registerCallbackOnSort, registerCallbackOnMount } = FSortFilterDatasetInjected();
-		const sortableColumns = /* @__PURE__ */ ref([]);
-		const sortedColumn = /* @__PURE__ */ ref("");
-		const sortedAscending = /* @__PURE__ */ ref(false);
-		function callbackSortableColumns(columnNames) {
-			sortableColumns.value = columnNames;
-		}
-		function callbackOnSort(columnName, ascending) {
-			sortedColumn.value = columnName;
-			sortedAscending.value = ascending;
-		}
-		function isSortEnabled(column) {
-			if (!column.sortable) return false;
-			return sortableColumns.value.indexOf(String(column.sortable)) > -1;
-		}
-		function getSortOrder(column) {
-			if (sortedColumn.value !== column.sortable) return "unsorted";
-			return sortedAscending.value ? "ascending" : "descending";
-		}
-		function onToggleSortOrder(sortable) {
-			if (sortable === sortedColumn.value) {
-				if (sortedAscending.value) sort(sortable, false);
-				else sort("", true);
-			} else sort(sortable, true);
-		}
-		function bindCellApiRef(ref) {
-			if (!isFTableCellApi(ref)) return;
-			const apiEl = toValue(ref.tabstopEl);
-			if (!apiEl) return;
-			const cell = apiEl.closest("td, th");
-			assertSet(cell);
-			cell[tableCellApiSymbol] = ref;
-		}
-		function isAriaSelected(level = 1, row) {
-			return level < 2 && selectableRowState(row);
-		}
-		const { onPopupError, onClosePopupError, activeErrorAnchor } = usePopupError();
-		const { selectableHeaderState, toggleSelectableHeader, selectableRowState, toggleSelectableRow } = useSelectable({
-			selectable: () => __props.selectable,
-			selectedRows,
-			rows: selectableRows
-		});
-		const tableApi = useTabstop(tableRef, metaRows);
-		__expose(tableApi);
-		useCrudDatasetPresenter({
-			nestedKey: expandableAttributeName,
-			handleDelete(_row, commit) {
-				tableApi.withTabstopBehaviour("row-removal", commit);
-			}
-		});
-		onMounted(() => {
-			assertRef(tableRef);
-			registerCallbackOnMount(callbackSortableColumns);
-			registerCallbackOnSort(callbackOnSort);
-			sortFilterDatasetEvents.onFilter(() => selectedRows.value = []);
-			setDefaultCellTarget(tableRef.value);
-		});
-		onBeforeUnmount(() => {
-			selectedRows.value = [];
-		});
-		return (_ctx, _cache) => {
-			return openBlock(), createElementBlock("table", {
-				ref: "table",
-				role: role.value,
-				class: normalizeClass(tableClasses.value),
-				"aria-rowcount": ariaRowcount.value,
-				onFocusin: onTableFocusin,
-				onFocusout: onTableFocusout,
-				onClick,
-				onKeydown
-			}, [
-				hasCaption.value ? (openBlock(), createElementBlock("caption", _hoisted_2$30, [renderSlot(_ctx.$slots, "caption")])) : createCommentVNode("v-if", true),
-				_cache[6] || (_cache[6] = createTextVNode()),
-				hasColumns.value ? (openBlock(), createElementBlock("thead", _hoisted_3$24, [createBaseVNode("tr", {
-					class: "table-ng__row",
-					"aria-rowindex": isTreegrid.value ? 1 : void 0
-				}, [
-					isTreegrid.value ? (openBlock(), createElementBlock("th", _hoisted_5$15)) : createCommentVNode("v-if", true),
-					_cache[2] || (_cache[2] = createTextVNode()),
-					__props.selectable ? (openBlock(), createBlock(ITableHeaderSelectable_default, {
-						key: 1,
-						ref: bindCellApiRef,
-						state: unref(selectableHeaderState)(),
-						selectable: __props.selectable,
-						onToggle: unref(toggleSelectableHeader)
-					}, null, 8, [
-						"state",
-						"selectable",
-						"onToggle"
-					])) : createCommentVNode("v-if", true),
-					_cache[3] || (_cache[3] = createTextVNode()),
-					(openBlock(true), createElementBlock(Fragment, null, renderList(columns.value, (column) => {
-						return openBlock(), createBlock(ITableHeader_default, {
-							key: column.id,
-							column,
-							"sort-enabled": isSortEnabled(column),
-							"sort-order": getSortOrder(column),
-							scope: "col",
-							onToggleSortOrder
-						}, null, 8, [
-							"column",
-							"sort-enabled",
-							"sort-order"
-						]);
-					}), 128))
-				], 8, _hoisted_4$19)])) : createCommentVNode("v-if", true),
-				_cache[7] || (_cache[7] = createTextVNode()),
-				hasColumns.value ? (openBlock(), createElementBlock("tbody", _hoisted_6$12, [isEmpty.value ? (openBlock(), createElementBlock("tr", _hoisted_7$9, [createBaseVNode("td", {
-					colspan: fullColspan.value,
-					class: "table-ng__cell",
-					onKeydown: _cache[0] || (_cache[0] = withKeys(withModifiers(() => {}, ["prevent"]), ["space"]))
-				}, [renderSlot(_ctx.$slots, "empty", {}, () => [createTextVNode(toDisplayString(unref($t)("fkui.ftable.empty.text", "Tabellen är tom")), 1)])], 40, _hoisted_8$6)])) : (openBlock(true), createElementBlock(Fragment, { key: 1 }, renderList(metaRows.value, ({ key, row, level, setsize, posinset, rowindex, isExpandable, isExpanded }) => {
-					return openBlock(), createElementBlock("tr", {
-						key,
-						class: normalizeClass(["table-ng__row", getRowClass(row)]),
-						"aria-rowindex": isTreegrid.value ? rowindex + 1 : void 0,
-						"aria-level": level,
-						"aria-setsize": setsize,
-						"aria-posinset": posinset,
-						"aria-selected": isAriaSelected(level, row)
-					}, [
-						isTreegrid.value ? (openBlock(), createBlock(ITableExpandButton_default, {
-							key: 0,
-							ref_for: true,
-							ref: bindCellApiRef,
-							"is-expandable": isExpandable,
-							"is-expanded": isExpanded,
-							"row-key": key,
-							onToggle: onToggleExpanded
-						}, null, 8, [
-							"is-expandable",
-							"is-expanded",
-							"row-key"
-						])) : createCommentVNode("v-if", true),
-						_cache[5] || (_cache[5] = createTextVNode()),
-						level > 1 && hasExpandableSlot.value ? (openBlock(), createBlock(ITableExpandable_default, {
-							key: 1,
-							colspan: expandedColspan.value
-						}, {
-							default: withCtx(() => [renderSlot(_ctx.$slots, "expandable", mergeProps({ ref_for: true }, { row }))]),
-							_: 2
-						}, 1032, ["colspan"])) : (openBlock(), createElementBlock(Fragment, { key: 2 }, [
-							__props.selectable ? (openBlock(), createBlock(ITableSelectable_default, {
-								key: 0,
-								ref_for: true,
-								ref: bindCellApiRef,
-								level,
-								selectable: __props.selectable,
-								state: unref(selectableRowState)(row),
-								row,
-								onToggle: unref(toggleSelectableRow)
-							}, null, 8, [
-								"level",
-								"selectable",
-								"state",
-								"row",
-								"onToggle"
-							])) : createCommentVNode("v-if", true),
-							_cache[4] || (_cache[4] = createTextVNode()),
-							(openBlock(true), createElementBlock(Fragment, null, renderList(columns.value, (column) => {
-								return openBlock(), createElementBlock(Fragment, { key: column.id }, ["component" in column ? (openBlock(), createBlock(resolveDynamicComponent(column.component), {
-									key: 0,
-									ref_for: true,
-									ref: bindCellApiRef,
-									row,
-									column,
-									"active-error-anchor": unref(activeErrorAnchor),
-									onCloseError: unref(onClosePopupError),
-									onOnError: unref(onPopupError)
-								}, null, 40, [
-									"row",
-									"column",
-									"active-error-anchor",
-									"onCloseError",
-									"onOnError"
-								])) : "render" in column ? (openBlock(), createBlock(resolveDynamicComponent(column.render(row)), {
-									key: 1,
-									row
-								}, null, 8, ["row"])) : createCommentVNode("v-if", true)], 64);
-							}), 128))
-						], 64))
-					], 10, _hoisted_9$4);
-				}), 128))])) : createCommentVNode("v-if", true),
-				_cache[8] || (_cache[8] = createTextVNode()),
-				hasFooter.value ? (openBlock(), createElementBlock("tfoot", _hoisted_10$2, [createBaseVNode("tr", {
-					class: "table-ng__row",
-					"aria-rowindex": ariaRowcount.value
-				}, [createBaseVNode("td", {
-					colspan: fullColspan.value,
-					class: "table-ng__cell--custom",
-					onKeydown: _cache[1] || (_cache[1] = withKeys(withModifiers(() => {}, ["prevent"]), ["space"]))
-				}, [renderSlot(_ctx.$slots, "footer")], 40, _hoisted_12$2)], 8, _hoisted_11$2)])) : createCommentVNode("v-if", true)
-			], 42, _hoisted_1$40);
-		};
-	}
-});
+var FTextField_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(FTextField_vue_vue_type_script_lang_default, [["render", _sfc_render$24]]);
 TranslationService.provider.translate("fkui.email-text-field.error.pasting", "Du kan inte kopiera mejladressen. Du måste skriva in den igen.");
 TranslationService.provider.translate("fkui.search-text-field.search-screen-reader", "Töm inmatningsfält");
-/**
-* @internal
-* @since v6.44.0
-*/
-var sortFilterDatasetEventsKey = Symbol();
-/**
-* Injects `SortFilterDatasetEvents`.
-*
-* @internal
-* @since v6.44.0
-*/
-function useSortFilterDatasetEvents() {
-	return inject(sortFilterDatasetEventsKey, {
-		onFilter: () => void 0,
-		onSort: () => void 0,
-		onLazyRowsAdded: () => void 0
-	});
-}
 var require_get_built_in_prototype_method = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var globalThis = require_global_this();
 	module.exports = function(CONSTRUCTOR, METHOD) {
@@ -21391,201 +17367,6 @@ registerLayout({
 		}
 	}
 });
-var anyType = [
-	String,
-	Object,
-	Array,
-	Number,
-	Date,
-	null,
-	Boolean
-];
-var FRadioField_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
-	name: "FRadioField",
-	inheritAttrs: false,
-	props: {
-		/**
-		* Disables the radio button.
-		*/
-		disabled: {
-			type: Boolean,
-			required: false
-		},
-		/**
-		* The id for the input id attribute.
-		* The id for the label for attribute.
-		* If the prop is not set a random value will be generated.
-		*/
-		id: {
-			type: String,
-			required: false,
-			default: () => ElementIdService.generateElementId()
-		},
-		/**
-		* Current value selected in the radio button group.
-		* The radio button is checked when this value strictly equals the `value` prop.
-		*/
-		modelValue: {
-			type: anyType,
-			default: () => void 0
-		},
-		/**
-		* The value represented by this radio button.
-		*/
-		value: {
-			type: anyType,
-			default: () => void 0
-		}
-	},
-	emits: ["change", "update:modelValue"],
-	setup() {
-		const { sharedName, showDetails, getFieldsetLabelText } = useFieldset();
-		return {
-			sharedName,
-			showDetails,
-			getFieldsetLabelText
-		};
-	},
-	data() {
-		return {
-			height: 0,
-			initialStyle: {
-				overflow: "hidden",
-				transition: "height 400ms cubic-bezier(0.46, 0.03, 0.52, 0.96)"
-			},
-			hiddenStyle: {
-				height: "auto",
-				position: "absolute",
-				visibility: "hidden"
-			},
-			visibleStyle: {
-				width: "",
-				position: "",
-				visibility: "",
-				height: "0px"
-			},
-			openedStyle: { height: "auto" }
-		};
-	},
-	computed: {
-		attrs() {
-			var _this$sharedName;
-			return {
-				...this.$attrs,
-				value: this.value,
-				checked: this.value === this.modelValue,
-				name: (_this$sharedName = this.sharedName) !== null && _this$sharedName !== void 0 ? _this$sharedName : this.$attrs.name,
-				onChange: (event) => {
-					if (!(event.target instanceof HTMLInputElement)) return;
-					this.$emit("update:modelValue", this.value);
-					this.$emit("change", this.value);
-				},
-				onInput: (event) => {
-					event.target.focus();
-				}
-			};
-		},
-		disabledClass() {
-			return this.disabled ? "disabled" : "";
-		}
-	},
-	methods: {
-		async onValidity({ detail }) {
-			if (detail.target !== this.$el.querySelector("input")) return;
-			await this.$nextTick();
-			let errorMessage = "";
-			if (hasSlot(this, "default")) {
-				var _renderSlotText;
-				const labelText = this.getFieldsetLabelText();
-				const slotText = (_renderSlotText = renderSlotText(this.$slots.default)) !== null && _renderSlotText !== void 0 ? _renderSlotText : "";
-				if (labelText) errorMessage = `${labelText} ${slotText}`;
-				else errorMessage = slotText;
-			}
-			const element = this.$el.querySelector(`#${detail.elementId}`);
-			if (element) dispatchComponentValidityEvent(element, {
-				...detail,
-				errorMessage,
-				focusElementId: detail.elementId
-			});
-		},
-		enter(element) {
-			const htmlElement = getHTMLElementFromVueRef(element);
-			const computedStyle = getComputedStyle(element);
-			Object.assign(htmlElement.style, this.initialStyle);
-			Object.assign(htmlElement.style, this.hiddenStyle);
-			htmlElement.style.width = computedStyle.width;
-			const height = computedStyle.height;
-			Object.assign(htmlElement.style, this.visibleStyle);
-			getComputedStyle(element).height;
-			queueMicrotask(() => {
-				this.height = Number.parseInt(height, 10);
-				htmlElement.style.height = height;
-			});
-		},
-		afterEnter(element) {
-			const htmlElement = getHTMLElementFromVueRef(element);
-			Object.assign(htmlElement.style, this.openedStyle);
-		},
-		leave(element) {
-			const htmlElement = getHTMLElementFromVueRef(element);
-			const height = getComputedStyle(element).height;
-			htmlElement.style.height = height;
-			getComputedStyle(element).height;
-			queueMicrotask(() => {
-				Object.assign(htmlElement.style, this.visibleStyle);
-			});
-		}
-	}
-});
-var _hoisted_1$21 = ["id", "disabled"];
-var _hoisted_2$16 = ["for"];
-var _hoisted_3$11 = {
-	key: 0,
-	class: "radio-button__details"
-};
-var _hoisted_4$10 = {
-	key: 0,
-	class: "radio-button__details"
-};
-function _sfc_render$13(_ctx, _cache, $props, $setup, $data, $options) {
-	return openBlock(), createElementBlock("div", {
-		class: normalizeClass(["radio-button", _ctx.disabledClass]),
-		onValidity: _cache[0] || (_cache[0] = (...args) => _ctx.onValidity && _ctx.onValidity(...args))
-	}, [
-		createBaseVNode("input", mergeProps({
-			id: _ctx.id,
-			type: "radio",
-			class: "radio-button__input",
-			disabled: _ctx.disabled
-		}, _ctx.attrs), null, 16, _hoisted_1$21),
-		_cache[3] || (_cache[3] = createTextVNode()),
-		createBaseVNode("label", {
-			class: normalizeClass(_ctx.$slots.details ? "radio-button__label radio-button__width" : "radio-button__label"),
-			for: _ctx.id
-		}, [
-			renderSlot(_ctx.$slots, "default"),
-			_cache[2] || (_cache[2] = createTextVNode()),
-			_ctx.$slots.details ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-				_ctx.showDetails === "always" ? (openBlock(), createElementBlock("span", _hoisted_3$11, [renderSlot(_ctx.$slots, "details")])) : createCommentVNode("v-if", true),
-				_cache[1] || (_cache[1] = createTextVNode()),
-				_ctx.showDetails === "when-selected" ? (openBlock(), createBlock(Transition, {
-					key: 1,
-					onEnter: _ctx.enter,
-					onAfterEnter: _ctx.afterEnter,
-					onLeave: _ctx.leave
-				}, {
-					default: withCtx(() => [_ctx.value === _ctx.modelValue ? (openBlock(), createElementBlock("span", _hoisted_4$10, [renderSlot(_ctx.$slots, "details", { height: _ctx.height })])) : createCommentVNode("v-if", true)]),
-					_: 3
-				}, 8, [
-					"onEnter",
-					"onAfterEnter",
-					"onLeave"
-				])) : createCommentVNode("v-if", true)
-			], 64)) : createCommentVNode("v-if", true)
-		], 10, _hoisted_2$16)
-	], 34);
-}
-var FRadioField_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(FRadioField_vue_vue_type_script_lang_default, [["render", _sfc_render$13]]);
 ({ .../* @__PURE__ */ defineComponent({ computed: { ariaLabel() {
 	const content = renderSlotText(this.$slots.default);
 	if (!content) throw new Error("`f-logo` requires text content.");
@@ -21602,11 +17383,11 @@ var _plugin_vue_export_helper_default = (sfc, props) => {
 };
 // src/App.vue
 var _sfc_main = {};
-function _sfc_render(_ctx, _cache) {
+function _sfc_render$1(_ctx, _cache) {
 	const _component_router_view = resolveComponent("router-view");
 	return openBlock(), createBlock(_component_router_view);
 }
-var App_default = /*#__PURE__*/ _plugin_vue_export_helper_default(_sfc_main, [["render", _sfc_render]]);
+var App_default = /*#__PURE__*/ _plugin_vue_export_helper_default(_sfc_main, [["render", _sfc_render$1]]);
 // ../../node_modules/vue-router/dist/injectionSymbols-B38fr3Ur.js
 /*!
 * vue-router v5.6.1
@@ -23646,104 +19427,43 @@ function createRouter(options) {
 	}
 	return router;
 }
-// src/views/DefaultView.vue?vue&type=script&setup=true&lang.ts
-var _hoisted_1 = { class: "sandbox-root" };
-// src/views/DefaultView.vue
-var DefaultView_default = /* @__PURE__ */ defineComponent({
-	__name: "DefaultView",
-	setup(__props) {
-		const columns = defineTableColumns([{
-			type: "text",
-			header: "Frukt",
-			key: "fruit"
-		}, {
-			type: "text",
-			header: "Färg",
-			key: "color"
-		}]);
-		const rows = /* @__PURE__ */ ref([
-			{
-				id: "1",
-				fruit: "Äpple",
-				color: "Röd"
-			},
-			{
-				id: "2",
-				fruit: "Banan",
-				color: "Gul"
-			},
-			{
-				id: "3",
-				fruit: "Päron",
-				color: "Grön"
-			},
-			{
-				id: "4",
-				fruit: "Blåbär",
-				color: "Blå"
-			}
-		]);
-		const selectionModeName = /* @__PURE__ */ ref("none");
-		const selectable = computed(() => selectionModeName.value === "none" ? void 0 : selectionModeName.value);
-		const selectedRows = /* @__PURE__ */ ref([]);
-		const selectedFruitNames = computed(() => selectedRows.value.map((row) => row.fruit).join(", "));
-		return (_ctx, _cache) => {
-			return openBlock(), createElementBlock("div", _hoisted_1, [
-				_cache[9] || (_cache[9] = createBaseVNode("h1", null, "FKUI Sandbox", -1)),
-				createVNode(unref(FFieldset_default), {
-					name: "selection-mode",
-					horizontal: ""
-				}, {
-					label: withCtx(() => [..._cache[4] || (_cache[4] = [createTextVNode(" Urvalsläge ", -1)])]),
-					default: withCtx(() => [
-						createVNode(unref(FRadioField_default), {
-							modelValue: selectionModeName.value,
-							"onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => selectionModeName.value = $event),
-							value: "none"
-						}, {
-							default: withCtx(() => [..._cache[5] || (_cache[5] = [createTextVNode(" Inget val ", -1)])]),
-							_: 1
-						}, 8, ["modelValue"]),
-						createVNode(unref(FRadioField_default), {
-							modelValue: selectionModeName.value,
-							"onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => selectionModeName.value = $event),
-							value: "single"
-						}, {
-							default: withCtx(() => [..._cache[6] || (_cache[6] = [createTextVNode(" Enkelval ", -1)])]),
-							_: 1
-						}, 8, ["modelValue"]),
-						createVNode(unref(FRadioField_default), {
-							modelValue: selectionModeName.value,
-							"onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => selectionModeName.value = $event),
-							value: "multi"
-						}, {
-							default: withCtx(() => [..._cache[7] || (_cache[7] = [createTextVNode(" Flerval ", -1)])]),
-							_: 1
-						}, 8, ["modelValue"])
-					]),
-					_: 1
-				}),
-				createBaseVNode("p", null, " Valda rader (" + toDisplayString(selectedRows.value.length) + "): " + toDisplayString(selectedRows.value.length > 0 ? selectedFruitNames.value : "inga"), 1),
-				createVNode(unref(FTable_default), {
-					"selected-rows": selectedRows.value,
-					"onUpdate:selectedRows": _cache[3] || (_cache[3] = ($event) => selectedRows.value = $event),
-					rows: rows.value,
-					columns: unref(columns),
-					"key-attribute": "id",
-					selectable: selectable.value
-				}, {
-					caption: withCtx(() => [..._cache[8] || (_cache[8] = [createTextVNode(" Frukter ", -1)])]),
-					_: 1
-				}, 8, [
-					"selected-rows",
-					"rows",
-					"columns",
-					"selectable"
-				])
-			]);
-		};
+// src/views/DefaultView.vue?vue&type=script&lang.ts
+var DefaultView_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
+	components: { FTextField: FTextField_default },
+	data() {
+		return { awesomeModel: "" };
 	}
 });
+// src/views/DefaultView.vue
+var _hoisted_1 = { class: "sandbox-root" };
+function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
+	const _component_f_text_field = resolveComponent("f-text-field");
+	const _directive_validation = resolveDirective("validation");
+	return openBlock(), createElementBlock("div", _hoisted_1, [
+		_cache[2] || (_cache[2] = createBaseVNode("h1", null, "FKUI Sandbox", -1)),
+		_cache[3] || (_cache[3] = createBaseVNode("p", null, " Ett internt paket som innehåller en avskalad Vue-applikation. Applikationen är konsument av övriga FKUI-paket och innehåller enbart ett tomt exempel. ", -1)),
+		_cache[4] || (_cache[4] = createBaseVNode("p", null, [createBaseVNode("strong", null, "Ändra och labba gärna här men glöm inte återställa innan merge!")], -1)),
+		_cache[5] || (_cache[5] = createBaseVNode("hr", null, null, -1)),
+		withDirectives((openBlock(), createBlock(_component_f_text_field, {
+			id: "awesome-field",
+			modelValue: _ctx.awesomeModel,
+			"onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => _ctx.awesomeModel = $event)
+		}, {
+			default: withCtx(() => [..._cache[1] || (_cache[1] = [createTextVNode(" Inmatningsfält. ", -1)])]),
+			description: withCtx(({ descriptionClass }) => [createBaseVNode("span", { class: normalizeClass(descriptionClass) }, " Lorem ipsum dolor sit amet. ", 2)]),
+			_: 1
+		}, 8, ["modelValue"])), [[
+			_directive_validation,
+			{ maxLength: { length: 10 } },
+			void 0,
+			{
+				required: true,
+				maxLength: true
+			}
+		]])
+	]);
+}
+var DefaultView_default = /*#__PURE__*/ _plugin_vue_export_helper_default(DefaultView_vue_vue_type_script_lang_default, [["render", _sfc_render]]);
 // src/router.ts
 var router = createRouter({
 	history: createWebHashHistory(),

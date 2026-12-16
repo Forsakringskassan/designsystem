@@ -6,9 +6,9 @@
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <title>Releaseanteckningar - FK Designsystem</title><link
             rel="stylesheet"
-            href="../../assets/docs-80079c.css"
+            href="../../assets/docs-c2b801.css"
             crossorigin
-            integrity="sha384-BJMON4tTPf2ezOgUWtjim2JHu2CtF7JnQXVpCjQHpfrDaaLwMyzn/loOiWAyYj9X"
+            integrity="sha384-K2OUlm8ecLgzwwopz4Hkfuh1eAxU38X5XQEwBEgUXbGFgPs7M518CgZTuHkJxCdd"
             
         />
         <link
@@ -26,7 +26,7 @@
     "@fkui/vue/selectors": "../../assets/vendor-fkui-vue-selectors-5500dc.js",
     "@fkui/logic": "../../assets/vendor-fkui-logic-7866a8.js",
     "@fkui/date": "../../assets/vendor-fkui-date-e69aa3.js",
-    "@fkui/vue": "../../assets/vendor-fkui-vue-582207.js",
+    "@fkui/vue": "../../assets/vendor-fkui-vue-2bb733.js",
     "@fkui/vue-labs": "../../assets/vendor-fkui-vue-labs-ba4509.js",
     "@forsakringskassan/docs-live-example": "../../assets/vendor-forsakringskassan-docs-live-example-d391c7.js"
   },
@@ -35,7 +35,7 @@
     "../../assets/vendor-fkui-vue-selectors-5500dc.js": "sha384-pqsLHSb6lUsIkhHRzQzqo7Dihvvgx3yAGurzFNVk2LGMfRjnaElBnVAGFPO/ahOT",
     "../../assets/vendor-fkui-logic-7866a8.js": "sha384-eXsoTVUCSvvgA62uGrKZbhHoXqCpRXd2WnxidTe6ei5+SaNSL6q3l3M9UO+UyvQs",
     "../../assets/vendor-fkui-date-e69aa3.js": "sha384-jnB2UL07zrp0tG0WvHrWGs8AwuSkGCNmCw+vyrs6LHSKH1uvPeuA1mHMcqgmKzdA",
-    "../../assets/vendor-fkui-vue-582207.js": "sha384-p/GuFqCetvZmxpuTN4laR4TJV4ZTcgmSvrxD9poK6ULyKiGcSu46ZB1J5d8OoUbo",
+    "../../assets/vendor-fkui-vue-2bb733.js": "sha384-s8/hkmlCDdaU25US9GcBbJDq/ADhWDm+qOnjHYoueMX7rcRj8j5lALDhAEwRtFCh",
     "../../assets/vendor-fkui-vue-labs-ba4509.js": "sha384-MwxKgbRV1dhrw8gIkySd60ZTBVb99sGn4CPxhX0WT73SmZJmKYZN8fccJnaMqAIu",
     "../../assets/vendor-forsakringskassan-docs-live-example-d391c7.js": "sha384-MfzR7GmAa8COtMfwuUDNQrYDq+bXgIozA1E341gQO+pzz9fKaO9kESfH7m9EKjYA"
   }
@@ -6880,6 +6880,8 @@
                             </summary>
                             <ul>
                                 
+                                <li><a href="#version_version">Version %version%</a></li>
+                                
                                 <li><a href="#version_v7_0_0">Version v7.0.0</a></li>
                                 
                                 <li><a href="#version_v6_65_0">Version v6.65.0</a></li>
@@ -6980,7 +6982,16 @@
                     </div>
                     
 
-                    <div id="docs-content"><h2 id="version_v7_0_0" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#version_v7_0_0">Version v7.0.0</a></h2><p class="docs-paragraph">2026-12-02</p>
+                    <div id="docs-content"><h2 id="version_version" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#version_version">Version %version%</a></h2><p class="docs-paragraph">2026-12-16</p>
+<p class="docs-paragraph">För att se samtliga ändringar i releasen, se <a href="../../changelog.html">changelog</a>.</p>
+<h3 id="kolumntyp_dropplista_i_tabell" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#kolumntyp_dropplista_i_tabell">Kolumntyp dropplista i tabell</a></h3><p class="docs-paragraph">Kolumntyp dropplista baseras nu på en native dropplista och inte kombobox.
+Det innebär att dropplistan nu har utökat stöd för alternativen.</p>
+<p class="docs-paragraph"><a href="../../components/table-and-list/table/column-types/select.html#alternativ_i_dropplistan">Läs mer här om kolumntyp dropplista.</a></p>
+<p class="docs-paragraph">Om du uppdaterar behöver du byta ut pageobjektet selectDropdownOption till select.</p>
+<p class="docs-paragraph"><a href="../../functions/cypress/pageobjects/ftablepageobject.html#selectdropdownoption">Läs mer här om pageobjekten.</a></p>
+<h3 id="nytt_paket" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#nytt_paket">Nytt paket</a></h3><p class="docs-paragraph">Vi har lagt till installerbara agent-skills som vi kommer fylla på mer allt eftersom.</p>
+<p class="docs-paragraph"><a href="../use-design-system/agent-skills.html">Läs mer här om agent-skills.</a></p>
+<h2 id="version_v7_0_0" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#version_v7_0_0">Version v7.0.0</a></h2><p class="docs-paragraph">2026-12-02</p>
 <h3 id="ny_release_med_brytande_andringar" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#ny_release_med_brytande_andringar">Ny release med brytande ändringar</a></h3><p class="docs-paragraph">Releasen innehåller bland annat följande uppdateringar:</p>
 <ul>
 <li>ny färgpalett med fler nyanser i färgskalorna och som är anpassad för både ljust och mörkt tema</li>
@@ -7374,9 +7385,9 @@ Från och med det år en person fyller 100 år har personnumret plustecken istä
         <a class="docs-footer__anchor" href="../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">bugfix/ftable-selectable-change</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/6f3428913eba98382d2f909b6720b4c777e4fd1d">6f34289</a>)<br />
+<div class="version"><span class="version-text-block">bugfix/ftable-selectable-change</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/5b292851ed273b64ff5ee28e2760bb01c384275c">5b29285</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1959">PR 1959</a><br />
-       <span class="version-text-block">2026-12-16 07:52</span>
+       <span class="version-text-block">2026-12-16 21:47</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">
