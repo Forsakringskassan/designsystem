@@ -57,6 +57,7 @@
             color: $selectfield-color-text-disabled;
             background-color: $selectfield-color-background-disabled;
             opacity: 1;
+            cursor: default;
         }
 
         &:open + .select-field__icon {
