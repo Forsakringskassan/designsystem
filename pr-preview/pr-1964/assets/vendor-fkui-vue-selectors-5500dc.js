@@ -832,6 +832,120 @@ function FLoaderSelectors(selector = ":scope") {
     }
   });
 }
+function FMessageBoxSelectors(selector = ":scope") {
+  return Object.freeze({
+    /**
+     * The base selector for the component.
+     *
+     * This is the same selector that the consumer provided.
+     *
+     * To assert the message type (`info`, `warning`, `error`, `success`),
+     * check the modifier class on the root element:
+     *
+     * @example Cypress
+     *
+     * ```ts
+     * const { selector } = FMessageBoxSelectors();
+     * cy.get(selector).should("have.class", "message-box--error");
+     * ```
+     *
+     * @example Playwright
+     *
+     * ```ts
+     * const { selector } = FMessageBoxSelectors();
+     * await expect(page.locator(selector)).toHaveClass(/message-box--error/);
+     * ```
+     *
+     * @public
+     * @since %version%
+     * @returns The root selector for the component.
+     */
+    get selector() {
+      return selector;
+    },
+    /**
+     * Get the content area element.
+     *
+     * The content area contains the slotted content such as headings and
+     * paragraphs.
+     *
+     * @example Cypress
+     *
+     * ```ts
+     * const { content } = FMessageBoxSelectors();
+     * cy.get(content()).should("contain.text", "Something went wrong");
+     * ```
+     *
+     * @example Playwright
+     *
+     * ```ts
+     * const { content } = FMessageBoxSelectors();
+     * await expect(page.locator(content())).toContainText("Something went wrong");
+     * ```
+     *
+     * @public
+     * @since %version%
+     * @returns A selector for the content area element.
+     */
+    content() {
+      return `${selector} .message-box__content`;
+    },
+    /**
+     * Get the heading element.
+     *
+     * The heading is rendered inside the content area when the consumer
+     * uses the `headingSlotClass` slot binding on a heading element. Only
+     * present in the standard layout.
+     *
+     * @example Cypress
+     *
+     * ```ts
+     * const { heading } = FMessageBoxSelectors();
+     * cy.get(heading()).should("have.text", "Operation successful");
+     * ```
+     *
+     * @example Playwright
+     *
+     * ```ts
+     * const { heading } = FMessageBoxSelectors();
+     * await expect(page.locator(heading())).toHaveText("Operation successful");
+     * ```
+     *
+     * @public
+     * @since %version%
+     * @returns A selector for the heading element.
+     */
+    heading() {
+      return `${selector} .message-box__heading`;
+    },
+    /**
+     * Get the icon container element.
+     *
+     * The icon container is only present when the `short` layout is used.
+     *
+     * @example Cypress
+     *
+     * ```ts
+     * const { icon } = FMessageBoxSelectors();
+     * cy.get(icon()).should("exist");
+     * ```
+     *
+     * @example Playwright
+     *
+     * ```ts
+     * const { icon } = FMessageBoxSelectors();
+     * await expect(page.locator(icon())).toBeVisible();
+     * ```
+     *
+     * @public
+     * @since %version%
+     * @returns A selector for the icon container element.
+     */
+    icon() {
+      return `${selector} .message-box__icon`;
+    }
+  });
+}
 function FMinimizablePanelSelectors(selector = ":scope") {
   return Object.freeze({
     /**
@@ -1557,6 +1671,128 @@ function FSelectFieldSelectors(selector = ":scope") {
     }
   });
 }
+function FStaticFieldSelectors(selector = ":scope") {
+  const labelSelectors = FLabelSelectors(`${selector} .label`);
+  return Object.freeze({
+    /**
+     * The base selector for the component.
+     *
+     * This is the same selector that the consumer provided.
+     *
+     * @public
+     * @since %version%
+     * @returns The root selector for the component.
+     */
+    get selector() {
+      return selector;
+    },
+    /**
+     * Get the body element selector.
+     *
+     * The body element is the container for the static text content.
+     *
+     * @example Cypress
+     *
+     * ```ts
+     * const { body } = FStaticFieldSelectors();
+     * cy.get(body()).should("have.text", "Jane Doe");
+     * ```
+     *
+     * @example Playwright
+     *
+     * ```ts
+     * const { body } = FStaticFieldSelectors();
+     * await expect(page.locator(body()).toHaveText("Jane Doe");
+     * ```
+     *
+     * @public
+     * @since %version%
+     * @returns A selector for the body element.
+     */
+    body() {
+      return `${selector} p`;
+    },
+    /**
+     * Get the label element selector.
+     *
+     * Use `FLabelSelectors` for more fine-grained access to label sub-elements.
+     *
+     * @example Cypress
+     *
+     * ```ts
+     * const { label } = FStaticFieldSelectors();
+     * cy.get(label()).should("contain.text", "Full name");
+     * ```
+     *
+     * @example Playwright
+     *
+     * ```ts
+     * const { label } = FStaticFieldSelectors();
+     * await expect(page.locator(label())).toContainText("Full name");
+     * ```
+     *
+     * @public
+     * @since %version%
+     * @returns A selector for the label element.
+     */
+    label() {
+      return labelSelectors.selector;
+    },
+    /**
+     * Get the description element selector.
+     *
+     * The description is only present when the `description` slot is used.
+     *
+     * @example Cypress
+     *
+     * ```ts
+     * const { description } = FStaticFieldSelectors();
+     * cy.get(description()).should("contain.text", "Enter your full name");
+     * ```
+     *
+     * @example Playwright
+     *
+     * ```ts
+     * const { description } = FStaticFieldSelectors();
+     * await expect(page.locator(description())).toContainText("Enter your full name");
+     * ```
+     *
+     * @public
+     * @since %version%
+     * @returns A selector for the description element.
+     */
+    description() {
+      return labelSelectors.description();
+    },
+    /**
+     * Get the format description element selector.
+     *
+     * Only present when the `description` slot is used with format
+     * description content.
+     *
+     * @example Cypress
+     *
+     * ```ts
+     * const { formatDescription } = FStaticFieldSelectors();
+     * cy.get(formatDescription()).should("contain.text", "YYYY-MM-DD");
+     * ```
+     *
+     * @example Playwright
+     *
+     * ```ts
+     * const { formatDescription } = FStaticFieldSelectors();
+     * await expect(page.locator(formatDescription())).toContainText("YYYY-MM-DD");
+     * ```
+     *
+     * @public
+     * @since %version%
+     * @returns A selector for the format description element.
+     */
+    formatDescription() {
+      return labelSelectors.formatDescription();
+    }
+  });
+}
 function FTextareaFieldSelectors(selector = ":scope") {
   const labelSelectors = FLabelSelectors(`${selector} .label`);
   return Object.freeze({
@@ -2005,12 +2241,14 @@ export {
   FLabelSelectors,
   FListSelectors,
   FLoaderSelectors,
+  FMessageBoxSelectors,
   FMinimizablePanelSelectors,
   FModalSelectors,
   FPaginatorSelectors,
   FProgressbarSelectors,
   FRadioFieldSelectors,
   FSelectFieldSelectors,
+  FStaticFieldSelectors,
   FTextFieldSelectors,
   FTextareaFieldSelectors,
   FTooltipSelectors
