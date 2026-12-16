@@ -6,9 +6,9 @@
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <title>Längdvalidering - FK Designsystem</title><link
             rel="stylesheet"
-            href="../../assets/docs-57e093.css"
+            href="../../assets/docs-80079c.css"
             crossorigin
-            integrity="sha384-HF1gfPJ3RlwklcRiwA8SS5fdpz4Au1Kf4OIiFOZTpHm77d5nHRiWS576hcatO18R"
+            integrity="sha384-BJMON4tTPf2ezOgUWtjim2JHu2CtF7JnQXVpCjQHpfrDaaLwMyzn/loOiWAyYj9X"
             
         />
         <link
@@ -26,7 +26,7 @@
     "@fkui/vue/selectors": "../../assets/vendor-fkui-vue-selectors-5500dc.js",
     "@fkui/logic": "../../assets/vendor-fkui-logic-7866a8.js",
     "@fkui/date": "../../assets/vendor-fkui-date-e69aa3.js",
-    "@fkui/vue": "../../assets/vendor-fkui-vue-d9036e.js",
+    "@fkui/vue": "../../assets/vendor-fkui-vue-01a25c.js",
     "@fkui/vue-labs": "../../assets/vendor-fkui-vue-labs-ba4509.js",
     "@forsakringskassan/docs-live-example": "../../assets/vendor-forsakringskassan-docs-live-example-d391c7.js"
   },
@@ -35,7 +35,7 @@
     "../../assets/vendor-fkui-vue-selectors-5500dc.js": "sha384-pqsLHSb6lUsIkhHRzQzqo7Dihvvgx3yAGurzFNVk2LGMfRjnaElBnVAGFPO/ahOT",
     "../../assets/vendor-fkui-logic-7866a8.js": "sha384-eXsoTVUCSvvgA62uGrKZbhHoXqCpRXd2WnxidTe6ei5+SaNSL6q3l3M9UO+UyvQs",
     "../../assets/vendor-fkui-date-e69aa3.js": "sha384-jnB2UL07zrp0tG0WvHrWGs8AwuSkGCNmCw+vyrs6LHSKH1uvPeuA1mHMcqgmKzdA",
-    "../../assets/vendor-fkui-vue-d9036e.js": "sha384-hOcGbdrPTOUURAH1Qa+yyFHKAYsAYWitrxNvkSCzIOgP1OawlZ33w6gttwA6+1UK",
+    "../../assets/vendor-fkui-vue-01a25c.js": "sha384-ODDjW10s7OYC3/lXWcBk4FqKXgplEf5IogecUySGbG5CxomFQUwhUz+U29wAASMV",
     "../../assets/vendor-fkui-vue-labs-ba4509.js": "sha384-MwxKgbRV1dhrw8gIkySd60ZTBVb99sGn4CPxhX0WT73SmZJmKYZN8fccJnaMqAIu",
     "../../assets/vendor-forsakringskassan-docs-live-example-d391c7.js": "sha384-MfzR7GmAa8COtMfwuUDNQrYDq+bXgIozA1E341gQO+pzz9fKaO9kESfH7m9EKjYA"
   }
@@ -6388,7 +6388,7 @@
                                 
                                 <li><a href="#med_validator">Med validator</a></li>
                                 
-                                <li><a href="#med_atttribut">Med atttribut</a></li>
+                                <li><a href="#med_attribut">Med attribut</a></li>
                                 
                                 <li><a href="#specialiserade_inmatningsfalt">Specialiserade inmatningsfält</a></li>
                                 
@@ -6405,7 +6405,7 @@ Det kan göras på två sätt och ibland är det bra att ha båda sätten på et
 <h2 id="med_validator" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#med_validator">Med validator</a></h2><p class="docs-paragraph">Längdvalidering kan sättas genom att använda validatorn för maxlängd, <code>v-validation.maxLength=&quot;{maxLength:: {length:&lt;maxlängd&gt;}}&quot;</code>.
 Då kommer användaren få ett felmeddelande när hen lämnar fritextfältet om det är för många tecken.
 Några av de andra validatorerna som till exempel <a href="../../components/validation/validators.html">organisationsnummer</a> och <a href="../../components/validation/validators.html">telefonnummer</a> har maxlängd inbyggt som en del av valideringskriterierna.</p>
-<h2 id="med_atttribut" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#med_atttribut">Med atttribut</a></h2><p class="docs-paragraph">Längdvalidering kan också sättas genom att använda attributet <code>maxlength</code>.
+<h2 id="med_attribut" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#med_attribut">Med attribut</a></h2><p class="docs-paragraph">Längdvalidering kan också sättas genom att använda attributet <code>maxlength</code>.
 I det här fallet får användaren inte ett felmeddelande, men när max antal tecken har uppnåtts kan användaren inte skriva in fler.
 Det gäller också om användaren klistrar in för många tecken, då kommer de tecken som överskriver värdet klippas bort.</p>
 <h2 id="specialiserade_inmatningsfalt" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#specialiserade_inmatningsfalt">Specialiserade inmatningsfält</a></h2><p class="docs-paragraph">För de <a href="../../components/input/textfield-specialized.html">specialiserade inmatningsfälten</a>, till exempel personnummer och mejladress, finns redan begränsande längdvalidering och du behöver inte lägga till något.
@@ -6481,9 +6481,9 @@ De flesta specialiserade inmatningsfälten har både en längdvalidering genom e
         <a class="docs-footer__anchor" href="../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">feat/selector-objects-p4</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/fa489ca8cdffc683e2988264b4d9275d86f99efe">fa489ca</a>)<br />
+<div class="version"><span class="version-text-block">feat/selector-objects-p4</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/bde716494d238eb7cd32a2fe4d68c99ef20109ca">bde7164</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1807">PR 1807</a><br />
-       <span class="version-text-block">2026-12-14 14:27</span>
+       <span class="version-text-block">2026-12-16 07:12</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">
