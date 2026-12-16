@@ -9,7 +9,7 @@ const VIEWPORT = {
     // Wide enough for no items to overflow.
     NO_OVERFLOW: { width: 1024, height: 600 },
     // 3 items overflowing (8 visible items).
-    LOW_OVERFLOW: { width: 700, height: 600 },
+    LOW_OVERFLOW: { width: 710, height: 600 },
     // 6 items overflowing (2 visible items).
     HIGH_OVERFLOW: { width: 200, height: 600 },
 };

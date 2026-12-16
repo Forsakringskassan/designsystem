@@ -56,10 +56,12 @@ Tips: Genom att använda en transparent kantlinje syns den bara i högkontrastl�
 
 I {@link FModal modalen} används en transparent `outline` för att säkra att modalen syns tydligt mot bakgrunden.
 
-![FKDS modal i Windows kontrasttema Natthimmel. Modalen flyter ihop med bakgrunden eftersom allt har samma svarta bakgrund.](./forcedcolors/modal_forcedcolors.png)  
+![FKDS modal i Windows kontrasttema Natthimmel.
+Modalen flyter ihop med bakgrunden eftersom allt har samma svarta bakgrund.](./forcedcolors/modal_forcedcolors.png)
 Tidigare syntes inte designsystemets modal mot bakgrunden eftersom alla bakgrundsfärger sätts till svart i Windows kontrasttema Natthimmel.
 
-![FKDS modal i Windows kontrasttema Natthimmel. Modalen syns tydligt mot den svarta bakgrunden tack vare en vit kantlinje runt modalen.](./forcedcolors/modal_forcedcolors_outline.png)  
+![FKDS modal i Windows kontrasttema Natthimmel.
+Modalen syns tydligt mot den svarta bakgrunden tack vare en vit kantlinje runt modalen.](./forcedcolors/modal_forcedcolors_outline.png)
 Med en transparent outline får modalen en tydlig kantlinje när forcedcolors är aktivt.
 
 ## Visuella effekter som feedback till användaren
@@ -77,7 +79,7 @@ Den här typen av visuell effekt försvinner i högkontrast eftersom alla elemen
 
 I dessa fall använder komponenter i FKDS en media-query för att sätta elements kantlinje (border eller outline) till [systemfärgen](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/system-color) highlight.
 
-![Ett datum i kalendern visas med en lila ram som hover-effekt i högkontrast.](./forcedcolors/calendar_hover.png)  
+![Ett datum i kalendern visas med en lila ram som hover-effekt i högkontrast.](./forcedcolors/calendar_hover.png)
 Hover-effekt för en dag i kalendern i Windows kontrasttema Natthimmel.
 
 ```css
@@ -112,7 +114,11 @@ Eventuell text som visas i förgrunden får systemfärgen `highlightText`.
 När en bakgrund färgläggs med en systemfärg lägger webbläsare till en bakgrund bakom texten för att säkra tillräcklig kontrast.
 Genom att använda [forced-color-adjust: none](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/forced-color-adjust) kan du ta full kontroll över presentationen i högkontrastläget.
 
-![3 exempel som visar ett markerat alternativ i en lista i komboboxen. I alla exempel är det valda alternativets bakgrund satt till highglight. Exempel 1 har oförändrad textfärg. I exempel 2 är textens färg highlighttext. I tredje exempel är texten satt till highlighttext och forced-color-adjust är satt till none ](./forcedcolors/bkg_highlight.png)  
+![3 exempel som visar ett markerat alternativ i en lista i komboboxen.
+I alla exempel är det valda alternativets bakgrund satt till highglight.
+Exempel 1 har oförändrad textfärg.
+I exempel 2 är textens färg highlighttext.
+I tredje exempel är texten satt till highlighttext och forced-color-adjust är satt till none ](./forcedcolors/bkg_highlight.png)
 De tre exemplen visar ett valt alternativ i komboboxens lista där bakgrundsfärgen är satt till `highlight`.
 I första exemmplet är textens färg oförändrad.
 I andra exemplet är textfärgen `highlightText`.

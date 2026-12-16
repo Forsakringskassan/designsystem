@@ -305,5 +305,9 @@
     "--f-button-default-padding-left",
     "--f-icon-color-success",
     "--f-icon-color-success-background",
-    "--f-tooltip-border-color"
+    "--f-tooltip-border-color",
+    "--f-button-discrete-black-padding-top",
+    "--f-button-discrete-black-padding-right",
+    "--f-button-discrete-black-padding-bottom",
+    "--f-button-discrete-black-padding-left"
 ]

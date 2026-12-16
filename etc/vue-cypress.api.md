@@ -447,13 +447,13 @@ export class FMessageBoxPageObject implements BasePageObject {
     // (undocumented)
     content(): DefaultCypressChainable;
     // (undocumented)
-    el: () => DefaultCypressChainable;
+    el(): DefaultCypressChainable;
     // (undocumented)
     errors: FErrorListPageObject;
     // (undocumented)
     icon(): DefaultCypressChainable;
     // (undocumented)
-    selector: string;
+    get selector(): string;
     // (undocumented)
     typeOfMessage(): Cypress.Chainable<string>;
 }
@@ -654,11 +654,11 @@ export class FStaticFieldPageObject implements BasePageObject {
     // (undocumented)
     body(): DefaultCypressChainable;
     // (undocumented)
-    el: () => DefaultCypressChainable;
+    el(): DefaultCypressChainable;
     // (undocumented)
     label: FLabelPageObject;
     // (undocumented)
-    selector: string;
+    get selector(): string;
     // (undocumented)
     tooltip: FTooltipPageObject;
 }
@@ -681,8 +681,13 @@ export class FTablePageObject implements BasePageObject {
     headerDescription(col: number): DefaultCypressChainable;
     headerTitle(col: number): DefaultCypressChainable;
     rows(): Cypress.Chainable<JQuery<HTMLTableRowElement>>;
-    // @internal
+    select(descriptor: {
+        row: number;
+        col: number;
+    }): Cypress.Chainable<JQuery<HTMLSelectElement>>;
+    // @internal @deprecated
     selectDropdown(): DefaultCypressChainable;
+    // @deprecated
     selectDropdownOption(option: number): DefaultCypressChainable;
     selectHeaderInput(): Cypress.Chainable<JQuery<HTMLInputElement>>;
     selectInput(row: number): Cypress.Chainable<JQuery<HTMLInputElement>>;

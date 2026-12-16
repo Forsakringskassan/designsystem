@@ -132,10 +132,6 @@ Vid commit anropas både Prettier och ESLint via husky (konfigurerat i `.husky/p
 
 ### ESLint
 
-::: warning
-Ej migrerat till Eslint v9 och flat config!
-:::
-
 ESLint körs på alla källkodsfiler i repository.
 
 Använder [`@forsakringskassan/eslint-config`][eslint-config] och tillhörande paket.
