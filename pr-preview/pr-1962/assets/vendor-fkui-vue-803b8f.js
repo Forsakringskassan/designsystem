@@ -15922,6 +15922,11 @@ var FNumericTextField_default = /* @__PURE__ */ defineComponent({
       type: Function,
       required: false,
       default: parseNumber
+    },
+    maxlength: {
+      type: Number,
+      required: false,
+      default: 20
     }
   },
   setup(props) {
@@ -15930,7 +15935,7 @@ var FNumericTextField_default = /* @__PURE__ */ defineComponent({
   mounted() {
     const inputElement = getInputElement(this);
     inputElement.setAttribute("inputmode", "numeric");
-    inputElement.setAttribute("maxlength", "20");
+    inputElement.setAttribute("maxlength", this.maxlength.toString());
     ValidationService.addValidatorsToElement(inputElement, { number: {} }, true);
     ValidationService.validateElement(inputElement);
   }
