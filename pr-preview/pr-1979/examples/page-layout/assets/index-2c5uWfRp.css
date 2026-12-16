@@ -5523,9 +5523,6 @@ input[type=search]:focus-visible,
   margin-bottom: 0;
   margin-right: 0;
 }
-.radio-button .radio-button:not(:last-child):not(:has(> .radio-button__input[name=chips])) {
-  margin-bottom: 1rem;
-}
 .radio-button__input {
   appearance: none;
   outline: none;
@@ -5615,18 +5612,12 @@ input[type=search]:focus-visible,
   display: flex;
   flex-direction: column;
 }
-.radio-button-group--horizontal .radio-button-group__content {
-  flex-direction: row;
-}
-.radio-button-group--horizontal .radio-button-group__content .radio-button {
-  margin-bottom: 0;
-}
-@media (max-width: 639.98px) {
+@media (min-width: 640px) {
   .radio-button-group--horizontal .radio-button-group__content {
-    flex-direction: column;
+    flex-direction: row;
   }
-  .radio-button-group--horizontal .radio-button-group__content .radio-button:not(:last-child):not(:has(> .radio-button__input[name=chips])) {
-    margin-bottom: 1rem;
+  .radio-button-group--horizontal .radio-button-group__content .radio-button {
+    margin-bottom: 0;
   }
 }
 .select-field {
