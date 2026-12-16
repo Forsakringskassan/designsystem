@@ -60,8 +60,7 @@
 }
 
 .tabs-overflow-button-icon {
-    width: var(--f-icon-size-large);
-    height: var(--f-icon-size-large);
+    flex-shrink: 0;
 
     &--left {
         transform: rotate(180deg);
