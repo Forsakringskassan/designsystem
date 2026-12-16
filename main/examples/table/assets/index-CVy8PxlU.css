@@ -5639,6 +5639,7 @@ input[type=search]:focus-visible,
   color: var(--fkds-color-text-disabled);
   background-color: var(--fkds-color-background-disabled);
   opacity: 1;
+  cursor: default;
 }
 .select-field__select:open + .select-field__icon {
   transform: rotate(180deg);
