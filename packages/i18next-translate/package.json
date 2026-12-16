@@ -38,7 +38,7 @@
     "watch": "rollup --config --watch"
   },
   "dependencies": {
-    "i18next": "27.2.11"
+    "i18next": "27.2.12"
   },
   "devDependencies": {
     "@fkui/logic": "7.0.1",
