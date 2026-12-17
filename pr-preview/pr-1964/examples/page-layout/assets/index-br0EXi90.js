@@ -18614,7 +18614,7 @@ var ITableHeaderSelectable_default = /* @__PURE__ */ defineComponent({
 		const $t = useTranslate();
 		const indeterminate = computed(() => __props.state === "indeterminate");
 		const checked = computed(() => __props.state === "indeterminate" ? false : __props.state);
-		const expose = {};
+		const expose = { tabstopEl: useTemplateRef("input") };
 		const ariaLabel = computed(() => {
 			if (!checked.value || indeterminate.value)
  /** Screenreader text for "toggle all" checkbox when not all rows are selected. */
@@ -18622,7 +18622,6 @@ var ITableHeaderSelectable_default = /* @__PURE__ */ defineComponent({
 			/** Screenreader text for "toggle all" checkbox when all rows are selected. */
 			return $t("fkui.ftable.unselect-all.aria-label", "Avmarkera alla rader");
 		});
-		if (__props.selectable === "multi") expose.tabstopEl = useTemplateRef("input");
 		__expose(expose);
 		return (_ctx, _cache) => {
 			return openBlock(), createElementBlock("th", _hoisted_1$50, [__props.selectable === "multi" ? (openBlock(), createElementBlock("input", {
@@ -20454,17 +20453,15 @@ function rowKey(row) {
 /** @internal */
 function useSelectable(options) {
 	const { selectable, selectedRows, rows } = options;
-	if (!selectable) return {
-		selectableHeaderState: () => false,
-		toggleSelectableHeader: () => void 0,
-		selectableRowState: () => false,
-		toggleSelectableRow: () => void 0
-	};
 	const headerState = /* @__PURE__ */ ref(false);
 	function selectableHeaderState() {
 		return headerState.value;
 	}
 	watchEffect(() => {
+		if (toValue(selectable) !== "multi") {
+			headerState.value = false;
+			return;
+		}
 		switch (selectedRows.value.length) {
 			case 0:
 				headerState.value = false;
@@ -20476,6 +20473,7 @@ function useSelectable(options) {
 		}
 	});
 	function toggleSelectableHeader() {
+		if (toValue(selectable) !== "multi") return;
 		if (toValue(rows).length === 0) {
 			headerState.value = headerState.value !== true;
 			return;
@@ -20485,18 +20483,28 @@ function useSelectable(options) {
 	}
 	function toggleSelectableRow(row) {
 		assertRef(selectedRows);
-		if (selectable === "single") selectedRows.value = [row];
-		else {
-			const index = selectedRows.value.indexOf(row);
-			if (index === -1) selectedRows.value.push(row);
-			else selectedRows.value.splice(index, 1);
+		const selectionMode = toValue(selectable);
+		if (!selectionMode) return;
+		if (selectionMode === "single") {
+			selectedRows.value = [row];
+			return;
 		}
+		const index = selectedRows.value.indexOf(row);
+		if (index === -1) selectedRows.value.push(row);
+		else selectedRows.value.splice(index, 1);
 	}
 	function selectableRowState(row) {
+		if (!toValue(selectable)) return false;
 		const key = rowKey(row);
 		return selectedRows.value.some((selectedRow) => rowKey(selectedRow) === key);
 	}
+	watch(() => toValue(selectable), () => {
+		headerState.value = false;
+		if (selectedRows.value.length === 0) return;
+		selectedRows.value = [];
+	});
 	watch(() => toValue(rows), (newValue) => {
+		if (!toValue(selectable)) return;
 		selectedRows.value = selectedRows.value.filter((it) => newValue.includes(it));
 	}, {
 		deep: 1,
@@ -20815,7 +20823,7 @@ var FTable_default = /* @__PURE__ */ defineComponent({
 		}
 		const { onPopupError, onClosePopupError, activeErrorAnchor } = usePopupError();
 		const { selectableHeaderState, toggleSelectableHeader, selectableRowState, toggleSelectableRow } = useSelectable({
-			selectable: __props.selectable,
+			selectable: () => __props.selectable,
 			selectedRows,
 			rows: selectableRows
 		});
