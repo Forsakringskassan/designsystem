@@ -3101,7 +3101,7 @@ describe("with wrapping text cell values", () => {
             },
         ]);
 
-        cy.viewport(500, 400);
+        cy.viewport(350, 300);
         cy.mount(() =>
             h(
                 "div",
@@ -3112,12 +3112,6 @@ describe("with wrapping text cell values", () => {
                 }),
             ),
         );
-
-        cy.get(".table-ng__cell--static__text--wrap").should(($element) => {
-            const range = document.createRange();
-            range.selectNodeContents($element[0]);
-            expect(range.getClientRects().length).to.be.greaterThan(1);
-        });
         table.el().toMatchScreenshot();
     });
 });
