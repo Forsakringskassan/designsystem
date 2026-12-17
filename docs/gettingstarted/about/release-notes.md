@@ -9,6 +9,29 @@ redirect_from:
     - gettingstarted/about/news.html
 ---
 
+## Version v7.1.0
+
+2026-12-16
+
+För att se samtliga ändringar i releasen, se {@link changelog changelog}.
+
+### Kolumntyp dropplista i tabell
+
+Kolumntyp dropplista baseras nu på en native dropplista och inte kombobox.
+Det innebär att dropplistan nu har utökat stöd för alternativen.
+
+{@link column-type-select#alternativ_i_dropplistan Läs mer här om kolumntyp dropplista.}
+
+Om du uppdaterar behöver du byta ut pageobjektet selectDropdownOption till select.
+
+{@link FTablePageObject#selectdropdownoption Läs mer här om pageobjekten.}
+
+### Nytt paket
+
+Vi har lagt till installerbara agent-skills som vi kommer fylla på mer allt eftersom.
+
+{@link agent-skills Läs mer här om agent-skills.}
+
 ## Version v7.0.0
 
 2026-12-02

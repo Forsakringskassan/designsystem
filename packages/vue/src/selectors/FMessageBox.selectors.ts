@@ -2,7 +2,7 @@
  * Selectors for `FMessageBox`.
  *
  * @public
- * @since %version%
+ * @since v7.1.0
  * @param selector - The selector for the FMessageBox component.
  * @returns An object with selector methods for the FMessageBox component.
  */
@@ -31,7 +31,7 @@ export function FMessageBoxSelectors(selector: string = ":scope") {
          * ```
          *
          * @public
-         * @since %version%
+         * @since v7.1.0
          * @returns The root selector for the component.
          */
         get selector(): string {
@@ -59,7 +59,7 @@ export function FMessageBoxSelectors(selector: string = ":scope") {
          * ```
          *
          * @public
-         * @since %version%
+         * @since v7.1.0
          * @returns A selector for the content area element.
          */
         content(): string {
@@ -88,7 +88,7 @@ export function FMessageBoxSelectors(selector: string = ":scope") {
          * ```
          *
          * @public
-         * @since %version%
+         * @since v7.1.0
          * @returns A selector for the heading element.
          */
         heading(): string {
@@ -115,7 +115,7 @@ export function FMessageBoxSelectors(selector: string = ":scope") {
          * ```
          *
          * @public
-         * @since %version%
+         * @since v7.1.0
          * @returns A selector for the icon container element.
          */
         icon(): string {

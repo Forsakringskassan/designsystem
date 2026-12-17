@@ -180,7 +180,7 @@ export class FTablePageObject implements BasePageObject {
      * Only applicable if using an editable select cell.
      *
      * @public
-     * @since %version%
+     * @since v7.1.0
      * @param descriptor - Row and column number (1-indexed).
      * @returns The native select element.
      */
@@ -200,7 +200,7 @@ export class FTablePageObject implements BasePageObject {
      * not work properly if there are several dropdowns open simultaneously.
      *
      * @internal
-     * @deprecated Since %version%. This method targets legacy combobox dropdown. Which has been replaced by native select elements. Use `select()` instead.
+     * @deprecated Since v7.1.0. This method targets legacy combobox dropdown. Which has been replaced by native select elements. Use `select()` instead.
      * @returns Dropdown for a select cell.
      */
     public selectDropdown(): DefaultCypressChainable {
@@ -216,7 +216,7 @@ export class FTablePageObject implements BasePageObject {
      * not work properly if there are several dropdowns open simultaneously.
      *
      * @public
-     * @deprecated Since %version%. This method targets the legacy combobox dropdown. Use `select()` with Cypress `.select()` instead.
+     * @deprecated Since v7.1.0. This method targets the legacy combobox dropdown. Use `select()` with Cypress `.select()` instead.
      * @param option - option number (1-indexed).
      * @returns Option of given number from a select cell dropdown.
      */

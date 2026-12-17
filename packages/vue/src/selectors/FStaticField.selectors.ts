@@ -4,7 +4,7 @@ import { FLabelSelectors } from "./FLabel.selectors";
  * Selectors for `FStaticField`.
  *
  * @public
- * @since %version%
+ * @since v7.1.0
  * @param selector - The selector for the FStaticField component.
  * @returns An object with selector methods for the FStaticField component.
  */
@@ -18,7 +18,7 @@ export function FStaticFieldSelectors(selector: string = ":scope") {
          * This is the same selector that the consumer provided.
          *
          * @public
-         * @since %version%
+         * @since v7.1.0
          * @returns The root selector for the component.
          */
         get selector(): string {
@@ -45,7 +45,7 @@ export function FStaticFieldSelectors(selector: string = ":scope") {
          * ```
          *
          * @public
-         * @since %version%
+         * @since v7.1.0
          * @returns A selector for the body element.
          */
         body(): string {
@@ -72,7 +72,7 @@ export function FStaticFieldSelectors(selector: string = ":scope") {
          * ```
          *
          * @public
-         * @since %version%
+         * @since v7.1.0
          * @returns A selector for the label element.
          */
         label(): string {
@@ -99,7 +99,7 @@ export function FStaticFieldSelectors(selector: string = ":scope") {
          * ```
          *
          * @public
-         * @since %version%
+         * @since v7.1.0
          * @returns A selector for the description element.
          */
         description(): string {
@@ -127,7 +127,7 @@ export function FStaticFieldSelectors(selector: string = ":scope") {
          * ```
          *
          * @public
-         * @since %version%
+         * @since v7.1.0
          * @returns A selector for the format description element.
          */
         formatDescription(): string {
