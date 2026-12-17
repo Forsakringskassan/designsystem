@@ -1,6 +1,6 @@
 {
   "name": "@fkui/docs",
-  "version": "7.0.1",
+  "version": "7.1.0",
   "description": "FKUI documentation for including on third-party sites",
   "keywords": [
     "fkui",
@@ -32,14 +32,14 @@
     "prepublishOnly": "release-prepublish --bundle --retain-scripts"
   },
   "dependencies": {
-    "@fkui/icon-lib-default": "7.0.1",
-    "@fkui/theme-default": "7.0.1",
-    "@fkui/vue": "7.0.1",
-    "@fkui/vue-labs": "7.0.1"
+    "@fkui/icon-lib-default": "7.1.0",
+    "@fkui/theme-default": "7.1.0",
+    "@fkui/vue": "7.1.0",
+    "@fkui/vue-labs": "7.1.0"
   },
   "devDependencies": {
-    "@fkui/font-default": "7.0.1",
-    "@fkui/logo-default": "7.0.0",
+    "@fkui/font-default": "7.1.0",
+    "@fkui/logo-default": "7.1.0",
     "@forsakringskassan/docs-generator": "3.32.1",
     "axios": "1.22.0",
     "cypress": "16.5.1",
