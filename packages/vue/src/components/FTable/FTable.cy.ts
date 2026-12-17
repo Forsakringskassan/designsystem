@@ -2891,8 +2891,8 @@ describe("13 Cell interaction states", () => {
                 ),
             );
 
-            table.selectHeaderInput().focus().should("be.focused");
-
+            table.selectInput(1).focus();
+            cy.focused().realPress("ArrowUp");
             table.el().toMatchScreenshot();
         });
     }
