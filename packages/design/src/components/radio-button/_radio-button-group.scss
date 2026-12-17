@@ -11,21 +11,16 @@
 
     &--horizontal {
         .radio-button-group__content {
-            flex-direction: row;
-
-            .radio-button {
-                margin-bottom: 0;
-            }
-
-            @include bp.breakpoint-down(sm) {
-                flex-direction: column;
+            @include bp.breakpoint-up(md) {
+                flex-direction: row;
 
                 .radio-button {
-                    margin-bottom: size.$margin-100;
+                    margin-bottom: 0;
                 }
             }
         }
     }
+
     &--border {
         .radio-button-group__content {
             .radio-button {
