@@ -1,12 +1,7 @@
-# <!-- PR‑template header – required -->
+# Checklista innan merge
 
-## Description
-
-[Provide a brief description of the changes in this pull request.]
-
-## Checklist before merge
-
-- [ ] The changes are tested and auto tests are updated / created.
-- [ ] For visual changes I have consulted UX.
-- [ ] Screenshots (if applicable), for visual changes run and update screenshot tests.
-- [ ] Documentation (if applicable), is updated / created.
+- [ ] Manuell testning är utförd av någon annan än mig.
+- [ ] Automatiska tester är uppdaterade/tillagda.
+- [ ] Visuella ändringar är godkända av UX.
+- [ ] Jag har kört/uppdaterat visuella tester (screenshots) vid visuella ändringar.
+- [ ] Jag har uppdaterat dokumentationen vid behov.
