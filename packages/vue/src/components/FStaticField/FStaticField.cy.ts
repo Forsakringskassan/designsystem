@@ -84,7 +84,8 @@ describe("Visual forcedColor", () => {
             );
 
             staticFieldWithTooltip.tooltip.iButton().click();
-            staticFieldWithTooltip.el().toMatchScreenshot();
+            staticFieldWithTooltip.tooltip.body().should("be.visible");
+            staticFieldWithTooltip.el().toMatchScreenshot({ baseDelay: 500 });
         });
     }
 });
