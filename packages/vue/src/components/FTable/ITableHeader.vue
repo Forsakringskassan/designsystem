@@ -103,7 +103,8 @@ function onClickCell(): void {
 </script>
 
 <template>
-    <!-- [html-validate-disable-next no-inline-style] -->
+    <!-- html-validate-disable-next no-inline-style  -->
+    <!-- html-validate-disable-next aria-allowed-attr -- technical debt  -->
     <th
         ref="th"
         :aria-sort="sortValue"

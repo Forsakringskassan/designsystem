@@ -96,7 +96,7 @@ export default defineComponent({
 
 <template>
     <div class="layout-navigation">
-        <!-- [html-validate-disable-next no-inline-style] -->
+        <!-- html-validate-disable-next no-inline-style, aria-allowed-attr -- technical debt -->
         <nav
             id="layout-navigation__navigation"
             class="layout-navigation__navigation"
