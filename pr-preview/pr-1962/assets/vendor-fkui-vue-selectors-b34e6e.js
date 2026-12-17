@@ -857,7 +857,7 @@ function FMessageBoxSelectors(selector = ":scope") {
      * ```
      *
      * @public
-     * @since %version%
+     * @since v7.1.0
      * @returns The root selector for the component.
      */
     get selector() {
@@ -884,7 +884,7 @@ function FMessageBoxSelectors(selector = ":scope") {
      * ```
      *
      * @public
-     * @since %version%
+     * @since v7.1.0
      * @returns A selector for the content area element.
      */
     content() {
@@ -912,7 +912,7 @@ function FMessageBoxSelectors(selector = ":scope") {
      * ```
      *
      * @public
-     * @since %version%
+     * @since v7.1.0
      * @returns A selector for the heading element.
      */
     heading() {
@@ -938,7 +938,7 @@ function FMessageBoxSelectors(selector = ":scope") {
      * ```
      *
      * @public
-     * @since %version%
+     * @since v7.1.0
      * @returns A selector for the icon container element.
      */
     icon() {
@@ -1680,7 +1680,7 @@ function FStaticFieldSelectors(selector = ":scope") {
      * This is the same selector that the consumer provided.
      *
      * @public
-     * @since %version%
+     * @since v7.1.0
      * @returns The root selector for the component.
      */
     get selector() {
@@ -1706,7 +1706,7 @@ function FStaticFieldSelectors(selector = ":scope") {
      * ```
      *
      * @public
-     * @since %version%
+     * @since v7.1.0
      * @returns A selector for the body element.
      */
     body() {
@@ -1732,7 +1732,7 @@ function FStaticFieldSelectors(selector = ":scope") {
      * ```
      *
      * @public
-     * @since %version%
+     * @since v7.1.0
      * @returns A selector for the label element.
      */
     label() {
@@ -1758,7 +1758,7 @@ function FStaticFieldSelectors(selector = ":scope") {
      * ```
      *
      * @public
-     * @since %version%
+     * @since v7.1.0
      * @returns A selector for the description element.
      */
     description() {
@@ -1785,7 +1785,7 @@ function FStaticFieldSelectors(selector = ":scope") {
      * ```
      *
      * @public
-     * @since %version%
+     * @since v7.1.0
      * @returns A selector for the format description element.
      */
     formatDescription() {
