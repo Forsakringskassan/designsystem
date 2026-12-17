@@ -44958,9 +44958,9 @@ h([
 ]);
 h([
 	"ExportDefaultDeclaration",
-	"DeclareExportDeclaration",
 	"ExportNamedDeclaration",
 	"ExportAllDeclaration",
+	"DeclareExportDeclaration",
 	"DeclareExportAllDeclaration"
 ]);
 var Du = h(["TSExportAssignment", "ExportAssignment"]);
@@ -45349,7 +45349,7 @@ var Si = {
 	replaceEndOfLine: Sr,
 	canBreak: Or
 };
-var Au = "3.10.2";
+var Au = "3.10.3";
 var pr = {};
 xt(pr, {
 	addDanglingComment: () => ne,
