@@ -39,6 +39,12 @@
         border-bottom: $tab-active-border-color 3px solid;
         font-weight: 600;
     }
+
+    &:focus-visible {
+        box-shadow: none;
+        outline: 2px solid var(--fkds-focus-indicator-color);
+        outline-offset: -2px;
+    }
 }
 
 .tabs-overflow-button {
