@@ -51,13 +51,12 @@ I {@link colors#semantiska_farger Semantiska färger} kan du söka efter en fär
 
 Det här påverkar dig som använder `@fkui/theme-default` i din applikation.
 
-Temat läses inte längre in automatiskt när du importerar paketet.
-Du väljer själv var och hur det ska användas.
+Paketet har inte längre någon standardexport som läser in temat automatiskt.
 
-Om du tidigare använde `@use "@fkui/theme-default"` i Sass lades det ljusa temats CSS-variabler automatiskt till globalt i applikationen.
-Så fungerar det inte längre.
+### Sass
 
-För att aktivera det ljusa temat på hela sidan med Sass, använd mixinen `theme.light`:
+Tidigare lade `@use "@fkui/theme-default"` automatiskt till det ljusa temats CSS-variabler globalt.
+Nu måste du själv aktivera temat med specifika Sass mixins:
 
 ```scss
 @use "@fkui/theme-default" as theme;
@@ -65,17 +64,29 @@ För att aktivera det ljusa temat på hela sidan med Sass, använd mixinen `them
 :root {
     @include theme.light;
 }
-
-/* Begränsa temats CSS-variabler till en specifik del av sidan */
-.my-scope {
-    @include theme.light;
-}
 ```
 
-Du kan också importera CSS-filen från applikationens JavaScript:
+Om du tidigare angav `$global: false` för att förhindra att temat lades till globalt behöver du bara ta bort parametern, eftersom det nu är standardbeteendet:
 
-```js
-import "@fkui/theme-default/theme-light";
+```diff
+-@use "@fkui/theme-default" as theme with (
+-    $global: false
+-);
++@use "@fkui/theme-default" as theme;
 ```
 
-Läs mer om hur du använder standardtemat i [dokumentationen för `@fkui/theme-default`](https://github.com/Forsakringskassan/designsystem/tree/main/packages/theme-default).
+### CSS
+
+Tidigare läste `import "@fkui/theme-default"` in det ljusa temat som standard.
+Nu måste du ange vilket tema du vill använda:
+
+- `@fkui/theme-default/theme-light`: ljust tema.
+- `@fkui/theme-default/theme-dark`: mörkt tema.
+- `@fkui/theme-default/theme-auto`: ljust eller mörkt tema utifrån användarens systeminställning.
+
+```diff
+-import "@fkui/theme-default";
++import "@fkui/theme-default/theme-light";
+```
+
+Läs mer i {@link getting-started-application#satt_valt_tema_for_applikation Sätt valt tema för applikation}.

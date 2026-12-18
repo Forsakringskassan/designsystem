@@ -64,6 +64,10 @@ const {
     rowClass?: (row: T) => HTMLAttributes["class"];
     striped?: boolean;
     disableDividers?: boolean;
+    /**
+     * Enables row selection, either a single row (`"single"`) or multiple rows (`"multi"`).
+     * Changing selection mode clears `selectedRows`.
+     */
     selectable?: "single" | "multi";
     expandableAttribute?: ExpandableAttribute;
 }>();
@@ -261,10 +265,22 @@ function onClick(e: MouseEvent): void {
 function onTableFocusin(e: FocusEvent): void {
     assertRef(tableRef);
 
-    for (const it of tableRef.value.querySelectorAll(`[tabindex="0"]`)) {
-        if (it !== e.target) {
+    const target = e.target;
+
+    if (!(target instanceof HTMLElement)) {
+        return;
+    }
+
+    for (const it of tableRef.value.querySelectorAll<HTMLElement>(`[tabindex="0"]`)) {
+        if (it !== target) {
             it.setAttribute("tabindex", "-1");
         }
+    }
+
+    // Native select needs to become the active tabstop
+    // when reached through table navigation.
+    if (target instanceof HTMLSelectElement) {
+        target.tabIndex = 0;
     }
 }
 
@@ -366,7 +382,7 @@ function isAriaSelected(level: number = 1, row: T): boolean {
 const { onPopupError, onClosePopupError, activeErrorAnchor } = usePopupError();
 
 const { selectableHeaderState, toggleSelectableHeader, selectableRowState, toggleSelectableRow } = useSelectable({
-    selectable,
+    selectable: () => selectable,
     selectedRows,
     rows: selectableRows,
 });

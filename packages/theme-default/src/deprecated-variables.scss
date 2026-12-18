@@ -446,6 +446,12 @@ $palette-color-hav-20: #dbe0ec !default;
     --f-icon-color-success: #35805b;
     --f-icon-color-success-background: #dbe9e2;
     --f-tooltip-border-color: #8d8e91;
+
+    // Deprecated since v7.0.0
+    --f-button-discrete-black-padding-top: initial;
+    --f-button-discrete-black-padding-right: initial;
+    --f-button-discrete-black-padding-bottom: initial;
+    --f-button-discrete-black-padding-left: initial;
 }
 
 @if $global {

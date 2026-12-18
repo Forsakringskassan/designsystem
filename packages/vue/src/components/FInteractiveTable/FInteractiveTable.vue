@@ -69,6 +69,7 @@ const {
     keyAttribute = undefined,
     expandableAttribute = undefined,
     expandableDescribedby = "",
+    /* eslint-disable-next-line vue/no-boolean-default -- false positive, since it can take an enumerated string and undefined it does not default to `false` as the rule suggests */
     selectable = false,
     striped: isStriped,
     scroll = TableScroll.NONE,

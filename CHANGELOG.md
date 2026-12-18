@@ -1,5 +1,40 @@
 # CHANGELOG
 
+## 7.1.0 (2026-12-17)
+
+### Features
+
+* **@fkui/docs, @fkui/design, @fkui/vue:** migrate FTable to native select (refs SFKUI-8257) 1f124ad
+* **@fkui/docs, @fkui/skills:** new package `@fkui/skills` for installable agent skills (refs SFKUI-6500) 1868f4c
+* **@fkui/vue:** creating FMessagebox selector object (refs SFKUI-8230) 9feaf01
+* **@fkui/vue:** creating FStaticField selector object (refs SFKUI-8230) e641e51
+* **@fkui/vue:** maxlength prop for FNumericTextField (refs SFKUI-8422) 5d8b86f
+
+### Bug Fixes
+
+* **@fkui/design, @fkui/vue:** improve disabled radio button contrast (refs SFKUI-8407) 6e65cab
+* **@fkui/design, @fkui/vue:** reset body margin and padding (refs SB-4982) 503e56f
+* **@fkui/design:** add cursor default to disabled select-field (fixes SFKUI-8416) 464f1d8
+* **@fkui/design:** revert scss change to solve ss problem on radio-buttons (refs SFKUI-8125) ([#1972](undefined/Forsakringskassan/designsystem/issues/1972)) cf3bf50
+* **deps:** update dependency i18next to v27.2.12 f29b30a
+* **deps:** update dependency sass to v1.109.0 3d2faaf
+* **deps:** update dependency yargs to v18.2.1 ([#1960](undefined/Forsakringskassan/designsystem/issues/1960)) 2d344b5
+
+## 7.0.1 (2026-12-10)
+
+### Bug Fixes
+
+* **@fkui/design, @fkui/theme-default:** deprecate removed discrete black button padding variables (refs SB-4982) 4508aa0
+* **@fkui/design, @fkui/vue:** cut off focus border in wizard during animation (refs SFKUI-8409) 5888879
+* **@fkui/design:** remove unwanted margin on last radio button in group (fixes SFKUI-8125) 6fb9f22
+* **@fkui/docs, @fkui/design, @fkui/font-default, @fkui/theme-default, @fkui/vue-labs, @fkui/vue:** font should be defined in font-default instead of theme-default (refs SB-4982) 437674f
+* **@fkui/vue:** remove row underneath expanded row causes lost focus (refs SFKUI-8356) 9125c99
+* **@fkui/vue:** remove title on FExpandablePanel notification (refs SFKUI-8406) d60428e
+* **@fkui/vue:** show unicode domain for text:email in FTable (refs SFKUI-8317) a726e8e
+* **deps:** update dependency i18next to v27.2.11 083f703
+* **deps:** update dependency vue-router to v5.6.1 8a1a977
+* **deps:** update vue monorepo to v3.5.47 ([#1948](undefined/Forsakringskassan/designsystem/issues/1948)) 544fc4a
+
 ## 7.0.0 (2026-12-02)
 
 ### ⚠ BREAKING CHANGES

@@ -22,7 +22,7 @@ jobs:
             - name: Checkout
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
             - name: Use Node.js 22.x
-              uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+              uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
               with:
                   node-version: 22.x
             - name: Install dependencies
@@ -43,7 +43,7 @@ jobs:
                   comment: false
             - name: Leave a comment after deployment
               if: steps.preview.outputs.deployment-action == 'deploy' && env.deployment_status == 'success'
-              uses: marocchino/sticky-pull-request-comment@v3
+              uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c # v4.0.0
               with:
                   header: pr-preview
                   message: |
@@ -67,7 +67,7 @@ jobs:
 
                       ###### Senast uppdaterad ${{ steps.preview.outputs.action-start-time }} i [gh-pages](${{ github.server_url }}/${{ github.repository }}/tree/gh-pages).
 
-            - uses: marocchino/sticky-pull-request-comment@v3
+            - uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c # v4.0.0
               if: steps.preview-step.outputs.deployment-action == 'remove' && env.deployment_status == 'success'
               with:
                   header: pr-preview
