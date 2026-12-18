@@ -5376,18 +5376,12 @@ input[type=search]:focus-visible,
   display: flex;
   flex-direction: column;
 }
-.radio-button-group--horizontal .radio-button-group__content {
-  flex-direction: row;
-}
-.radio-button-group--horizontal .radio-button-group__content .radio-button {
-  margin-bottom: 0;
-}
-@media (max-width: 639.98px) {
+@media (min-width: 640px) {
   .radio-button-group--horizontal .radio-button-group__content {
-    flex-direction: column;
+    flex-direction: row;
   }
   .radio-button-group--horizontal .radio-button-group__content .radio-button {
-    margin-bottom: 1rem;
+    margin-bottom: 0;
   }
 }
 .select-field {
@@ -7671,6 +7665,7 @@ button.docs-topnav__anchor svg {
   display: grid;
   grid-template: "header" auto "primary" 1fr "footer" auto/minmax(0, 1fr);
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 header {
@@ -9698,6 +9693,7 @@ html {
 html,
 body {
   min-width: 320px;
+  overscroll-behavior-y: none;
 }
 
 body {
