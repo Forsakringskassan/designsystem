@@ -42,7 +42,7 @@ function createContainer(options: {
     const element = document.createElement("div");
 
     if (attachFirst) {
-        parent.insertBefore(element, parent.firstChild);
+        parent.prepend(element);
     } else {
         parent.append(element);
     }

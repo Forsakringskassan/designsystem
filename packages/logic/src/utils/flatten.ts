@@ -29,10 +29,9 @@ import { type NestedStringRecord } from "../types";
  */
 export function flatten(
     src: NestedStringRecord,
-    destination?: Record<string, string>,
+    destination: Record<string, string> = {},
     prefix = "",
 ): Record<string, string> {
-    destination ??= {};
     return Object.entries(src).reduce((result, [key, data]) => {
         const nestedKey = `${prefix}${key}`;
         if (typeof data === "string") {

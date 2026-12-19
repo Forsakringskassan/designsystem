@@ -233,7 +233,7 @@ export class FYear implements IterableDate<FYear>, Clampable<FYear> {
      */
     public toString(): string {
         if (this.isValid()) {
-            return this._value.toString();
+            return String(this._value);
         }
         return "";
     }

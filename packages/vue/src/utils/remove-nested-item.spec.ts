@@ -7,8 +7,8 @@ interface TestItem {
     nested?: TestItem[];
 }
 
-function ids(items: TestItem[] | undefined): string[] {
-    return (items ?? []).map((it) => it.id);
+function ids(items: TestItem[] | undefined = []): string[] {
+    return items.map((it) => it.id);
 }
 
 it("should remove matching item in place", () => {

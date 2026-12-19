@@ -139,7 +139,7 @@ describe("page buttons", () => {
         for (let page = 1; page <= numberOfPages; page++) {
             const selector = paginator.pageButtonByText(page);
             const button = wrapper.get(selector);
-            expect(button.text()).toEqual(page.toString());
+            expect(button.text()).toEqual(String(page));
         }
     });
 
