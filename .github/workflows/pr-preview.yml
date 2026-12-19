@@ -43,7 +43,7 @@ jobs:
                   comment: false
             - name: Leave a comment after deployment
               if: steps.preview.outputs.deployment-action == 'deploy' && env.deployment_status == 'success'
-              uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c # v4.0.0
+              uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v4.0.2
               with:
                   header: pr-preview
                   message: |
@@ -67,7 +67,7 @@ jobs:
 
                       ###### Senast uppdaterad ${{ steps.preview.outputs.action-start-time }} i [gh-pages](${{ github.server_url }}/${{ github.repository }}/tree/gh-pages).
 
-            - uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c # v4.0.0
+            - uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v4.0.2
               if: steps.preview-step.outputs.deployment-action == 'remove' && env.deployment_status == 'success'
               with:
                   header: pr-preview
