@@ -46,5 +46,5 @@ export function resolveCentury(
         subtractCenturies += 1;
     }
 
-    return (Number(nowCentury) - subtractCenturies).toString();
+    return String(Number(nowCentury) - subtractCenturies);
 }

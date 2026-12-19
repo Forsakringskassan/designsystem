@@ -131,8 +131,8 @@ defineExpose({
 
 watch(
     () => modelValue,
-    (value) => {
-        items.value = [...(value ?? [])];
+    (value = []) => {
+        items.value = [...value];
     },
     { immediate: true, deep: true },
 );

@@ -3,6 +3,8 @@ import { type TranslateFunction } from "@fkui/logic";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { getCalendarDaySrText } from "./get-calendar-day-sr-text";
 
+const NBSP = "\u{A0}";
+
 const t: TranslateFunction = (
     key: string,
     defaultValueOrArgs?: string | Record<string, unknown>,
@@ -28,7 +30,7 @@ describe("yesterday, today, tomorrow", () => {
     it("should return today text when date is today", () => {
         expect.assertions(1);
         expect(getCalendarDaySrText(FDate.now(), true, false, t)).toBe(
-            "idag lördag\u{A0}24\u{A0}december\u{A0}2022",
+            `idag lördag${NBSP}24${NBSP}december${NBSP}2022`,
         );
     });
 
@@ -36,25 +38,25 @@ describe("yesterday, today, tomorrow", () => {
         expect.assertions(1);
         expect(
             getCalendarDaySrText(FDate.now().addDays(-1), true, false, t),
-        ).toBe("igår fredag\u{A0}23\u{A0}december\u{A0}2022");
+        ).toBe(`igår fredag${NBSP}23${NBSP}december${NBSP}2022`);
     });
 
     it("should return tomorrow text when date is tomorrow", () => {
         expect.assertions(1);
         expect(
             getCalendarDaySrText(FDate.now().addDays(1), true, false, t),
-        ).toBe("imorgon söndag\u{A0}25\u{A0}december\u{A0}2022");
+        ).toBe(`imorgon söndag${NBSP}25${NBSP}december${NBSP}2022`);
     });
 
     it("should not return extra text when date differs from yesterday, today, tomorrow", () => {
         expect.assertions(2);
         expect(
             getCalendarDaySrText(FDate.now().addDays(-2), true, false, t),
-        ).toBe("torsdag\u{A0}22\u{A0}december\u{A0}2022");
+        ).toBe(`torsdag${NBSP}22${NBSP}december${NBSP}2022`);
 
         expect(
             getCalendarDaySrText(FDate.now().addDays(2), true, false, t),
-        ).toBe("måndag\u{A0}26\u{A0}december\u{A0}2022");
+        ).toBe(`måndag${NBSP}26${NBSP}december${NBSP}2022`);
     });
 });
 
@@ -63,14 +65,14 @@ describe("selected", () => {
         expect.assertions(1);
         expect(
             getCalendarDaySrText(FDate.fromIso("2022-06-22"), true, true, t),
-        ).toBe("vald dag onsdag\u{A0}22\u{A0}juni\u{A0}2022");
+        ).toBe(`vald dag onsdag${NBSP}22${NBSP}juni${NBSP}2022`);
     });
 
     it("should not return selected text when date is not selected", () => {
         expect.assertions(1);
         expect(
             getCalendarDaySrText(FDate.fromIso("2022-06-22"), true, false, t),
-        ).toBe("onsdag\u{A0}22\u{A0}juni\u{A0}2022");
+        ).toBe(`onsdag${NBSP}22${NBSP}juni${NBSP}2022`);
     });
 });
 
@@ -79,14 +81,14 @@ describe("enabled", () => {
         expect.assertions(1);
         expect(
             getCalendarDaySrText(FDate.fromIso("2022-06-22"), true, false, t),
-        ).toBe("onsdag\u{A0}22\u{A0}juni\u{A0}2022");
+        ).toBe(`onsdag${NBSP}22${NBSP}juni${NBSP}2022`);
     });
 
     it("should return disabled text when date is disabled", () => {
         expect.assertions(1);
         expect(
             getCalendarDaySrText(FDate.fromIso("2022-06-22"), false, false, t),
-        ).toBe("inte valbar onsdag\u{A0}22\u{A0}juni\u{A0}2022");
+        ).toBe(`inte valbar onsdag${NBSP}22${NBSP}juni${NBSP}2022`);
     });
 });
 
@@ -97,6 +99,6 @@ describe("mixed today, selected, enabled", () => {
 
         expect(
             getCalendarDaySrText(FDate.fromIso("2022-08-08"), true, true, t),
-        ).toBe("vald dag idag måndag\u{A0}8\u{A0}augusti\u{A0}2022");
+        ).toBe(`vald dag idag måndag${NBSP}8${NBSP}augusti${NBSP}2022`);
     });
 });

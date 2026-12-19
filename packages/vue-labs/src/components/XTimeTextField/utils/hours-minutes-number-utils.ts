@@ -50,10 +50,10 @@ export function hoursMinutesStringToMinutes(
  * @public
  */
 export function minutesToHoursMinutesString(
-    value?: number,
+    value: number = NaN,
 ): HoursMinutesString {
     let valueString = "";
-    const safeValue = value ?? NaN;
+    const safeValue = value;
     if (!Number.isNaN(safeValue)) {
         const { hours, minutes } = minutesToObject(safeValue);
         valueString = [hours, minutes]
