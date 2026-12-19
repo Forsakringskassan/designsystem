@@ -4428,7 +4428,10 @@ var FLOAT = [
   "center",
   "right"
 ];
-var IFlex_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
+function _sfc_render$47(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock("div", { class: normalizeClass(["iflex", _ctx.classList]) }, [renderSlot(_ctx.$slots, "default")], 2);
+}
+var IFlex_default = /* @__PURE__ */ _plugin_vue_export_helper_default(/* @__PURE__ */ defineComponent({
   name: "IFlex",
   inheritAttrs: true,
   props: {
@@ -4486,12 +4489,11 @@ var IFlex_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
     if (this.float) classes.push(`iflex--float-${this.float}`);
     return classes;
   } }
-});
-function _sfc_render$47(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div", { class: normalizeClass(["iflex", _ctx.classList]) }, [renderSlot(_ctx.$slots, "default")], 2);
+}), [["render", _sfc_render$47]]);
+function _sfc_render$46(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock("div", { class: normalizeClass(["iflex__item", _ctx.classList]) }, [renderSlot(_ctx.$slots, "default")], 2);
 }
-var IFlex_default = /* @__PURE__ */ _plugin_vue_export_helper_default(IFlex_vue_vue_type_script_lang_default, [["render", _sfc_render$47]]);
-var IFlexItem_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
+var IFlexItem_default = /* @__PURE__ */ _plugin_vue_export_helper_default(/* @__PURE__ */ defineComponent({
   name: "IFlexItem",
   inheritAttrs: true,
   props: {
@@ -4526,11 +4528,7 @@ var IFlexItem_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent
     else if (this.shrink) classList.push("iflex--shrink");
     return classList;
   } }
-});
-function _sfc_render$46(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div", { class: normalizeClass(["iflex__item", _ctx.classList]) }, [renderSlot(_ctx.$slots, "default")], 2);
-}
-var IFlexItem_default = /* @__PURE__ */ _plugin_vue_export_helper_default(IFlexItem_vue_vue_type_script_lang_default, [["render", _sfc_render$46]]);
+}), [["render", _sfc_render$46]]);
 function focusError(item, root) {
   const element = root.querySelector(`#${String(item.id)}`);
   if (!element) throw new Error(`Can not find element with id "${String(item.id)}"`);
@@ -4726,7 +4724,13 @@ function cleanUpElements(vm) {
     }, 0);
   });
 }
-var FValidationGroup_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
+function _sfc_render$44(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock("div", {
+    onComponentValidity: _cache[0] || (_cache[0] = (...args) => _ctx.onComponentValidity && _ctx.onComponentValidity(...args)),
+    onComponentUnmount: _cache[1] || (_cache[1] = (...args) => _ctx.onComponentUnmount && _ctx.onComponentUnmount(...args))
+  }, [renderSlot(_ctx.$slots, "default")], 32);
+}
+var FValidationGroup_default = /* @__PURE__ */ _plugin_vue_export_helper_default(/* @__PURE__ */ defineComponent({
   name: "FValidationGroup",
   props: {
     /**
@@ -4789,14 +4793,7 @@ var FValidationGroup_vue_vue_type_script_lang_default = /* @__PURE__ */ defineCo
       });
     }
   }
-});
-function _sfc_render$44(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div", {
-    onComponentValidity: _cache[0] || (_cache[0] = (...args) => _ctx.onComponentValidity && _ctx.onComponentValidity(...args)),
-    onComponentUnmount: _cache[1] || (_cache[1] = (...args) => _ctx.onComponentUnmount && _ctx.onComponentUnmount(...args))
-  }, [renderSlot(_ctx.$slots, "default")], 32);
-}
-var FValidationGroup_default = /* @__PURE__ */ _plugin_vue_export_helper_default(FValidationGroup_vue_vue_type_script_lang_default, [["render", _sfc_render$44]]);
+}), [["render", _sfc_render$44]]);
 var FValidationFormAction = /* @__PURE__ */ (function(FValidationFormAction2) {
   FValidationFormAction2[FValidationFormAction2["CONTINUE"] = 0] = "CONTINUE";
   FValidationFormAction2[FValidationFormAction2["CANCEL"] = 1] = "CANCEL";
@@ -5618,7 +5615,13 @@ function _sfc_render$41(_ctx, _cache, $props, $setup, $data, $options) {
     }, "G\xE5 till startsidan", -1)
   ])]);
 }
-var FErrorHandlingApp_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
+function _sfc_render$40(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock("div", null, [_ctx.hasError ? (openBlock(), createBlock(resolveDynamicComponent(_ctx.errorComponent), {
+    key: 0,
+    payload: _ctx.payload
+  }, null, 8, ["payload"])) : _ctx.defaultComponent ? (openBlock(), createBlock(resolveDynamicComponent(_ctx.defaultComponent), { key: 1 })) : renderSlot(_ctx.$slots, "default", {}, void 0, void 0, 2)]);
+}
+var FErrorHandlingApp_default = /* @__PURE__ */ _plugin_vue_export_helper_default(/* @__PURE__ */ defineComponent({
   name: "FErrorHandlingApp",
   props: {
     defaultComponent: {
@@ -5644,14 +5647,7 @@ var FErrorHandlingApp_vue_vue_type_script_lang_default = /* @__PURE__ */ defineC
       this.payload = payload;
     });
   }
-});
-function _sfc_render$40(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div", null, [_ctx.hasError ? (openBlock(), createBlock(resolveDynamicComponent(_ctx.errorComponent), {
-    key: 0,
-    payload: _ctx.payload
-  }, null, 8, ["payload"])) : _ctx.defaultComponent ? (openBlock(), createBlock(resolveDynamicComponent(_ctx.defaultComponent), { key: 1 })) : renderSlot(_ctx.$slots, "default", {}, void 0, void 0, 2)]);
-}
-var FErrorHandlingApp_default = /* @__PURE__ */ _plugin_vue_export_helper_default(FErrorHandlingApp_vue_vue_type_script_lang_default, [["render", _sfc_render$40]]);
+}), [["render", _sfc_render$40]]);
 function dateRangeToString(range2) {
   const { from, to, format = "iso" } = range2;
   const fromDate = typeof from === "string" ? FDate.fromIso(from) : from;
@@ -9191,7 +9187,24 @@ function isTeleportDisabled(options) {
   else if (placement === Placement.NotCalculated && !isMobileSize) disableTeleport = false;
   return disableTeleport;
 }
-var IPopup_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
+function _sfc_render$34(_ctx, _cache, $props, $setup, $data, $options) {
+  return _ctx.isOpen ? (openBlock(), createBlock(Teleport, {
+    key: 0,
+    to: _ctx.teleportTarget,
+    disabled: _ctx.teleportDisabled
+  }, [createElementVNode("div", mergeProps({ ref: "popup" }, _ctx.$attrs, { class: _ctx.popupClasses }), [createElementVNode("div", {
+    ref: "wrapper",
+    role: "none",
+    class: "popup__wrapper",
+    onClick: _cache[0] || (_cache[0] = (...args) => _ctx.onPopupClickHandler && _ctx.onPopupClickHandler(...args)),
+    onKeyup: _cache[1] || (_cache[1] = withKeys(withModifiers((...args) => _ctx.onKeyEsc && _ctx.onKeyEsc(...args), ["stop"]), ["esc"])),
+    onKeydown: _cache[2] || (_cache[2] = withKeys((...args) => _ctx.onKeyTab && _ctx.onKeyTab(...args), ["tab"]))
+  }, [renderSlot(_ctx.$slots, "default", normalizeProps(guardReactiveProps({
+    toggleIsOpen: _ctx.toggleIsOpen,
+    placement: _ctx.placement
+  })))], 544)], 16)], 8, ["to", "disabled"])) : createCommentVNode("v-if", true);
+}
+var IPopup_default = /* @__PURE__ */ _plugin_vue_export_helper_default(/* @__PURE__ */ defineComponent({
   name: "IPopup",
   inheritAttrs: false,
   props: {
@@ -9491,25 +9504,7 @@ var IPopup_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
       handleTab(event, wrapper);
     }
   }
-});
-function _sfc_render$34(_ctx, _cache, $props, $setup, $data, $options) {
-  return _ctx.isOpen ? (openBlock(), createBlock(Teleport, {
-    key: 0,
-    to: _ctx.teleportTarget,
-    disabled: _ctx.teleportDisabled
-  }, [createElementVNode("div", mergeProps({ ref: "popup" }, _ctx.$attrs, { class: _ctx.popupClasses }), [createElementVNode("div", {
-    ref: "wrapper",
-    role: "none",
-    class: "popup__wrapper",
-    onClick: _cache[0] || (_cache[0] = (...args) => _ctx.onPopupClickHandler && _ctx.onPopupClickHandler(...args)),
-    onKeyup: _cache[1] || (_cache[1] = withKeys(withModifiers((...args) => _ctx.onKeyEsc && _ctx.onKeyEsc(...args), ["stop"]), ["esc"])),
-    onKeydown: _cache[2] || (_cache[2] = withKeys((...args) => _ctx.onKeyTab && _ctx.onKeyTab(...args), ["tab"]))
-  }, [renderSlot(_ctx.$slots, "default", normalizeProps(guardReactiveProps({
-    toggleIsOpen: _ctx.toggleIsOpen,
-    placement: _ctx.placement
-  })))], 544)], 16)], 8, ["to", "disabled"])) : createCommentVNode("v-if", true);
-}
-var IPopup_default = /* @__PURE__ */ _plugin_vue_export_helper_default(IPopup_vue_vue_type_script_lang_default, [["render", _sfc_render$34]]);
+}), [["render", _sfc_render$34]]);
 function computeArrowOffset(placement, inputIconRect, wrapperRect) {
   switch (placement) {
     case Placement.A:
@@ -10714,17 +10709,6 @@ function leaveTransition(element, done) {
     }, { once: true });
   });
 }
-var FExpand_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
-  name: "FExpand",
-  methods: {
-    enter(element, done) {
-      enterTransition(element, done);
-    },
-    leave(element, done) {
-      leaveTransition(element, done);
-    }
-  }
-});
 function _sfc_render$30(_ctx, _cache, $props, $setup, $data, $options) {
   return openBlock(), createBlock(Transition, {
     css: false,
@@ -10735,7 +10719,17 @@ function _sfc_render$30(_ctx, _cache, $props, $setup, $data, $options) {
     _: 3
   }, 8, ["onEnter", "onLeave"]);
 }
-var FExpand_default = /* @__PURE__ */ _plugin_vue_export_helper_default(FExpand_vue_vue_type_script_lang_default, [["render", _sfc_render$30]]);
+var FExpand_default = /* @__PURE__ */ _plugin_vue_export_helper_default(/* @__PURE__ */ defineComponent({
+  name: "FExpand",
+  methods: {
+    enter(element, done) {
+      enterTransition(element, done);
+    },
+    leave(element, done) {
+      leaveTransition(element, done);
+    }
+  }
+}), [["render", _sfc_render$30]]);
 var tooltipAttachTo = /* @__PURE__ */ Symbol("tooltipAttachTo");
 var initialized = false;
 var reducedMotion = ref(false);
@@ -15548,7 +15542,47 @@ function _sfc_render$23(_ctx, _cache, $props, $setup, $data, $options) {
   ]);
 }
 var FEmailTextField_default = /* @__PURE__ */ _plugin_vue_export_helper_default(FEmailTextField_vue_vue_type_script_lang_default, [["render", _sfc_render$23]]);
-var FPhoneTextField_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
+function _sfc_render$22(_ctx, _cache, $props, $setup, $data, $options) {
+  const _component_f_text_field = resolveComponent("f-text-field");
+  return openBlock(), createElementBlock("div", null, [
+    createVNode(_component_f_text_field, mergeProps({
+      id: _ctx.id,
+      type: "tel",
+      maxlength: _ctx.maxLength
+    }, _ctx.$attrs, {
+      "model-value": _ctx.modelValue,
+      onChange: _ctx.onChange,
+      onBlur: _ctx.onBlur,
+      "onUpdate:modelValue": _ctx.onUpdate,
+      onValidity: _ctx.onValidity,
+      onPendingValidity: _ctx.onPendingValidity
+    }), {
+      default: withCtx(() => [renderSlot(_ctx.$slots, "default", {}, () => [createTextVNode(toDisplayString(_ctx.defaultText), 1)])]),
+      _: 3
+    }, 16, [
+      "id",
+      "maxlength",
+      "model-value",
+      "onChange",
+      "onBlur",
+      "onUpdate:modelValue",
+      "onValidity",
+      "onPendingValidity"
+    ]),
+    _cache[1] || (_cache[1] = createTextVNode()),
+    _ctx.extendedValidation ? (openBlock(), createBlock(_component_f_text_field, {
+      key: 0,
+      modelValue: _ctx.secondPhone,
+      "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => _ctx.secondPhone = $event),
+      type: "tel",
+      maxlength: _ctx.maxLength
+    }, {
+      default: withCtx(() => [renderSlot(_ctx.$slots, "extendedLabel", {}, () => [createTextVNode(toDisplayString(_ctx.$t("fkui.phone-text-field.label.repeat", "Upprepa telefonnumret")), 1)])]),
+      _: 3
+    }, 8, ["modelValue", "maxlength"])) : createCommentVNode("v-if", true)
+  ]);
+}
+var FPhoneTextField_default = /* @__PURE__ */ _plugin_vue_export_helper_default(/* @__PURE__ */ defineComponent({
   name: "FPhoneTextField",
   components: { FTextField: FTextField_default },
   mixins: [TranslationMixin],
@@ -15633,48 +15667,7 @@ var FPhoneTextField_vue_vue_type_script_lang_default = /* @__PURE__ */ defineCom
       ValidationService.addValidatorsToElement(elements[1], validatorPhoneMatchesConfig, true);
     }
   }
-});
-function _sfc_render$22(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_f_text_field = resolveComponent("f-text-field");
-  return openBlock(), createElementBlock("div", null, [
-    createVNode(_component_f_text_field, mergeProps({
-      id: _ctx.id,
-      type: "tel",
-      maxlength: _ctx.maxLength
-    }, _ctx.$attrs, {
-      "model-value": _ctx.modelValue,
-      onChange: _ctx.onChange,
-      onBlur: _ctx.onBlur,
-      "onUpdate:modelValue": _ctx.onUpdate,
-      onValidity: _ctx.onValidity,
-      onPendingValidity: _ctx.onPendingValidity
-    }), {
-      default: withCtx(() => [renderSlot(_ctx.$slots, "default", {}, () => [createTextVNode(toDisplayString(_ctx.defaultText), 1)])]),
-      _: 3
-    }, 16, [
-      "id",
-      "maxlength",
-      "model-value",
-      "onChange",
-      "onBlur",
-      "onUpdate:modelValue",
-      "onValidity",
-      "onPendingValidity"
-    ]),
-    _cache[1] || (_cache[1] = createTextVNode()),
-    _ctx.extendedValidation ? (openBlock(), createBlock(_component_f_text_field, {
-      key: 0,
-      modelValue: _ctx.secondPhone,
-      "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => _ctx.secondPhone = $event),
-      type: "tel",
-      maxlength: _ctx.maxLength
-    }, {
-      default: withCtx(() => [renderSlot(_ctx.$slots, "extendedLabel", {}, () => [createTextVNode(toDisplayString(_ctx.$t("fkui.phone-text-field.label.repeat", "Upprepa telefonnumret")), 1)])]),
-      _: 3
-    }, 8, ["modelValue", "maxlength"])) : createCommentVNode("v-if", true)
-  ]);
-}
-var FPhoneTextField_default = /* @__PURE__ */ _plugin_vue_export_helper_default(FPhoneTextField_vue_vue_type_script_lang_default, [["render", _sfc_render$22]]);
+}), [["render", _sfc_render$22]]);
 var FCurrencyTextField_default = /* @__PURE__ */ defineComponent({
   name: "FCurrencyTextField",
   extends: FTextField_default,
@@ -18808,12 +18801,10 @@ function _sfc_render$15(_ctx, _cache, $props, $setup, $data, $options) {
   ]);
 }
 var FFileSelector_default = /* @__PURE__ */ _plugin_vue_export_helper_default(FFileSelector_vue_vue_type_script_lang_default, [["render", _sfc_render$15]]);
-var FFixedPane_ce_vue_vue_type_style_index_0_inline_lang_default = ":host {\n  display: contents;\n}\n:host([hidden]) {\n  display: none;\n}";
-var _sfc_main = {};
 function _sfc_render$14(_ctx, _cache) {
   return renderSlot(_ctx.$slots, "default");
 }
-var FFixedPane_ce_default = /* @__PURE__ */ _plugin_vue_export_helper_default(_sfc_main, [["render", _sfc_render$14], ["styles", [FFixedPane_ce_vue_vue_type_style_index_0_inline_lang_default]]]);
+var FFixedPane_ce_default = /* @__PURE__ */ _plugin_vue_export_helper_default({}, [["render", _sfc_render$14], ["styles", [":host {\n  display: contents;\n}\n:host([hidden]) {\n  display: none;\n}"]]]);
 var ceTag$1 = "ce-fixed-pane";
 var FFixedPane_default = /* @__PURE__ */ defineComponent({
   __name: "FFixedPane",
@@ -19058,9 +19049,6 @@ function useExpandableTable(expandableAttribute, keyAttribute, describedby, emit
   const isExpandableTable = computed(() => {
     return Boolean(expandableAttribute);
   });
-  const hasExpandableSlot = computed(() => {
-    return Boolean(slots.expandable);
-  });
   function toggleExpanded(row) {
     if (isExpanded(row)) {
       expandedRows.value = expandedRows.value.filter((it) => !itemEquals(it, row, keyAttribute));
@@ -19122,7 +19110,9 @@ function useExpandableTable(expandableAttribute, keyAttribute, describedby, emit
   }
   return {
     isExpandableTable,
-    hasExpandableSlot,
+    hasExpandableSlot: computed(() => {
+      return Boolean(slots.expandable);
+    }),
     toggleExpanded,
     isExpanded,
     rowAriaExpanded,
