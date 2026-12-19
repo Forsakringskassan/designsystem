@@ -8,7 +8,7 @@ const PERSONNUMMER_REGEXP =
     /^(?<century>\d{2})?(?<year>\d{2})(?<month>\d{2})(?<day>\d{2})(?<sign>[+-])?(?<check>\d{4})$/;
 
 function getDayWithoutSamordning(day: string): string {
-    return (Number(day) % 60).toString().padStart(2, "0");
+    return String(Number(day) % 60).padStart(2, "0");
 }
 
 function getPersonnummerString(

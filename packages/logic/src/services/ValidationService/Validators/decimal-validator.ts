@@ -11,9 +11,11 @@ export interface DecimalValidatorConfig extends ValidatorOptions {
     maxDecimals: number;
 }
 
+const MINUS_SIGN = "\u{2212}";
+
 function createNumberRegexp(minDecimals = 0, maxDecimals = 2): RegExp {
     return new RegExp(
-        `^([-\u{2212}]?[0-9]+)([,.][0-9]{${String(minDecimals)},${String(maxDecimals)}})(?<![,.])$`,
+        `^([-${MINUS_SIGN}]?[0-9]+)([,.][0-9]{${String(minDecimals)},${String(maxDecimals)}})(?<![,.])$`,
     );
 }
 

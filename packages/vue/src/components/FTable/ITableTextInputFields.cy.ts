@@ -3,6 +3,8 @@ import { FTablePageObject } from "../../cypress/FTable.pageobject";
 import FTable from "./FTable.vue";
 import { type TableColumn, defineTableColumns } from "./table-column";
 
+const NBSP = "\u{A0}";
+
 interface Row {
     pnr?: string;
     bankgiro?: string;
@@ -854,7 +856,7 @@ describe("FTable, valuta", () => {
         const span = cell.get("span");
 
         // formatted view value
-        span.should("contain.text", "11\u{A0}111\u{A0}119").then(() => {
+        span.should("contain.text", `11${NBSP}111${NBSP}119`).then(() => {
             // row value should be unchanged
             expect(row.currency).to.equal(11_111_119);
         });
@@ -874,7 +876,7 @@ describe("FTable, valuta", () => {
 
         const span = cell.get("span");
         // formatted view value
-        span.should("contain.text", "11\u{A0}111\u{A0}119").then(() => {
+        span.should("contain.text", `11${NBSP}111${NBSP}119`).then(() => {
             // parsed row value as number
             expect(row.currency).to.equal(11_111_119);
         });

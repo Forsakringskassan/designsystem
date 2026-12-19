@@ -28,7 +28,7 @@ export function dateRangeToString(range: DateRange): string {
     let formattedFrom: string;
 
     if (sameMonth) {
-        formattedFrom = fromDate.day.toString();
+        formattedFrom = String(fromDate.day);
     } else if (sameYear) {
         formattedFrom = `${fromDate.day} ${fromDate.monthName}`;
     } else {

@@ -73,11 +73,11 @@ export default defineComponent({
                 : `:items="rows"`;
         },
         itemsPerPage(): string {
-            return `:itemsPerPage="${this.numberOfItemsPerPage.toString()}"`;
+            return `:itemsPerPage="${String(this.numberOfItemsPerPage)}"`;
         },
         numberOfPagesToShow(): string {
             return /* HTML */ this.numberOfPagesToShowAtMost
-                ? `:number-of-pages-to-show="${this.numberOfPagesToShowAtMost.toString()}"`
+                ? `:number-of-pages-to-show="${String(this.numberOfPagesToShowAtMost)}"`
                 : ``;
         },
         numberOfRows(): number {

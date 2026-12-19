@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { whitelistValidator } from "./whitelist-validator";
 
+const NBSP = "\u{A0}";
+const RLM = "\u{200F}";
+
 const element = document.createElement("input");
 
 describe("validation", () => {
@@ -28,9 +31,9 @@ describe("validation", () => {
         ${'"'}                         | ${false} | ${"quotes should be invalid"}
         ${"'"}                         | ${false} | ${"single quotes should be invalid"}
         ${"\\"}                        | ${false} | ${"escape should be invalid"}
-        ${"\u{200F}"}                  | ${false} | ${"right-to-left mark should be invalid"}
+        ${RLM}                         | ${false} | ${"right-to-left mark should be invalid"}
         ${"$&%#_<>{}[]/\\\"'"}         | ${false} | ${'"$&%#_<>{}[]/\\"\'" should be invalid'}
-        ${"\u{A0}test"}                | ${false} | ${"non-breaking space should be invalid"}
+        ${`${NBSP}test`}               | ${false} | ${"non-breaking space should be invalid"}
     `(
         'should return "$expected" for "$value" because of $description',
         ({ value, expected }: { value: unknown; expected: boolean }) => {

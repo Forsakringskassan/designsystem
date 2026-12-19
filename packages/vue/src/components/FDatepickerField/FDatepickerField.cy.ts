@@ -14,6 +14,8 @@ import {
 import FDatepickerField from "./FDatepickerField.vue";
 import FDatepickerFieldIconExample from "./examples/FDatepickerFieldIconExample.vue";
 
+const NBSP = "\u{A0}";
+
 const datepickerField = new FDatepickerFieldPageobject(".datepicker-field");
 const popup = new IPopupPageObject();
 const alertScreenReader = new AlertScreenReaderPageObject();
@@ -84,7 +86,7 @@ describe("enter a valid date and leave textfield", () => {
             .toggleCalendarButton()
             .should(
                 "contain.text",
-                "Ändra datum tisdag\u{A0}1\u{A0}mars\u{A0}2022",
+                `Ändra datum tisdag${NBSP}1${NBSP}mars${NBSP}2022`,
             );
     });
 });
@@ -214,7 +216,10 @@ describe("open calendar", () => {
     it("should set default day sr-text", () => {
         datepickerField
             .dayButton("2022-12-01")
-            .should("contain.text", "torsdag\u{A0}1\u{A0}december\u{A0}2022");
+            .should(
+                "contain.text",
+                `torsdag${NBSP}1${NBSP}december${NBSP}2022`,
+            );
     });
 
     it("should set today's day sr-text", () => {
@@ -222,7 +227,7 @@ describe("open calendar", () => {
             .dayButton("2022-12-24")
             .should(
                 "contain.text",
-                "idag lördag\u{A0}24\u{A0}december\u{A0}2022",
+                `idag lördag${NBSP}24${NBSP}december${NBSP}2022`,
             );
     });
 
@@ -552,7 +557,7 @@ describe("open calendar and focus on a day", () => {
         cy.focused().trigger("keydown", { code: "ArrowLeft" });
         cy.focused().should(
             "contain.text",
-            "onsdag\u{A0}30\u{A0}november\u{A0}2022",
+            `onsdag${NBSP}30${NBSP}november${NBSP}2022`,
         );
         cy.focused().should("have.attr", "tabindex", 0);
     });
@@ -561,7 +566,7 @@ describe("open calendar and focus on a day", () => {
         cy.focused().trigger("keydown", { code: "ArrowRight" });
         cy.focused().should(
             "contain.text",
-            "fredag\u{A0}2\u{A0}december\u{A0}2022",
+            `fredag${NBSP}2${NBSP}december${NBSP}2022`,
         );
         cy.focused().should("have.attr", "tabindex", 0);
     });
@@ -570,7 +575,7 @@ describe("open calendar and focus on a day", () => {
         cy.focused().trigger("keydown", { code: "ArrowUp" });
         cy.focused().should(
             "contain.text",
-            "torsdag\u{A0}24\u{A0}november\u{A0}2022",
+            `torsdag${NBSP}24${NBSP}november${NBSP}2022`,
         );
         cy.focused().should("have.attr", "tabindex", 0);
     });
@@ -579,7 +584,7 @@ describe("open calendar and focus on a day", () => {
         cy.focused().trigger("keydown", { code: "ArrowDown" });
         cy.focused().should(
             "contain.text",
-            "torsdag\u{A0}8\u{A0}december\u{A0}2022",
+            `torsdag${NBSP}8${NBSP}december${NBSP}2022`,
         );
         cy.focused().should("have.attr", "tabindex", 0);
     });
@@ -855,7 +860,7 @@ describe("valid date", () => {
                 .selectedDay()
                 .should(
                     "contain.text",
-                    "vald dag lördag\u{A0}31\u{A0}december\u{A0}2022",
+                    `vald dag lördag${NBSP}31${NBSP}december${NBSP}2022`,
                 );
         });
 
@@ -902,7 +907,7 @@ describe("today's date", () => {
                 .selectedDay()
                 .should(
                     "contain.text",
-                    "vald dag idag lördag\u{A0}24\u{A0}december\u{A0}2022",
+                    `vald dag idag lördag${NBSP}24${NBSP}december${NBSP}2022`,
                 );
         });
     });
@@ -1052,7 +1057,7 @@ describe("disabled days", () => {
                 .dayButton("2022-12-01")
                 .should(
                     "contain.text",
-                    "inte valbar torsdag\u{A0}1\u{A0}december\u{A0}2022",
+                    `inte valbar torsdag${NBSP}1${NBSP}december${NBSP}2022`,
                 );
         });
 

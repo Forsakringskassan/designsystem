@@ -58,7 +58,7 @@ const progressBarClass = computed(() => {
     return "progress__meter--inprogress";
 });
 const progressText = computed(() => {
-    return props.valueText.replace("%VALUE%", () => progressValueNow.value.toString());
+    return props.valueText.replace("%VALUE%", () => String(progressValueNow.value));
 });
 </script>
 
