@@ -13924,17 +13924,18 @@ var Weekday$1;
 	Weekday[Weekday["SUNDAY"] = 7] = "SUNDAY";
 })(Weekday$1 || (Weekday$1 = {}));
 Locale$1.SWEDISH, Weekday$1.MONDAY, Weekday$1.TUESDAY, Weekday$1.WEDNESDAY, Weekday$1.THURSDAY, Weekday$1.FRIDAY, Weekday$1.SATURDAY, Weekday$1.SUNDAY, Locale$1.ENGLISH, Weekday$1.MONDAY, Weekday$1.TUESDAY, Weekday$1.WEDNESDAY, Weekday$1.THURSDAY, Weekday$1.FRIDAY, Weekday$1.SATURDAY, Weekday$1.SUNDAY;
+var NBSP$2 = "\xA0";
 var ISO8601_YYYY_MM_DD$1 = "YYYY-MM-DD";
 var formatter$1 = {
 	[Locale$1.SWEDISH]: {
-		[DateFormat$1.FULL]: "dddd\xA0D\xA0MMMM\xA0YYYY",
-		[DateFormat$1.LONG]: "D\xA0MMMM\xA0YYYY",
+		[DateFormat$1.FULL]: `dddd${NBSP$2}D${NBSP$2}MMMM${NBSP$2}YYYY`,
+		[DateFormat$1.LONG]: `D${NBSP$2}MMMM${NBSP$2}YYYY`,
 		[DateFormat$1.ISO8601]: ISO8601_YYYY_MM_DD$1,
 		[DateFormat$1.YYYYMMDD]: "YYYYMMDD"
 	},
 	[Locale$1.ENGLISH]: {
-		[DateFormat$1.FULL]: "dddd,\xA0D\xA0MMMM\xA0YYYY",
-		[DateFormat$1.LONG]: "D\xA0MMMM\xA0YYYY",
+		[DateFormat$1.FULL]: `dddd,${NBSP$2}D${NBSP$2}MMMM${NBSP$2}YYYY`,
+		[DateFormat$1.LONG]: `D${NBSP$2}MMMM${NBSP$2}YYYY`,
 		[DateFormat$1.ISO8601]: ISO8601_YYYY_MM_DD$1,
 		[DateFormat$1.YYYYMMDD]: "YYYYMMDD"
 	}
@@ -14390,11 +14391,11 @@ function resolveCentury(year, month, day, hasPlus, now) {
 	let subtractCenturies = 0;
 	if (hasPlus) subtractCenturies += 1;
 	if (year > nowYear || year === nowYear && !hasPlus && `${month}${day}` > nowMonthDay) subtractCenturies += 1;
-	return (Number(nowCentury) - subtractCenturies).toString();
+	return String(Number(nowCentury) - subtractCenturies);
 }
 var PERSONNUMMER_REGEXP = /^(?<century>\d{2})?(?<year>\d{2})(?<month>\d{2})(?<day>\d{2})(?<sign>[+-])?(?<check>\d{4})$/;
 function getDayWithoutSamordning(day) {
-	return (Number(day) % 60).toString().padStart(2, "0");
+	return String(Number(day) % 60).padStart(2, "0");
 }
 function getPersonnummerString(century, year, month, day, check) {
 	return `${century}${year}${month}${day}-${check}`;
@@ -14839,10 +14840,7 @@ var ValidationErrorMessageBuilder = class ValidationErrorMessageBuilder {
 	static create() {
 		return new ValidationErrorMessageBuilder();
 	}
-	validatorMessageMap;
-	constructor() {
-		this.validatorMessageMap = {};
-	}
+	validatorMessageMap = {};
 	/**
 	* Map the validator name message towards an error message.
 	*
@@ -15436,8 +15434,9 @@ var dateFormatValidator = {
 		return Boolean(normalized);
 	}
 };
+var MINUS_SIGN = "−";
 function createNumberRegexp(minDecimals = 0, maxDecimals = 2) {
-	return new RegExp(`^([-\u{2212}]?[0-9]+)([,.][0-9]{${String(minDecimals)},${String(maxDecimals)}})(?<![,.])$`);
+	return new RegExp(`^([-${MINUS_SIGN}]?[0-9]+)([,.][0-9]{${String(minDecimals)},${String(maxDecimals)}})(?<![,.])$`);
 }
 var decimalValidator = {
 	name: "decimal",
@@ -16298,17 +16297,18 @@ var Weekday;
 	Weekday[Weekday["SUNDAY"] = 7] = "SUNDAY";
 })(Weekday || (Weekday = {}));
 Locale.SWEDISH, Weekday.MONDAY, Weekday.TUESDAY, Weekday.WEDNESDAY, Weekday.THURSDAY, Weekday.FRIDAY, Weekday.SATURDAY, Weekday.SUNDAY, Locale.ENGLISH, Weekday.MONDAY, Weekday.TUESDAY, Weekday.WEDNESDAY, Weekday.THURSDAY, Weekday.FRIDAY, Weekday.SATURDAY, Weekday.SUNDAY;
+var NBSP$1 = "\xA0";
 var ISO8601_YYYY_MM_DD = "YYYY-MM-DD";
 var formatter = {
 	[Locale.SWEDISH]: {
-		[DateFormat.FULL]: "dddd\xA0D\xA0MMMM\xA0YYYY",
-		[DateFormat.LONG]: "D\xA0MMMM\xA0YYYY",
+		[DateFormat.FULL]: `dddd${NBSP$1}D${NBSP$1}MMMM${NBSP$1}YYYY`,
+		[DateFormat.LONG]: `D${NBSP$1}MMMM${NBSP$1}YYYY`,
 		[DateFormat.ISO8601]: ISO8601_YYYY_MM_DD,
 		[DateFormat.YYYYMMDD]: "YYYYMMDD"
 	},
 	[Locale.ENGLISH]: {
-		[DateFormat.FULL]: "dddd,\xA0D\xA0MMMM\xA0YYYY",
-		[DateFormat.LONG]: "D\xA0MMMM\xA0YYYY",
+		[DateFormat.FULL]: `dddd,${NBSP$1}D${NBSP$1}MMMM${NBSP$1}YYYY`,
+		[DateFormat.LONG]: `D${NBSP$1}MMMM${NBSP$1}YYYY`,
 		[DateFormat.ISO8601]: ISO8601_YYYY_MM_DD,
 		[DateFormat.YYYYMMDD]: "YYYYMMDD"
 	}
@@ -21284,7 +21284,7 @@ function createContainer(options) {
 	const { attachTo, attachFirst } = options;
 	const parent = getTargetElement(attachTo);
 	const element = document.createElement("div");
-	if (attachFirst) parent.insertBefore(element, parent.firstChild);
+	if (attachFirst) parent.prepend(element);
 	else parent.append(element);
 	return element;
 }
@@ -27175,8 +27175,8 @@ var FCrudDataset_default = /* @__PURE__ */ defineComponent({
 			*/
 			deleteItem
 		});
-		watch(() => __props.modelValue, (value) => {
-			items.value = [...value !== null && value !== void 0 ? value : []];
+		watch(() => __props.modelValue, (value = []) => {
+			items.value = [...value];
 		}, {
 			immediate: true,
 			deep: true
@@ -31373,6 +31373,7 @@ var _hoisted_1$36 = { class: "sort-filter-dataset" };
 var _hoisted_2$28 = { class: "sort-filter-dataset__search" };
 var _hoisted_3$22 = ["value"];
 var _hoisted_4$17 = ["value"];
+var NBSP = "\xA0";
 var FSortFilterDataset_default = /* @__PURE__ */ defineComponent({
 	__name: "FSortFilterDataset",
 	props: {
@@ -31520,7 +31521,7 @@ var FSortFilterDataset_default = /* @__PURE__ */ defineComponent({
 											inline: "",
 											onChange: unref(onUserChangeSortAttribute)
 										}, {
-											label: withCtx(() => [createTextVNode(toDisplayString(unref($t)("fkui.sort-filter-dataset.label.sort", "Sortera\xA0på")), 1)]),
+											label: withCtx(() => [createTextVNode(toDisplayString(unref($t)("fkui.sort-filter-dataset.label.sort", `Sortera${NBSP}på`)), 1)]),
 											default: withCtx(() => [
 												_cache[2] || (_cache[2] = createTextVNode()),
 												createBaseVNode("option", { value: unref(defaultSortValue) }, toDisplayString(unref($t)("fkui.sort-filter-dataset.label.unsorted", "Välj")), 9, _hoisted_3$22),

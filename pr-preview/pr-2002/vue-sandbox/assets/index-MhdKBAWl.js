@@ -7260,17 +7260,18 @@ var Weekday$1;
 	Weekday[Weekday["SUNDAY"] = 7] = "SUNDAY";
 })(Weekday$1 || (Weekday$1 = {}));
 Locale$1.SWEDISH, Weekday$1.MONDAY, Weekday$1.TUESDAY, Weekday$1.WEDNESDAY, Weekday$1.THURSDAY, Weekday$1.FRIDAY, Weekday$1.SATURDAY, Weekday$1.SUNDAY, Locale$1.ENGLISH, Weekday$1.MONDAY, Weekday$1.TUESDAY, Weekday$1.WEDNESDAY, Weekday$1.THURSDAY, Weekday$1.FRIDAY, Weekday$1.SATURDAY, Weekday$1.SUNDAY;
+var NBSP$1 = "\xA0";
 var ISO8601_YYYY_MM_DD$1 = "YYYY-MM-DD";
 var formatter$1 = {
 	[Locale$1.SWEDISH]: {
-		[DateFormat$1.FULL]: "dddd\xA0D\xA0MMMM\xA0YYYY",
-		[DateFormat$1.LONG]: "D\xA0MMMM\xA0YYYY",
+		[DateFormat$1.FULL]: `dddd${NBSP$1}D${NBSP$1}MMMM${NBSP$1}YYYY`,
+		[DateFormat$1.LONG]: `D${NBSP$1}MMMM${NBSP$1}YYYY`,
 		[DateFormat$1.ISO8601]: ISO8601_YYYY_MM_DD$1,
 		[DateFormat$1.YYYYMMDD]: "YYYYMMDD"
 	},
 	[Locale$1.ENGLISH]: {
-		[DateFormat$1.FULL]: "dddd,\xA0D\xA0MMMM\xA0YYYY",
-		[DateFormat$1.LONG]: "D\xA0MMMM\xA0YYYY",
+		[DateFormat$1.FULL]: `dddd,${NBSP$1}D${NBSP$1}MMMM${NBSP$1}YYYY`,
+		[DateFormat$1.LONG]: `D${NBSP$1}MMMM${NBSP$1}YYYY`,
 		[DateFormat$1.ISO8601]: ISO8601_YYYY_MM_DD$1,
 		[DateFormat$1.YYYYMMDD]: "YYYYMMDD"
 	}
@@ -7709,11 +7710,11 @@ function resolveCentury(year, month, day, hasPlus, now) {
 	let subtractCenturies = 0;
 	if (hasPlus) subtractCenturies += 1;
 	if (year > nowYear || year === nowYear && !hasPlus && `${month}${day}` > nowMonthDay) subtractCenturies += 1;
-	return (Number(nowCentury) - subtractCenturies).toString();
+	return String(Number(nowCentury) - subtractCenturies);
 }
 var PERSONNUMMER_REGEXP = /^(?<century>\d{2})?(?<year>\d{2})(?<month>\d{2})(?<day>\d{2})(?<sign>[+-])?(?<check>\d{4})$/;
 function getDayWithoutSamordning(day) {
-	return (Number(day) % 60).toString().padStart(2, "0");
+	return String(Number(day) % 60).padStart(2, "0");
 }
 function getPersonnummerString(century, year, month, day, check) {
 	return `${century}${year}${month}${day}-${check}`;
@@ -7911,10 +7912,7 @@ var ValidationErrorMessageBuilder = class ValidationErrorMessageBuilder {
 	static create() {
 		return new ValidationErrorMessageBuilder();
 	}
-	validatorMessageMap;
-	constructor() {
-		this.validatorMessageMap = {};
-	}
+	validatorMessageMap = {};
 	/**
 	* Map the validator name message towards an error message.
 	*
@@ -8508,8 +8506,9 @@ var dateFormatValidator = {
 		return Boolean(normalized);
 	}
 };
+var MINUS_SIGN = "−";
 function createNumberRegexp(minDecimals = 0, maxDecimals = 2) {
-	return new RegExp(`^([-\u{2212}]?[0-9]+)([,.][0-9]{${String(minDecimals)},${String(maxDecimals)}})(?<![,.])$`);
+	return new RegExp(`^([-${MINUS_SIGN}]?[0-9]+)([,.][0-9]{${String(minDecimals)},${String(maxDecimals)}})(?<![,.])$`);
 }
 var decimalValidator = {
 	name: "decimal",
@@ -9306,7 +9305,8 @@ var Weekday;
 	Weekday[Weekday["SUNDAY"] = 7] = "SUNDAY";
 })(Weekday || (Weekday = {}));
 Locale.SWEDISH, Weekday.MONDAY, Weekday.TUESDAY, Weekday.WEDNESDAY, Weekday.THURSDAY, Weekday.FRIDAY, Weekday.SATURDAY, Weekday.SUNDAY, Locale.ENGLISH, Weekday.MONDAY, Weekday.TUESDAY, Weekday.WEDNESDAY, Weekday.THURSDAY, Weekday.FRIDAY, Weekday.SATURDAY, Weekday.SUNDAY;
-Locale.SWEDISH, DateFormat.FULL, DateFormat.LONG, DateFormat.ISO8601, DateFormat.YYYYMMDD, Locale.ENGLISH, DateFormat.FULL, DateFormat.LONG, DateFormat.ISO8601, DateFormat.YYYYMMDD;
+var NBSP = "\xA0";
+Locale.SWEDISH, DateFormat.FULL, `${NBSP}${NBSP}${NBSP}`, DateFormat.LONG, `${NBSP}${NBSP}`, DateFormat.ISO8601, DateFormat.YYYYMMDD, Locale.ENGLISH, DateFormat.FULL, `${NBSP}${NBSP}${NBSP}`, DateFormat.LONG, `${NBSP}${NBSP}`, DateFormat.ISO8601, DateFormat.YYYYMMDD;
 // ../../packages/vue/dist/esm/index.esm.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;
