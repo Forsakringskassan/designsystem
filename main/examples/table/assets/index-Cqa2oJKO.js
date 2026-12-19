@@ -2277,7 +2277,66 @@ var resolveTarget = (props, select) => {
 		else return select(targetSelector);
 	} else return targetSelector;
 };
-var TeleportImpl = {
+function moveTeleport(vnode, container, parentAnchor, { o: { insert }, m: move }, moveType = 2) {
+	if (moveType === 0) {
+		if (vnode.targetStart) insert(vnode.targetStart, container, parentAnchor);
+		insert(vnode.targetAnchor, container, parentAnchor);
+		parentAnchor = vnode.targetAnchor;
+	}
+	const { el, anchor, shapeFlag, children, props } = vnode;
+	const isReorder = moveType === 2;
+	if (isReorder) insert(el, container, parentAnchor);
+	if (!pendingMounts.has(vnode) && (!isReorder || isTeleportDisabled$1(props))) {
+		if (shapeFlag & 16) for (let i = 0; i < children.length; i++) move(children[i], container, parentAnchor, 2);
+	}
+	if (isReorder) insert(anchor, container, parentAnchor);
+}
+function hydrateTeleport(node, vnode, parentComponent, parentSuspense, slotScopeIds, optimized, { o: { nextSibling, parentNode, querySelector, insert, createText } }, hydrateChildren) {
+	function hydrateAnchor(target2, targetNode) {
+		let targetAnchor = targetNode;
+		while (targetAnchor) {
+			if (targetAnchor && targetAnchor.nodeType === 8) {
+				if (targetAnchor.data === "teleport start anchor") vnode.targetStart = targetAnchor;
+				else if (targetAnchor.data === "teleport anchor") {
+					vnode.targetAnchor = targetAnchor;
+					target2._lpa = vnode.targetAnchor && nextSibling(vnode.targetAnchor);
+					break;
+				}
+			}
+			targetAnchor = nextSibling(targetAnchor);
+		}
+	}
+	function hydrateDisabledTeleport(node2, vnode2) {
+		vnode2.anchor = hydrateChildren(nextSibling(node2), vnode2, parentNode(node2), parentComponent, parentSuspense, slotScopeIds, optimized);
+	}
+	const target = vnode.target = resolveTarget(vnode.props, querySelector);
+	const disabled = isTeleportDisabled$1(vnode.props);
+	if (target) {
+		const targetNode = target._lpa || target.firstChild;
+		if (vnode.shapeFlag & 16) {
+			if (disabled) {
+				hydrateAnchor(target, targetNode);
+				hydrateDisabledTeleport(node, vnode);
+				if (!vnode.targetAnchor) prepareAnchor(target, vnode, createText, insert, parentNode(node) === target ? node : null);
+			} else {
+				vnode.anchor = nextSibling(node);
+				hydrateAnchor(target, targetNode);
+				const hasSSRAnchor = !!vnode.targetAnchor;
+				if (!hasSSRAnchor) prepareAnchor(target, vnode, createText, insert);
+				hydrateChildren(hasSSRAnchor ? targetNode && nextSibling(targetNode) : null, vnode, target, parentComponent, parentSuspense, slotScopeIds, optimized, vnode.targetAnchor);
+			}
+		}
+		updateCssVars(vnode, disabled);
+	} else if (disabled) {
+		if (vnode.shapeFlag & 16) {
+			hydrateDisabledTeleport(node, vnode);
+			vnode.targetStart = node;
+			vnode.targetAnchor = nextSibling(node);
+		}
+	}
+	return vnode.anchor && nextSibling(vnode.anchor);
+}
+var Teleport = {
 	name: "Teleport",
 	__isTeleport: true,
 	process(n1, n2, container, anchor, parentComponent, parentSuspense, namespace, slotScopeIds, optimized, internals) {
@@ -2386,66 +2445,6 @@ var TeleportImpl = {
 	move: moveTeleport,
 	hydrate: hydrateTeleport
 };
-function moveTeleport(vnode, container, parentAnchor, { o: { insert }, m: move }, moveType = 2) {
-	if (moveType === 0) {
-		if (vnode.targetStart) insert(vnode.targetStart, container, parentAnchor);
-		insert(vnode.targetAnchor, container, parentAnchor);
-		parentAnchor = vnode.targetAnchor;
-	}
-	const { el, anchor, shapeFlag, children, props } = vnode;
-	const isReorder = moveType === 2;
-	if (isReorder) insert(el, container, parentAnchor);
-	if (!pendingMounts.has(vnode) && (!isReorder || isTeleportDisabled$1(props))) {
-		if (shapeFlag & 16) for (let i = 0; i < children.length; i++) move(children[i], container, parentAnchor, 2);
-	}
-	if (isReorder) insert(anchor, container, parentAnchor);
-}
-function hydrateTeleport(node, vnode, parentComponent, parentSuspense, slotScopeIds, optimized, { o: { nextSibling, parentNode, querySelector, insert, createText } }, hydrateChildren) {
-	function hydrateAnchor(target2, targetNode) {
-		let targetAnchor = targetNode;
-		while (targetAnchor) {
-			if (targetAnchor && targetAnchor.nodeType === 8) {
-				if (targetAnchor.data === "teleport start anchor") vnode.targetStart = targetAnchor;
-				else if (targetAnchor.data === "teleport anchor") {
-					vnode.targetAnchor = targetAnchor;
-					target2._lpa = vnode.targetAnchor && nextSibling(vnode.targetAnchor);
-					break;
-				}
-			}
-			targetAnchor = nextSibling(targetAnchor);
-		}
-	}
-	function hydrateDisabledTeleport(node2, vnode2) {
-		vnode2.anchor = hydrateChildren(nextSibling(node2), vnode2, parentNode(node2), parentComponent, parentSuspense, slotScopeIds, optimized);
-	}
-	const target = vnode.target = resolveTarget(vnode.props, querySelector);
-	const disabled = isTeleportDisabled$1(vnode.props);
-	if (target) {
-		const targetNode = target._lpa || target.firstChild;
-		if (vnode.shapeFlag & 16) {
-			if (disabled) {
-				hydrateAnchor(target, targetNode);
-				hydrateDisabledTeleport(node, vnode);
-				if (!vnode.targetAnchor) prepareAnchor(target, vnode, createText, insert, parentNode(node) === target ? node : null);
-			} else {
-				vnode.anchor = nextSibling(node);
-				hydrateAnchor(target, targetNode);
-				const hasSSRAnchor = !!vnode.targetAnchor;
-				if (!hasSSRAnchor) prepareAnchor(target, vnode, createText, insert);
-				hydrateChildren(hasSSRAnchor ? targetNode && nextSibling(targetNode) : null, vnode, target, parentComponent, parentSuspense, slotScopeIds, optimized, vnode.targetAnchor);
-			}
-		}
-		updateCssVars(vnode, disabled);
-	} else if (disabled) {
-		if (vnode.shapeFlag & 16) {
-			hydrateDisabledTeleport(node, vnode);
-			vnode.targetStart = node;
-			vnode.targetAnchor = nextSibling(node);
-		}
-	}
-	return vnode.anchor && nextSibling(vnode.anchor);
-}
-var Teleport = TeleportImpl;
 function updateCssVars(vnode, isDisabled) {
 	const ctx = vnode.ctx;
 	if (ctx && ctx.ut) {
@@ -2498,7 +2497,17 @@ var BaseTransitionPropsValidators = {
 	onAfterAppear: TransitionHookValidator,
 	onAppearCancelled: TransitionHookValidator
 };
-var BaseTransitionImpl = {
+function findNonCommentChild(children) {
+	let child = children[0];
+	if (children.length > 1) {
+		for (const c of children) if (c.type !== Comment) {
+			child = c;
+			break;
+		}
+	}
+	return child;
+}
+var BaseTransition = {
 	name: `BaseTransition`,
 	props: BaseTransitionPropsValidators,
 	setup(props, { slots }) {
@@ -2559,17 +2568,6 @@ var BaseTransitionImpl = {
 		};
 	}
 };
-function findNonCommentChild(children) {
-	let child = children[0];
-	if (children.length > 1) {
-		for (const c of children) if (c.type !== Comment) {
-			child = c;
-			break;
-		}
-	}
-	return child;
-}
-var BaseTransition = BaseTransitionImpl;
 function getLeavingNodesForType(state, vnode) {
 	const { leavingVNodes } = state;
 	let leavingVNodesCache = leavingVNodes.get(vnode.type);
@@ -21860,7 +21858,10 @@ var FLOAT = [
 	"center",
 	"right"
 ];
-var IFlex_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
+function _sfc_render$47(_ctx, _cache, $props, $setup, $data, $options) {
+	return openBlock(), createElementBlock("div", { class: normalizeClass(["iflex", _ctx.classList]) }, [renderSlot(_ctx.$slots, "default")], 2);
+}
+var IFlex_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(/* @__PURE__ */ defineComponent({
 	name: "IFlex",
 	inheritAttrs: true,
 	props: {
@@ -21918,12 +21919,11 @@ var IFlex_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
 		if (this.float) classes.push(`iflex--float-${this.float}`);
 		return classes;
 	} }
-});
-function _sfc_render$47(_ctx, _cache, $props, $setup, $data, $options) {
-	return openBlock(), createElementBlock("div", { class: normalizeClass(["iflex", _ctx.classList]) }, [renderSlot(_ctx.$slots, "default")], 2);
+}), [["render", _sfc_render$47]]);
+function _sfc_render$46(_ctx, _cache, $props, $setup, $data, $options) {
+	return openBlock(), createElementBlock("div", { class: normalizeClass(["iflex__item", _ctx.classList]) }, [renderSlot(_ctx.$slots, "default")], 2);
 }
-var IFlex_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(IFlex_vue_vue_type_script_lang_default, [["render", _sfc_render$47]]);
-var IFlexItem_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
+var IFlexItem_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(/* @__PURE__ */ defineComponent({
 	name: "IFlexItem",
 	inheritAttrs: true,
 	props: {
@@ -21958,11 +21958,7 @@ var IFlexItem_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
 		else if (this.shrink) classList.push("iflex--shrink");
 		return classList;
 	} }
-});
-function _sfc_render$46(_ctx, _cache, $props, $setup, $data, $options) {
-	return openBlock(), createElementBlock("div", { class: normalizeClass(["iflex__item", _ctx.classList]) }, [renderSlot(_ctx.$slots, "default")], 2);
-}
-var IFlexItem_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(IFlexItem_vue_vue_type_script_lang_default, [["render", _sfc_render$46]]);
+}), [["render", _sfc_render$46]]);
 function focusError(item, root) {
 	const element = root.querySelector(`#${String(item.id)}`);
 	if (!element) throw new Error(`Can not find element with id "${String(item.id)}"`);
@@ -22166,7 +22162,13 @@ function cleanUpElements(vm) {
 		}, 0);
 	});
 }
-var FValidationGroup_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
+function _sfc_render$44(_ctx, _cache, $props, $setup, $data, $options) {
+	return openBlock(), createElementBlock("div", {
+		onComponentValidity: _cache[0] || (_cache[0] = (...args) => _ctx.onComponentValidity && _ctx.onComponentValidity(...args)),
+		onComponentUnmount: _cache[1] || (_cache[1] = (...args) => _ctx.onComponentUnmount && _ctx.onComponentUnmount(...args))
+	}, [renderSlot(_ctx.$slots, "default")], 32);
+}
+var FValidationGroup_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(/* @__PURE__ */ defineComponent({
 	name: "FValidationGroup",
 	props: {
 		/**
@@ -22229,14 +22231,7 @@ var FValidationGroup_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComp
 			});
 		}
 	}
-});
-function _sfc_render$44(_ctx, _cache, $props, $setup, $data, $options) {
-	return openBlock(), createElementBlock("div", {
-		onComponentValidity: _cache[0] || (_cache[0] = (...args) => _ctx.onComponentValidity && _ctx.onComponentValidity(...args)),
-		onComponentUnmount: _cache[1] || (_cache[1] = (...args) => _ctx.onComponentUnmount && _ctx.onComponentUnmount(...args))
-	}, [renderSlot(_ctx.$slots, "default")], 32);
-}
-var FValidationGroup_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(FValidationGroup_vue_vue_type_script_lang_default, [["render", _sfc_render$44]]);
+}), [["render", _sfc_render$44]]);
 /**
 * @public
 */
@@ -25309,7 +25304,24 @@ function isTeleportDisabled(options) {
 	else if (placement === Placement.NotCalculated && !isMobileSize) disableTeleport = false;
 	return disableTeleport;
 }
-var IPopup_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
+function _sfc_render$34(_ctx, _cache, $props, $setup, $data, $options) {
+	return _ctx.isOpen ? (openBlock(), createBlock(Teleport, {
+		key: 0,
+		to: _ctx.teleportTarget,
+		disabled: _ctx.teleportDisabled
+	}, [createBaseVNode("div", mergeProps({ ref: "popup" }, _ctx.$attrs, { class: _ctx.popupClasses }), [createBaseVNode("div", {
+		ref: "wrapper",
+		role: "none",
+		class: "popup__wrapper",
+		onClick: _cache[0] || (_cache[0] = (...args) => _ctx.onPopupClickHandler && _ctx.onPopupClickHandler(...args)),
+		onKeyup: _cache[1] || (_cache[1] = withKeys(withModifiers((...args) => _ctx.onKeyEsc && _ctx.onKeyEsc(...args), ["stop"]), ["esc"])),
+		onKeydown: _cache[2] || (_cache[2] = withKeys((...args) => _ctx.onKeyTab && _ctx.onKeyTab(...args), ["tab"]))
+	}, [renderSlot(_ctx.$slots, "default", normalizeProps(guardReactiveProps({
+		toggleIsOpen: _ctx.toggleIsOpen,
+		placement: _ctx.placement
+	})))], 544)], 16)], 8, ["to", "disabled"])) : createCommentVNode("v-if", true);
+}
+var IPopup_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(/* @__PURE__ */ defineComponent({
 	name: "IPopup",
 	inheritAttrs: false,
 	props: {
@@ -25606,25 +25618,7 @@ var IPopup_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
 			handleTab(event, getHTMLElementFromVueRef(this.$refs.wrapper));
 		}
 	}
-});
-function _sfc_render$34(_ctx, _cache, $props, $setup, $data, $options) {
-	return _ctx.isOpen ? (openBlock(), createBlock(Teleport, {
-		key: 0,
-		to: _ctx.teleportTarget,
-		disabled: _ctx.teleportDisabled
-	}, [createBaseVNode("div", mergeProps({ ref: "popup" }, _ctx.$attrs, { class: _ctx.popupClasses }), [createBaseVNode("div", {
-		ref: "wrapper",
-		role: "none",
-		class: "popup__wrapper",
-		onClick: _cache[0] || (_cache[0] = (...args) => _ctx.onPopupClickHandler && _ctx.onPopupClickHandler(...args)),
-		onKeyup: _cache[1] || (_cache[1] = withKeys(withModifiers((...args) => _ctx.onKeyEsc && _ctx.onKeyEsc(...args), ["stop"]), ["esc"])),
-		onKeydown: _cache[2] || (_cache[2] = withKeys((...args) => _ctx.onKeyTab && _ctx.onKeyTab(...args), ["tab"]))
-	}, [renderSlot(_ctx.$slots, "default", normalizeProps(guardReactiveProps({
-		toggleIsOpen: _ctx.toggleIsOpen,
-		placement: _ctx.placement
-	})))], 544)], 16)], 8, ["to", "disabled"])) : createCommentVNode("v-if", true);
-}
-var IPopup_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(IPopup_vue_vue_type_script_lang_default, [["render", _sfc_render$34]]);
+}), [["render", _sfc_render$34]]);
 function computeArrowOffset(placement, inputIconRect, wrapperRect) {
 	switch (placement) {
 		case Placement.A: return {
@@ -32994,23 +32988,11 @@ function extractChangingRecords(to, from) {
 		enteringRecords
 	];
 }
-// ../../node_modules/vue-router/dist/RouterView-CuTPa8eW.js
 /*!
 * vue-router v5.6.1
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
-/**
-* Props of the VDOM and Vapor `RouterView`.
-* @internal
-*/
-var routerViewProps = {
-	name: {
-		type: String,
-		default: "default"
-	},
-	route: Object
-};
 /**
 * State shared by the VDOM and Vapor `RouterView`.
 * @internal
@@ -33069,10 +33051,24 @@ function useRouterViewState(props) {
 		settle
 	];
 }
-var RouterViewImpl = /*#__PURE__*/ defineComponent({
+function normalizeSlot(slot, data) {
+	if (!slot) return null;
+	const slotContent = slot(data);
+	return slotContent.length === 1 ? slotContent[0] : slotContent;
+}
+/**
+* Component to display the current route the user is at.
+*/
+var RouterView = /* @__PURE__ */ defineComponent({
 	name: "RouterView",
 	inheritAttrs: false,
-	props: routerViewProps,
+	props: {
+		name: {
+			type: String,
+			default: "default"
+		},
+		route: Object
+	},
 	compatConfig: { MODE: 3 },
 	setup(props, { attrs, slots }) {
 		const [routeToDisplay, matchedRouteRef, viewRef, settle, depth] = useRouterViewState(props);
@@ -33109,15 +33105,6 @@ var RouterViewImpl = /*#__PURE__*/ defineComponent({
 		};
 	}
 });
-function normalizeSlot(slot, data) {
-	if (!slot) return null;
-	const slotContent = slot(data);
-	return slotContent.length === 1 ? slotContent[0] : slotContent;
-}
-/**
-* Component to display the current route the user is at.
-*/
-var RouterView = RouterViewImpl;
 // ../../node_modules/vue-router/dist/useApi--qCRhwkd.js
 /*!
 * vue-router v5.6.1
@@ -35132,7 +35119,11 @@ async function En$1(e, t, r) {
 	return i;
 }
 var rr$1 = (e) => (t, r, n) => x(k$1(n.node), t, { parser: e }, V$1);
-var ra = [
+function na(e, t, { node: r }) {
+	let n = k$1(r);
+	return Y$1(gt$1(P(_, y$1.split(n.trim()))), !n.includes("@@"));
+}
+var bn$1 = [
 	{
 		test(e) {
 			let t = e.node.fullName;
@@ -35163,11 +35154,6 @@ var ra = [
 	test: (r, n) => n.parser === "angular" && e(r),
 	print: t
 }));
-function na(e, t, { node: r }) {
-	let n = k$1(r);
-	return Y$1(gt$1(P(_, y$1.split(n.trim()))), !n.includes("@@"));
-}
-var bn$1 = ra;
 var wn$1 = ({ node: e }, t) => !t.parentParser && e.fullName === "class" && !e.value.includes("{{");
 var kn$1 = (e, t, r) => w$1(0, k$1(r.node).trim(), /\s+/g, " ");
 var sa = /* @__PURE__ */ new Set([
@@ -35420,7 +35406,21 @@ function ga(e) {
 		right: n.for
 	};
 }
-var _a = [
+async function Sa(e, t, r, n) {
+	try {
+		return await Vn$1(e, t, r, n);
+	} catch (a) {
+		if (a.cause?.code !== "BABEL_PARSER_SYNTAX_ERROR") throw a;
+	}
+	return x(k$1(r.node), e, { parser: U$1(r, n) ? "__vue_ts_event_binding" : "__vue_event_binding" }, V$1);
+}
+function va(e, t, r, n) {
+	return x(k$1(r.node), e, { parser: U$1(r, n) ? "__vue_ts_expression" : "__vue_expression" }, V$1);
+}
+function Vn$1(e, t, r, n) {
+	return x(k$1(r.node), e, { parser: U$1(r, n) ? "__ts_expression" : "__js_expression" }, V$1);
+}
+var Un$1 = [
 	{
 		test: (e) => e.node.fullName === "v-for",
 		print: Hn$1
@@ -35455,20 +35455,6 @@ var _a = [
 	test: (r, n) => n.parser === "vue" && e(r, n),
 	print: t
 }));
-async function Sa(e, t, r, n) {
-	try {
-		return await Vn$1(e, t, r, n);
-	} catch (a) {
-		if (a.cause?.code !== "BABEL_PARSER_SYNTAX_ERROR") throw a;
-	}
-	return x(k$1(r.node), e, { parser: U$1(r, n) ? "__vue_ts_event_binding" : "__vue_event_binding" }, V$1);
-}
-function va(e, t, r, n) {
-	return x(k$1(r.node), e, { parser: U$1(r, n) ? "__vue_ts_expression" : "__vue_expression" }, V$1);
-}
-function Vn$1(e, t, r, n) {
-	return x(k$1(r.node), e, { parser: U$1(r, n) ? "__ts_expression" : "__js_expression" }, V$1);
-}
 var Ca = [
 	{
 		test: In$1,
@@ -35490,7 +35476,7 @@ var Ca = [
 		test: An$1,
 		print: Ln$1
 	},
-	..._a,
+	...Un$1,
 	...bn$1
 ].map(({ test: e, print: t }) => ({
 	test: e,
@@ -40437,7 +40423,6 @@ function Do$1(e, t) {
 		}
 	});
 }
-var $i$1 = Co$1;
 function Io$1(e, t, r) {
 	let { node: n } = e;
 	switch (n.kind) {
@@ -40495,7 +40480,7 @@ var ji$1 = {
 		embed: !0,
 		print: !0
 	} },
-	preprocess: $i$1,
+	preprocess: Co$1,
 	print: Io$1,
 	insertPragma: ti$1,
 	massageAstNode: sr$1,
@@ -47811,105 +47796,6 @@ function getColumn(options) {
 	if (enabled !== void 0 && isEnableColumn(column)) column.enabled = enabled;
 	return column;
 }
-var FTableColumnLiveExample_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
-	name: "FTableColumnLiveExample",
-	components: {
-		LiveExample: LiveExample_default2,
-		FSelectField: FSelectField_default,
-		FFieldset: FFieldset_default,
-		FCheckboxField: FCheckboxField_default,
-		FRadioField: FRadioField_default
-	},
-	data() {
-		return {
-			columnType: "text",
-			textType: "text",
-			descriptionChecked: false,
-			tnum: false,
-			wrap: false,
-			align: "left",
-			editableChecked: true,
-			enabledChecked: true
-		};
-	},
-	computed: {
-		livedata() {
-			return { rows: /* @__PURE__ */ ref(rowData[this.columnType].map((it, index) => ({
-				id: index + 1,
-				value: it
-			}))) };
-		},
-		livemethods() {
-			return { defineTableColumns };
-		},
-		components() {
-			return { FTable: FTable_default };
-		},
-		tnumSupport() {
-			return this.columnType.includes("text");
-		},
-		wrapSupport() {
-			return this.columnType.includes("text");
-		},
-		alignSupport() {
-			return this.columnType.includes("text");
-		},
-		defaultTNUM() {
-			return defaultTnumValue(this.textType);
-		},
-		defaultAlign() {
-			if (this.columnType.includes("text")) return [
-				"text:currency",
-				"text:number",
-				"text:percent"
-			].includes(this.textType) ? "right" : "left";
-			return "left";
-		},
-		alignLeftText() {
-			return this.defaultAlign === "left" ? "Vänster (default)" : "Vänster";
-		},
-		alignRightText() {
-			return this.defaultAlign === "right" ? "Höger (default)" : "Höger";
-		},
-		tnumOffText() {
-			return !this.defaultTNUM ? "Av (default)" : "Av";
-		},
-		tnumOnText() {
-			return this.defaultTNUM ? "På (default)" : "På";
-		},
-		enabledSupport() {
-			return ["anchor", "button"].includes(this.columnType);
-		},
-		editableSupport() {
-			return this.columnType.includes("text") || this.columnType === "select";
-		},
-		normalizedKey() {
-			return this.columnType === "text" ? this.textType : this.columnType;
-		},
-		columns() {
-			return `defineTableColumns([${stringifyObject(getColumn({
-				columnType: this.normalizedKey,
-				description: this.descriptionChecked,
-				tnum: this.tnumSupport && this.tnum !== this.defaultTNUM ? this.tnum : void 0,
-				wrap: this.wrapSupport && this.wrap ? this.wrap : void 0,
-				align: this.alignSupport && this.align !== this.defaultAlign ? this.align : void 0,
-				editable: this.editableSupport ? this.editableChecked : void 0,
-				enabled: this.enabledSupport ? this.enabledChecked : void 0
-			}))}])`;
-		},
-		template() {
-			return createElement("f-table", {
-				":columns": this.columns,
-				":rows": "rows"
-			});
-		}
-	},
-	methods: { onTypeChange() {
-		this.align = this.defaultAlign;
-		this.tnum = this.defaultTNUM;
-		this.wrap = false;
-	} }
-});
 // ../../packages/vue/src/components/FTable/docs/FTableColumnLiveExample.vue
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
 	const _component_f_select_field = resolveComponent("f-select-field");
@@ -48059,7 +47945,105 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
 		"livedata"
 	]);
 }
-var FTableColumnLiveExample_default = /*#__PURE__*/ _plugin_vue_export_helper_default(FTableColumnLiveExample_vue_vue_type_script_lang_default, [["render", _sfc_render]]);
+var FTableColumnLiveExample_default = /*#__PURE__*/ _plugin_vue_export_helper_default(/* @__PURE__ */ defineComponent({
+	name: "FTableColumnLiveExample",
+	components: {
+		LiveExample: LiveExample_default2,
+		FSelectField: FSelectField_default,
+		FFieldset: FFieldset_default,
+		FCheckboxField: FCheckboxField_default,
+		FRadioField: FRadioField_default
+	},
+	data() {
+		return {
+			columnType: "text",
+			textType: "text",
+			descriptionChecked: false,
+			tnum: false,
+			wrap: false,
+			align: "left",
+			editableChecked: true,
+			enabledChecked: true
+		};
+	},
+	computed: {
+		livedata() {
+			return { rows: /* @__PURE__ */ ref(rowData[this.columnType].map((it, index) => ({
+				id: index + 1,
+				value: it
+			}))) };
+		},
+		livemethods() {
+			return { defineTableColumns };
+		},
+		components() {
+			return { FTable: FTable_default };
+		},
+		tnumSupport() {
+			return this.columnType.includes("text");
+		},
+		wrapSupport() {
+			return this.columnType.includes("text");
+		},
+		alignSupport() {
+			return this.columnType.includes("text");
+		},
+		defaultTNUM() {
+			return defaultTnumValue(this.textType);
+		},
+		defaultAlign() {
+			if (this.columnType.includes("text")) return [
+				"text:currency",
+				"text:number",
+				"text:percent"
+			].includes(this.textType) ? "right" : "left";
+			return "left";
+		},
+		alignLeftText() {
+			return this.defaultAlign === "left" ? "Vänster (default)" : "Vänster";
+		},
+		alignRightText() {
+			return this.defaultAlign === "right" ? "Höger (default)" : "Höger";
+		},
+		tnumOffText() {
+			return !this.defaultTNUM ? "Av (default)" : "Av";
+		},
+		tnumOnText() {
+			return this.defaultTNUM ? "På (default)" : "På";
+		},
+		enabledSupport() {
+			return ["anchor", "button"].includes(this.columnType);
+		},
+		editableSupport() {
+			return this.columnType.includes("text") || this.columnType === "select";
+		},
+		normalizedKey() {
+			return this.columnType === "text" ? this.textType : this.columnType;
+		},
+		columns() {
+			return `defineTableColumns([${stringifyObject(getColumn({
+				columnType: this.normalizedKey,
+				description: this.descriptionChecked,
+				tnum: this.tnumSupport && this.tnum !== this.defaultTNUM ? this.tnum : void 0,
+				wrap: this.wrapSupport && this.wrap ? this.wrap : void 0,
+				align: this.alignSupport && this.align !== this.defaultAlign ? this.align : void 0,
+				editable: this.editableSupport ? this.editableChecked : void 0,
+				enabled: this.enabledSupport ? this.enabledChecked : void 0
+			}))}])`;
+		},
+		template() {
+			return createElement("f-table", {
+				":columns": this.columns,
+				":rows": "rows"
+			});
+		}
+	},
+	methods: { onTypeChange() {
+		this.align = this.defaultAlign;
+		this.tnum = this.defaultTNUM;
+		this.wrap = false;
+	} }
+}), [["render", _sfc_render]]);
 // ../../packages/vue/src/components/FTable/tests/FTableCrudDatasetModal.vue
 var FTableCrudDatasetModal_default = /* @__PURE__ */ defineComponent({
 	__name: "FTableCrudDatasetModal",

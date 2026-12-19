@@ -2098,7 +2098,66 @@ var resolveTarget = (props, select) => {
 		else return select(targetSelector);
 	} else return targetSelector;
 };
-var TeleportImpl = {
+function moveTeleport(vnode, container, parentAnchor, { o: { insert }, m: move }, moveType = 2) {
+	if (moveType === 0) {
+		if (vnode.targetStart) insert(vnode.targetStart, container, parentAnchor);
+		insert(vnode.targetAnchor, container, parentAnchor);
+		parentAnchor = vnode.targetAnchor;
+	}
+	const { el, anchor, shapeFlag, children, props } = vnode;
+	const isReorder = moveType === 2;
+	if (isReorder) insert(el, container, parentAnchor);
+	if (!pendingMounts.has(vnode) && (!isReorder || isTeleportDisabled$1(props))) {
+		if (shapeFlag & 16) for (let i = 0; i < children.length; i++) move(children[i], container, parentAnchor, 2);
+	}
+	if (isReorder) insert(anchor, container, parentAnchor);
+}
+function hydrateTeleport(node, vnode, parentComponent, parentSuspense, slotScopeIds, optimized, { o: { nextSibling, parentNode, querySelector, insert, createText } }, hydrateChildren) {
+	function hydrateAnchor(target2, targetNode) {
+		let targetAnchor = targetNode;
+		while (targetAnchor) {
+			if (targetAnchor && targetAnchor.nodeType === 8) {
+				if (targetAnchor.data === "teleport start anchor") vnode.targetStart = targetAnchor;
+				else if (targetAnchor.data === "teleport anchor") {
+					vnode.targetAnchor = targetAnchor;
+					target2._lpa = vnode.targetAnchor && nextSibling(vnode.targetAnchor);
+					break;
+				}
+			}
+			targetAnchor = nextSibling(targetAnchor);
+		}
+	}
+	function hydrateDisabledTeleport(node2, vnode2) {
+		vnode2.anchor = hydrateChildren(nextSibling(node2), vnode2, parentNode(node2), parentComponent, parentSuspense, slotScopeIds, optimized);
+	}
+	const target = vnode.target = resolveTarget(vnode.props, querySelector);
+	const disabled = isTeleportDisabled$1(vnode.props);
+	if (target) {
+		const targetNode = target._lpa || target.firstChild;
+		if (vnode.shapeFlag & 16) {
+			if (disabled) {
+				hydrateAnchor(target, targetNode);
+				hydrateDisabledTeleport(node, vnode);
+				if (!vnode.targetAnchor) prepareAnchor(target, vnode, createText, insert, parentNode(node) === target ? node : null);
+			} else {
+				vnode.anchor = nextSibling(node);
+				hydrateAnchor(target, targetNode);
+				const hasSSRAnchor = !!vnode.targetAnchor;
+				if (!hasSSRAnchor) prepareAnchor(target, vnode, createText, insert);
+				hydrateChildren(hasSSRAnchor ? targetNode && nextSibling(targetNode) : null, vnode, target, parentComponent, parentSuspense, slotScopeIds, optimized, vnode.targetAnchor);
+			}
+		}
+		updateCssVars(vnode, disabled);
+	} else if (disabled) {
+		if (vnode.shapeFlag & 16) {
+			hydrateDisabledTeleport(node, vnode);
+			vnode.targetStart = node;
+			vnode.targetAnchor = nextSibling(node);
+		}
+	}
+	return vnode.anchor && nextSibling(vnode.anchor);
+}
+var Teleport = {
 	name: "Teleport",
 	__isTeleport: true,
 	process(n1, n2, container, anchor, parentComponent, parentSuspense, namespace, slotScopeIds, optimized, internals) {
@@ -2207,66 +2266,6 @@ var TeleportImpl = {
 	move: moveTeleport,
 	hydrate: hydrateTeleport
 };
-function moveTeleport(vnode, container, parentAnchor, { o: { insert }, m: move }, moveType = 2) {
-	if (moveType === 0) {
-		if (vnode.targetStart) insert(vnode.targetStart, container, parentAnchor);
-		insert(vnode.targetAnchor, container, parentAnchor);
-		parentAnchor = vnode.targetAnchor;
-	}
-	const { el, anchor, shapeFlag, children, props } = vnode;
-	const isReorder = moveType === 2;
-	if (isReorder) insert(el, container, parentAnchor);
-	if (!pendingMounts.has(vnode) && (!isReorder || isTeleportDisabled$1(props))) {
-		if (shapeFlag & 16) for (let i = 0; i < children.length; i++) move(children[i], container, parentAnchor, 2);
-	}
-	if (isReorder) insert(anchor, container, parentAnchor);
-}
-function hydrateTeleport(node, vnode, parentComponent, parentSuspense, slotScopeIds, optimized, { o: { nextSibling, parentNode, querySelector, insert, createText } }, hydrateChildren) {
-	function hydrateAnchor(target2, targetNode) {
-		let targetAnchor = targetNode;
-		while (targetAnchor) {
-			if (targetAnchor && targetAnchor.nodeType === 8) {
-				if (targetAnchor.data === "teleport start anchor") vnode.targetStart = targetAnchor;
-				else if (targetAnchor.data === "teleport anchor") {
-					vnode.targetAnchor = targetAnchor;
-					target2._lpa = vnode.targetAnchor && nextSibling(vnode.targetAnchor);
-					break;
-				}
-			}
-			targetAnchor = nextSibling(targetAnchor);
-		}
-	}
-	function hydrateDisabledTeleport(node2, vnode2) {
-		vnode2.anchor = hydrateChildren(nextSibling(node2), vnode2, parentNode(node2), parentComponent, parentSuspense, slotScopeIds, optimized);
-	}
-	const target = vnode.target = resolveTarget(vnode.props, querySelector);
-	const disabled = isTeleportDisabled$1(vnode.props);
-	if (target) {
-		const targetNode = target._lpa || target.firstChild;
-		if (vnode.shapeFlag & 16) {
-			if (disabled) {
-				hydrateAnchor(target, targetNode);
-				hydrateDisabledTeleport(node, vnode);
-				if (!vnode.targetAnchor) prepareAnchor(target, vnode, createText, insert, parentNode(node) === target ? node : null);
-			} else {
-				vnode.anchor = nextSibling(node);
-				hydrateAnchor(target, targetNode);
-				const hasSSRAnchor = !!vnode.targetAnchor;
-				if (!hasSSRAnchor) prepareAnchor(target, vnode, createText, insert);
-				hydrateChildren(hasSSRAnchor ? targetNode && nextSibling(targetNode) : null, vnode, target, parentComponent, parentSuspense, slotScopeIds, optimized, vnode.targetAnchor);
-			}
-		}
-		updateCssVars(vnode, disabled);
-	} else if (disabled) {
-		if (vnode.shapeFlag & 16) {
-			hydrateDisabledTeleport(node, vnode);
-			vnode.targetStart = node;
-			vnode.targetAnchor = nextSibling(node);
-		}
-	}
-	return vnode.anchor && nextSibling(vnode.anchor);
-}
-var Teleport = TeleportImpl;
 function updateCssVars(vnode, isDisabled) {
 	const ctx = vnode.ctx;
 	if (ctx && ctx.ut) {
@@ -14222,7 +14221,10 @@ var FLOAT = [
 	"center",
 	"right"
 ];
-var IFlex_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
+function _sfc_render$47(_ctx, _cache, $props, $setup, $data, $options) {
+	return openBlock(), createElementBlock("div", { class: normalizeClass(["iflex", _ctx.classList]) }, [renderSlot(_ctx.$slots, "default")], 2);
+}
+var IFlex_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(/* @__PURE__ */ defineComponent({
 	name: "IFlex",
 	inheritAttrs: true,
 	props: {
@@ -14280,12 +14282,11 @@ var IFlex_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
 		if (this.float) classes.push(`iflex--float-${this.float}`);
 		return classes;
 	} }
-});
-function _sfc_render$47(_ctx, _cache, $props, $setup, $data, $options) {
-	return openBlock(), createElementBlock("div", { class: normalizeClass(["iflex", _ctx.classList]) }, [renderSlot(_ctx.$slots, "default")], 2);
+}), [["render", _sfc_render$47]]);
+function _sfc_render$46(_ctx, _cache, $props, $setup, $data, $options) {
+	return openBlock(), createElementBlock("div", { class: normalizeClass(["iflex__item", _ctx.classList]) }, [renderSlot(_ctx.$slots, "default")], 2);
 }
-var IFlex_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(IFlex_vue_vue_type_script_lang_default, [["render", _sfc_render$47]]);
-var IFlexItem_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
+var IFlexItem_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(/* @__PURE__ */ defineComponent({
 	name: "IFlexItem",
 	inheritAttrs: true,
 	props: {
@@ -14320,11 +14321,7 @@ var IFlexItem_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
 		else if (this.shrink) classList.push("iflex--shrink");
 		return classList;
 	} }
-});
-function _sfc_render$46(_ctx, _cache, $props, $setup, $data, $options) {
-	return openBlock(), createElementBlock("div", { class: normalizeClass(["iflex__item", _ctx.classList]) }, [renderSlot(_ctx.$slots, "default")], 2);
-}
-var IFlexItem_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(IFlexItem_vue_vue_type_script_lang_default, [["render", _sfc_render$46]]);
+}), [["render", _sfc_render$46]]);
 var require_es_iterator_every = /* @__PURE__ */ __commonJSMin((() => {
 	var $ = require_export();
 	var call = require_function_call();
@@ -17066,7 +17063,24 @@ function isTeleportDisabled(options) {
 	else if (placement === Placement.NotCalculated && !isMobileSize) disableTeleport = false;
 	return disableTeleport;
 }
-var IPopup_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
+function _sfc_render$34(_ctx, _cache, $props, $setup, $data, $options) {
+	return _ctx.isOpen ? (openBlock(), createBlock(Teleport, {
+		key: 0,
+		to: _ctx.teleportTarget,
+		disabled: _ctx.teleportDisabled
+	}, [createBaseVNode("div", mergeProps({ ref: "popup" }, _ctx.$attrs, { class: _ctx.popupClasses }), [createBaseVNode("div", {
+		ref: "wrapper",
+		role: "none",
+		class: "popup__wrapper",
+		onClick: _cache[0] || (_cache[0] = (...args) => _ctx.onPopupClickHandler && _ctx.onPopupClickHandler(...args)),
+		onKeyup: _cache[1] || (_cache[1] = withKeys(withModifiers((...args) => _ctx.onKeyEsc && _ctx.onKeyEsc(...args), ["stop"]), ["esc"])),
+		onKeydown: _cache[2] || (_cache[2] = withKeys((...args) => _ctx.onKeyTab && _ctx.onKeyTab(...args), ["tab"]))
+	}, [renderSlot(_ctx.$slots, "default", normalizeProps(guardReactiveProps({
+		toggleIsOpen: _ctx.toggleIsOpen,
+		placement: _ctx.placement
+	})))], 544)], 16)], 8, ["to", "disabled"])) : createCommentVNode("v-if", true);
+}
+var IPopup_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(/* @__PURE__ */ defineComponent({
 	name: "IPopup",
 	inheritAttrs: false,
 	props: {
@@ -17363,25 +17377,7 @@ var IPopup_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
 			handleTab(event, getHTMLElementFromVueRef(this.$refs.wrapper));
 		}
 	}
-});
-function _sfc_render$34(_ctx, _cache, $props, $setup, $data, $options) {
-	return _ctx.isOpen ? (openBlock(), createBlock(Teleport, {
-		key: 0,
-		to: _ctx.teleportTarget,
-		disabled: _ctx.teleportDisabled
-	}, [createBaseVNode("div", mergeProps({ ref: "popup" }, _ctx.$attrs, { class: _ctx.popupClasses }), [createBaseVNode("div", {
-		ref: "wrapper",
-		role: "none",
-		class: "popup__wrapper",
-		onClick: _cache[0] || (_cache[0] = (...args) => _ctx.onPopupClickHandler && _ctx.onPopupClickHandler(...args)),
-		onKeyup: _cache[1] || (_cache[1] = withKeys(withModifiers((...args) => _ctx.onKeyEsc && _ctx.onKeyEsc(...args), ["stop"]), ["esc"])),
-		onKeydown: _cache[2] || (_cache[2] = withKeys((...args) => _ctx.onKeyTab && _ctx.onKeyTab(...args), ["tab"]))
-	}, [renderSlot(_ctx.$slots, "default", normalizeProps(guardReactiveProps({
-		toggleIsOpen: _ctx.toggleIsOpen,
-		placement: _ctx.placement
-	})))], 544)], 16)], 8, ["to", "disabled"])) : createCommentVNode("v-if", true);
-}
-var IPopup_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(IPopup_vue_vue_type_script_lang_default, [["render", _sfc_render$34]]);
+}), [["render", _sfc_render$34]]);
 function computeArrowOffset(placement, inputIconRect, wrapperRect) {
 	switch (placement) {
 		case Placement.A: return {
@@ -23575,23 +23571,11 @@ function extractChangingRecords(to, from) {
 		enteringRecords
 	];
 }
-// ../../node_modules/vue-router/dist/RouterView-CuTPa8eW.js
 /*!
 * vue-router v5.6.1
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
-/**
-* Props of the VDOM and Vapor `RouterView`.
-* @internal
-*/
-var routerViewProps = {
-	name: {
-		type: String,
-		default: "default"
-	},
-	route: Object
-};
 /**
 * State shared by the VDOM and Vapor `RouterView`.
 * @internal
@@ -23650,10 +23634,24 @@ function useRouterViewState(props) {
 		settle
 	];
 }
-var RouterViewImpl = /*#__PURE__*/ defineComponent({
+function normalizeSlot(slot, data) {
+	if (!slot) return null;
+	const slotContent = slot(data);
+	return slotContent.length === 1 ? slotContent[0] : slotContent;
+}
+/**
+* Component to display the current route the user is at.
+*/
+var RouterView = /* @__PURE__ */ defineComponent({
 	name: "RouterView",
 	inheritAttrs: false,
-	props: routerViewProps,
+	props: {
+		name: {
+			type: String,
+			default: "default"
+		},
+		route: Object
+	},
 	compatConfig: { MODE: 3 },
 	setup(props, { attrs, slots }) {
 		const [routeToDisplay, matchedRouteRef, viewRef, settle, depth] = useRouterViewState(props);
@@ -23690,15 +23688,6 @@ var RouterViewImpl = /*#__PURE__*/ defineComponent({
 		};
 	}
 });
-function normalizeSlot(slot, data) {
-	if (!slot) return null;
-	const slotContent = slot(data);
-	return slotContent.length === 1 ? slotContent[0] : slotContent;
-}
-/**
-* Component to display the current route the user is at.
-*/
-var RouterView = RouterViewImpl;
 // ../../node_modules/vue-router/dist/useApi--qCRhwkd.js
 /*!
 * vue-router v5.6.1
@@ -24951,18 +24940,14 @@ var App_default = /*#__PURE__*/ _plugin_vue_export_helper_default(/* @__PURE__ *
 		};
 	}
 }), [["__scopeId", "data-v-7fd1e637"]]);
-// src/views/XDocumentView.vue
-var _sfc_main$1 = {};
 function _sfc_render$1(_ctx, _cache) {
 	return openBlock(), createElementBlock(Fragment, null, [_cache[0] || (_cache[0] = createBaseVNode("h1", null, "Dokument", -1)), _cache[1] || (_cache[1] = createBaseVNode("p", null, "Lorem ipsum dolor sit amet", -1))], 64);
 }
-var XDocumentView_default = /*#__PURE__*/ _plugin_vue_export_helper_default(_sfc_main$1, [["render", _sfc_render$1]]);
-// src/views/XJournalView.vue
-var _sfc_main = {};
+var XDocumentView_default = /*#__PURE__*/ _plugin_vue_export_helper_default({}, [["render", _sfc_render$1]]);
 function _sfc_render(_ctx, _cache) {
 	return openBlock(), createElementBlock(Fragment, null, [_cache[0] || (_cache[0] = createBaseVNode("h1", null, "Journal", -1)), _cache[1] || (_cache[1] = createBaseVNode("p", null, "Lorem ipsum dolor sit amet", -1))], 64);
 }
-var XJournalView_default = /*#__PURE__*/ _plugin_vue_export_helper_default(_sfc_main, [["render", _sfc_render]]);
+var XJournalView_default = /*#__PURE__*/ _plugin_vue_export_helper_default({}, [["render", _sfc_render]]);
 // src/views/XOverviewView.vue
 var XOverviewView_default = /* @__PURE__ */ defineComponent({
 	__name: "XOverviewView",
