@@ -224,6 +224,7 @@ functions/labs/index.html
 functions/labs/xfiledragdrop.html
 functions/labs/xrelativetime.html
 functions/labs/xsortfilterdatasetng.html
+functions/labs/xtabs.html
 functions/labs/xtimetextfield.html
 functions/logo-default.html
 functions/plugins/errorplugin.html
