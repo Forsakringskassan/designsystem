@@ -5358,14 +5358,9 @@ function _typeof(o) {
   }, _typeof(o);
 }
 function toPrimitive(t, e) {
-  if ("object" != _typeof(t) || !t) return t;
-  var r;
-  if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
-    var i = r.call(t, e || "default");
-    if ("object" != _typeof(i)) return i;
-    throw new TypeError("@@toPrimitive must return a primitive value.");
-  }
-  return ("string" === e ? String : Number)(t);
+  if ("object" != _typeof(t) && "function" != typeof t || !t) return t;
+  for (var i, o, r = toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--; ) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
 function toPropertyKey(t) {
   var i = toPrimitive(t, "string");
@@ -13588,7 +13583,6 @@ var errors = {
 };
 var baseMinusTMin = 35;
 var floor = Math.floor;
-String.fromCharCode;
 function error(type) {
   throw new RangeError(errors[type]);
 }

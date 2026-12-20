@@ -31,17 +31,17 @@ function setup(options) {
 // virtual-entry:virtual:docs/components/page-layout/FNavigationMenu.md:FNavigationMenu-8c9a95.js
 import { defineComponent as _defineComponent } from "vue";
 
-// node_modules/vue-router/dist/injectionSymbols-B38fr3Ur.js
+// node_modules/vue-router/dist/injectionSymbols-2bf5de2c.js
 var routerKey = /* @__PURE__ */ Symbol(true ? "router" : "");
 
-// node_modules/vue-router/dist/useApi--qCRhwkd.js
+// node_modules/vue-router/dist/vue-router.js
+import { nextTick, shallowRef, unref } from "vue";
+
+// node_modules/vue-router/dist/useApi-d90e6499.js
 import { inject } from "vue";
 function useRouter() {
   return inject(routerKey);
 }
-
-// node_modules/vue-router/dist/vue-router.js
-import { nextTick, shallowRef, unref } from "vue";
 
 // virtual-entry:virtual:docs/components/page-layout/FNavigationMenu.md:FNavigationMenu-8c9a95.js
 var exampleComponent = /* @__PURE__ */ _defineComponent({
@@ -67,11 +67,11 @@ setup({
 });
 /*! Bundled license information:
 
-vue-router/dist/injectionSymbols-B38fr3Ur.js:
-vue-router/dist/useApi--qCRhwkd.js:
+vue-router/dist/injectionSymbols-2bf5de2c.js:
+vue-router/dist/useApi-d90e6499.js:
 vue-router/dist/vue-router.js:
   (*!
-  * vue-router v5.6.1
+  * vue-router v5.7.2
   * (c) 2026 Eduardo San Martin Morote
   * @license MIT
   *)
