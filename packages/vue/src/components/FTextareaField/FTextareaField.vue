@@ -146,7 +146,7 @@ export default defineComponent({
             );
         },
         charactersLeftWarningInterpolated(): string {
-            return this.charactersLeftWarning.replace("%charactersLeft%", () => this.charactersLeft.toString());
+            return this.charactersLeftWarning.replace("%charactersLeft%", () => String(this.charactersLeft));
         },
         textareaClass(): string[] {
             const classes = ["textarea-field__textarea"];

@@ -125,7 +125,8 @@ const extraneous = difference(
     imported,
 );
 
-const delimiter = process.argv.includes("-z") ? "\u{0}" : "\n";
+const NUL = "\u{0}";
+const delimiter = process.argv.includes("-z") ? NUL : "\n";
 
 const s = extraneous.size !== 1 ? "s" : "";
 process.stderr.write(`${extraneous.size} extraneous example${s} found\n`);

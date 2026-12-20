@@ -16,7 +16,12 @@ const TWELVE_HOURS = 12 * 60 * 60;
  * @public
  */
 export function setCookie(options: CookieOptions): void {
-    const { name, value, keepAnyExistingCookie, timeLimitSeconds } = options;
+    const {
+        name,
+        value,
+        keepAnyExistingCookie,
+        timeLimitSeconds = TWELVE_HOURS,
+    } = options;
 
     const shouldKeepTheExistingCookie =
         keepAnyExistingCookie && findCookie(name);
@@ -24,7 +29,7 @@ export function setCookie(options: CookieOptions): void {
         return;
     }
 
-    const timeout = timeLimitSeconds ?? TWELVE_HOURS;
+    const timeout = timeLimitSeconds;
     const cookieString = `${name}=${encodeURIComponent(value)}; path=/; max-age=${String(timeout)};`;
 
     document.cookie = cookieString;

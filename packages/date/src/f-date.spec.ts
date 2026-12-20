@@ -4,6 +4,8 @@ import { FDate } from "./f-date";
 import { Locale, setLocale } from "./locale";
 import { Weekday } from "./weekday";
 
+const NBSP = "\u{A0}";
+
 vi.useFakeTimers();
 
 beforeEach(() => {
@@ -551,7 +553,7 @@ describe("toString()", () => {
         expect.assertions(1);
         const date = FDate.fromIso("2012-02-29");
         expect(date.toString(DateFormat.FULL)).toBe(
-            "onsdag\u{A0}29\u{A0}februari\u{A0}2012",
+            `onsdag${NBSP}29${NBSP}februari${NBSP}2012`,
         );
     });
 
@@ -559,7 +561,7 @@ describe("toString()", () => {
         expect.assertions(1);
         const date = FDate.fromIso("2012-02-29");
         expect(date.toString(DateFormat.LONG)).toBe(
-            "29\u{A0}februari\u{A0}2012",
+            `29${NBSP}februari${NBSP}2012`,
         );
     });
 
@@ -607,14 +609,12 @@ describe("should support locales", () => {
             full: date.toString(DateFormat.FULL),
             long: date.toString(DateFormat.LONG),
         };
-        expect(result).toMatchInlineSnapshot(`
-            {
-              "dayName": "tisdag",
-              "full": "tisdag\u{A0}31\u{A0}januari\u{A0}2012",
-              "long": "31\u{A0}januari\u{A0}2012",
-              "monthName": "januari",
-            }
-        `);
+        expect(result).toEqual({
+            dayName: "tisdag",
+            full: `tisdag${NBSP}31${NBSP}januari${NBSP}2012`,
+            long: `31${NBSP}januari${NBSP}2012`,
+            monthName: "januari",
+        });
     });
 
     it("english", () => {
@@ -627,13 +627,11 @@ describe("should support locales", () => {
             full: date.toString(DateFormat.FULL),
             long: date.toString(DateFormat.LONG),
         };
-        expect(result).toMatchInlineSnapshot(`
-            {
-              "dayName": "Tuesday",
-              "full": "Tuesday,\u{A0}31\u{A0}January\u{A0}2012",
-              "long": "31\u{A0}January\u{A0}2012",
-              "monthName": "January",
-            }
-        `);
+        expect(result).toEqual({
+            dayName: "Tuesday",
+            full: `Tuesday,${NBSP}31${NBSP}January${NBSP}2012`,
+            long: `31${NBSP}January${NBSP}2012`,
+            monthName: "January",
+        });
     });
 });

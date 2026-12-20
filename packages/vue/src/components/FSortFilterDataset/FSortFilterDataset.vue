@@ -77,6 +77,8 @@ const emit = defineEmits<{
     usedSortAttributes: [sortAttribute: SortOrder];
 }>();
 
+const NBSP = "\u{A0}";
+
 const filterCallbacks = new Set<() => void>();
 const sortCallbacks = new Set<() => void>();
 const lazyRowsAddedCallbacks = new Set<() => void>();
@@ -257,7 +259,7 @@ watch(
                             @change="onUserChangeSortAttribute"
                         >
                             <template #label>{{
-                                $t("fkui.sort-filter-dataset.label.sort", "Sortera\u00A0på")
+                                $t("fkui.sort-filter-dataset.label.sort", `Sortera${NBSP}på`)
                             }}</template>
 
                             <option :value="defaultSortValue">

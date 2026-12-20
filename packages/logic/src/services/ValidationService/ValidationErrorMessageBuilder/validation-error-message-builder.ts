@@ -13,11 +13,7 @@ export class ValidationErrorMessageBuilder {
         return new ValidationErrorMessageBuilder();
     }
 
-    private validatorMessageMap: Record<string, string>;
-
-    private constructor() {
-        this.validatorMessageMap = {};
-    }
+    private validatorMessageMap: Record<string, string> = {};
 
     /**
      * Map the validator name message towards an error message.
