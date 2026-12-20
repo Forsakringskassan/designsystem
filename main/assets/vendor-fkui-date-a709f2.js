@@ -474,17 +474,18 @@ function getWeekdayNamings(locale) {
   const resolvedLocale = locale ?? getLocale();
   return namings[resolvedLocale];
 }
+var NBSP = "\xA0";
 var ISO8601_YYYY_MM_DD = "YYYY-MM-DD";
 var formatter = {
   [Locale.SWEDISH]: {
-    [DateFormat.FULL]: "dddd\xA0D\xA0MMMM\xA0YYYY",
-    [DateFormat.LONG]: "D\xA0MMMM\xA0YYYY",
+    [DateFormat.FULL]: `dddd${NBSP}D${NBSP}MMMM${NBSP}YYYY`,
+    [DateFormat.LONG]: `D${NBSP}MMMM${NBSP}YYYY`,
     [DateFormat.ISO8601]: ISO8601_YYYY_MM_DD,
     [DateFormat.YYYYMMDD]: "YYYYMMDD"
   },
   [Locale.ENGLISH]: {
-    [DateFormat.FULL]: "dddd,\xA0D\xA0MMMM\xA0YYYY",
-    [DateFormat.LONG]: "D\xA0MMMM\xA0YYYY",
+    [DateFormat.FULL]: `dddd,${NBSP}D${NBSP}MMMM${NBSP}YYYY`,
+    [DateFormat.LONG]: `D${NBSP}MMMM${NBSP}YYYY`,
     [DateFormat.ISO8601]: ISO8601_YYYY_MM_DD,
     [DateFormat.YYYYMMDD]: "YYYYMMDD"
   }
@@ -1089,7 +1090,7 @@ var FYear = class _FYear {
    */
   toString() {
     if (this.isValid()) {
-      return this._value.toString();
+      return String(this._value);
     }
     return "";
   }

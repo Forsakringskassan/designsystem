@@ -3885,7 +3885,7 @@ function createContainer(options) {
   const { attachTo, attachFirst } = options;
   const parent = getTargetElement(attachTo);
   const element = document.createElement("div");
-  if (attachFirst) parent.insertBefore(element, parent.firstChild);
+  if (attachFirst) parent.prepend(element);
   else parent.append(element);
   return element;
 }
@@ -5652,7 +5652,7 @@ function dateRangeToString(range2) {
   const sameYear = fromDate.year === toDate.year;
   const sameMonth = sameYear && fromDate.month === toDate.month;
   let formattedFrom;
-  if (sameMonth) formattedFrom = fromDate.day.toString();
+  if (sameMonth) formattedFrom = String(fromDate.day);
   else if (sameYear) formattedFrom = `${fromDate.day} ${fromDate.monthName}`;
   else formattedFrom = fromDate.toString(DateFormat.LONG);
   return `${formattedFrom} \u2013 ${toDate.toString(DateFormat.LONG)}`;
@@ -11829,8 +11829,8 @@ var FCrudDataset_default = /* @__PURE__ */ defineComponent({
       */
       deleteItem
     });
-    watch(() => __props.modelValue, (value) => {
-      items.value = [...value !== null && value !== void 0 ? value : []];
+    watch(() => __props.modelValue, (value = []) => {
+      items.value = [...value];
     }, {
       immediate: true,
       deep: true
@@ -16360,6 +16360,7 @@ var _hoisted_1$36 = { class: "sort-filter-dataset" };
 var _hoisted_2$28 = { class: "sort-filter-dataset__search" };
 var _hoisted_3$22 = ["value"];
 var _hoisted_4$17 = ["value"];
+var NBSP = "\xA0";
 var FSortFilterDataset_default = /* @__PURE__ */ defineComponent({
   __name: "FSortFilterDataset",
   props: {
@@ -16512,7 +16513,7 @@ var FSortFilterDataset_default = /* @__PURE__ */ defineComponent({
                       inline: "",
                       onChange: unref(onUserChangeSortAttribute)
                     }, {
-                      label: withCtx(() => [createTextVNode(toDisplayString(unref($t2)("fkui.sort-filter-dataset.label.sort", "Sortera\xA0p\xE5")), 1)]),
+                      label: withCtx(() => [createTextVNode(toDisplayString(unref($t2)("fkui.sort-filter-dataset.label.sort", `Sortera${NBSP}p\xE5`)), 1)]),
                       default: withCtx(() => [
                         _cache[2] || (_cache[2] = createTextVNode()),
                         createElementVNode("option", { value: unref(defaultSortValue2) }, toDisplayString(unref($t2)("fkui.sort-filter-dataset.label.unsorted", "V\xE4lj")), 9, _hoisted_3$22),
@@ -18365,7 +18366,7 @@ var FExpandablePanel_vue_vue_type_script_lang_default = /* @__PURE__ */ defineCo
       return this.notifications > 0;
     },
     screenReaderNotificationText() {
-      return this.screenReaderNotificationTemplate.replace("%VALUE%", () => this.notifications.toString());
+      return this.screenReaderNotificationTemplate.replace("%VALUE%", () => String(this.notifications));
     }
   },
   methods: { onClickHeadingButton(event) {
@@ -21915,7 +21916,7 @@ var FProgressbar_default = /* @__PURE__ */ defineComponent({
       return "progress__meter--inprogress";
     });
     const progressText = computed(() => {
-      return props.valueText.replace("%VALUE%", () => progressValueNow.value.toString());
+      return props.valueText.replace("%VALUE%", () => String(progressValueNow.value));
     });
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock("div", _hoisted_1$5, [createElementVNode("span", {
@@ -22101,7 +22102,7 @@ var FTextareaField_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComp
       return isSet(this.softLimit) && isSet(this.modelValue) && this.modelValue.length >= this.maxlength - this.softLimit;
     },
     charactersLeftWarningInterpolated() {
-      return this.charactersLeftWarning.replace("%charactersLeft%", () => this.charactersLeft.toString());
+      return this.charactersLeftWarning.replace("%charactersLeft%", () => String(this.charactersLeft));
     },
     textareaClass() {
       const classes = ["textarea-field__textarea"];

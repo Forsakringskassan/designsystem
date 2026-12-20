@@ -28,7 +28,7 @@ function setup(options) {
   app.mount(selector);
 }
 
-// virtual-entry:virtual:packages/vue/src/components/FPaginator/examples/PaginationExample.vue:PaginationExample-81d33c.js
+// virtual-entry:virtual:packages/vue/src/components/FPaginator/examples/PaginationExample.vue:PaginationExample-8c8481.js
 import { defineComponent } from "vue";
 import { LiveExample } from "@forsakringskassan/docs-live-example";
 
@@ -436,7 +436,7 @@ var persons = [
   }
 ];
 
-// virtual-entry:virtual:packages/vue/src/components/FPaginator/examples/PaginationExample.vue:PaginationExample-81d33c.js
+// virtual-entry:virtual:packages/vue/src/components/FPaginator/examples/PaginationExample.vue:PaginationExample-8c8481.js
 import {
   FCheckboxField,
   FFieldset,
@@ -505,12 +505,12 @@ var exampleComponent = defineComponent({
       return this.fetchDataDynamically ? `:items-length="rows.length" :fetch-data` : `:items="rows"`;
     },
     itemsPerPage() {
-      return `:itemsPerPage="${this.numberOfItemsPerPage.toString()}"`;
+      return `:itemsPerPage="${String(this.numberOfItemsPerPage)}"`;
     },
     numberOfPagesToShow() {
       return (
         /* HTML */
-        this.numberOfPagesToShowAtMost ? `:number-of-pages-to-show="${this.numberOfPagesToShowAtMost.toString()}"` : ``
+        this.numberOfPagesToShowAtMost ? `:number-of-pages-to-show="${String(this.numberOfPagesToShowAtMost)}"` : ``
       );
     },
     numberOfRows() {
@@ -786,7 +786,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
 exampleComponent.render = render;
 setup({
   rootComponent: exampleComponent,
-  selector: "#example-81d33c"
+  selector: "#example-8c8481"
 });
 export {
   render
