@@ -6,16 +6,16 @@
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <title>FFileItemPageObject: FFileItemPageObject() constructor - FK Designsystem</title><link
             rel="stylesheet"
-            href="../../../../assets/docs-a76d86.css"
+            href="../../../../assets/docs-4143fe.css"
             crossorigin
-            integrity="sha384-zs1iRI7WJ7MnM02MnPKh6+j1nILw3xEOeqcLExwaK/H9eEMA01seSJhfVe9uyGuc"
+            integrity="sha384-QkivpoGlhPhfR9cpCXwdHY+sus0JoGJiS5owWJzZ+W2x8T9ym1d4bc4wtInWv7Z1"
             
         />
         <link
             rel="stylesheet"
-            href="../../../../assets/docs-fkui-b45625.css"
+            href="../../../../assets/docs-fkui-9b3e99.css"
             crossorigin
-            integrity="sha384-Xs7NIjywIHXxHkcuFQfvi2gjs9NLzUrjk6Z+aeucZcE8AHTB3kMcvBaIbhXKu2Bq"
+            integrity="sha384-fIrszhGH7mTh3N/8kcoUnAU0E/MjnCoAXVfd8P7Mx3dFevA9gdXQQFKTPQjnluT6"
             
         />
 
@@ -24,19 +24,19 @@
   "imports": {
     "vue": "../../../../assets/vendor-vue-ce33b8.js",
     "@fkui/vue/selectors": "../../../../assets/vendor-fkui-vue-selectors-b34e6e.js",
-    "@fkui/logic": "../../../../assets/vendor-fkui-logic-7866a8.js",
-    "@fkui/date": "../../../../assets/vendor-fkui-date-e69aa3.js",
-    "@fkui/vue": "../../../../assets/vendor-fkui-vue-2bb733.js",
-    "@fkui/vue-labs": "../../../../assets/vendor-fkui-vue-labs-ba4509.js",
+    "@fkui/logic": "../../../../assets/vendor-fkui-logic-254661.js",
+    "@fkui/date": "../../../../assets/vendor-fkui-date-a709f2.js",
+    "@fkui/vue": "../../../../assets/vendor-fkui-vue-63bdba.js",
+    "@fkui/vue-labs": "../../../../assets/vendor-fkui-vue-labs-da677f.js",
     "@forsakringskassan/docs-live-example": "../../../../assets/vendor-forsakringskassan-docs-live-example-a4248b.js"
   },
   "integrity": {
     "../../../../assets/vendor-vue-ce33b8.js": "sha384-q9gvCdbPgPfo+DdF8eHBWuWhJtzOGanCIGiCCMiFiZrxJ+SRspCEEUe+BLE6shMV",
     "../../../../assets/vendor-fkui-vue-selectors-b34e6e.js": "sha384-FTy4AUIJsqsI3+AAxlDX6lLh3veH+IHMcdNlLzi16AsfIiaRByIqzpWBtTsz816/",
-    "../../../../assets/vendor-fkui-logic-7866a8.js": "sha384-eXsoTVUCSvvgA62uGrKZbhHoXqCpRXd2WnxidTe6ei5+SaNSL6q3l3M9UO+UyvQs",
-    "../../../../assets/vendor-fkui-date-e69aa3.js": "sha384-jnB2UL07zrp0tG0WvHrWGs8AwuSkGCNmCw+vyrs6LHSKH1uvPeuA1mHMcqgmKzdA",
-    "../../../../assets/vendor-fkui-vue-2bb733.js": "sha384-s8/hkmlCDdaU25US9GcBbJDq/ADhWDm+qOnjHYoueMX7rcRj8j5lALDhAEwRtFCh",
-    "../../../../assets/vendor-fkui-vue-labs-ba4509.js": "sha384-MwxKgbRV1dhrw8gIkySd60ZTBVb99sGn4CPxhX0WT73SmZJmKYZN8fccJnaMqAIu",
+    "../../../../assets/vendor-fkui-logic-254661.js": "sha384-4Bc9uwOF0A7rx6VBDkaxwsysWzy7yKJkbF6snqVORqQLgfQBQeHCvkN6poCyj6CH",
+    "../../../../assets/vendor-fkui-date-a709f2.js": "sha384-y0LkIX759I18YSgTP3Hv+96hS0JWj79dOlNB0RUMJm2ZEwhfkVoOd50ZCEYH8D7l",
+    "../../../../assets/vendor-fkui-vue-63bdba.js": "sha384-RWKKNJuVvXFrXTRkF/QeTrKIdYlJv27IkybcUxaa26rxKK367NmJ3jp/3V83P5X5",
+    "../../../../assets/vendor-fkui-vue-labs-da677f.js": "sha384-jhTWdIU0/o+OwaTuYscg09Bdn3XPcwACitf5KbqEhpvfDv5OJbToQSB/KwZg8pil",
     "../../../../assets/vendor-forsakringskassan-docs-live-example-a4248b.js": "sha384-AS7EDQesldHzFdL9G2Pt0AQE5cHsDrb65yk1lvaOdg5Olm6Q4AJ7o+LBT8IkjH7L"
   }
 }
@@ -111,14 +111,10 @@
     <p>Godkänner du att vi också använder kakor för webbanalys?</p>
 
     <div class="cookie-warning__button-group">
-        <button id="consent-all-button" class="cookie-warning__button cookie-warning__button--primary" type="button">
+        <button id="consent-all-button" class="cookie-button" type="button">
             Ja, jag godkänner alla kakor
         </button>
-        <button
-            id="consent-functional-button"
-            class="cookie-warning__button cookie-warning__button--secondary"
-            type="button"
-        >
+        <button id="consent-functional-button" class="cookie-button" type="button">
             Nej, jag godkänner bara nödvändiga kakor
         </button>
     </div>
@@ -8020,9 +8016,9 @@ fileItem.<span class="hljs-title function_">typeOfFile</span>().<span class="hlj
         <a class="docs-footer__anchor" href="../../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">renovate/html-validate-11.x</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/f9317fd25e14547e1f68b0848f38b8b5c7c1e712">f9317fd</a>)<br />
+<div class="version"><span class="version-text-block">renovate/html-validate-11.x</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/f57af66933456dfc8e7d5f5c4bf2dc87eb293baa">f57af66</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/1964">PR 1964</a><br />
-       <span class="version-text-block">2026-12-17 12:03</span>
+       <span class="version-text-block">2026-12-21 07:44</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">
@@ -8099,7 +8095,7 @@ fileItem.<span class="hljs-title function_">typeOfFile</span>().<span class="hlj
             />
         </symbol>
     </svg>
-</div><dialog class="docs-modal" id="search-dialog">
+</div><dialog class="docs-modal" id="search-dialog" aria-labelledby="search-dialog-title">
     <div class="docs-modal__header">
         <h1 class="docs-modal__title" id="search-dialog-title">Sök</h1>
         <button type="button" class="docs-modal__close">
@@ -8132,9 +8128,9 @@ fileItem.<span class="hljs-title function_">typeOfFile</span>().<span class="hlj
         <a class="docs-search-result__link"></a>
     </li>
 </template>
-<dialog class="docs-modal" id="version-dialog">
+<dialog class="docs-modal" id="version-dialog" aria-labelledby="version-modal-title">
     <div class="docs-modal__header">
-        <h1 class="docs-modal__title">Välj version</h1>
+        <h1 class="docs-modal__title" id="version-modal-title">Välj version</h1>
         <button type="button" class="docs-modal__close">
             <span>Stäng</span>
             <docs-icon name="close" aria-hidden="true"></docs-icon>
@@ -8175,10 +8171,10 @@ fileItem.<span class="hljs-title function_">typeOfFile</span>().<span class="hlj
             integrity="sha384-tVCPgyHrw9QQDcAlHqPg4Kp0bEoCdZDJ17PfDW2CxedfOn3IvSDI/FJUCnY/WxiK"
             
         ></script><script
-            src="../../../../assets/runtime-2c4b9f.js"
+            src="../../../../assets/runtime-a27a9c.js"
             type="module"
             crossorigin
-            integrity="sha384-Y7kV3GnUzNHh6OSplozBkv7vG0U43/Xyx4bK3llhFwxN6vlfP11OBwylo5JqlWHU"
+            integrity="sha384-3WhQlp2TFhzSvkuQF+m45rA7ZL3np+JZ2nG3xkYCz4fCbQEnrIMoKiEfKCamRaXN"
             
         ></script><script
             src="../../../../assets/main-6bc205.js"

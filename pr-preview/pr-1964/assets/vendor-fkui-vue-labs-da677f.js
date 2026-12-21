@@ -3458,9 +3458,9 @@ function hoursMinutesStringToMinutes(valueString, extraForgiving = false) {
   const totalMinutes = hours * 60 + minutes;
   return !Number.isNaN(totalMinutes) ? totalMinutes : void 0;
 }
-function minutesToHoursMinutesString(value) {
+function minutesToHoursMinutesString(value = NaN) {
   let valueString = "";
-  const safeValue = value !== null && value !== void 0 ? value : NaN;
+  const safeValue = value;
   if (!Number.isNaN(safeValue)) {
     const { hours, minutes } = minutesToObject(safeValue);
     valueString = [hours, minutes].map((value2) => String(value2).padStart(2, "0")).join(":");
