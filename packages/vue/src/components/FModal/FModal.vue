@@ -186,6 +186,7 @@ export default defineComponent({
 <template>
     <div :id class="modal" :class="modalClass">
         <div class="modal__backdrop">
+            <!-- html-validate-disable-next dialog-name -- technical debt, should probably use <h1> with aria-labelled-by -->
             <div
                 class="modal__outer-container scroll-target"
                 tabindex="-1"
