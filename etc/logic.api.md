@@ -76,7 +76,15 @@ export interface CustomTranslationRegistry {
 export type DateString = string;
 
 // @public
+export function debounce<TThis, TArgs extends unknown[], TReturn>(this: TThis, func: (this: TThis, ...args: TArgs) => TReturn, delay: number, options?: DebounceOptions): (...args: TArgs) => void;
+
+// @public @deprecated
 export function debounce<TThis, TArgs extends unknown[], TReturn>(this: TThis, func: (this: TThis, ...args: TArgs) => TReturn, delay: number, immediate?: boolean): (...args: TArgs) => void;
+
+// @public
+export interface DebounceOptions {
+    immediate?: boolean;
+}
 
 // @public (undocumented)
 export interface DecimalValidatorConfig extends ValidatorOptions {

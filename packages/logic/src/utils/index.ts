@@ -3,7 +3,8 @@ export * from "./strip-null";
 export * from "./exceptions";
 
 export { validLimit } from "./date-utils";
-export { debounce } from "./debounce";
+/* eslint-disable-next-line @typescript-eslint/no-deprecated -- only one overload is deprecated */
+export { type DebounceOptions, debounce } from "./debounce";
 export { deepClone } from "./deep-clone";
 export { MissingValueError, ensureSet } from "./ensure-set";
 export { flatten } from "./flatten";
