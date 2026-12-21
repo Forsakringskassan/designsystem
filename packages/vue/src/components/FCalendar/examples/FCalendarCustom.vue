@@ -123,7 +123,7 @@ export default defineComponent({
     height: 4rem;
     font-size: 12px;
     text-align: left;
-    color: black;
+    color: var(--fkds-color-text-primary);
     border: 1px solid black;
 }
 .selected {
