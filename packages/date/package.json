@@ -46,7 +46,7 @@
     "@rollup/plugin-commonjs": "29.1.2",
     "@rollup/plugin-node-resolve": "16.1.0",
     "@rollup/plugin-typescript": "12.4.0",
-    "rollup": "5.0.2",
+    "rollup": "5.0.4",
     "vitest": "5.1.2"
   },
   "engines": {
