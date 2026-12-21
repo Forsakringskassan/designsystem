@@ -193,8 +193,9 @@ export default defineComponent({
     max-width: calc(100% - 20px);
     top: 100px;
     left: 25px;
-    background: rgb(255, 255, 255);
-    border: 1px solid rgb(0, 0, 0);
+    background: var(--fkds-color-background-primary);
+    color: var(--fkds-color-text-primary);
+    border: 1px solid var(--fkds-color-border-primary);
     z-index: 1;
 }
 
