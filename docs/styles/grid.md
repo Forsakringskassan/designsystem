@@ -30,6 +30,17 @@ search:
       margin-bottom: 1.5rem;
           }
 }
+
+    @media (prefers-color-scheme: dark) {
+        .container-fluid {
+            background-color: var(--fkds-palette-color-neutral-100);
+        }
+
+        .container-fluid .label,
+        .example-grid .example-content {
+            color: var(--fkds-color-text-inverted);
+        }
+    }
 </style>
 
 Grid används för att skapa responsiva gränssnitt som anpassar sig till olika skärm- och fönsterstorlekar.

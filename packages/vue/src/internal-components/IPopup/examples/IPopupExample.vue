@@ -55,7 +55,8 @@ export default defineComponent({
 .my-awesome-popup {
     border: 1px dashed lightgray;
     padding: 2rem;
-    background: white;
+    background: var(--fkds-color-background-primary);
+    color: var(--fkds-color-text-primary);
 }
 
 .popup--overlay .my-awesome-popup {
