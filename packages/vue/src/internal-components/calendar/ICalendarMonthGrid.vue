@@ -3,6 +3,7 @@
 import { type PropType, defineComponent } from "vue";
 import { type FDate, getWeekdayNamings, groupByWeek } from "@fkui/date";
 import { debounce } from "@fkui/logic";
+import { useAbortSignal } from "../../composables";
 import { getDayEndOffset, getDayStartOffset } from "./get-day-offset";
 
 export default defineComponent({
@@ -22,6 +23,11 @@ export default defineComponent({
             type: Boolean,
             required: false,
         },
+    },
+    setup() {
+        return {
+            abortSignal: useAbortSignal(),
+        };
     },
     data() {
         return {
@@ -45,7 +51,7 @@ export default defineComponent({
     },
     mounted() {
         /* eslint-disable-next-line @typescript-eslint/unbound-method -- technical debt */
-        this.resizeObserver = new ResizeObserver(debounce(this.onResize, 100));
+        this.resizeObserver = new ResizeObserver(debounce(this.onResize, 100, { signal: this.abortSignal }));
         this.resizeObserver.observe(this.$el);
         this.onResize();
     },
