@@ -2,6 +2,7 @@
 <script lang="ts">
 import { type PropType, defineComponent, ref } from "vue";
 import { debounce } from "@fkui/logic";
+import { useAbortSignal } from "../../composables";
 import { IPopupMenu } from "../../internal-components/IPopupMenu";
 import { TranslationMixin } from "../../plugins";
 import {
@@ -123,7 +124,8 @@ export default defineComponent({
     ],
     setup() {
         const isMounted = ref(false);
-        return { isMounted };
+        const abortSignal = useAbortSignal();
+        return { isMounted, abortSignal };
     },
     data(): FNavigationMenuData {
         return {
@@ -198,7 +200,7 @@ export default defineComponent({
     mounted() {
         this.isMounted = true;
         /* eslint-disable-next-line @typescript-eslint/unbound-method -- technical debt */
-        this.resizeObserver = new ResizeObserver(debounce(this.onResize, 100));
+        this.resizeObserver = new ResizeObserver(debounce(this.onResize, 100, { signal: this.abortSignal }));
         this.resizeObserver.observe(this.$el);
         /* eslint-disable-next-line @typescript-eslint/no-floating-promises -- technical debt */
         this.onResize();
