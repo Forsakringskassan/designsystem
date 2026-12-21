@@ -2,6 +2,7 @@
 import { computed, nextTick, ref, useTemplateRef, watch } from "vue";
 import { debounce } from "@fkui/logic";
 import { FIcon } from "../../components/FIcon";
+import { useAbortSignal } from "../../composables";
 import { config } from "../../config";
 import { CandidateOrder, Placement, fitInsideArea } from "../IPopup/i-popup-utils";
 import { computeArrowOffset } from "./compute-arrow-offset";
@@ -143,8 +144,9 @@ function onScroll(event: Event): void {
     void toggleIsOpen(isOpen);
 }
 
-const debouncedOnResize = debounce(onResize, 100);
-const debouncedOnScroll = debounce(onScroll, 100);
+const abortSignal = useAbortSignal();
+const debouncedOnResize = debounce(onResize, 100, { signal: abortSignal });
+const debouncedOnScroll = debounce(onScroll, 100, { signal: abortSignal });
 
 watch(
     () => anchor,
