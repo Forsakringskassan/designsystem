@@ -2,6 +2,7 @@
 <script lang="ts">
 import { type PropType, defineComponent, provide, useSlots, useTemplateRef } from "vue";
 import { type ValidityEvent, ElementIdService, debounce } from "@fkui/logic";
+import { useAbortSignal } from "../../composables";
 import { TranslationMixin } from "../../plugins";
 import { type ComponentValidityEvent } from "../../types";
 import { dispatchComponentValidityEvent, hasSlot, renderSlotText } from "../../utils";
@@ -108,6 +109,9 @@ export default defineComponent({
             return renderSlotText(slots.label);
         });
         provide(tooltipAttachTo, useTemplateRef("tooltipAttachTo"));
+        return {
+            abortSignal: useAbortSignal(),
+        };
     },
     data() {
         return {
@@ -174,7 +178,7 @@ export default defineComponent({
             return this.children.filter((child) => child.checked);
         },
         debouncedUpdateChildren(): () => void {
-            return debounce(this.updateCheckboxChildren.bind(this), 150);
+            return debounce(this.updateCheckboxChildren.bind(this), 150, { signal: this.abortSignal });
         },
         numberOfCheckboxesScreenReaderText(): string {
             return this.$t("fkui.checkbox-group.count", "Grupp med {{ count }} kryssrutor", {
