@@ -1,6 +1,7 @@
 <script setup lang="ts" generic="T extends object">
 import { type Ref, computed, nextTick, onMounted, onUnmounted, provide, watch } from "vue";
 import { TranslationService, alertScreenReader, debounce } from "@fkui/logic";
+import { useAbortSignal } from "../../composables";
 import { IFlex, IFlexItem } from "../../internal-components/IFlex";
 import { useTranslate } from "../../plugins";
 import { FSelectField } from "../FSelectField";
@@ -145,7 +146,8 @@ function filterResultset(): void {
     }
 }
 
-const debouncedFilterResultset = debounce(filterResultset, 250);
+const abortSignal = useAbortSignal();
+const debouncedFilterResultset = debounce(filterResultset, 250, { signal: abortSignal });
 
 let tableCallbackOnSort: FSortFilterDatasetSortCallback = () => {
     /* do nothing */
