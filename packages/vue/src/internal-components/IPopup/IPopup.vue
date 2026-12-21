@@ -2,6 +2,7 @@
 <script lang="ts">
 import { type PropType, defineComponent } from "vue";
 import { debounce, handleTab, popFocus, pushFocus } from "@fkui/logic";
+import { useAbortSignal } from "../../composables";
 import { config } from "../../config";
 import { getAbsolutePosition, getHTMLElementFromVueRef } from "../../utils";
 import { MIN_DESKTOP_WIDTH, POPUP_SPACING } from "./constants";
@@ -113,6 +114,11 @@ export default defineComponent({
          */
         "close",
     ],
+    setup() {
+        return {
+            abortSignal: useAbortSignal(),
+        };
+    },
     data(): IPopupData {
         return {
             teleportDisabled: false,
@@ -197,9 +203,9 @@ export default defineComponent({
     },
     created() {
         /* eslint-disable-next-line @typescript-eslint/unbound-method -- technical debt */
-        this.onWindowResizeDebounced = debounce(this.onWindowResize, 100).bind(this);
+        this.onWindowResizeDebounced = debounce(this.onWindowResize, 100, { signal: this.abortSignal }).bind(this);
         /* eslint-disable-next-line @typescript-eslint/unbound-method -- technical debt */
-        this.onScrollDebounced = debounce(this.onScroll, 100).bind(this);
+        this.onScrollDebounced = debounce(this.onScroll, 100, { signal: this.abortSignal }).bind(this);
     },
     unmounted() {
         // Clean up if unmounted but still opened
