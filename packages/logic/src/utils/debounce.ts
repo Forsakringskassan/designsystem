@@ -98,7 +98,7 @@ export function debounce<TThis, TArgs extends unknown[], TReturn>(
         timeout = setTimeout(timedOutFunction, delay);
 
         if (callNow) {
-            func.apply(this);
+            func.apply(this, args);
         }
     };
 }
