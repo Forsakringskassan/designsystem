@@ -71,7 +71,7 @@ vue-router/dist/injectionSymbols-2bf5de2c.js:
 vue-router/dist/useApi-d90e6499.js:
 vue-router/dist/vue-router.js:
   (*!
-  * vue-router v5.7.2
+  * vue-router v5.7.5
   * (c) 2026 Eduardo San Martin Morote
   * @license MIT
   *)
