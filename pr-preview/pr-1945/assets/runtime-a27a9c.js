@@ -313541,45 +313541,16 @@ var init_pegDiagram_D4NLKWP3 = __esm({
     };
   }
 });
-function getElements(element3) {
-  const root4 = element3.closest(".code-preview");
-  const preview = root4.querySelector(".code-preview__preview");
-  const markup = root4.querySelector(".code-preview__markup");
-  const expand3 = root4.querySelector(".code-preview__expand");
-  return {
-    root: root4,
-    preview,
-    markup,
-    expand: expand3
-  };
-}
 function toggleMarkup(button) {
-  const { expand: expand3, markup } = getElements(button);
-  const isOpen = !expand3.classList.contains("animate-expand");
-  expand3.hidden = false;
-  const rect2 = markup.getBoundingClientRect();
-  if (isOpen) {
-    button.setAttribute("aria-expanded", "false");
-    expand3.style.height = `${String(rect2.height)}px`;
-    expand3.classList.add("animate-expand");
-    expand3.classList.add("animate-expand--expanded");
-    queueMicrotask(() => {
-      expand3.classList.remove("animate-expand--expanded");
-      expand3.style.height = "0px";
-    });
-    setTimeout(() => {
-      expand3.hidden = true;
-    }, 500);
-  } else {
-    button.setAttribute("aria-expanded", "true");
-    expand3.style.height = `${String(rect2.height)}px`;
-    expand3.classList.add("animate-expand");
-    expand3.classList.add("animate-expand--expanded");
-    setTimeout(() => {
-      expand3.classList.remove("animate-expand");
-      expand3.classList.remove("animate-expand--expanded");
-      expand3.style.height = "";
-    }, 500);
+  const panel = button.closest(".code-preview")?.querySelector(".code-preview__expand");
+  if (!panel) {
+    return;
+  }
+  panel.hidden = !panel.hidden;
+  button.setAttribute("aria-expanded", String(!panel.hidden));
+  const label = button.lastChild;
+  if (label instanceof Text) {
+    label.data = panel.hidden ? "Visa kod" : "D\xF6lj kod";
   }
 }
 var svgNamespace = "http://www.w3.org/2000/svg";
@@ -315995,7 +315966,7 @@ function setupOverflow(tablistWrapper, tabList) {
   leftButton.addEventListener("click", () => {
     scrollWithOverflowButton(tabList, "left");
   });
-  tablistWrapper.insertBefore(leftButton, tablistWrapper.firstChild);
+  tablistWrapper.prepend(leftButton);
   const rightButton = createOverflowArrowButton("right");
   rightButton.addEventListener("click", () => {
     scrollWithOverflowButton(tabList, "right");

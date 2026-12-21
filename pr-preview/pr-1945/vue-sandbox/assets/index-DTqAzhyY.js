@@ -1958,11 +1958,7 @@ function inject(key, defaultValue, treatDefaultAsFactory = false) {
 }
 var ssrContextKey = /* @__PURE__ */ Symbol.for("v-scx");
 var useSSRContext = () => {
-	{
-		const ctx = inject(ssrContextKey);
-		if (!ctx) {}
-		return ctx;
-	}
+	return inject(ssrContextKey);
 };
 function watchEffect(effect, options) {
 	return doWatch(effect, null, options);
@@ -2066,7 +2062,66 @@ var resolveTarget = (props, select) => {
 		else return select(targetSelector);
 	} else return targetSelector;
 };
-var TeleportImpl = {
+function moveTeleport(vnode, container, parentAnchor, { o: { insert }, m: move }, moveType = 2) {
+	if (moveType === 0) {
+		if (vnode.targetStart) insert(vnode.targetStart, container, parentAnchor);
+		insert(vnode.targetAnchor, container, parentAnchor);
+		parentAnchor = vnode.targetAnchor;
+	}
+	const { el, anchor, shapeFlag, children, props } = vnode;
+	const isReorder = moveType === 2;
+	if (isReorder) insert(el, container, parentAnchor);
+	if (!pendingMounts.has(vnode) && (!isReorder || isTeleportDisabled(props))) {
+		if (shapeFlag & 16) for (let i = 0; i < children.length; i++) move(children[i], container, parentAnchor, 2);
+	}
+	if (isReorder) insert(anchor, container, parentAnchor);
+}
+function hydrateTeleport(node, vnode, parentComponent, parentSuspense, slotScopeIds, optimized, { o: { nextSibling, parentNode, querySelector, insert, createText } }, hydrateChildren) {
+	function hydrateAnchor(target2, targetNode) {
+		let targetAnchor = targetNode;
+		while (targetAnchor) {
+			if (targetAnchor && targetAnchor.nodeType === 8) {
+				if (targetAnchor.data === "teleport start anchor") vnode.targetStart = targetAnchor;
+				else if (targetAnchor.data === "teleport anchor") {
+					vnode.targetAnchor = targetAnchor;
+					target2._lpa = vnode.targetAnchor && nextSibling(vnode.targetAnchor);
+					break;
+				}
+			}
+			targetAnchor = nextSibling(targetAnchor);
+		}
+	}
+	function hydrateDisabledTeleport(node2, vnode2) {
+		vnode2.anchor = hydrateChildren(nextSibling(node2), vnode2, parentNode(node2), parentComponent, parentSuspense, slotScopeIds, optimized);
+	}
+	const target = vnode.target = resolveTarget(vnode.props, querySelector);
+	const disabled = isTeleportDisabled(vnode.props);
+	if (target) {
+		const targetNode = target._lpa || target.firstChild;
+		if (vnode.shapeFlag & 16) {
+			if (disabled) {
+				hydrateAnchor(target, targetNode);
+				hydrateDisabledTeleport(node, vnode);
+				if (!vnode.targetAnchor) prepareAnchor(target, vnode, createText, insert, parentNode(node) === target ? node : null);
+			} else {
+				vnode.anchor = nextSibling(node);
+				hydrateAnchor(target, targetNode);
+				const hasSSRAnchor = !!vnode.targetAnchor;
+				if (!hasSSRAnchor) prepareAnchor(target, vnode, createText, insert);
+				hydrateChildren(hasSSRAnchor ? targetNode && nextSibling(targetNode) : null, vnode, target, parentComponent, parentSuspense, slotScopeIds, optimized, vnode.targetAnchor);
+			}
+		}
+		updateCssVars(vnode, disabled);
+	} else if (disabled) {
+		if (vnode.shapeFlag & 16) {
+			hydrateDisabledTeleport(node, vnode);
+			vnode.targetStart = node;
+			vnode.targetAnchor = nextSibling(node);
+		}
+	}
+	return vnode.anchor && nextSibling(vnode.anchor);
+}
+var Teleport = {
 	name: "Teleport",
 	__isTeleport: true,
 	process(n1, n2, container, anchor, parentComponent, parentSuspense, namespace, slotScopeIds, optimized, internals) {
@@ -2175,66 +2230,6 @@ var TeleportImpl = {
 	move: moveTeleport,
 	hydrate: hydrateTeleport
 };
-function moveTeleport(vnode, container, parentAnchor, { o: { insert }, m: move }, moveType = 2) {
-	if (moveType === 0) {
-		if (vnode.targetStart) insert(vnode.targetStart, container, parentAnchor);
-		insert(vnode.targetAnchor, container, parentAnchor);
-		parentAnchor = vnode.targetAnchor;
-	}
-	const { el, anchor, shapeFlag, children, props } = vnode;
-	const isReorder = moveType === 2;
-	if (isReorder) insert(el, container, parentAnchor);
-	if (!pendingMounts.has(vnode) && (!isReorder || isTeleportDisabled(props))) {
-		if (shapeFlag & 16) for (let i = 0; i < children.length; i++) move(children[i], container, parentAnchor, 2);
-	}
-	if (isReorder) insert(anchor, container, parentAnchor);
-}
-function hydrateTeleport(node, vnode, parentComponent, parentSuspense, slotScopeIds, optimized, { o: { nextSibling, parentNode, querySelector, insert, createText } }, hydrateChildren) {
-	function hydrateAnchor(target2, targetNode) {
-		let targetAnchor = targetNode;
-		while (targetAnchor) {
-			if (targetAnchor && targetAnchor.nodeType === 8) {
-				if (targetAnchor.data === "teleport start anchor") vnode.targetStart = targetAnchor;
-				else if (targetAnchor.data === "teleport anchor") {
-					vnode.targetAnchor = targetAnchor;
-					target2._lpa = vnode.targetAnchor && nextSibling(vnode.targetAnchor);
-					break;
-				}
-			}
-			targetAnchor = nextSibling(targetAnchor);
-		}
-	}
-	function hydrateDisabledTeleport(node2, vnode2) {
-		vnode2.anchor = hydrateChildren(nextSibling(node2), vnode2, parentNode(node2), parentComponent, parentSuspense, slotScopeIds, optimized);
-	}
-	const target = vnode.target = resolveTarget(vnode.props, querySelector);
-	const disabled = isTeleportDisabled(vnode.props);
-	if (target) {
-		const targetNode = target._lpa || target.firstChild;
-		if (vnode.shapeFlag & 16) {
-			if (disabled) {
-				hydrateAnchor(target, targetNode);
-				hydrateDisabledTeleport(node, vnode);
-				if (!vnode.targetAnchor) prepareAnchor(target, vnode, createText, insert, parentNode(node) === target ? node : null);
-			} else {
-				vnode.anchor = nextSibling(node);
-				hydrateAnchor(target, targetNode);
-				const hasSSRAnchor = !!vnode.targetAnchor;
-				if (!hasSSRAnchor) prepareAnchor(target, vnode, createText, insert);
-				hydrateChildren(hasSSRAnchor ? targetNode && nextSibling(targetNode) : null, vnode, target, parentComponent, parentSuspense, slotScopeIds, optimized, vnode.targetAnchor);
-			}
-		}
-		updateCssVars(vnode, disabled);
-	} else if (disabled) {
-		if (vnode.shapeFlag & 16) {
-			hydrateDisabledTeleport(node, vnode);
-			vnode.targetStart = node;
-			vnode.targetAnchor = nextSibling(node);
-		}
-	}
-	return vnode.anchor && nextSibling(vnode.anchor);
-}
-var Teleport = TeleportImpl;
 function updateCssVars(vnode, isDisabled) {
 	const ctx = vnode.ctx;
 	if (ctx && ctx.ut) {
@@ -7261,17 +7256,18 @@ var Weekday$1;
 	Weekday[Weekday["SUNDAY"] = 7] = "SUNDAY";
 })(Weekday$1 || (Weekday$1 = {}));
 Locale$1.SWEDISH, Weekday$1.MONDAY, Weekday$1.TUESDAY, Weekday$1.WEDNESDAY, Weekday$1.THURSDAY, Weekday$1.FRIDAY, Weekday$1.SATURDAY, Weekday$1.SUNDAY, Locale$1.ENGLISH, Weekday$1.MONDAY, Weekday$1.TUESDAY, Weekday$1.WEDNESDAY, Weekday$1.THURSDAY, Weekday$1.FRIDAY, Weekday$1.SATURDAY, Weekday$1.SUNDAY;
+var NBSP$1 = "\xA0";
 var ISO8601_YYYY_MM_DD$1 = "YYYY-MM-DD";
 var formatter$1 = {
 	[Locale$1.SWEDISH]: {
-		[DateFormat$1.FULL]: "dddd\xA0D\xA0MMMM\xA0YYYY",
-		[DateFormat$1.LONG]: "D\xA0MMMM\xA0YYYY",
+		[DateFormat$1.FULL]: `dddd${NBSP$1}D${NBSP$1}MMMM${NBSP$1}YYYY`,
+		[DateFormat$1.LONG]: `D${NBSP$1}MMMM${NBSP$1}YYYY`,
 		[DateFormat$1.ISO8601]: ISO8601_YYYY_MM_DD$1,
 		[DateFormat$1.YYYYMMDD]: "YYYYMMDD"
 	},
 	[Locale$1.ENGLISH]: {
-		[DateFormat$1.FULL]: "dddd,\xA0D\xA0MMMM\xA0YYYY",
-		[DateFormat$1.LONG]: "D\xA0MMMM\xA0YYYY",
+		[DateFormat$1.FULL]: `dddd,${NBSP$1}D${NBSP$1}MMMM${NBSP$1}YYYY`,
+		[DateFormat$1.LONG]: `D${NBSP$1}MMMM${NBSP$1}YYYY`,
 		[DateFormat$1.ISO8601]: ISO8601_YYYY_MM_DD$1,
 		[DateFormat$1.YYYYMMDD]: "YYYYMMDD"
 	}
@@ -7710,11 +7706,11 @@ function resolveCentury(year, month, day, hasPlus, now) {
 	let subtractCenturies = 0;
 	if (hasPlus) subtractCenturies += 1;
 	if (year > nowYear || year === nowYear && !hasPlus && `${month}${day}` > nowMonthDay) subtractCenturies += 1;
-	return (Number(nowCentury) - subtractCenturies).toString();
+	return String(Number(nowCentury) - subtractCenturies);
 }
 var PERSONNUMMER_REGEXP = /^(?<century>\d{2})?(?<year>\d{2})(?<month>\d{2})(?<day>\d{2})(?<sign>[+-])?(?<check>\d{4})$/;
 function getDayWithoutSamordning(day) {
-	return (Number(day) % 60).toString().padStart(2, "0");
+	return String(Number(day) % 60).padStart(2, "0");
 }
 function getPersonnummerString(century, year, month, day, check) {
 	return `${century}${year}${month}${day}-${check}`;
@@ -7912,10 +7908,7 @@ var ValidationErrorMessageBuilder = class ValidationErrorMessageBuilder {
 	static create() {
 		return new ValidationErrorMessageBuilder();
 	}
-	validatorMessageMap;
-	constructor() {
-		this.validatorMessageMap = {};
-	}
+	validatorMessageMap = {};
 	/**
 	* Map the validator name message towards an error message.
 	*
@@ -8509,8 +8502,9 @@ var dateFormatValidator = {
 		return Boolean(normalized);
 	}
 };
+var MINUS_SIGN = "−";
 function createNumberRegexp(minDecimals = 0, maxDecimals = 2) {
-	return new RegExp(`^([-\u{2212}]?[0-9]+)([,.][0-9]{${String(minDecimals)},${String(maxDecimals)}})(?<![,.])$`);
+	return new RegExp(`^([-${MINUS_SIGN}]?[0-9]+)([,.][0-9]{${String(minDecimals)},${String(maxDecimals)}})(?<![,.])$`);
 }
 var decimalValidator = {
 	name: "decimal",
@@ -16695,8 +16689,6 @@ function _sfc_render$26(_ctx, _cache, $props, $setup, $data, $options) {
 		])) : createCommentVNode("v-if", true)
 	], 8, _hoisted_6$14));
 }
-var FLabel_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(FLabel_vue_vue_type_script_lang_default, [["render", _sfc_render$26]]);
-String.fromCharCode;
 function resolveWidthClass(words, inline) {
 	return inline ? void 0 : words.split(" ").map((word) => `i-width-${word}`).join(" ");
 }
@@ -16739,7 +16731,7 @@ function useTextFieldSetup(props) {
 var FTextField_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
 	name: "FTextField",
 	components: {
-		FLabel: FLabel_default,
+		FLabel: /* @__PURE__ */ _plugin_vue_export_helper_default$1(FLabel_vue_vue_type_script_lang_default, [["render", _sfc_render$26]]),
 		FIcon: FIcon_default,
 		IPopupError: IPopupError_default,
 		IComboboxDropdown: IComboboxDropdown_default,
@@ -17381,16 +17373,14 @@ var _plugin_vue_export_helper_default = (sfc, props) => {
 	for (const [key, val] of props) target[key] = val;
 	return target;
 };
-// src/App.vue
-var _sfc_main = {};
 function _sfc_render$1(_ctx, _cache) {
 	const _component_router_view = resolveComponent("router-view");
 	return openBlock(), createBlock(_component_router_view);
 }
-var App_default = /*#__PURE__*/ _plugin_vue_export_helper_default(_sfc_main, [["render", _sfc_render$1]]);
-// ../../node_modules/vue-router/dist/injectionSymbols-B38fr3Ur.js
+var App_default = /*#__PURE__*/ _plugin_vue_export_helper_default({}, [["render", _sfc_render$1]]);
+// ../../node_modules/vue-router/dist/injectionSymbols-2bf5de2c.js
 /*!
-* vue-router v5.6.1
+* vue-router v5.7.5
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -17495,13 +17485,12 @@ var routerViewLocationKey = Symbol("");
 * @internal
 */
 var routerViewOnRouteRenderedKey = Symbol("");
-// ../../node_modules/vue-router/dist/RouterLink-CPUnr16d.js
+// ../../node_modules/vue-router/dist/typeGuards-a487bc08.js
 /*!
-* vue-router v5.6.1
+* vue-router v5.7.5
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
-var isBrowser = typeof document !== "undefined";
 /**
 * Encoding Rules (␣ = Space)
 * - Path: ␣ " < > # ? { }
@@ -17710,6 +17699,7 @@ function isSameRouteLocation(stringifyQuery, a, b) {
 *
 * @param a - first {@link RouteRecord}
 * @param b - second {@link RouteRecord}
+* @internal Exposed for integrations (e.g. Nuxt). Not covered by semver.
 */
 function isSameRouteRecord(a, b) {
 	return (a.aliasOf || a) === (b.aliasOf || b);
@@ -17802,6 +17792,13 @@ function isRouteLocation(route) {
 function isRouteName(name) {
 	return typeof name === "string" || typeof name === "symbol";
 }
+// ../../node_modules/vue-router/dist/RouterView-9b4182bc.js
+/*!
+* vue-router v5.7.5
+* (c) 2026 Eduardo San Martin Morote
+* @license MIT
+*/
+var isBrowser = typeof document !== "undefined";
 /**
 * Returns the internal behavior of a {@link RouterLink} without the rendering part.
 *
@@ -17927,9 +17924,132 @@ function getOriginalPath(record) {
 * @param defaultClass
 */
 var getLinkClass = (propClass, globalClass, defaultClass) => propClass != null ? propClass : globalClass != null ? globalClass : defaultClass;
-// ../../node_modules/vue-router/dist/devtools-BbgG-2Xl.js
+/**
+* State shared by the VDOM and Vapor `RouterView`.
+* @internal
+*/
+function useRouterViewState(props, onViewEnter) {
+	const injectedRoute = inject(routerViewLocationKey);
+	const routeToDisplay = computed(() => props.route || injectedRoute.value);
+	const injectedDepth = inject(viewDepthKey, 0);
+	const depth = computed(() => {
+		let initialDepth = unref(injectedDepth);
+		const { matched } = routeToDisplay.value;
+		let matchedRoute;
+		while ((matchedRoute = matched[initialDepth]) && !matchedRoute.components) initialDepth++;
+		return initialDepth;
+	});
+	const matchedRouteRef = computed(() => routeToDisplay.value.matched[depth.value]);
+	provide(viewDepthKey, computed(() => depth.value + 1));
+	provide(matchedRouteKey, matchedRouteRef);
+	provide(routerViewLocationKey, routeToDisplay);
+	provide(routeLocationKey, createReactiveRoute(routeToDisplay));
+	const onRouteRenderedCallbacks = /* @__PURE__ */ new Set();
+	provide(routerViewOnRouteRenderedKey, onRouteRenderedCallbacks);
+	const viewRef = /* @__PURE__ */ shallowRef();
+	let settledRoute = START_LOCATION_NORMALIZED;
+	watch(() => [
+		viewRef.value,
+		matchedRouteRef.value,
+		props.name
+	], ([instance, to, name], [oldInstance, from, _oldName]) => {
+		if (to) {
+			if (from && from !== to && instance && instance === oldInstance) {
+				if (!to.leaveGuards.size) to.leaveGuards = from.leaveGuards;
+				if (!to.updateGuards.size) to.updateGuards = from.updateGuards;
+			}
+		}
+		if (onViewEnter && instance && to && (!from || !isSameRouteRecord(to, from) || !oldInstance)) onViewEnter(instance, to, name);
+	}, { flush: "post" });
+	/**
+	* Calls the `onRouteRendered()` callbacks if `route` is displayed. Call it
+	* in a `nextTick()` after the view is in the document: other views and hooks
+	* of the same flush (nested RouterView, onActivated) run before it.
+	*
+	* @param route - route being displayed, read before the `nextTick()`
+	*/
+	const settle = (route) => {
+		if (settledRoute !== route && routeToDisplay.value === route) {
+			const from = settledRoute;
+			settledRoute = route;
+			for (const callback of onRouteRenderedCallbacks) callback(route, from);
+		}
+	};
+	return [
+		routeToDisplay,
+		matchedRouteRef,
+		viewRef,
+		settle
+	];
+}
+/**
+* Calls the callbacks passed to `next()` in `beforeRouteEnter()`.
+*
+* @internal
+*/
+function callEnterCallbacks(instance, record, name) {
+	(record.enterCallbacks && record.enterCallbacks[name] || []).forEach((callback) => callback(instance));
+}
+/**
+* @internal
+*/
+function normalizeSlot(slot, data) {
+	if (!slot) return null;
+	const slotContent = slot(data);
+	return slotContent.length === 1 ? slotContent[0] : slotContent;
+}
+/**
+* Component to display the current route the user is at.
+*/
+var RouterView = /* @__PURE__ */ defineComponent({
+	name: "RouterView",
+	inheritAttrs: false,
+	props: {
+		name: {
+			type: String,
+			default: "default"
+		},
+		route: Object
+	},
+	compatConfig: { MODE: 3 },
+	setup(props, { attrs, slots }) {
+		const [routeToDisplay, matchedRouteRef, viewRef, settle, depth] = useRouterViewState(props, callEnterCallbacks);
+		const { app } = getCurrentInstance().appContext;
+		return () => {
+			const route = routeToDisplay.value;
+			const currentName = props.name;
+			const matchedRoute = matchedRouteRef.value;
+			const ViewComponent = matchedRoute && matchedRoute.components[currentName];
+			if (!ViewComponent) return normalizeSlot(slots.default, {
+				Component: ViewComponent,
+				route
+			});
+			const onVnodeSettled = (vnode) => {
+				if (matchedRoute.instances) matchedRoute.instances[currentName] = viewRef.value;
+				nextTick(() => {
+					while (!vnode.el && vnode.component) vnode = vnode.component.subTree;
+					if (vnode.el?.getRootNode() === app._container.getRootNode()) settle(route);
+				});
+			};
+			const routePropsOption = matchedRoute.props[currentName];
+			const component = h(ViewComponent, assign({}, routePropsOption ? routePropsOption === true ? route.params : typeof routePropsOption === "function" ? routePropsOption(route) : routePropsOption : null, attrs, {
+				onVnodeUnmounted: (0, (vnode) => {
+					if (vnode.component.isUnmounted && matchedRoute.instances) matchedRoute.instances[currentName] = null;
+				}),
+				onVnodeMounted: onVnodeSettled,
+				onVnodeUpdated: onVnodeSettled,
+				ref: viewRef
+			}));
+			return normalizeSlot(slots.default, {
+				Component: component,
+				route
+			}) || component;
+		};
+	}
+});
+// ../../node_modules/vue-router/dist/devtools-e9b65c50.js
 /*!
-* vue-router v5.6.1
+* vue-router v5.7.5
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -17994,7 +18114,8 @@ function persistScrollPositions() {
 	} catch {}
 }
 function getScrollKey(path, delta) {
-	return (history.state ? history.state.position - delta : -1) + path;
+	const position = history.state?.position ?? window.navigation?.currentEntry?.index;
+	return (position == null ? -1 : position - delta) + path;
 }
 /**
 * Saves the position of the entry `delta` steps before the current one.
@@ -18030,311 +18151,9 @@ function invalidateScrollPositions(position, replace = false) {
 * position when navigating.
 */
 /**
-* Transforms a queryString into a {@link LocationQuery} object. Accept both, a
-* version with the leading `?` and without Should work as URLSearchParams
-
-* @internal
-*
-* @param search - search string to parse
-* @returns a query object
-*/
-function parseQuery(search) {
-	const query = {};
-	if (search === "" || search === "?") return query;
-	const searchParams = (search[0] === "?" ? search.slice(1) : search).split("&");
-	for (let i = 0; i < searchParams.length; ++i) {
-		const searchParam = searchParams[i].replace(PLUS_RE, " ");
-		const eqPos = searchParam.indexOf("=");
-		const key = decode(eqPos < 0 ? searchParam : searchParam.slice(0, eqPos));
-		const value = eqPos < 0 ? null : decode(searchParam.slice(eqPos + 1));
-		if (key in query) {
-			let currentValue = query[key];
-			if (!isArray(currentValue)) currentValue = query[key] = [currentValue];
-			currentValue.push(value);
-		} else query[key] = value;
-	}
-	return query;
-}
-/**
-* Stringifies a {@link LocationQueryRaw} object. Like `URLSearchParams`, it
-* doesn't prepend a `?`
-*
-* @internal
-*
-* @param query - query object to stringify
-* @returns string version of the query without the leading `?`
-*/
-function stringifyQuery(query) {
-	let search = "";
-	for (let key in query) {
-		const value = query[key];
-		key = encodeQueryKey(key);
-		if (value == null) {
-			if (value !== void 0) search += (search.length ? "&" : "") + key;
-			continue;
-		}
-		(isArray(value) ? value.map((v) => v && encodeQueryValue(v)) : [value && encodeQueryValue(value)]).forEach((value) => {
-			if (value !== void 0) {
-				search += (search.length ? "&" : "") + key;
-				if (value != null) search += "=" + value;
-			}
-		});
-	}
-	return search;
-}
-/**
-* Transforms a {@link LocationQueryRaw} into a {@link LocationQuery} by casting
-* numbers into strings, removing keys with an undefined value and replacing
-* undefined with null in arrays
-*
-* @param query - query object to normalize
-* @returns a normalized query object
-*/
-function normalizeQuery(query) {
-	const normalizedQuery = {};
-	for (const key in query) {
-		const value = query[key];
-		if (value !== void 0) normalizedQuery[key] = isArray(value) ? value.map((v) => v == null ? null : "" + v) : value == null ? value : "" + value;
-	}
-	return normalizedQuery;
-}
-/**
-* Create a list of callbacks that can be reset. Used to create before and after navigation guards list
-*/
-function useCallbacks() {
-	let handlers = [];
-	function add(handler) {
-		handlers.push(handler);
-		return () => {
-			const i = handlers.indexOf(handler);
-			if (i > -1) handlers.splice(i, 1);
-		};
-	}
-	function reset() {
-		handlers = [];
-	}
-	return {
-		add,
-		list: () => handlers.slice(),
-		reset
-	};
-}
-function guardToPromiseFn(guard, to, from, record, name, runWithContext = (fn) => fn()) {
-	const enterCallbackArray = record && (record.enterCallbacks[name] = record.enterCallbacks[name] || []);
-	return () => new Promise((resolve, reject) => {
-		const next = (valid) => {
-			if (valid === false) reject(createRouterError(4, {
-				from,
-				to
-			}));
-			else if (valid instanceof Error) reject(valid);
-			else if (isRouteLocation(valid)) reject(createRouterError(2, {
-				from: to,
-				to: valid
-			}));
-			else {
-				if (enterCallbackArray && record.enterCallbacks[name] === enterCallbackArray && typeof valid === "function") enterCallbackArray.push(valid);
-				resolve();
-			}
-		};
-		const guardReturn = runWithContext(() => guard.call(record ? record.instances[name] : void 0, to, from, next));
-		let guardCall = Promise.resolve(guardReturn);
-		if (guard.length < 3) guardCall = guardCall.then(next);
-		guardCall.catch((err) => reject(err));
-	});
-}
-/**
-* Returns the guard defined in the options of a route component. Vapor
-* components have no Options API.
-*/
-function getOptionGuard(component, guardType) {
-	return !component.__vapor ? (component.__vccOpts || component)[guardType] : void 0;
-}
-function extractComponentsGuards(matched, guardType, to, from, runWithContext = (fn) => fn()) {
-	const guards = [];
-	for (const record of matched) for (const name in record.components) {
-		let rawComponent = record.components[name];
-		if (guardType !== "beforeRouteEnter" && !record.instances[name]) continue;
-		if (isRouteComponent(rawComponent)) {
-			const guard = getOptionGuard(rawComponent, guardType);
-			guard && guards.push(guardToPromiseFn(guard, to, from, record, name, runWithContext));
-		} else {
-			let componentPromise = rawComponent();
-			guards.push(() => componentPromise.then((resolved) => {
-				if (!resolved) throw new Error(`Couldn't resolve component "${name}" at "${record.path}"`);
-				const resolvedComponent = isESModule(resolved) ? resolved.default : resolved;
-				record.mods[name] = resolved;
-				record.components[name] = resolvedComponent;
-				const guard = getOptionGuard(resolvedComponent, guardType);
-				return guard && guardToPromiseFn(guard, to, from, record, name, runWithContext)();
-			}));
-		}
-	}
-	return guards;
-}
-/**
-* Split the leaving, updating, and entering records.
-* @internal
-*
-* @param  to - Location we are navigating to
-* @param from - Location we are navigating from
-*/
-function extractChangingRecords(to, from) {
-	const leavingRecords = [];
-	const updatingRecords = [];
-	const enteringRecords = [];
-	const len = Math.max(from.matched.length, to.matched.length);
-	for (let i = 0; i < len; i++) {
-		const recordFrom = from.matched[i];
-		if (recordFrom) {
-			if (to.matched.find((record) => isSameRouteRecord(record, recordFrom))) updatingRecords.push(recordFrom);
-			else leavingRecords.push(recordFrom);
-		}
-		const recordTo = to.matched[i];
-		if (recordTo) {
-			if (!from.matched.find((record) => isSameRouteRecord(record, recordTo))) enteringRecords.push(recordTo);
-		}
-	}
-	return [
-		leavingRecords,
-		updatingRecords,
-		enteringRecords
-	];
-}
-// ../../node_modules/vue-router/dist/RouterView-CuTPa8eW.js
-/*!
-* vue-router v5.6.1
-* (c) 2026 Eduardo San Martin Morote
-* @license MIT
-*/
-/**
-* Props of the VDOM and Vapor `RouterView`.
-* @internal
-*/
-var routerViewProps = {
-	name: {
-		type: String,
-		default: "default"
-	},
-	route: Object
-};
-/**
-* State shared by the VDOM and Vapor `RouterView`.
-* @internal
-*/
-function useRouterViewState(props) {
-	const injectedRoute = inject(routerViewLocationKey);
-	const routeToDisplay = computed(() => props.route || injectedRoute.value);
-	const injectedDepth = inject(viewDepthKey, 0);
-	const depth = computed(() => {
-		let initialDepth = unref(injectedDepth);
-		const { matched } = routeToDisplay.value;
-		let matchedRoute;
-		while ((matchedRoute = matched[initialDepth]) && !matchedRoute.components) initialDepth++;
-		return initialDepth;
-	});
-	const matchedRouteRef = computed(() => routeToDisplay.value.matched[depth.value]);
-	provide(viewDepthKey, computed(() => depth.value + 1));
-	provide(matchedRouteKey, matchedRouteRef);
-	provide(routerViewLocationKey, routeToDisplay);
-	provide(routeLocationKey, createReactiveRoute(routeToDisplay));
-	const onRouteRenderedCallbacks = /* @__PURE__ */ new Set();
-	provide(routerViewOnRouteRenderedKey, onRouteRenderedCallbacks);
-	const viewRef = /* @__PURE__ */ shallowRef();
-	let settledRoute = START_LOCATION_NORMALIZED;
-	watch(() => [
-		viewRef.value,
-		matchedRouteRef.value,
-		props.name
-	], ([instance, to, name], [oldInstance, from, _oldName]) => {
-		if (to) {
-			if (from && from !== to && instance && instance === oldInstance) {
-				if (!to.leaveGuards.size) to.leaveGuards = from.leaveGuards;
-				if (!to.updateGuards.size) to.updateGuards = from.updateGuards;
-			}
-		}
-		if (instance && to && (!from || !isSameRouteRecord(to, from) || !oldInstance)) (to.enterCallbacks[name] || []).forEach((callback) => callback(instance));
-	}, { flush: "post" });
-	/**
-	* Calls the `onRouteRendered()` callbacks if `route` is displayed. Call it
-	* in a `nextTick()` after the view is in the document: other views and hooks
-	* of the same flush (nested RouterView, onActivated) run before it.
-	*
-	* @param route - route being displayed, read before the `nextTick()`
-	*/
-	const settle = (route) => {
-		if (settledRoute !== route && routeToDisplay.value === route) {
-			const from = settledRoute;
-			settledRoute = route;
-			for (const callback of onRouteRenderedCallbacks) callback(route, from);
-		}
-	};
-	return [
-		routeToDisplay,
-		matchedRouteRef,
-		viewRef,
-		settle
-	];
-}
-var RouterViewImpl = /*#__PURE__*/ defineComponent({
-	name: "RouterView",
-	inheritAttrs: false,
-	props: routerViewProps,
-	compatConfig: { MODE: 3 },
-	setup(props, { attrs, slots }) {
-		const [routeToDisplay, matchedRouteRef, viewRef, settle, depth] = useRouterViewState(props);
-		const { app } = getCurrentInstance().appContext;
-		return () => {
-			const route = routeToDisplay.value;
-			const currentName = props.name;
-			const matchedRoute = matchedRouteRef.value;
-			const ViewComponent = matchedRoute && matchedRoute.components[currentName];
-			if (!ViewComponent) return normalizeSlot(slots.default, {
-				Component: ViewComponent,
-				route
-			});
-			const onVnodeSettled = (vnode) => {
-				matchedRoute.instances[currentName] = viewRef.value;
-				nextTick(() => {
-					while (!vnode.el && vnode.component) vnode = vnode.component.subTree;
-					if (vnode.el?.getRootNode() === app._container.getRootNode()) settle(route);
-				});
-			};
-			const routePropsOption = matchedRoute.props[currentName];
-			const component = h(ViewComponent, assign({}, routePropsOption ? routePropsOption === true ? route.params : typeof routePropsOption === "function" ? routePropsOption(route) : routePropsOption : null, attrs, {
-				onVnodeUnmounted: (0, (vnode) => {
-					if (vnode.component.isUnmounted) matchedRoute.instances[currentName] = null;
-				}),
-				onVnodeMounted: onVnodeSettled,
-				onVnodeUpdated: onVnodeSettled,
-				ref: viewRef
-			}));
-			return normalizeSlot(slots.default, {
-				Component: component,
-				route
-			}) || component;
-		};
-	}
-});
-function normalizeSlot(slot, data) {
-	if (!slot) return null;
-	const slotContent = slot(data);
-	return slotContent.length === 1 ? slotContent[0] : slotContent;
-}
-/**
-* Component to display the current route the user is at.
-*/
-var RouterView = RouterViewImpl;
-// ../../node_modules/vue-router/dist/vue-router.js
-/*!
-* vue-router v5.6.1
-* (c) 2026 Eduardo San Martin Morote
-* @license MIT
-*/
-/**
 * Creates a normalized history location from a window.location object
 * @param base - The base path
-* @param location - The window.location object
+* @param location - The window.location object or a URL
 */
 function createCurrentLocation(base, location) {
 	const { pathname, search, hash } = location;
@@ -18364,7 +18183,14 @@ function useHistoryListeners(base, historyState, currentLocation, replace) {
 				return;
 			}
 			delta = fromState ? state.position - fromState.position : 0;
-		} else replace(to);
+		} else {
+			historyState.value = assign({}, fromState, {
+				back: from,
+				forward: null,
+				position: fromState.position + 1
+			});
+			replace(to);
+		}
 		listeners.forEach((listener) => {
 			listener(currentLocation.value, from, {
 				delta,
@@ -18495,35 +18321,6 @@ function createWebHistory(base) {
 	});
 	return routerHistory;
 }
-/**
-* Creates a hash history. Useful for web applications with no host (e.g. `file://`) or when configuring a server to
-* handle any URL is not possible.
-*
-* @param base - optional base to provide. Defaults to `location.pathname + location.search` If there is a `<base>` tag
-* in the `head`, its value will be ignored in favor of this parameter **but note it affects all the history.pushState()
-* calls**, meaning that if you use a `<base>` tag, it's `href` value **has to match this parameter** (ignoring anything
-* after the `#`).
-*
-* @example
-* ```js
-* // at https://example.com/folder
-* createWebHashHistory() // gives a url of `https://example.com/folder#`
-* createWebHashHistory('/folder/') // gives a url of `https://example.com/folder/#`
-* // if the `#` is provided in the base, it won't be added by `createWebHashHistory`
-* createWebHashHistory('/folder/#/app/') // gives a url of `https://example.com/folder/#/app/`
-* // you should avoid doing this because it changes the original url and breaks copying urls
-* createWebHashHistory('/other-folder/') // gives a url of `https://example.com/other-folder/#`
-*
-* // at file:///usr/etc/folder/index.html
-* // for locations with no `host`, the base is ignored
-* createWebHashHistory('/iAmIgnored') // gives a url of `file:///usr/etc/folder/index.html#`
-* ```
-*/
-function createWebHashHistory(base) {
-	base = location.host ? base || location.pathname + location.search : "";
-	if (!base.includes("#")) base += "#";
-	return createWebHistory(base);
-}
 var ROOT_TOKEN = {
 	type: 0,
 	value: ""
@@ -18618,6 +18415,221 @@ function tokenizePath(path) {
 	consumeBuffer();
 	finalizeSegment();
 	return tokens;
+}
+/**
+* Transforms a queryString into a {@link LocationQuery} object. Accept both, a
+* version with the leading `?` and without Should work as URLSearchParams
+
+* @internal
+*
+* @param search - search string to parse
+* @returns a query object
+*/
+function parseQuery(search) {
+	const query = {};
+	if (search === "" || search === "?") return query;
+	const searchParams = (search[0] === "?" ? search.slice(1) : search).split("&");
+	for (let i = 0; i < searchParams.length; ++i) {
+		const searchParam = searchParams[i].replace(PLUS_RE, " ");
+		const eqPos = searchParam.indexOf("=");
+		const key = decode(eqPos < 0 ? searchParam : searchParam.slice(0, eqPos));
+		const value = eqPos < 0 ? null : decode(searchParam.slice(eqPos + 1));
+		if (key in query) {
+			let currentValue = query[key];
+			if (!isArray(currentValue)) currentValue = query[key] = [currentValue];
+			currentValue.push(value);
+		} else query[key] = value;
+	}
+	return query;
+}
+/**
+* Stringifies a {@link LocationQueryRaw} object. Like `URLSearchParams`, it
+* doesn't prepend a `?`
+*
+* @internal
+*
+* @param query - query object to stringify
+* @returns string version of the query without the leading `?`
+*/
+function stringifyQuery(query) {
+	let search = "";
+	for (let key in query) {
+		const value = query[key];
+		key = encodeQueryKey(key);
+		if (value == null) {
+			if (value !== void 0) search += (search.length ? "&" : "") + key;
+			continue;
+		}
+		(isArray(value) ? value.map((v) => v && encodeQueryValue(v)) : [value && encodeQueryValue(value)]).forEach((value) => {
+			if (value !== void 0) {
+				search += (search.length ? "&" : "") + key;
+				if (value != null) search += "=" + value;
+			}
+		});
+	}
+	return search;
+}
+/**
+* Transforms a {@link LocationQueryRaw} into a {@link LocationQuery} by casting
+* numbers into strings, removing keys with an undefined value and replacing
+* undefined with null in arrays
+*
+* @param query - query object to normalize
+* @returns a normalized query object
+*/
+function normalizeQuery(query) {
+	const normalizedQuery = {};
+	for (const key in query) {
+		const value = query[key];
+		if (value !== void 0) normalizedQuery[key] = isArray(value) ? value.map((v) => v == null ? null : "" + v) : value == null ? value : "" + value;
+	}
+	return normalizedQuery;
+}
+/**
+* Create a list of callbacks that can be reset. Used to create before and after navigation guards list
+*/
+function useCallbacks() {
+	let handlers = [];
+	function add(handler) {
+		handlers.push(handler);
+		return () => {
+			const i = handlers.indexOf(handler);
+			if (i > -1) handlers.splice(i, 1);
+		};
+	}
+	function reset() {
+		handlers = [];
+	}
+	return {
+		add,
+		list: () => handlers.slice(),
+		reset
+	};
+}
+// ../../node_modules/vue-router/dist/navigationGuards-a8eb8303.js
+/*!
+* vue-router v5.7.5
+* (c) 2026 Eduardo San Martin Morote
+* @license MIT
+*/
+function guardToPromiseFn(guard, to, from, record, name, runWithContext = (fn) => fn()) {
+	const enterCallbackArray = record && (record.enterCallbacks[name] = record.enterCallbacks[name] || []);
+	return () => new Promise((resolve, reject) => {
+		const next = (valid) => {
+			if (valid === false) reject(createRouterError(4, {
+				from,
+				to
+			}));
+			else if (valid instanceof Error) reject(valid);
+			else if (isRouteLocation(valid)) reject(createRouterError(2, {
+				from: to,
+				to: valid
+			}));
+			else {
+				if (enterCallbackArray && record.enterCallbacks[name] === enterCallbackArray && typeof valid === "function") enterCallbackArray.push(valid);
+				resolve();
+			}
+		};
+		const guardReturn = runWithContext(() => guard.call(record ? record.instances[name] : void 0, to, from, next));
+		let guardCall = Promise.resolve(guardReturn);
+		if (guard.length < 3) guardCall = guardCall.then(next);
+		guardCall.catch((err) => reject(err));
+	});
+}
+/**
+* Returns the guard defined in the options of a route component. Vapor
+* components have no Options API.
+*
+* @internal
+*/
+function getOptionGuard(component, guardType) {
+	return !component.__vapor ? (component.__vccOpts || component)[guardType] : void 0;
+}
+function extractComponentsGuards(matched, guardType, to, from, runWithContext = (fn) => fn()) {
+	const guards = [];
+	for (const record of matched) for (const name in record.components) {
+		let rawComponent = record.components[name];
+		if (guardType !== "beforeRouteEnter" && !record.instances[name]) continue;
+		if (isRouteComponent(rawComponent)) {
+			const guard = getOptionGuard(rawComponent, guardType);
+			guard && guards.push(guardToPromiseFn(guard, to, from, record, name, runWithContext));
+		} else {
+			let componentPromise = rawComponent();
+			guards.push(() => componentPromise.then((resolved) => {
+				if (!resolved) throw new Error(`Couldn't resolve component "${name}" at "${record.path}"`);
+				const resolvedComponent = isESModule(resolved) ? resolved.default : resolved;
+				record.mods[name] = resolved;
+				record.components[name] = resolvedComponent;
+				const guard = getOptionGuard(resolvedComponent, guardType);
+				return guard && guardToPromiseFn(guard, to, from, record, name, runWithContext)();
+			}));
+		}
+	}
+	return guards;
+}
+/**
+* Split the leaving, updating, and entering records.
+* @internal
+*
+* @param  to - Location we are navigating to
+* @param from - Location we are navigating from
+*/
+function extractChangingRecords(to, from) {
+	const leavingRecords = [];
+	const updatingRecords = [];
+	const enteringRecords = [];
+	const len = Math.max(from.matched.length, to.matched.length);
+	for (let i = 0; i < len; i++) {
+		const recordFrom = from.matched[i];
+		if (recordFrom) {
+			if (to.matched.find((record) => isSameRouteRecord(record, recordFrom))) updatingRecords.push(recordFrom);
+			else leavingRecords.push(recordFrom);
+		}
+		const recordTo = to.matched[i];
+		if (recordTo) {
+			if (!from.matched.find((record) => isSameRouteRecord(record, recordTo))) enteringRecords.push(recordTo);
+		}
+	}
+	return [
+		leavingRecords,
+		updatingRecords,
+		enteringRecords
+	];
+}
+// ../../node_modules/vue-router/dist/vue-router.js
+/*!
+* vue-router v5.7.5
+* (c) 2026 Eduardo San Martin Morote
+* @license MIT
+*/
+/**
+* Creates a hash history. Useful for web applications with no host (e.g. `file://`) or when configuring a server to
+* handle any URL is not possible.
+*
+* @param base - optional base to provide. Defaults to `location.pathname + location.search` If there is a `<base>` tag
+* in the `head`, its value will be ignored in favor of this parameter **but note it affects all the history.pushState()
+* calls**, meaning that if you use a `<base>` tag, it's `href` value **has to match this parameter** (ignoring anything
+* after the `#`).
+*
+* @example
+* ```js
+* // at https://example.com/folder
+* createWebHashHistory() // gives a url of `https://example.com/folder#`
+* createWebHashHistory('/folder/') // gives a url of `https://example.com/folder/#`
+* // if the `#` is provided in the base, it won't be added by `createWebHashHistory`
+* createWebHashHistory('/folder/#/app/') // gives a url of `https://example.com/folder/#/app/`
+* // you should avoid doing this because it changes the original url and breaks copying urls
+* createWebHashHistory('/other-folder/') // gives a url of `https://example.com/other-folder/#`
+*
+* // at file:///usr/etc/folder/index.html
+* // for locations with no `host`, the base is ignored
+* createWebHashHistory('/iAmIgnored') // gives a url of `file:///usr/etc/folder/index.html#`
+* ```
+*/
+function createWebHashHistory(base) {
+	base = location.host ? base || location.pathname + location.search : "";
+	if (!base.includes("#")) base += "#";
+	return createWebHistory(base);
 }
 var BASE_PARAM_PATTERN = "[^/]+?";
 var BASE_PATH_PARSER_OPTIONS = {
