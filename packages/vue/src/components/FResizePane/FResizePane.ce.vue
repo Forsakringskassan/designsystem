@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, useTemplateRef, watch, watchEffect } from "vue";
 import { debounce } from "@fkui/logic";
-import { useEventListener } from "../../composables";
+import { useAbortSignal, useEventListener } from "../../composables";
 import { useAreaData } from "../FPageLayout";
 import { aggregateCssValue } from "./aggregate-css-value";
 import { clamp } from "./clamp";
@@ -188,7 +188,8 @@ onMounted(() => {
     };
 });
 
-useEventListener(window, "resize", debounce(onResize, 20));
+const abortSignal = useAbortSignal();
+useEventListener(window, "resize", debounce(onResize, 20, { signal: abortSignal }));
 
 function onResize(): void {
     layoutSize.value = getLayoutSize();
