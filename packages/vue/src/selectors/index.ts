@@ -6,6 +6,7 @@ export { FDefinitionListSelectors } from "./FDefinitionList.selectors";
 export { FDetailsPanelSelectors } from "./FDetailsPanel.selectors";
 export { FExpandablePanelSelectors } from "./FExpandablePanel.selectors";
 export { FExpandableParagraphSelectors } from "./FExpandableParagraph.selectors";
+export { FFieldsetSelectors } from "./FFieldset.selectors";
 export { FLabelSelectors } from "./FLabel.selectors";
 export { FListSelectors } from "./FList.selectors";
 export { FLoaderSelectors } from "./FLoader.selectors";
