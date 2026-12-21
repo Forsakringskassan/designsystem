@@ -46,6 +46,7 @@ it("should call function before timeout with immediate set to true", () => {
     expect.assertions(4);
     vi.useFakeTimers();
 
+    /* eslint-disable-next-line @typescript-eslint/no-deprecated -- testing legacy signature */
     debouncedFunction = debounce(func, 100, true);
 
     debouncedFunction();
@@ -56,5 +57,21 @@ it("should call function before timeout with immediate set to true", () => {
     expect(func).toHaveBeenCalledTimes(1);
 
     vi.advanceTimersByTime(50);
+    expect(func).toHaveBeenCalledTimes(1);
+});
+
+it("should call function before timeout with options.immediate set to true", () => {
+    expect.assertions(3);
+    vi.useFakeTimers();
+
+    debouncedFunction = debounce(func, 100, { immediate: true });
+
+    debouncedFunction();
+    expect(func).toHaveBeenCalledTimes(1);
+
+    debouncedFunction();
+    expect(func).toHaveBeenCalledTimes(1);
+
+    vi.advanceTimersByTime(100);
     expect(func).toHaveBeenCalledTimes(1);
 });
