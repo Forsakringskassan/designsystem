@@ -11883,42 +11883,16 @@ function validLimit(limit) {
 	if (!DATE_REGEXP_WITH_DASH.test(limitAsString)) throw new Error(`limit has invalid format`);
 	return limitAsString;
 }
-/**
-* Executes a function when it stops being invoked for n seconds. Usually used together with resize,
-* scroll and keyup/keydown-events to improve application's performance.
-*
-* Example:
-*
-* ```
-*    window.addEventListener(
-*        'resize',
-*        debounce(computationalHeavyFunction, 1000),
-*    );
-* ```
-*
-* This will call the `computationalHeavyFunction` once if the resize-event hasn't been sent for 1000 ms.
-*
-* Example with immediate-flag:
-*
-* ```
-*    window.addEventListener(
-*        'resize',
-*        debounce(computationalHeavyFunction, 1000, true),
-*    );
-* ```
-*
-* This will call the `computationalHeavyFunction` once BEFORE the resize-event has finished,
-* and thereafter will not be able to be called again until the timeout has finished
-*
-* @public
-* @param func - Function to be debounced.
-* @param delay - Function execution threshold in milliseconds.
-* @param immediate - Whether the function should be called at the beginning of the delay (Before the timeout) instead of the end.
-* Default is false.
-*/
-function debounce(func, delay, immediate = false) {
+function debounce(func, delay, options = {}) {
+	const { immediate = false, signal } = typeof options === "boolean" ? { immediate: options } : options;
 	let timeout = null;
+	signal?.addEventListener("abort", () => {
+		if (timeout === null) return;
+		clearTimeout(timeout);
+		timeout = null;
+	}, { once: true });
 	return function functionToExecute(...args) {
+		if (signal?.aborted) return;
 		const timedOutFunction = () => {
 			timeout = null;
 			if (!immediate) func.apply(this, args);
@@ -11926,7 +11900,7 @@ function debounce(func, delay, immediate = false) {
 		const callNow = immediate && !timeout;
 		if (timeout !== null) clearTimeout(timeout);
 		timeout = setTimeout(timedOutFunction, delay);
-		if (callNow) func.apply(this);
+		if (callNow) func.apply(this, args);
 	};
 }
 var commonjsGlobal = typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : {};
@@ -22966,6 +22940,43 @@ var ValidationPlugin = { install(app) {
 	app.directive("validationPrefix", ValidationPrefixDirective);
 } };
 /* istanbul ignore file */
+/**
+* Creates an `AbortSignal` which is aborted when the underlying component is
+* unmounted. Useful for cancelling pending work, e.g. debounced functions or
+* event listeners, when the component goes away.
+*
+* @internal
+*/
+function useAbortSignal() {
+	const controller = new AbortController();
+	onUnmounted(() => {
+		controller.abort();
+	});
+	return controller.signal;
+}
+/**
+* Uses event listener while the underlying component is mounted.
+* Currently there is no support for replacing the `target` element.
+*
+* @internal
+*/
+function useEventListener$1(target, event, callback) {
+	onMounted(() => {
+		toValue(target)?.addEventListener(event, callback);
+	});
+	onUnmounted(() => {
+		toValue(target)?.removeEventListener(event, callback);
+	});
+}
+/**
+* @public
+*/
+function useSlotUtils() {
+	const $slots = useSlots();
+	return { hasSlot(...args) {
+		return hasSlot({ $slots }, ...args);
+	} };
+}
 var require_get_iterator_flattenable = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var call = require_function_call();
 	var anObject = require_an_object();
@@ -24731,7 +24742,7 @@ function unrefElement(elRef) {
 	const plain = toValue(elRef);
 	return (_$el = plain === null || plain === void 0 ? void 0 : plain.$el) !== null && _$el !== void 0 ? _$el : plain;
 }
-function useEventListener$1(...args) {
+function useEventListener(...args) {
 	const register = (el, event, listener, options) => {
 		el.addEventListener(event, listener, options);
 		return () => el.removeEventListener(event, listener, options);
@@ -24890,11 +24901,11 @@ function useActiveElement(options = {}) {
 			capture: true,
 			passive: true
 		};
-		useEventListener$1(window, "blur", (event) => {
+		useEventListener(window, "blur", (event) => {
 			if (event.relatedTarget !== null) return;
 			trigger();
 		}, listenerOptions);
-		useEventListener$1(window, "focus", trigger, listenerOptions);
+		useEventListener(window, "focus", trigger, listenerOptions);
 	}
 	if (triggerOnRemoval) onElementRemoval(activeElement, trigger, { document });
 	trigger();
@@ -24914,8 +24925,8 @@ function useElementHover(el, options = {}) {
 		else isHovered.value = entering;
 	};
 	if (!window) return isHovered;
-	useEventListener$1(el, "mouseenter", () => toggle(true), { passive: true });
-	useEventListener$1(el, "mouseleave", () => toggle(false), { passive: true });
+	useEventListener(el, "mouseenter", () => toggle(true), { passive: true });
+	useEventListener(el, "mouseleave", () => toggle(false), { passive: true });
 	if (triggerOnRemoval) onElementRemoval(computed(() => unrefElement(el)), () => toggle(false));
 	return isHovered;
 }
@@ -24937,35 +24948,12 @@ function useFocusWithin(target, options = {}) {
 	const activeElement = useActiveElement(options);
 	if (!window || !activeElement.value) return { focused };
 	const listenerOptions = { passive: true };
-	useEventListener$1(targetElement, EVENT_FOCUS_IN, () => _focused.value = true, listenerOptions);
-	useEventListener$1(targetElement, EVENT_FOCUS_OUT, () => {
+	useEventListener(targetElement, EVENT_FOCUS_IN, () => _focused.value = true, listenerOptions);
+	useEventListener(targetElement, EVENT_FOCUS_OUT, () => {
 		var _targetElement$value$, _targetElement$value, _targetElement$value$2;
 		return _focused.value = (_targetElement$value$ = (_targetElement$value = targetElement.value) === null || _targetElement$value === void 0 || (_targetElement$value$2 = _targetElement$value.matches) === null || _targetElement$value$2 === void 0 ? void 0 : _targetElement$value$2.call(_targetElement$value, PSEUDO_CLASS_FOCUS_WITHIN)) !== null && _targetElement$value$ !== void 0 ? _targetElement$value$ : false;
 	}, listenerOptions);
 	return { focused };
-}
-/**
-* Uses event listener while the underlying component is mounted.
-* Currently there is no support for replacing the `target` element.
-*
-* @internal
-*/
-function useEventListener(target, event, callback) {
-	onMounted(() => {
-		toValue(target)?.addEventListener(event, callback);
-	});
-	onUnmounted(() => {
-		toValue(target)?.removeEventListener(event, callback);
-	});
-}
-/**
-* @public
-*/
-function useSlotUtils() {
-	const $slots = useSlots();
-	return { hasSlot(...args) {
-		return hasSlot({ $slots }, ...args);
-	} };
 }
 /**
 * Get container element from one of the following sources (in order):
@@ -25407,6 +25395,9 @@ var IPopup_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(/* @__PUR
 		}
 	},
 	emits: ["open", "close"],
+	setup() {
+		return { abortSignal: useAbortSignal() };
+	},
 	data() {
 		return {
 			teleportDisabled: false,
@@ -25467,8 +25458,8 @@ var IPopup_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(/* @__PUR
 		}
 	},
 	created() {
-		this.onWindowResizeDebounced = debounce(this.onWindowResize, 100).bind(this);
-		this.onScrollDebounced = debounce(this.onScroll, 100).bind(this);
+		this.onWindowResizeDebounced = debounce(this.onWindowResize, 100, { signal: this.abortSignal }).bind(this);
+		this.onScrollDebounced = debounce(this.onScroll, 100, { signal: this.abortSignal }).bind(this);
 	},
 	unmounted() {
 		document.removeEventListener("click", this.onDocumentClickHandler);
@@ -25736,8 +25727,9 @@ var IPopupError_default = /* @__PURE__ */ defineComponent({
 			if (event.target instanceof HTMLElement && Boolean(event.target.closest(".popup-error"))) return;
 			toggleIsOpen(__props.isOpen);
 		}
-		const debouncedOnResize = debounce(onResize, 100);
-		const debouncedOnScroll = debounce(onScroll, 100);
+		const abortSignal = useAbortSignal();
+		const debouncedOnResize = debounce(onResize, 100, { signal: abortSignal });
+		const debouncedOnScroll = debounce(onScroll, 100, { signal: abortSignal });
 		watch(() => __props.anchor, (anchorElement, _, onCleanup) => {
 			if (!anchorElement) return;
 			anchorElement.addEventListener("keyup", onKeyEsc);
@@ -25866,11 +25858,12 @@ var IPopupListbox_default = /* @__PURE__ */ defineComponent({
 		const contentRef = useTemplateRef("content");
 		const popupClasses = ["popup", "popup--overlay"];
 		const teleportTarget = computed(() => config.teleportTarget);
-		const debouncedOnResize = debounce(onResize, 100);
-		const debouncedOnScroll = debounce(onScroll, 100);
+		const abortSignal = useAbortSignal();
+		const debouncedOnResize = debounce(onResize, 100, { signal: abortSignal });
+		const debouncedOnScroll = debounce(onScroll, 100, { signal: abortSignal });
 		let guessedItemHeight = void 0;
 		let verticalSpacing = void 0;
-		useEventListener(__props.anchor, "keyup", onKeyEsc);
+		useEventListener$1(__props.anchor, "keyup", onKeyEsc);
 		watchEffect(() => {
 			if (!wrapperRef.value || __props.activeElement === void 0) return;
 			const centerPosition = __props.activeElement.offsetTop - (wrapperRef.value.getBoundingClientRect().height - __props.activeElement.getBoundingClientRect().height) / 2;
@@ -26002,10 +25995,10 @@ function useCombobox(inputRef, options, onOptionSelected) {
 		selectOption() {},
 		closeDropdown() {}
 	};
-	useEventListener(inputRef, "click", onInputClick);
-	useEventListener(inputRef, "focus", onInputFocus);
-	useEventListener(inputRef, "keydown", onInputKeyDown);
-	useEventListener(inputRef, "keyup", onInputKeyUp);
+	useEventListener$1(inputRef, "click", onInputClick);
+	useEventListener$1(inputRef, "focus", onInputFocus);
+	useEventListener$1(inputRef, "keydown", onInputKeyDown);
+	useEventListener$1(inputRef, "keyup", onInputKeyUp);
 	const dropdownId = ElementIdService.generateElementId();
 	const dropdownIsOpen = /* @__PURE__ */ ref(false);
 	const activeOptionId = ElementIdService.generateElementId();
@@ -26398,6 +26391,7 @@ var FFieldset_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
 			return renderSlotText(slots.label);
 		});
 		provide(tooltipAttachTo, useTemplateRef("tooltipAttachTo"));
+		return { abortSignal: useAbortSignal() };
 	},
 	data() {
 		return {
@@ -26458,7 +26452,7 @@ var FFieldset_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
 			return this.children.filter((child) => child.checked);
 		},
 		debouncedUpdateChildren() {
-			return debounce(this.updateCheckboxChildren.bind(this), 150);
+			return debounce(this.updateCheckboxChildren.bind(this), 150, { signal: this.abortSignal });
 		},
 		numberOfCheckboxesScreenReaderText() {
 			return this.$t("fkui.checkbox-group.count", "Grupp med {{ count }} kryssrutor", { count: String(this.children.length) });
@@ -29292,7 +29286,7 @@ var ITableText_default = /* @__PURE__ */ defineComponent({
 					elementId: String(input.id)
 				} }));
 			}
-			for (const nativeEvent of ["change", "blur"]) useEventListener$1(el, nativeEvent, () => {
+			for (const nativeEvent of ["change", "blur"]) useEventListener(el, nativeEvent, () => {
 				emitFakeValidity(nativeEvent);
 			});
 			validationFacade = {
@@ -29307,8 +29301,8 @@ var ITableText_default = /* @__PURE__ */ defineComponent({
 				},
 				dispatchComponentValidityEvent: () => void 0
 			};
-			useEventListener$1(el, "input", onPendingValidity);
-			useEventListener$1(el, "component-validity", (e) => {
+			useEventListener(el, "input", onPendingValidity);
+			useEventListener(el, "component-validity", (e) => {
 				e.stopPropagation();
 			});
 		}
@@ -31414,7 +31408,7 @@ var FSortFilterDataset_default = /* @__PURE__ */ defineComponent({
 				search: searchString.value
 			}));
 		}
-		const debouncedFilterResultset = debounce(filterResultset, 250);
+		const debouncedFilterResultset = debounce(filterResultset, 250, { signal: useAbortSignal() });
 		let tableCallbackOnSort = () => {};
 		let tableCallbackSortableColumns = () => {};
 		const { isProvided: hasSelectableRowsProvider } = useSelectableRowSource();

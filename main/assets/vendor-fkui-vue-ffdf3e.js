@@ -5794,6 +5794,27 @@ var FormatPlugin = { install(app) {
     formatter(el, value);
   });
 } };
+function useAbortSignal() {
+  const controller = new AbortController();
+  onUnmounted(() => {
+    controller.abort();
+  });
+  return controller.signal;
+}
+function useEventListener$1(target, event, callback) {
+  onMounted(() => {
+    toValue(target)?.addEventListener(event, callback);
+  });
+  onUnmounted(() => {
+    toValue(target)?.removeEventListener(event, callback);
+  });
+}
+function useSlotUtils() {
+  const $slots = useSlots();
+  return { hasSlot(...args) {
+    return hasSlot({ $slots }, ...args);
+  } };
+}
 function getDayStartOffset(days) {
   return days[0].weekDay - 1;
 }
@@ -5818,6 +5839,9 @@ var ICalendarMonthGrid_vue_vue_type_script_lang_default = /* @__PURE__ */ define
       required: false
     }
   },
+  setup() {
+    return { abortSignal: useAbortSignal() };
+  },
   data() {
     return {
       weekdays: getWeekdayNamings(),
@@ -5839,7 +5863,7 @@ var ICalendarMonthGrid_vue_vue_type_script_lang_default = /* @__PURE__ */ define
     }
   },
   mounted() {
-    this.resizeObserver = new ResizeObserver(debounce(this.onResize, 100));
+    this.resizeObserver = new ResizeObserver(debounce(this.onResize, 100, { signal: this.abortSignal }));
     this.resizeObserver.observe(this.$el);
     this.onResize();
   },
@@ -8147,7 +8171,7 @@ function unrefElement(elRef) {
   const plain = toValue(elRef);
   return (_$el = plain === null || plain === void 0 ? void 0 : plain.$el) !== null && _$el !== void 0 ? _$el : plain;
 }
-function useEventListener$1(...args) {
+function useEventListener(...args) {
   const register = (el, event, listener, options) => {
     el.addEventListener(event, listener, options);
     return () => el.removeEventListener(event, listener, options);
@@ -8278,11 +8302,11 @@ function useActiveElement(options = {}) {
       capture: true,
       passive: true
     };
-    useEventListener$1(window2, "blur", (event) => {
+    useEventListener(window2, "blur", (event) => {
       if (event.relatedTarget !== null) return;
       trigger();
     }, listenerOptions);
-    useEventListener$1(window2, "focus", trigger, listenerOptions);
+    useEventListener(window2, "focus", trigger, listenerOptions);
   }
   if (triggerOnRemoval) onElementRemoval(activeElement, trigger, { document: document2 });
   trigger();
@@ -8322,7 +8346,7 @@ function useMediaQuery(query, options = {}) {
     mediaQuery.value = window2.matchMedia(toValue(query));
     matches.value = mediaQuery.value.matches;
   });
-  useEventListener$1(mediaQuery, "change", handler, { passive: true });
+  useEventListener(mediaQuery, "change", handler, { passive: true });
   return computed(() => matches.value);
 }
 function useResizeObserver(target, callback, options = {}) {
@@ -8401,11 +8425,11 @@ function useElementBounding(target, options = {}) {
   useResizeObserver(target, update);
   watch(() => unrefElement(target), (ele) => !ele && update());
   useMutationObserver(target, update, { attributeFilter: ["style", "class"] });
-  if (windowScroll) useEventListener$1("scroll", update, {
+  if (windowScroll) useEventListener("scroll", update, {
     capture: true,
     passive: true
   });
-  if (windowResize) useEventListener$1("resize", update, { passive: true });
+  if (windowResize) useEventListener("resize", update, { passive: true });
   tryOnMounted(() => {
     if (immediate) update();
   });
@@ -8435,8 +8459,8 @@ function useElementHover(el, options = {}) {
     else isHovered.value = entering;
   };
   if (!window2) return isHovered;
-  useEventListener$1(el, "mouseenter", () => toggle(true), { passive: true });
-  useEventListener$1(el, "mouseleave", () => toggle(false), { passive: true });
+  useEventListener(el, "mouseenter", () => toggle(true), { passive: true });
+  useEventListener(el, "mouseleave", () => toggle(false), { passive: true });
   if (triggerOnRemoval) onElementRemoval(computed(() => unrefElement(el)), () => toggle(false));
   return isHovered;
 }
@@ -8451,8 +8475,8 @@ function useFocusWithin(target, options = {}) {
   const activeElement = /* @__PURE__ */ useActiveElement(options);
   if (!window2 || !activeElement.value) return { focused };
   const listenerOptions = { passive: true };
-  useEventListener$1(targetElement, EVENT_FOCUS_IN, () => _focused.value = true, listenerOptions);
-  useEventListener$1(targetElement, EVENT_FOCUS_OUT, () => {
+  useEventListener(targetElement, EVENT_FOCUS_IN, () => _focused.value = true, listenerOptions);
+  useEventListener(targetElement, EVENT_FOCUS_OUT, () => {
     var _targetElement$value$, _targetElement$value, _targetElement$value$2;
     return _focused.value = (_targetElement$value$ = (_targetElement$value = targetElement.value) === null || _targetElement$value === void 0 || (_targetElement$value$2 = _targetElement$value.matches) === null || _targetElement$value$2 === void 0 ? void 0 : _targetElement$value$2.call(_targetElement$value, PSEUDO_CLASS_FOCUS_WITHIN)) !== null && _targetElement$value$ !== void 0 ? _targetElement$value$ : false;
   }, listenerOptions);
@@ -8504,7 +8528,7 @@ function useYearSelector(options) {
     activeYear.value = currentYear.value;
     focusOnYear(activeYear.value);
   });
-  useEventListener$1(yearSelector, "keydown", (event) => {
+  useEventListener(yearSelector, "keydown", (event) => {
     if (!yearSelectorOpen.value) return;
     onKeyDown(event, {
       activeYear,
@@ -8834,20 +8858,6 @@ function _sfc_render$35(_ctx, _cache, $props, $setup, $data, $options) {
   ], 2);
 }
 var FCalendarDay_default = /* @__PURE__ */ _plugin_vue_export_helper_default(FCalendarDay_vue_vue_type_script_lang_default, [["render", _sfc_render$35]]);
-function useEventListener(target, event, callback) {
-  onMounted(() => {
-    toValue(target)?.addEventListener(event, callback);
-  });
-  onUnmounted(() => {
-    toValue(target)?.removeEventListener(event, callback);
-  });
-}
-function useSlotUtils() {
-  const $slots = useSlots();
-  return { hasSlot(...args) {
-    return hasSlot({ $slots }, ...args);
-  } };
-}
 var _hoisted_1$68 = ["id"];
 var _hoisted_2$47 = {
   key: 0,
@@ -9290,6 +9300,9 @@ var IPopup_default = /* @__PURE__ */ _plugin_vue_export_helper_default(/* @__PUR
     }
   },
   emits: ["open", "close"],
+  setup() {
+    return { abortSignal: useAbortSignal() };
+  },
   data() {
     return {
       teleportDisabled: false,
@@ -9350,8 +9363,8 @@ var IPopup_default = /* @__PURE__ */ _plugin_vue_export_helper_default(/* @__PUR
     }
   },
   created() {
-    this.onWindowResizeDebounced = debounce(this.onWindowResize, 100).bind(this);
-    this.onScrollDebounced = debounce(this.onScroll, 100).bind(this);
+    this.onWindowResizeDebounced = debounce(this.onWindowResize, 100, { signal: this.abortSignal }).bind(this);
+    this.onScrollDebounced = debounce(this.onScroll, 100, { signal: this.abortSignal }).bind(this);
   },
   unmounted() {
     document.removeEventListener("click", this.onDocumentClickHandler);
@@ -9629,8 +9642,9 @@ var IPopupError_default = /* @__PURE__ */ defineComponent({
       if (event.target instanceof HTMLElement && Boolean(event.target.closest(".popup-error"))) return;
       toggleIsOpen(__props.isOpen);
     }
-    const debouncedOnResize = debounce(onResize, 100);
-    const debouncedOnScroll = debounce(onScroll, 100);
+    const abortSignal = useAbortSignal();
+    const debouncedOnResize = debounce(onResize, 100, { signal: abortSignal });
+    const debouncedOnScroll = debounce(onScroll, 100, { signal: abortSignal });
     watch(() => __props.anchor, (anchorElement, _, onCleanup) => {
       if (!anchorElement) return;
       anchorElement.addEventListener("keyup", onKeyEsc);
@@ -9744,11 +9758,12 @@ var IPopupListbox_default = /* @__PURE__ */ defineComponent({
     const contentRef = useTemplateRef("content");
     const popupClasses = ["popup", "popup--overlay"];
     const teleportTarget = computed(() => config.teleportTarget);
-    const debouncedOnResize = debounce(onResize, 100);
-    const debouncedOnScroll = debounce(onScroll, 100);
+    const abortSignal = useAbortSignal();
+    const debouncedOnResize = debounce(onResize, 100, { signal: abortSignal });
+    const debouncedOnScroll = debounce(onScroll, 100, { signal: abortSignal });
     let guessedItemHeight = void 0;
     let verticalSpacing = void 0;
-    useEventListener(__props.anchor, "keyup", onKeyEsc);
+    useEventListener$1(__props.anchor, "keyup", onKeyEsc);
     watchEffect(() => {
       if (!wrapperRef.value || __props.activeElement === void 0) return;
       const centerPosition = __props.activeElement.offsetTop - (wrapperRef.value.getBoundingClientRect().height - __props.activeElement.getBoundingClientRect().height) / 2;
@@ -10386,10 +10401,10 @@ function useCombobox(inputRef, options, onOptionSelected) {
     closeDropdown() {
     }
   };
-  useEventListener(inputRef, "click", onInputClick);
-  useEventListener(inputRef, "focus", onInputFocus);
-  useEventListener(inputRef, "keydown", onInputKeyDown);
-  useEventListener(inputRef, "keyup", onInputKeyUp);
+  useEventListener$1(inputRef, "click", onInputClick);
+  useEventListener$1(inputRef, "focus", onInputFocus);
+  useEventListener$1(inputRef, "keydown", onInputKeyDown);
+  useEventListener$1(inputRef, "keyup", onInputKeyUp);
   const dropdownId = ElementIdService.generateElementId();
   const dropdownIsOpen = ref(false);
   const activeOptionId = ElementIdService.generateElementId();
@@ -11114,6 +11129,7 @@ var FFieldset_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent
       return renderSlotText(slots.label);
     });
     provide(tooltipAttachTo, useTemplateRef("tooltipAttachTo"));
+    return { abortSignal: useAbortSignal() };
   },
   data() {
     return {
@@ -11174,7 +11190,7 @@ var FFieldset_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent
       return this.children.filter((child) => child.checked);
     },
     debouncedUpdateChildren() {
-      return debounce(this.updateCheckboxChildren.bind(this), 150);
+      return debounce(this.updateCheckboxChildren.bind(this), 150, { signal: this.abortSignal });
     },
     numberOfCheckboxesScreenReaderText() {
       return this.$t("fkui.checkbox-group.count", "Grupp med {{ count }} kryssrutor", { count: String(this.children.length) });
@@ -13790,7 +13806,7 @@ var ITableText_default = /* @__PURE__ */ defineComponent({
           elementId: String(input.id)
         } }));
       }
-      for (const nativeEvent of ["change", "blur"]) useEventListener$1(el, nativeEvent, () => {
+      for (const nativeEvent of ["change", "blur"]) useEventListener(el, nativeEvent, () => {
         emitFakeValidity(nativeEvent);
       });
       validationFacade = {
@@ -13805,8 +13821,8 @@ var ITableText_default = /* @__PURE__ */ defineComponent({
         },
         dispatchComponentValidityEvent: () => void 0
       };
-      useEventListener$1(el, "input", onPendingValidity);
-      useEventListener$1(el, "component-validity", (e) => {
+      useEventListener(el, "input", onPendingValidity);
+      useEventListener(el, "component-validity", (e) => {
         e.stopPropagation();
       });
     }
@@ -16410,7 +16426,8 @@ var FSortFilterDataset_default = /* @__PURE__ */ defineComponent({
         alertScreenReader(searchAriaLive);
       }
     }
-    const debouncedFilterResultset = debounce(filterResultset, 250);
+    const abortSignal = useAbortSignal();
+    const debouncedFilterResultset = debounce(filterResultset, 250, { signal: abortSignal });
     let tableCallbackOnSort = () => {
     };
     let tableCallbackSortableColumns = () => {
@@ -17665,7 +17682,7 @@ function useAreaData(element) {
   const area = ref(null);
   const attachPanel = ref(null);
   const direction = ref(null);
-  useEventListener$1(computed(() => findLayoutElement(toValue(element))), "update", () => {
+  useEventListener(computed(() => findLayoutElement(toValue(element))), "update", () => {
     if (element.value) update(element.value);
   });
   watchEffect(() => {
@@ -17726,7 +17743,7 @@ var keymap = {
 };
 function useKeyboardHandler(options) {
   const { attachment, separator } = options;
-  useEventListener$1(separator, "keydown", (event) => {
+  useEventListener(separator, "keydown", (event) => {
     if (!attachment.value) return;
     const action = keymap[attachment.value][event.key];
     if (!action) return;
@@ -17744,7 +17761,7 @@ function usePointerHandler(options) {
     if (attachment.value === "top" || attachment.value === "bottom") return "horizontal";
     return "vertical";
   });
-  useEventListener$1(separator, "pointerdown", (event) => {
+  useEventListener(separator, "pointerdown", (event) => {
     const { isPrimary, button, target, pointerId } = event;
     if (!separator.value) return;
     if (!isPrimary || button !== 0 || target !== separator.value) return;
@@ -17924,7 +17941,8 @@ var FResizePane_ce_default = /* @__PURE__ */ _plugin_vue_export_helper_default(/
         current: clamp(initialSize.value, minSize.value, maxSize.value)
       };
     });
-    useEventListener(window, "resize", debounce(onResize, 20));
+    const abortSignal = useAbortSignal();
+    useEventListener$1(window, "resize", debounce(onResize, 20, { signal: abortSignal }));
     function onResize() {
       layoutSize.value = getLayoutSize();
       state.value = {
@@ -21051,7 +21069,10 @@ var FNavigationMenu_vue_vue_type_script_lang_default = /* @__PURE__ */ defineCom
   },
   emits: ["selectedRoute", "update:route"],
   setup() {
-    return { isMounted: ref(false) };
+    return {
+      isMounted: ref(false),
+      abortSignal: useAbortSignal()
+    };
   },
   data() {
     return {
@@ -21124,7 +21145,7 @@ var FNavigationMenu_vue_vue_type_script_lang_default = /* @__PURE__ */ defineCom
   },
   mounted() {
     this.isMounted = true;
-    this.resizeObserver = new ResizeObserver(debounce(this.onResize, 100));
+    this.resizeObserver = new ResizeObserver(debounce(this.onResize, 100, { signal: this.abortSignal }));
     this.resizeObserver.observe(this.$el);
     this.onResize();
   },
