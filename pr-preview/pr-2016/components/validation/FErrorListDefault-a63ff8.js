@@ -28,7 +28,7 @@ function setup(options) {
   app.mount(selector);
 }
 
-// virtual-entry:virtual:packages/vue/src/components/FErrorList/examples/FErrorListDefault.vue:FErrorListDefault-31a0d8.js
+// virtual-entry:virtual:packages/vue/src/components/FErrorList/examples/FErrorListDefault.vue:FErrorListDefault-a63ff8.js
 import { defineComponent } from "vue";
 import { FErrorList, FTextField } from "@fkui/vue";
 import { createTextVNode as _createTextVNode, resolveComponent as _resolveComponent, withCtx as _withCtx, createVNode as _createVNode, resolveDirective as _resolveDirective, openBlock as _openBlock, createBlock as _createBlock, withDirectives as _withDirectives, createElementBlock as _createElementBlock } from "vue";
@@ -52,7 +52,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
     _createVNode(_component_f_error_list, { items: _ctx.items }, {
       title: _withCtx(() => [..._cache[0] || (_cache[0] = [
         _createTextVNode(
-          " N\xE5got har blivit fel, g\xE5 till: ",
+          " N\xE5got har blivit fel. G\xE5 till: ",
           -1
           /* CACHED */
         )
@@ -101,7 +101,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
 exampleComponent.render = render;
 setup({
   rootComponent: exampleComponent,
-  selector: "#example-31a0d8"
+  selector: "#example-a63ff8"
 });
 export {
   render
