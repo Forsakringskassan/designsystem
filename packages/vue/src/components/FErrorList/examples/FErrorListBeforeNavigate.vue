@@ -27,7 +27,7 @@ export default defineComponent({
 <template>
     <div>
         <f-error-list :items :before-navigate>
-            <template #title> Kolla på felen nedan </template>
+            <template #title> Något har blivit fel. Gå till: </template>
         </f-error-list>
 
         <f-expandable-panel :expanded @toggle="expanded = !expanded">

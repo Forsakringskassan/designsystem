@@ -20,7 +20,7 @@ export default defineComponent({
 <template>
     <div>
         <f-error-list :items>
-            <template #title> Kolla på felen nedan </template>
+            <template #title> Något har blivit fel. Gå till: </template>
         </f-error-list>
 
         <f-text-field id="fornamn" v-validation.maxLength> Förnamn </f-text-field>
