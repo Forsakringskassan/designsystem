@@ -65,6 +65,18 @@ export function FExpandableParagraphSelectors(selector?: string): Readonly<{
 }>;
 
 // @public
+export function FFieldsetSelectors(selector?: string): Readonly<{
+    readonly selector: string;
+    content(): string;
+    radioButtons(): string;
+    checkboxes(): string;
+    label(): string;
+    description(): string;
+    formatDescription(): string;
+    errorMessage(): string;
+}>;
+
+// @public
 export function FLabelSelectors(selector?: string): Readonly<{
     readonly selector: string;
     description(): string;

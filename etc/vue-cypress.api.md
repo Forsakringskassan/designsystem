@@ -328,7 +328,7 @@ export class FFieldsetPageObject implements BasePageObject {
     // (undocumented)
     content(): DefaultCypressChainable;
     // (undocumented)
-    el: () => DefaultCypressChainable;
+    el(): DefaultCypressChainable;
     // (undocumented)
     label: FLabelPageObject;
     // (undocumented)
@@ -338,7 +338,7 @@ export class FFieldsetPageObject implements BasePageObject {
     // (undocumented)
     radioButton(buttonSelector: string): FRadioFieldPageObject;
     // (undocumented)
-    selector: string;
+    get selector(): string;
     // (undocumented)
     tooltip: FTooltipPageObject;
 }
