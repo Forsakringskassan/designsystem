@@ -94,9 +94,20 @@ function validLimit(limit) {
   }
   return limitAsString;
 }
-function debounce(func, delay, immediate = false) {
+function debounce(func, delay, options = {}) {
+  const { immediate = false, signal } = typeof options === "boolean" ? { immediate: options } : options;
   let timeout = null;
+  signal?.addEventListener("abort", () => {
+    if (timeout === null) {
+      return;
+    }
+    clearTimeout(timeout);
+    timeout = null;
+  }, { once: true });
   return function functionToExecute(...args) {
+    if (signal?.aborted) {
+      return;
+    }
     const timedOutFunction = () => {
       timeout = null;
       if (!immediate) {
@@ -109,7 +120,7 @@ function debounce(func, delay, immediate = false) {
     }
     timeout = setTimeout(timedOutFunction, delay);
     if (callNow) {
-      func.apply(this);
+      func.apply(this, args);
     }
   };
 }
@@ -700,8 +711,7 @@ var cloneDeep = /* @__PURE__ */ getDefaultExportFromCjs$1(lodash_clonedeepExport
 function deepClone(value) {
   return cloneDeep(value);
 }
-function flatten(src, destination, prefix = "") {
-  destination ??= {};
+function flatten(src, destination = {}, prefix = "") {
   return Object.entries(src).reduce((result, [key, data]) => {
     const nestedKey = `${prefix}${key}`;
     if (typeof data === "string") {
@@ -745,12 +755,12 @@ function validChecksum(value) {
 }
 var TWELVE_HOURS = 12 * 60 * 60;
 function setCookie(options) {
-  const { name, value, keepAnyExistingCookie, timeLimitSeconds } = options;
+  const { name, value, keepAnyExistingCookie, timeLimitSeconds = TWELVE_HOURS } = options;
   const shouldKeepTheExistingCookie = keepAnyExistingCookie && findCookie(name);
   if (shouldKeepTheExistingCookie) {
     return;
   }
-  const timeout = timeLimitSeconds ?? TWELVE_HOURS;
+  const timeout = timeLimitSeconds;
   const cookieString = `${name}=${encodeURIComponent(value)}; path=/; max-age=${String(timeout)};`;
   document.cookie = cookieString;
 }
@@ -1255,17 +1265,18 @@ var Weekday;
     }
   ]
 });
+var NBSP = "\xA0";
 var ISO8601_YYYY_MM_DD = "YYYY-MM-DD";
 var formatter = {
   [Locale.SWEDISH]: {
-    [DateFormat.FULL]: "dddd\xA0D\xA0MMMM\xA0YYYY",
-    [DateFormat.LONG]: "D\xA0MMMM\xA0YYYY",
+    [DateFormat.FULL]: `dddd${NBSP}D${NBSP}MMMM${NBSP}YYYY`,
+    [DateFormat.LONG]: `D${NBSP}MMMM${NBSP}YYYY`,
     [DateFormat.ISO8601]: ISO8601_YYYY_MM_DD,
     [DateFormat.YYYYMMDD]: "YYYYMMDD"
   },
   [Locale.ENGLISH]: {
-    [DateFormat.FULL]: "dddd,\xA0D\xA0MMMM\xA0YYYY",
-    [DateFormat.LONG]: "D\xA0MMMM\xA0YYYY",
+    [DateFormat.FULL]: `dddd,${NBSP}D${NBSP}MMMM${NBSP}YYYY`,
+    [DateFormat.LONG]: `D${NBSP}MMMM${NBSP}YYYY`,
     [DateFormat.ISO8601]: ISO8601_YYYY_MM_DD,
     [DateFormat.YYYYMMDD]: "YYYYMMDD"
   }
@@ -1744,11 +1755,11 @@ function resolveCentury(year, month, day, hasPlus, now) {
   if (year > nowYear || year === nowYear && !hasPlus && `${month}${day}` > nowMonthDay) {
     subtractCenturies += 1;
   }
-  return (Number(nowCentury) - subtractCenturies).toString();
+  return String(Number(nowCentury) - subtractCenturies);
 }
 var PERSONNUMMER_REGEXP = /^(?<century>\d{2})?(?<year>\d{2})(?<month>\d{2})(?<day>\d{2})(?<sign>[+-])?(?<check>\d{4})$/;
 function getDayWithoutSamordning(day) {
-  return (Number(day) % 60).toString().padStart(2, "0");
+  return String(Number(day) % 60).padStart(2, "0");
 }
 function getPersonnummerString(century, year, month, day, check) {
   return `${century}${year}${month}${day}-${check}`;
@@ -2245,10 +2256,7 @@ var ValidationErrorMessageBuilder = class _ValidationErrorMessageBuilder {
   static create() {
     return new _ValidationErrorMessageBuilder();
   }
-  validatorMessageMap;
-  constructor() {
-    this.validatorMessageMap = {};
-  }
+  validatorMessageMap = {};
   /**
    * Map the validator name message towards an error message.
    *
@@ -2925,8 +2933,9 @@ var dateFormatValidator = {
     return Boolean(normalized);
   }
 };
+var MINUS_SIGN = "\u2212";
 function createNumberRegexp(minDecimals = 0, maxDecimals = 2) {
-  return new RegExp(`^([-\u2212]?[0-9]+)([,.][0-9]{${String(minDecimals)},${String(maxDecimals)}})(?<![,.])$`);
+  return new RegExp(`^([-${MINUS_SIGN}]?[0-9]+)([,.][0-9]{${String(minDecimals)},${String(maxDecimals)}})(?<![,.])$`);
 }
 var decimalValidator = {
   name: "decimal",

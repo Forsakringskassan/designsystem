@@ -23632,11 +23632,11 @@ var init_chunk_QDWOWVBQ = __esm({
       return str2.split("#br#");
     }, "getRows");
     setupDompurifyHooksIfNotSetup = /* @__PURE__ */ (() => {
-      let setup2 = false;
+      let setup = false;
       return () => {
-        if (!setup2) {
+        if (!setup) {
           setupDompurifyHooks();
-          setup2 = true;
+          setup = true;
         }
       };
     })();
@@ -36946,11 +36946,11 @@ var init_baseClone = __esm({
   }
 });
 function mergeWith(object4, ...otherArgs) {
-  const sources = otherArgs.slice(0, -1);
+  const sources2 = otherArgs.slice(0, -1);
   const merge7 = otherArgs[otherArgs.length - 1];
   let result = object4;
-  for (let i4 = 0; i4 < sources.length; i4++) {
-    const source = sources[i4];
+  for (let i4 = 0; i4 < sources2.length; i4++) {
+    const source = sources2[i4];
     result = mergeWithDeep(result, source, merge7, /* @__PURE__ */ new Map());
   }
   return result;
@@ -37019,8 +37019,8 @@ var init_noop = __esm({
   "node_modules/es-toolkit/dist/function/noop.mjs"() {
   }
 });
-function merge3(object4, ...sources) {
-  return mergeWith(object4, ...sources, noop4);
+function merge3(object4, ...sources2) {
+  return mergeWith(object4, ...sources2, noop4);
 }
 var init_merge2 = __esm({
   "node_modules/es-toolkit/dist/compat/object/merge.mjs"() {
@@ -52058,16 +52058,16 @@ var init_isIterateeCall = __esm({
   }
 });
 function createAssigner(assigner) {
-  return baseRest_default(function(object4, sources) {
-    var index2 = -1, length2 = sources.length, customizer = length2 > 1 ? sources[length2 - 1] : void 0, guard = length2 > 2 ? sources[2] : void 0;
+  return baseRest_default(function(object4, sources2) {
+    var index2 = -1, length2 = sources2.length, customizer = length2 > 1 ? sources2[length2 - 1] : void 0, guard = length2 > 2 ? sources2[2] : void 0;
     customizer = assigner.length > 3 && typeof customizer == "function" ? (length2--, customizer) : void 0;
-    if (guard && isIterateeCall_default(sources[0], sources[1], guard)) {
+    if (guard && isIterateeCall_default(sources2[0], sources2[1], guard)) {
       customizer = length2 < 3 ? void 0 : customizer;
       length2 = 1;
     }
     object4 = Object(object4);
     while (++index2 < length2) {
-      var source = sources[index2];
+      var source = sources2[index2];
       if (source) {
         assigner(object4, source, index2, customizer);
       }
@@ -54511,16 +54511,16 @@ var init_defaults3 = __esm({
     init_keysIn();
     objectProto17 = Object.prototype;
     hasOwnProperty15 = objectProto17.hasOwnProperty;
-    defaults = baseRest_default(function(object4, sources) {
+    defaults = baseRest_default(function(object4, sources2) {
       object4 = Object(object4);
       var index2 = -1;
-      var length2 = sources.length;
-      var guard = length2 > 2 ? sources[2] : void 0;
-      if (guard && isIterateeCall_default(sources[0], sources[1], guard)) {
+      var length2 = sources2.length;
+      var guard = length2 > 2 ? sources2[2] : void 0;
+      if (guard && isIterateeCall_default(sources2[0], sources2[1], guard)) {
         length2 = 1;
       }
       while (++index2 < length2) {
-        var source = sources[index2];
+        var source = sources2[index2];
         var props = keysIn_default(source);
         var propsIndex = -1;
         var propsLength = props.length;
@@ -154144,14 +154144,14 @@ function greedyFAS(g2, weightFn) {
 }
 function doGreedyFAS(g2, buckets, zeroIdx) {
   var results = [];
-  var sources = buckets[buckets.length - 1];
+  var sources2 = buckets[buckets.length - 1];
   var sinks = buckets[0];
   var entry;
   while (g2.nodeCount()) {
     while (entry = sinks.dequeue()) {
       removeNode(g2, buckets, zeroIdx, entry);
     }
-    while (entry = sources.dequeue()) {
+    while (entry = sources2.dequeue()) {
       removeNode(g2, buckets, zeroIdx, entry);
     }
     if (g2.nodeCount()) {
@@ -171886,7 +171886,7 @@ function runValidatedFallback({
     reason
   });
 }
-function sparseSameContainerRoute(plan, sources, targets, source, target, legacyRoute, result, context, searchWorkspace, overlayScratch, options2, pairRoutes, occupied) {
+function sparseSameContainerRoute(plan, sources2, targets, source, target, legacyRoute, result, context, searchWorkspace, overlayScratch, options2, pairRoutes, occupied) {
   const fallbackReason = context.fallbackContainers.get(plan.lcaContainerId);
   if (fallbackReason) {
     return runValidatedFallback({
@@ -171902,7 +171902,7 @@ function sparseSameContainerRoute(plan, sources, targets, source, target, legacy
   if (!topology) {
     throw gridError("GRID_ROUTE_NOT_FOUND", `Missing routing topology "${plan.lcaContainerId}"`);
   }
-  if (sources.length === 0 || targets.length === 0) {
+  if (sources2.length === 0 || targets.length === 0) {
     if (context.metrics) {
       context.metrics.routesImpossible++;
     }
@@ -171914,7 +171914,7 @@ function sparseSameContainerRoute(plan, sources, targets, source, target, legacy
   }
   let best;
   let searchCap;
-  const pairs2 = sources.flatMap(
+  const pairs2 = sources2.flatMap(
     (sourceCandidate) => targets.map((targetCandidate) => {
       const pairRank = sourceCandidate.rank * targets.length + targetCandidate.rank;
       const [length2, bends] = endpointPairLowerBound(sourceCandidate, targetCandidate);
@@ -180101,15 +180101,15 @@ function defineSwitchSet(params) {
 }
 function defineSourceFunction(params) {
   return function sourceImpl2(selector2) {
-    var sources = [];
+    var sources2 = [];
     for (var i4 = 0; i4 < this.length; i4++) {
       var ele = this[i4];
       var src = ele._private[params.attr];
       if (src) {
-        sources.push(src);
+        sources2.push(src);
       }
     }
-    return this.spawn(sources, true).filter(selector2);
+    return this.spawn(sources2, true).filter(selector2);
   };
 }
 function defineEdgesWithFunction(params) {
@@ -313541,45 +313541,16 @@ var init_pegDiagram_D4NLKWP3 = __esm({
     };
   }
 });
-function getElements(element3) {
-  const root4 = element3.closest(".code-preview");
-  const preview = root4.querySelector(".code-preview__preview");
-  const markup = root4.querySelector(".code-preview__markup");
-  const expand3 = root4.querySelector(".code-preview__expand");
-  return {
-    root: root4,
-    preview,
-    markup,
-    expand: expand3
-  };
-}
 function toggleMarkup(button) {
-  const { expand: expand3, markup } = getElements(button);
-  const isOpen = !expand3.classList.contains("animate-expand");
-  expand3.hidden = false;
-  const rect2 = markup.getBoundingClientRect();
-  if (isOpen) {
-    button.setAttribute("aria-expanded", "false");
-    expand3.style.height = `${String(rect2.height)}px`;
-    expand3.classList.add("animate-expand");
-    expand3.classList.add("animate-expand--expanded");
-    queueMicrotask(() => {
-      expand3.classList.remove("animate-expand--expanded");
-      expand3.style.height = "0px";
-    });
-    setTimeout(() => {
-      expand3.hidden = true;
-    }, 500);
-  } else {
-    button.setAttribute("aria-expanded", "true");
-    expand3.style.height = `${String(rect2.height)}px`;
-    expand3.classList.add("animate-expand");
-    expand3.classList.add("animate-expand--expanded");
-    setTimeout(() => {
-      expand3.classList.remove("animate-expand");
-      expand3.classList.remove("animate-expand--expanded");
-      expand3.style.height = "";
-    }, 500);
+  const panel = button.closest(".code-preview")?.querySelector(".code-preview__expand");
+  if (!panel) {
+    return;
+  }
+  panel.hidden = !panel.hidden;
+  button.setAttribute("aria-expanded", String(!panel.hidden));
+  const label = button.lastChild;
+  if (label instanceof Text) {
+    label.data = panel.hidden ? "Visa kod" : "D\xF6lj kod";
   }
 }
 var svgNamespace = "http://www.w3.org/2000/svg";
@@ -315521,27 +315492,70 @@ var mermaid = {
   getRegisteredDiagramsMetadata
 };
 var mermaid_default = mermaid;
-mermaid_default.initialize({
-  startOnLoad: true,
-  themeVariables: {
-    git0: "#116a3e",
-    git1: "#88b49f",
-    git2: "#88b49f",
-    git3: "#88b49f",
-    git4: "#88b49f",
-    git5: "#88b49f",
-    git6: "#88b49f",
-    git7: "#88b49f",
-    gitBranchLabel0: "#ffffff",
-    gitBranchLabel1: "#ffffff",
-    gitBranchLabel2: "#ffffff",
-    gitBranchLabel3: "#ffffff",
-    gitBranchLabel4: "#ffffff",
-    gitBranchLabel5: "#ffffff",
-    gitBranchLabel6: "#ffffff",
-    gitBranchLabel7: "#ffffff",
-    commitLabelFontSize: "16px"
+function onContentReady(callback) {
+  const { readyState } = document;
+  if (readyState === "complete" || readyState === "interactive") {
+    queueMicrotask(callback);
+  } else {
+    document.addEventListener("DOMContentLoaded", callback);
   }
+}
+var darkPreference = window.matchMedia("(prefers-color-scheme: dark)");
+var sources = /* @__PURE__ */ new WeakMap();
+var rendering = Promise.resolve();
+var activeDarkMode;
+function isDarkMode() {
+  const colorSchemes = new Set(
+    getComputedStyle(document.documentElement).colorScheme.split(" ")
+  );
+  return colorSchemes.has("dark") && (!colorSchemes.has("light") || darkPreference.matches);
+}
+async function renderAfter(previous) {
+  await previous;
+  const darkMode = isDarkMode();
+  const themeChanged = darkMode !== activeDarkMode;
+  if (themeChanged) {
+    const theme = darkMode ? "redux-dark-color" : "redux-color";
+    mermaid_default.initialize({
+      startOnLoad: false,
+      theme: darkMode ? "dark" : "default",
+      darkMode,
+      block: { theme },
+      flowchart: { theme },
+      gitGraph: { theme },
+      themeVariables: {
+        dropShadow: "none",
+        ...darkMode && { useGradient: false },
+        commitLabelFontSize: "16px"
+      }
+    });
+    activeDarkMode = darkMode;
+  }
+  const nodes5 = [];
+  for (const diagram38 of document.querySelectorAll(".mermaid")) {
+    if (diagram38.dataset.processed) {
+      const source = sources.get(diagram38);
+      if (!themeChanged || source === void 0) {
+        continue;
+      }
+      diagram38.innerHTML = source;
+      delete diagram38.dataset.processed;
+    }
+    sources.set(diagram38, diagram38.innerHTML);
+    nodes5.push(diagram38);
+  }
+  if (nodes5.length > 0) {
+    await mermaid_default.run({ nodes: nodes5, suppressErrors: true });
+  }
+}
+function renderDiagrams() {
+  rendering = renderAfter(rendering);
+}
+onContentReady(renderDiagrams);
+window.addEventListener("docs:navigation", renderDiagrams);
+darkPreference.addEventListener("change", renderDiagrams);
+new MutationObserver(renderDiagrams).observe(document.documentElement, {
+  attributes: true
 });
 function forceReflow(element3) {
   element3.style.display = "none";
@@ -315569,35 +315583,10 @@ function closeNested(event3) {
   }
   forceReflow(parentList);
 }
-function initCloseDetailMenu() {
-  const mobileNav = document.querySelector(
-    ".docs-mobile-nav-wrapper"
-  );
-  if (!mobileNav) {
-    return;
-  }
-  mobileNav.addEventListener(
-    "toggle",
-    ({ target }) => {
-      closeNested(target);
-    },
-    {
-      capture: true
-    }
-  );
-}
 var style3 = getComputedStyle(document.documentElement);
 var BREAKPOINT_SMALL = style3.getPropertyValue("--docs-breakpoint-sm");
 var BREAKPOINT_MEDIUM = style3.getPropertyValue("--docs-breakpoint-md");
 var BREAKPOINT_LARGE = style3.getPropertyValue("--docs-breakpoint-lg");
-function onContentReady(callback) {
-  const { readyState } = document;
-  if (readyState === "complete" || readyState === "interactive") {
-    queueMicrotask(callback);
-  } else {
-    document.addEventListener("DOMContentLoaded", callback);
-  }
-}
 function tableOfContents(toc, headings) {
   function visibilityChange(entries2) {
     for (const { target, isIntersecting } of entries2) {
@@ -315776,7 +315765,6 @@ function replaceContentOnClick(toggle2, link3) {
       heading.setAttribute("tabindex", "-1");
       heading.focus();
     }
-    mermaid_default.contentLoaded();
     toggle2.checked = false;
   });
 }
@@ -315872,130 +315860,12 @@ if (banner) {
     }
   });
 }
-function parsePx(value3, defaultValue) {
-  const parsed = Number(value3.replace("px", ""));
-  if (Number.isNaN(parsed)) {
-    return defaultValue;
-  }
-  return parsed;
-}
-function getContentWidth(header2) {
-  const style4 = window.getComputedStyle(header2);
-  const headerPaddingLeft = parsePx(style4.paddingLeft, 0);
-  const headerPaddingRight = parsePx(style4.paddingRight, 0);
-  const { width: width3 } = header2.getBoundingClientRect();
-  return width3 - (headerPaddingLeft + headerPaddingRight);
-}
-function getTopnavMaxWidht(right3) {
-  const rightSlot = right3.querySelector(".docs-page-header__right-slot");
-  const rightSlotWidth = rightSlot ? rightSlot.getBoundingClientRect().width : 0;
-  const rightWidth = right3.getBoundingClientRect().width;
-  const rightStyle = getComputedStyle(right3);
-  const rightGap = parsePx(rightStyle.gap, 0);
-  return rightWidth - rightSlotWidth - rightGap;
-}
-function getMenuItemsWidth(items) {
-  if (items.length === 0) {
-    return 0;
-  }
-  const totalItemsWidth = items.reduce(
-    (total, item) => total + item.scrollWidth,
-    0
-  );
-  const parent4 = items[0].parentElement;
-  let totalGapWidth = 0;
-  if (parent4) {
-    const parentStyle = getComputedStyle(parent4);
-    const itemGap = parsePx(parentStyle.columnGap || parentStyle.gap, 0);
-    totalGapWidth = itemGap * (items.length - 1);
-  }
-  return totalItemsWidth + totalGapWidth;
-}
-function setMenuItemVisibility(items, visible) {
-  const visibility = visible ? "visible" : "hidden";
-  for (const item of items) {
-    item.style.visibility = visibility;
-  }
-}
-function checkLayout(nav) {
-  const header2 = document.querySelector(
-    "header .docs-page-header"
-  );
-  const left3 = document.querySelector(".docs-page-header__left");
-  const right3 = document.querySelector(
-    ".docs-page-header__right"
-  );
-  const menuItems = Array.from(
-    nav.querySelectorAll(".docs-topnav__item")
-  );
-  header2.classList.remove("is-multi-row", "is-single-row");
-  document.body.classList.remove("is-mobile");
-  setMenuItemVisibility(menuItems, true);
-  const leftWidth = left3.getBoundingClientRect().width;
-  const rightWidth = right3.getBoundingClientRect().width;
-  const headerWidth = getContentWidth(header2);
-  const headerStyle = getComputedStyle(header2);
-  const headerGap = parsePx(headerStyle.gap, 0);
-  const totalNeeded = leftWidth + headerGap + rightWidth;
-  const headerFit = totalNeeded <= headerWidth;
-  header2.classList.toggle("is-multi-row", !headerFit);
-  header2.classList.toggle("is-single-row", headerFit);
-  if (headerFit) {
-    return;
-  }
-  const topnavMaxWidth = getTopnavMaxWidht(right3);
-  const topnavWidth = getMenuItemsWidth(menuItems);
-  const topnavFit = topnavWidth < topnavMaxWidth;
-  document.body.classList.toggle("is-mobile", !topnavFit);
-  setMenuItemVisibility(menuItems, topnavFit);
-}
-function headerLayoutDetector(nav) {
-  const resizeObserver = new ResizeObserver(() => {
-    const nav2 = document.querySelector("#docs-topnav");
-    if (nav2) {
-      checkLayout(nav2);
-    }
-  });
-  document.documentElement.classList.remove("loading");
-  resizeObserver.observe(document.body);
-  window.addEventListener("docs:navigation", () => {
-    const nav2 = document.querySelector("#docs-topnav");
-    if (nav2) {
-      checkLayout(nav2);
-    }
-  });
-  checkLayout(nav);
-}
-function getElementsRefs() {
-  const nav = document.querySelector("#docs-topnav");
-  if (!nav) {
-    return;
-  }
-  return {
-    nav
-  };
-}
-function setup() {
-  const refs = getElementsRefs();
-  if (!refs) {
-    return;
-  }
-  return refs;
-}
-onContentReady(() => {
-  const newRefs = setup();
-  if (!newRefs) {
-    return;
-  }
-  headerLayoutDetector(newRefs.nav);
-  initCloseDetailMenu();
-});
 function setupOverflow(tablistWrapper, tabList) {
   const leftButton = createOverflowArrowButton("left");
   leftButton.addEventListener("click", () => {
     scrollWithOverflowButton(tabList, "left");
   });
-  tablistWrapper.insertBefore(leftButton, tablistWrapper.firstChild);
+  tablistWrapper.prepend(leftButton);
   const rightButton = createOverflowArrowButton("right");
   rightButton.addEventListener("click", () => {
     scrollWithOverflowButton(tabList, "right");

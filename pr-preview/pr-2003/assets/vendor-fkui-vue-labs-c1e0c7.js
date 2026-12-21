@@ -1,5 +1,5 @@
 // packages/vue-labs/dist/esm/index.esm.js
-import { computed, createBlock, createCommentVNode, createElementBlock, createElementVNode, createTextVNode, createVNode, defineComponent, guardReactiveProps, normalizeClass, normalizeProps, openBlock, ref, renderSlot, resolveDirective, toDisplayString, unref, withCtx, withDirectives } from "vue";
+import { computed, createBlock, createCommentVNode, createElementBlock, createElementVNode, createTextVNode, createVNode, defineComponent, guardReactiveProps, normalizeClass, normalizeProps, onUnmounted, openBlock, ref, renderSlot, resolveDirective, toDisplayString, unref, withCtx, withDirectives } from "vue";
 import { TranslationService, ValidationService, alertScreenReader, debounce, isEmpty, isSet, stripWhitespace } from "@fkui/logic";
 import { EventBus, FButton, FFileItem, FFileSelector, FIcon, FTextField, TranslationMixin, useTextFieldSetup, useTranslate } from "@fkui/vue";
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
@@ -3373,7 +3373,11 @@ var XSortFilterDatasetNg_default = /* @__PURE__ */ defineComponent({
     const props = __props;
     const filtered = ref(props.filter(props.data));
     const result = ref(props.data);
-    const debouncedUpdate = debounce(update, 250);
+    const abortController = new AbortController();
+    const debouncedUpdate = debounce(update, 250, { signal: abortController.signal });
+    onUnmounted(() => {
+      abortController.abort();
+    });
     function update() {
       filtered.value = props.filter(props.data);
       result.value = props.sort(filtered.value);
@@ -3458,9 +3462,9 @@ function hoursMinutesStringToMinutes(valueString, extraForgiving = false) {
   const totalMinutes = hours * 60 + minutes;
   return !Number.isNaN(totalMinutes) ? totalMinutes : void 0;
 }
-function minutesToHoursMinutesString(value) {
+function minutesToHoursMinutesString(value = NaN) {
   let valueString = "";
-  const safeValue = value !== null && value !== void 0 ? value : NaN;
+  const safeValue = value;
   if (!Number.isNaN(safeValue)) {
     const { hours, minutes } = minutesToObject(safeValue);
     valueString = [hours, minutes].map((value2) => String(value2).padStart(2, "0")).join(":");
