@@ -21,4 +21,16 @@ module.exports = [
 
     /* FDialogueTree uses aria-label on ul element */
     ".dialogue-tree__list",
+
+    /* FRadioButton uses aria-invalid despite being deprecated in ARIA 1.2 */
+    ".radio-button__input[aria-invalid]",
+
+    /* FCard with validation uses aria invalid despite being deprecated in ARIA 1.2 */
+    ".card[aria-invalid]",
+
+    /* FModal does not specify accessible name on dialog */
+    ".modal__outer-container[role=dialog]",
+
+    /* FLayoutLeftPanel sets aria-expanded on element which cannot have aria-expanded */
+    ".layout-navigation__navigation[aria-expanded]",
 ];

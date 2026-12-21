@@ -179,6 +179,7 @@ watchEffect(() => {
 </script>
 
 <template>
+    <!-- html-validate-disable-next no-deprecated-aria-attr -- aria does not yet provide an alternative -->
     <td
         v-if="column.editable(row)"
         :id="cellId"
