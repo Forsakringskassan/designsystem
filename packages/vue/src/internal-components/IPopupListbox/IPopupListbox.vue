@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onUnmounted, useTemplateRef, watch, watchEffect } from "vue";
 import { debounce } from "@fkui/logic";
-import { useEventListener } from "../../composables";
+import { useAbortSignal, useEventListener } from "../../composables";
 import { config } from "../../config";
 import { getAbsolutePosition } from "../../utils";
 import { computeListboxRect } from "./compute-listbox-rect";
@@ -28,8 +28,9 @@ const contentRef = useTemplateRef<HTMLElement>("content");
 const teleportDisabled = false;
 const popupClasses = ["popup", "popup--overlay"];
 const teleportTarget = computed(() => config.teleportTarget);
-const debouncedOnResize = debounce(onResize, 100);
-const debouncedOnScroll = debounce(onScroll, 100);
+const abortSignal = useAbortSignal();
+const debouncedOnResize = debounce(onResize, 100, { signal: abortSignal });
+const debouncedOnScroll = debounce(onScroll, 100, { signal: abortSignal });
 let guessedItemHeight: number | undefined = undefined;
 let verticalSpacing: number | undefined = undefined;
 
