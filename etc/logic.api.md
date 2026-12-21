@@ -84,6 +84,7 @@ export function debounce<TThis, TArgs extends unknown[], TReturn>(this: TThis, f
 // @public
 export interface DebounceOptions {
     immediate?: boolean;
+    signal?: AbortSignal;
 }
 
 // @public (undocumented)
