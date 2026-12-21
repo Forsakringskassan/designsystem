@@ -39,17 +39,10 @@ $fk-logo-large: "fk-logo-primary-large.svg";
     background: var(--value);
     width: 1.4em;
     height: 1.4em;
+    border: 1px solid var(--fkds-color-border-primary);
     border-radius: 0.25rem;
     vertical-align: text-bottom;
     margin-right: 0.25rem;
-
-    @media (prefers-color-scheme: light) {
-        border: 1px solid black;
-    }
-
-    @media (prefers-color-scheme: dark) {
-        border: 1px solid white;
-    }
 }
 
 .color-table__term {
@@ -71,18 +64,15 @@ $fk-logo-large: "fk-logo-primary-large.svg";
 .support-table {
     .table__row {
         &.obsolete {
-            background: #f7dcdc;
-            color: #1b1e23;
+            background: var(--fkds-color-feedback-background-negative);
         }
 
         &.supported {
-            background: #fff5db;
-            color: #1b1e23;
+            background: var(--fkds-color-feedback-background-warning);
         }
 
         &.active {
-            background: #dbe9e2;
-            color: #1b1e23;
+            background: var(--fkds-color-feedback-background-positive);
         }
     }
 }
