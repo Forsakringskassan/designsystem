@@ -27,12 +27,39 @@ jobs:
                   node-version: 22.x
             - name: Install dependencies
               run: npm ci
+            - name: Point playground to PR packages
+              if: github.event.action != 'closed'
+              run: |
+                  owner="${GITHUB_REPOSITORY_OWNER,,}"
+                  repo="${GITHUB_REPOSITORY#*/}"
+                  node scripts/pr-preview-playground.mjs "https://${owner}.github.io/${repo}/pr-preview/pr-${{ github.event.number }}/"
             - name: Build documentation
               if: github.event.action != 'closed'
               uses: ./.github/actions/build-docs
               with:
                   example-apps: true
                   sandbox: true
+            - name: Get playground URL
+              id: playground
+              if: github.event.action != 'closed'
+              run: |
+                  url="$(grep -oP 'href="\Khttps://play\.vuejs\.org/[^"]+' public/index.html | head -n 1)"
+                  if [ -z "${url}" ]; then
+                      echo "::error::Playground link not found in public/index.html"
+                      exit 1
+                  fi
+                  echo "url=${url}" >> "${GITHUB_OUTPUT}"
+            - name: Copy packages for playground
+              if: github.event.action != 'closed'
+              run: |
+                  mkdir -p public/packages/{vue,vue-labs,logic,date,theme-default,design,icon-lib-default}
+                  cp packages/vue/dist/esm/index.esm.js public/packages/vue/
+                  cp packages/vue-labs/dist/esm/index.esm.js public/packages/vue-labs/
+                  cp packages/logic/dist/esm/index.js public/packages/logic/
+                  cp packages/date/dist/esm/index.js public/packages/date/
+                  cp packages/theme-default/dist/theme-light.css public/packages/theme-default/
+                  cp packages/design/lib/fkui.css public/packages/design/
+                  cp packages/icon-lib-default/dist/f/injectSpritesheet.js public/packages/icon-lib-default/
             - uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1
               id: preview
               with:
@@ -56,6 +83,7 @@ jobs:
                       | Dokumentation | ${{ steps.preview.outputs.preview-url }} |
                       | Vue Sandbox | ${{ steps.preview.outputs.preview-url }}vue-sandbox |
                       | Applikationsmall | ${{ steps.preview.outputs.preview-url }}examples/page-layout |
+                      | Vue Playground | [Öppna Vue Playground med paketen från denna PR](${{ steps.playground.outputs.url }}) |
 
                       Exempel för testning:
 
