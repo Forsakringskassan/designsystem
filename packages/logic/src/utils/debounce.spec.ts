@@ -1,4 +1,4 @@
-import { type Mock, beforeEach, expect, it, vi } from "vitest";
+import { type Mock, beforeEach, describe, expect, it, vi } from "vitest";
 import { debounce } from "./debounce";
 
 let func: Mock;
@@ -111,4 +111,89 @@ it("should call function with latest arguments and `this` after delay", () => {
     expect(spy).toHaveBeenCalledTimes(1);
     expect(spy).toHaveBeenCalledWith("second");
     expect(receivedThis).toBe(context);
+});
+
+describe("signal", () => {
+    it("should not call function when aborted before delay", () => {
+        expect.assertions(1);
+        vi.useFakeTimers();
+
+        const controller = new AbortController();
+        const debounced = debounce(func, 100, { signal: controller.signal });
+
+        debounced();
+        vi.advanceTimersByTime(50);
+        controller.abort();
+        vi.advanceTimersByTime(100);
+        expect(func).not.toHaveBeenCalled();
+    });
+
+    it("should ignore calls after being aborted", () => {
+        expect.assertions(1);
+        vi.useFakeTimers();
+
+        const controller = new AbortController();
+        const debounced = debounce(func, 100, { signal: controller.signal });
+
+        controller.abort();
+        debounced();
+        vi.advanceTimersByTime(100);
+        expect(func).not.toHaveBeenCalled();
+    });
+
+    it("should ignore calls after being aborted with immediate set", () => {
+        expect.assertions(1);
+        vi.useFakeTimers();
+
+        const controller = new AbortController();
+        const debounced = debounce(func, 100, {
+            immediate: true,
+            signal: controller.signal,
+        });
+
+        controller.abort();
+        debounced();
+        vi.advanceTimersByTime(100);
+        expect(func).not.toHaveBeenCalled();
+    });
+
+    it("should never call function when signal is already aborted", () => {
+        expect.assertions(1);
+        vi.useFakeTimers();
+
+        const debounced = debounce(func, 100, { signal: AbortSignal.abort() });
+
+        debounced();
+        vi.advanceTimersByTime(100);
+        expect(func).not.toHaveBeenCalled();
+    });
+
+    it("should be a no-op to abort when nothing is pending", () => {
+        expect.assertions(2);
+        vi.useFakeTimers();
+
+        const controller = new AbortController();
+        const debounced = debounce(func, 100, { signal: controller.signal });
+
+        debounced();
+        vi.advanceTimersByTime(100);
+        expect(func).toHaveBeenCalledTimes(1);
+
+        expect(() => {
+            controller.abort();
+        }).not.toThrow();
+    });
+
+    it("should call function as usual when signal is not aborted", () => {
+        expect.assertions(1);
+        vi.useFakeTimers();
+
+        const controller = new AbortController();
+        const debounced = debounce(func, 100, { signal: controller.signal });
+
+        debounced();
+        debounced();
+        vi.advanceTimersByTime(100);
+        expect(func).toHaveBeenCalledTimes(1);
+    });
 });

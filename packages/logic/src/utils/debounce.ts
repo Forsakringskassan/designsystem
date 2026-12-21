@@ -11,6 +11,12 @@ export interface DebounceOptions {
      * Default is `false`.
      */
     immediate?: boolean;
+
+    /**
+     * Signal used to cancel the debounced function. When aborted, any pending
+     * call is cleared and all later calls are ignored.
+     */
+    signal?: AbortSignal;
 }
 
 /**
@@ -39,6 +45,21 @@ export interface DebounceOptions {
  *
  * This will call the `computationalHeavyFunction` once BEFORE the resize-event has finished,
  * and thereafter will not be able to be called again until the timeout has finished
+ *
+ * Example with cancellation:
+ *
+ * ```
+ *    const controller = new AbortController();
+ *    const debounced = debounce(computationalHeavyFunction, 1000, {
+ *        signal: controller.signal,
+ *    });
+ *
+ *    // later, e.g. when the component is unmounted
+ *    controller.abort();
+ * ```
+ *
+ * Aborting the signal clears any pending call and all later calls to the debounced
+ * function are ignored.
  *
  * @public
  * @param func - Function to be debounced.
@@ -77,11 +98,27 @@ export function debounce<TThis, TArgs extends unknown[], TReturn>(
     delay: number,
     options: DebounceOptions | boolean = {},
 ): (...args: TArgs) => void {
-    const { immediate = false } =
+    const { immediate = false, signal }: DebounceOptions =
         typeof options === "boolean" ? { immediate: options } : options;
     let timeout: ReturnType<typeof setTimeout> | null = null;
 
+    signal?.addEventListener(
+        "abort",
+        () => {
+            if (timeout === null) {
+                return;
+            }
+            clearTimeout(timeout);
+            timeout = null;
+        },
+        { once: true },
+    );
+
     return function functionToExecute(this: TThis, ...args: TArgs): void {
+        if (signal?.aborted) {
+            return;
+        }
+
         const timedOutFunction = (): void => {
             timeout = null;
             if (!immediate) {
