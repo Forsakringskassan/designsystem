@@ -22749,7 +22749,7 @@ var XPersonPanel_default = /* @__PURE__ */ defineComponent({
 });
 // ../../node_modules/vue-router/dist/injectionSymbols-2bf5de2c.js
 /*!
-* vue-router v5.7.2
+* vue-router v5.7.5
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -22856,7 +22856,7 @@ var routerViewLocationKey = Symbol("");
 var routerViewOnRouteRenderedKey = Symbol("");
 // ../../node_modules/vue-router/dist/typeGuards-a487bc08.js
 /*!
-* vue-router v5.7.2
+* vue-router v5.7.5
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -23068,6 +23068,7 @@ function isSameRouteLocation(stringifyQuery, a, b) {
 *
 * @param a - first {@link RouteRecord}
 * @param b - second {@link RouteRecord}
+* @internal Exposed for integrations (e.g. Nuxt). Not covered by semver.
 */
 function isSameRouteRecord(a, b) {
 	return (a.aliasOf || a) === (b.aliasOf || b);
@@ -23162,7 +23163,7 @@ function isRouteName(name) {
 }
 // ../../node_modules/vue-router/dist/RouterView-9b4182bc.js
 /*!
-* vue-router v5.7.2
+* vue-router v5.7.5
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -23417,7 +23418,7 @@ var RouterView = /* @__PURE__ */ defineComponent({
 });
 // ../../node_modules/vue-router/dist/devtools-e9b65c50.js
 /*!
-* vue-router v5.7.2
+* vue-router v5.7.5
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -23876,7 +23877,7 @@ function useCallbacks() {
 }
 // ../../node_modules/vue-router/dist/navigationGuards-a8eb8303.js
 /*!
-* vue-router v5.7.2
+* vue-router v5.7.5
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -23966,7 +23967,7 @@ function extractChangingRecords(to, from) {
 }
 // ../../node_modules/vue-router/dist/useApi-d90e6499.js
 /*!
-* vue-router v5.7.2
+* vue-router v5.7.5
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -23979,7 +23980,7 @@ function useRouter() {
 }
 // ../../node_modules/vue-router/dist/vue-router.js
 /*!
-* vue-router v5.7.2
+* vue-router v5.7.5
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
