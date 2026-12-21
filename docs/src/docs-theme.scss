@@ -1,4 +1,4 @@
-@use "pkg:@fkui/theme-default/theme-light";
+@use "pkg:@fkui/theme-default/theme-auto";
 @use "@fkui/design/src/core/config-variables" with (
     $asset-path: ".",
     $asset-path-images: "./images"
@@ -23,8 +23,6 @@ $fk-logo-large: "fk-logo-primary-large.svg";
     --f-logo-image-large:
         url("#{config-variables.$asset-path-images}/#{$fk-logo-large}"),
         linear-gradient(var(--fkds-color-header-background-primary), var(--fkds-color-header-background-primary));
-
-    color-scheme: light dark;
 }
 
 #docs-content a.button.sandbox-button {
