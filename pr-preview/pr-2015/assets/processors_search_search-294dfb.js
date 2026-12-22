@@ -1019,6 +1019,7 @@ function setup() {
       document.body.addEventListener("click", clickOutside);
       document.body.classList.add("docs-modal-active");
     });
+    button.querySelector('button[type="submit"]')?.removeAttribute("disabled");
     button.addEventListener(
       "touchstart",
       () => {

@@ -28,7 +28,7 @@ function setup(options) {
   app.mount(selector);
 }
 
-// virtual-entry:virtual:packages/vue/src/components/FErrorList/examples/FErrorListBeforeNavigate.vue:FErrorListBeforeNavigate-86ac26.js
+// virtual-entry:virtual:packages/vue/src/components/FErrorList/examples/FErrorListBeforeNavigate.vue:FErrorListBeforeNavigate-a092ac.js
 import { defineComponent } from "vue";
 import { FErrorList, FExpandablePanel, FTextField } from "@fkui/vue";
 import { createTextVNode as _createTextVNode, resolveComponent as _resolveComponent, withCtx as _withCtx, createVNode as _createVNode, openBlock as _openBlock, createElementBlock as _createElementBlock } from "vue";
@@ -62,7 +62,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
     }, {
       title: _withCtx(() => [..._cache[1] || (_cache[1] = [
         _createTextVNode(
-          " Kolla p\xE5 felen nedan ",
+          " N\xE5got har blivit fel. G\xE5 till: ",
           -1
           /* CACHED */
         )
@@ -119,7 +119,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
 exampleComponent.render = render;
 setup({
   rootComponent: exampleComponent,
-  selector: "#example-86ac26"
+  selector: "#example-a092ac"
 });
 export {
   render

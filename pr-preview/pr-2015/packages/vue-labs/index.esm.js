@@ -1,4 +1,4 @@
-import { computed, createBlock, createCommentVNode, createElementBlock, createElementVNode, createTextVNode, createVNode, defineComponent, guardReactiveProps, normalizeClass, normalizeProps, openBlock, ref, renderSlot, resolveDirective, toDisplayString, unref, withCtx, withDirectives } from "vue";
+import { computed, createBlock, createCommentVNode, createElementBlock, createElementVNode, createTextVNode, createVNode, defineComponent, guardReactiveProps, normalizeClass, normalizeProps, onUnmounted, openBlock, ref, renderSlot, resolveDirective, toDisplayString, unref, withCtx, withDirectives } from "vue";
 import { TranslationService, ValidationService, alertScreenReader, debounce, isEmpty, isSet, stripWhitespace } from "@fkui/logic";
 import { EventBus, FButton, FFileItem, FFileSelector, FIcon, FTextField, TranslationMixin, useTextFieldSetup, useTranslate } from "@fkui/vue";
 // \0rolldown/runtime.js
@@ -3531,7 +3531,11 @@ var XSortFilterDatasetNg_default = /* @__PURE__ */ defineComponent({
 		const props = __props;
 		const filtered = ref(props.filter(props.data));
 		const result = ref(props.data);
-		const debouncedUpdate = debounce(update, 250);
+		const abortController = new AbortController();
+		const debouncedUpdate = debounce(update, 250, { signal: abortController.signal });
+		onUnmounted(() => {
+			abortController.abort();
+		});
 		function update() {
 			filtered.value = props.filter(props.data);
 			result.value = props.sort(filtered.value);
