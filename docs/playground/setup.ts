@@ -2,6 +2,9 @@ import { type App, onMounted } from "vue";
 import { injectSpritesheet } from "@fkui/icon-lib-default/dist/f/injectSpritesheet";
 import { ValidationPlugin } from "@fkui/vue";
 
+const themeUrl = import.meta.resolve("@fkui/theme-default/theme-light");
+const designUrl = import.meta.resolve("@fkui/design");
+
 export function setup(app: App | undefined): void {
     if (!app) {
         return;
@@ -12,13 +15,12 @@ export function setup(app: App | undefined): void {
     onMounted(() => {
         const themeDefaultLink = document.createElement("link");
         themeDefaultLink.rel = "stylesheet";
-        themeDefaultLink.href =
-            "https://unpkg.com/@fkui/theme-default@latest/dist/theme-light.css";
+        themeDefaultLink.href = themeUrl;
         document.head.append(themeDefaultLink);
 
         const designLink = document.createElement("link");
         designLink.rel = "stylesheet";
-        designLink.href = "https://unpkg.com/@fkui/design@latest";
+        designLink.href = designUrl;
         document.head.append(designLink);
 
         injectSpritesheet();
