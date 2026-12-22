@@ -41,7 +41,7 @@ var __exportAll = (all, flags) => {
 })();
 // ../../node_modules/@vue/shared/dist/shared.esm-bundler.js
 /**
-* @vue/shared v3.5.47
+* @vue/shared v3.5.48
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -292,12 +292,11 @@ var stringifySymbol = (v, i = "") => {
 function normalizeCssVarValue(value) {
 	if (value == null) return "initial";
 	if (typeof value === "string") return value === "" ? " " : value;
-	if (typeof value !== "number" || !Number.isFinite(value)) {}
 	return String(value);
 }
 // ../../node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
 /**
-* @vue/reactivity v3.5.47
+* @vue/reactivity v3.5.48
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -1770,7 +1769,7 @@ function traverse(value, depth = 1e400, seen) {
 }
 // ../../node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
 /**
-* @vue/runtime-core v3.5.47
+* @vue/runtime-core v3.5.48
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -2087,7 +2086,11 @@ function withDirectives(vnode, directives) {
 	const instance = getComponentPublicInstance(currentRenderingInstance);
 	const bindings = vnode.dirs || (vnode.dirs = []);
 	for (let i = 0; i < directives.length; i++) {
-		let [dir, value, arg, modifiers = EMPTY_OBJ] = directives[i];
+		const directive = directives[i];
+		let dir = directive[0];
+		const value = directive[1];
+		const arg = directive[2];
+		const modifiers = directive[3] === void 0 ? EMPTY_OBJ : directive[3];
 		if (dir) {
 			if (isFunction(dir)) dir = {
 				mounted: dir,
@@ -2163,11 +2166,7 @@ function hasInjectionContext() {
 }
 var ssrContextKey = /* @__PURE__ */ Symbol.for("v-scx");
 var useSSRContext = () => {
-	{
-		const ctx = inject(ssrContextKey);
-		if (!ctx) {}
-		return ctx;
-	}
+	return inject(ssrContextKey);
 };
 function watchEffect(effect, options) {
 	return doWatch(effect, null, options);
@@ -2277,7 +2276,66 @@ var resolveTarget = (props, select) => {
 		else return select(targetSelector);
 	} else return targetSelector;
 };
-var TeleportImpl = {
+function moveTeleport(vnode, container, parentAnchor, { o: { insert }, m: move }, moveType = 2) {
+	if (moveType === 0) {
+		if (vnode.targetStart) insert(vnode.targetStart, container, parentAnchor);
+		insert(vnode.targetAnchor, container, parentAnchor);
+		parentAnchor = vnode.targetAnchor;
+	}
+	const { el, anchor, shapeFlag, children, props } = vnode;
+	const isReorder = moveType === 2;
+	if (isReorder) insert(el, container, parentAnchor);
+	if (!pendingMounts.has(vnode) && (!isReorder || isTeleportDisabled$1(props))) {
+		if (shapeFlag & 16) for (let i = 0; i < children.length; i++) move(children[i], container, parentAnchor, 2);
+	}
+	if (isReorder) insert(anchor, container, parentAnchor);
+}
+function hydrateTeleport(node, vnode, parentComponent, parentSuspense, slotScopeIds, optimized, { o: { nextSibling, parentNode, querySelector, insert, createText } }, hydrateChildren) {
+	function hydrateAnchor(target2, targetNode) {
+		let targetAnchor = targetNode;
+		while (targetAnchor) {
+			if (targetAnchor && targetAnchor.nodeType === 8) {
+				if (targetAnchor.data === "teleport start anchor") vnode.targetStart = targetAnchor;
+				else if (targetAnchor.data === "teleport anchor") {
+					vnode.targetAnchor = targetAnchor;
+					target2._lpa = vnode.targetAnchor && nextSibling(vnode.targetAnchor);
+					break;
+				}
+			}
+			targetAnchor = nextSibling(targetAnchor);
+		}
+	}
+	function hydrateDisabledTeleport(node2, vnode2) {
+		vnode2.anchor = hydrateChildren(nextSibling(node2), vnode2, parentNode(node2), parentComponent, parentSuspense, slotScopeIds, optimized);
+	}
+	const target = vnode.target = resolveTarget(vnode.props, querySelector);
+	const disabled = isTeleportDisabled$1(vnode.props);
+	if (target) {
+		const targetNode = target._lpa || target.firstChild;
+		if (vnode.shapeFlag & 16) {
+			if (disabled) {
+				hydrateAnchor(target, targetNode);
+				hydrateDisabledTeleport(node, vnode);
+				if (!vnode.targetAnchor) prepareAnchor(target, vnode, createText, insert, parentNode(node) === target ? node : null);
+			} else {
+				vnode.anchor = nextSibling(node);
+				hydrateAnchor(target, targetNode);
+				const hasSSRAnchor = !!vnode.targetAnchor;
+				if (!hasSSRAnchor) prepareAnchor(target, vnode, createText, insert);
+				hydrateChildren(hasSSRAnchor ? targetNode && nextSibling(targetNode) : null, vnode, target, parentComponent, parentSuspense, slotScopeIds, optimized, vnode.targetAnchor);
+			}
+		}
+		updateCssVars(vnode, disabled);
+	} else if (disabled) {
+		if (vnode.shapeFlag & 16) {
+			hydrateDisabledTeleport(node, vnode);
+			vnode.targetStart = node;
+			vnode.targetAnchor = nextSibling(node);
+		}
+	}
+	return vnode.anchor && nextSibling(vnode.anchor);
+}
+var Teleport = {
 	name: "Teleport",
 	__isTeleport: true,
 	process(n1, n2, container, anchor, parentComponent, parentSuspense, namespace, slotScopeIds, optimized, internals) {
@@ -2386,66 +2444,6 @@ var TeleportImpl = {
 	move: moveTeleport,
 	hydrate: hydrateTeleport
 };
-function moveTeleport(vnode, container, parentAnchor, { o: { insert }, m: move }, moveType = 2) {
-	if (moveType === 0) {
-		if (vnode.targetStart) insert(vnode.targetStart, container, parentAnchor);
-		insert(vnode.targetAnchor, container, parentAnchor);
-		parentAnchor = vnode.targetAnchor;
-	}
-	const { el, anchor, shapeFlag, children, props } = vnode;
-	const isReorder = moveType === 2;
-	if (isReorder) insert(el, container, parentAnchor);
-	if (!pendingMounts.has(vnode) && (!isReorder || isTeleportDisabled$1(props))) {
-		if (shapeFlag & 16) for (let i = 0; i < children.length; i++) move(children[i], container, parentAnchor, 2);
-	}
-	if (isReorder) insert(anchor, container, parentAnchor);
-}
-function hydrateTeleport(node, vnode, parentComponent, parentSuspense, slotScopeIds, optimized, { o: { nextSibling, parentNode, querySelector, insert, createText } }, hydrateChildren) {
-	function hydrateAnchor(target2, targetNode) {
-		let targetAnchor = targetNode;
-		while (targetAnchor) {
-			if (targetAnchor && targetAnchor.nodeType === 8) {
-				if (targetAnchor.data === "teleport start anchor") vnode.targetStart = targetAnchor;
-				else if (targetAnchor.data === "teleport anchor") {
-					vnode.targetAnchor = targetAnchor;
-					target2._lpa = vnode.targetAnchor && nextSibling(vnode.targetAnchor);
-					break;
-				}
-			}
-			targetAnchor = nextSibling(targetAnchor);
-		}
-	}
-	function hydrateDisabledTeleport(node2, vnode2) {
-		vnode2.anchor = hydrateChildren(nextSibling(node2), vnode2, parentNode(node2), parentComponent, parentSuspense, slotScopeIds, optimized);
-	}
-	const target = vnode.target = resolveTarget(vnode.props, querySelector);
-	const disabled = isTeleportDisabled$1(vnode.props);
-	if (target) {
-		const targetNode = target._lpa || target.firstChild;
-		if (vnode.shapeFlag & 16) {
-			if (disabled) {
-				hydrateAnchor(target, targetNode);
-				hydrateDisabledTeleport(node, vnode);
-				if (!vnode.targetAnchor) prepareAnchor(target, vnode, createText, insert, parentNode(node) === target ? node : null);
-			} else {
-				vnode.anchor = nextSibling(node);
-				hydrateAnchor(target, targetNode);
-				const hasSSRAnchor = !!vnode.targetAnchor;
-				if (!hasSSRAnchor) prepareAnchor(target, vnode, createText, insert);
-				hydrateChildren(hasSSRAnchor ? targetNode && nextSibling(targetNode) : null, vnode, target, parentComponent, parentSuspense, slotScopeIds, optimized, vnode.targetAnchor);
-			}
-		}
-		updateCssVars(vnode, disabled);
-	} else if (disabled) {
-		if (vnode.shapeFlag & 16) {
-			hydrateDisabledTeleport(node, vnode);
-			vnode.targetStart = node;
-			vnode.targetAnchor = nextSibling(node);
-		}
-	}
-	return vnode.anchor && nextSibling(vnode.anchor);
-}
-var Teleport = TeleportImpl;
 function updateCssVars(vnode, isDisabled) {
 	const ctx = vnode.ctx;
 	if (ctx && ctx.ut) {
@@ -2498,7 +2496,17 @@ var BaseTransitionPropsValidators = {
 	onAfterAppear: TransitionHookValidator,
 	onAppearCancelled: TransitionHookValidator
 };
-var BaseTransitionImpl = {
+function findNonCommentChild(children) {
+	let child = children[0];
+	if (children.length > 1) {
+		for (const c of children) if (c.type !== Comment) {
+			child = c;
+			break;
+		}
+	}
+	return child;
+}
+var BaseTransition = {
 	name: `BaseTransition`,
 	props: BaseTransitionPropsValidators,
 	setup(props, { slots }) {
@@ -2559,17 +2567,6 @@ var BaseTransitionImpl = {
 		};
 	}
 };
-function findNonCommentChild(children) {
-	let child = children[0];
-	if (children.length > 1) {
-		for (const c of children) if (c.type !== Comment) {
-			child = c;
-			break;
-		}
-	}
-	return child;
-}
-var BaseTransition = BaseTransitionImpl;
 function getLeavingNodesForType(state, vnode) {
 	const { leavingVNodes } = state;
 	let leavingVNodesCache = leavingVNodes.get(vnode.type);
@@ -2877,15 +2874,11 @@ var isComment = (node) => node.nodeType === 8;
 function createHydrationFunctions(rendererInternals) {
 	const { mt: mountComponent, p: patch, o: { patchProp, createText, nextSibling, parentNode, remove, insert, createComment } } = rendererInternals;
 	const hydrate = (vnode, container) => {
-		if (!container.hasChildNodes()) {
-			patch(null, vnode, container);
-			flushPostFlushCbs();
+		flushOnAppMount(() => {
+			if (!container.hasChildNodes()) patch(null, vnode, container);
+			else hydrateNode(container.firstChild, vnode, null, null, null);
 			container._vnode = vnode;
-			return;
-		}
-		hydrateNode(container.firstChild, vnode, null, null, null);
-		flushPostFlushCbs();
-		container._vnode = vnode;
+		}, vnode.component ? vnode.component.uid : getNextUid());
 	};
 	const hydrateNode = (node, vnode, parentComponent, parentSuspense, slotScopeIds, optimized = false) => {
 		optimized = optimized || !!vnode.dynamicChildren;
@@ -3009,7 +3002,7 @@ function createHydrationFunctions(rendererInternals) {
 					const isCustomElement = el.tagName.includes("-");
 					const namespace = el.namespaceURI.includes("svg") ? "svg" : el.namespaceURI.includes("MathML") ? "mathml" : void 0;
 					for (const key in props) if (forcePatch && (key.endsWith("value") || key === "indeterminate") || isOn(key) && !isReservedProp(key) || key[0] === "." || isCustomElement && !isReservedProp(key) || dynamicProps && dynamicProps.includes(key)) {
-						if (isUnchangedResourceProp(el, key, props[key])) continue;
+						if (isUnchangedResourceProp(el, key, props[key]) || isUnchangedContentProp(el, key, props[key])) continue;
 						patchProp(el, key, null, props[key], namespace, parentComponent);
 					}
 				} else if (props.onClick) patchProp(el, "onClick", null, props.onClick, void 0, parentComponent);
@@ -3033,7 +3026,7 @@ function createHydrationFunctions(rendererInternals) {
 		const isFragment = parentVNode.type === Fragment;
 		let hasCheckedMismatch = false;
 		for (let i = 0; i < l; i++) {
-			const vnode = optimized ? children[i] : children[i] = normalizeVNode(children[i]);
+			const vnode = children[i] = optimized ? cloneIfMounted(children[i]) : normalizeVNode(children[i]);
 			const isText = vnode.type === Text;
 			if (isFragment && node && isComment(node) && node.data === "]") anchor = node;
 			if (node && node !== anchor) {
@@ -3062,7 +3055,7 @@ function createHydrationFunctions(rendererInternals) {
 		const next = hydrateChildren(nextSibling(node), vnode, container, parentComponent, parentSuspense, slotScopeIds, optimized);
 		if (next && isComment(next) && next.data === "]") return nextSibling(vnode.anchor = next);
 		else {
-			logMismatchError();
+			if (!isMismatchAllowed(container, 1)) logMismatchError();
 			insert(vnode.anchor = createComment(`]`), container, next);
 			return next;
 		}
@@ -3126,6 +3119,9 @@ function isUnchangedResourceProp(el, key, clientValue) {
 	if (!resourceProps.has(key)) return false;
 	return el.getAttribute(key) === (clientValue == null ? null : `${clientValue}`);
 }
+function isUnchangedContentProp(el, key, clientValue) {
+	return (key === "innerHTML" || key === "textContent") && clientValue != null && el[key] === `${clientValue}`;
+}
 var allowMismatchAttr = "data-allow-mismatch";
 var MismatchTypeString = {
 	[0]: "text",
@@ -3135,6 +3131,7 @@ var MismatchTypeString = {
 	[4]: "attribute"
 };
 function isMismatchAllowed(el, allowedType) {
+	if (el && el.nodeType !== 1) return false;
 	if (allowedType === 0 || allowedType === 1) while (el && !el.hasAttribute(allowMismatchAttr)) el = el.parentElement;
 	return isMismatchAllowedByAttr(el && el.getAttribute(allowMismatchAttr), allowedType);
 }
@@ -4442,7 +4439,7 @@ function updateProps(instance, rawProps, rawPrevProps, optimized) {
 	const rawCurrentProps = /* @__PURE__ */ toRaw(props);
 	const [options] = instance.propsOptions;
 	let hasAttrsChanged = false;
-	if ((optimized || patchFlag > 0) && !(patchFlag & 16)) {
+	if ((optimized || patchFlag > 0) && !(patchFlag & 16) && true) {
 		if (patchFlag & 8) {
 			const propsToUpdate = instance.vnode.dynamicProps;
 			for (let i = 0; i < propsToUpdate.length; i++) {
@@ -5341,6 +5338,11 @@ function traverseStaticChildren(n1, n2, shallow = false) {
 			if (c2.patchFlag === -1) c2 = ch2[i] = cloneIfMounted(c2);
 			c2.el = c1.el;
 		}
+		if (c2.type === Static) {
+			c2 = ch2[i] = cloneIfMounted(c2);
+			c2.el = c1.el;
+			c2.anchor = c1.anchor;
+		}
 		if (c2.type === Comment && !c2.el) c2.el = c1.el;
 	}
 }
@@ -5566,21 +5568,26 @@ function createSuspenseBoundary(vnode, parentSuspense, parentComponent, containe
 			else if (!resume) {
 				delayEnter = activeBranch && pendingBranch.transition && pendingBranch.transition.mode === "out-in";
 				let hasUpdatedAnchor = false;
-				if (delayEnter) activeBranch.transition.afterLeave = () => {
-					if (pendingId === suspense.pendingId && !suspense.isUnmounted) {
-						enterDeferred(pendingBranch);
-						move(pendingBranch, container2, anchor === initialAnchor && !hasUpdatedAnchor ? next(activeBranch) : anchor, 0);
-						let hidden = false;
-						if (pendingAncestor) {
-							let top = container2;
-							let parent;
-							while (parent = parentNode(top)) top = parent;
-							hidden = top === pendingAncestor.hiddenContainer;
+				if (delayEnter) {
+					const leavingHooks = activeBranch.transition;
+					const afterLeave = () => {
+						if (leavingHooks.afterLeave === afterLeave) delete leavingHooks.afterLeave;
+						if (pendingId === suspense.pendingId && !suspense.isUnmounted) {
+							enterDeferred(pendingBranch);
+							move(pendingBranch, container2, anchor === initialAnchor && !hasUpdatedAnchor ? next(activeBranch) : anchor, 0);
+							let hidden = false;
+							if (pendingAncestor) {
+								let top = container2;
+								let parent;
+								while (parent = parentNode(top)) top = parent;
+								hidden = top === pendingAncestor.hiddenContainer;
+							}
+							if (!hidden) queuePostFlushCb(effects);
+							if (isInFallback && vnode2.ssFallback) vnode2.ssFallback.el = null;
 						}
-						if (!hidden) queuePostFlushCb(effects);
-						if (isInFallback && vnode2.ssFallback) vnode2.ssFallback.el = null;
-					}
-				};
+					};
+					leavingHooks.afterLeave = afterLeave;
+				}
 				if (activeBranch && !suspense.isFallbackMountPending) {
 					if (parentNode(activeBranch.el || resolveAsyncComponentPlaceholder(activeBranch)) === container2) {
 						anchor = next(activeBranch);
@@ -5668,8 +5675,8 @@ function createSuspenseBoundary(vnode, parentSuspense, parentComponent, containe
 				if (instance.scope.active) handleError(err, instance, 0, false, true);
 				return () => null;
 			}).then((asyncSetupResult) => {
-				if (instance.isUnmounted || suspense.isUnmounted) return;
 				const isPendingDep = isInPendingSuspense && suspense.pendingId === instance.suspenseId;
+				if (suspense.isUnmounted || instance.isUnmounted && !(isPendingDep && suspense.pendingBranch)) return;
 				unsetCurrentInstance();
 				if (!instance.scope.active) {
 					if (isPendingDep && --suspense.deps === 0) suspense.resolve();
@@ -5865,7 +5872,8 @@ function _createVNode(type, props = null, children = null, patchFlag = 0, dynami
 		const cloned = cloneVNode(type, props, true);
 		if (children) normalizeChildren(cloned, children);
 		if (isBlockTreeEnabled > 0 && !isBlockNode && currentBlock) {
-			if (cloned.shapeFlag & 6) currentBlock[currentBlock.indexOf(type)] = cloned;
+			const index = cloned.shapeFlag & 6 ? currentBlock.indexOf(type) : -1;
+			if (index > -1) currentBlock[index] = cloned;
 			else currentBlock.push(cloned);
 		}
 		cloned.patchFlag = -2;
@@ -6282,7 +6290,7 @@ function isMemoSame(cached, memo) {
 	if (isBlockTreeEnabled > 0 && currentBlock) currentBlock.push(cached);
 	return true;
 }
-var version = "3.5.47";
+var version = "3.5.48";
 var warn = NOOP;
 var ErrorTypeStrings = ErrorTypeStrings$1;
 var devtools = devtools$1;
@@ -6301,7 +6309,7 @@ var ssrUtils = {
 };
 // ../../node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
 /**
-* @vue/runtime-dom v3.5.47
+* @vue/runtime-dom v3.5.48
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -6771,8 +6779,9 @@ var vShowOriginalDisplay = /* @__PURE__ */ Symbol("_vod");
 var vShowHidden = /* @__PURE__ */ Symbol("_vsh");
 var vShow = {
 	name: "show",
-	beforeMount(el, { value }, { transition }) {
-		el[vShowOriginalDisplay] = el.style.display === "none" ? "" : el.style.display;
+	beforeMount(el, { value }, vnode) {
+		el[vShowOriginalDisplay] = resolveOriginalDisplay(el, vnode);
+		const { transition } = vnode;
 		if (transition && value) transition.beforeEnter(el);
 		else setDisplay(el, value);
 	},
@@ -6798,6 +6807,17 @@ var vShow = {
 function setDisplay(el, value) {
 	el.style.display = value ? el[vShowOriginalDisplay] : "none";
 	el[vShowHidden] = !value;
+}
+var scratch;
+function resolveOriginalDisplay(el, { props }) {
+	let display = el.style.display;
+	const style = props && props.style;
+	if (display === "none" && style) {
+		patchStyle(scratch || (scratch = document.createElement("div")), null, style);
+		display = scratch.style.display;
+		scratch.style.cssText = "";
+	}
+	return display === "none" ? "" : display;
 }
 function initVShowForSSR() {
 	vShow.getSSRProps = ({ value }) => {
@@ -7992,7 +8012,7 @@ var initDirectivesForSSR = () => {
 };
 // ../../node_modules/@vue/compiler-core/dist/compiler-core.esm-bundler.js
 /**
-* @vue/compiler-core v3.5.47
+* @vue/compiler-core v3.5.48
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -9218,7 +9238,8 @@ var tokenizer = new Tokenizer(stack, {
 		const name = getSlice(start, end);
 		if (!currentOptions.isVoidTag(name)) {
 			let found = false;
-			for (let i = 0; i < stack.length; i++) if (stack[i].tag.toLowerCase() === name.toLowerCase()) {
+			const lowerName = name.toLowerCase();
+			for (let i = 0; i < stack.length; i++) if (stack[i].tag.toLowerCase() === lowerName) {
 				found = true;
 				if (i > 0) emitError(24, stack[0].loc.start.offset);
 				for (let j = 0; j <= i; j++) onCloseTag(stack.shift(), end, j < i);
@@ -9272,22 +9293,15 @@ var tokenizer = new Tokenizer(stack, {
 		}
 	},
 	ondirarg(start, end) {
-		if (start === end) return;
+		if (start === end || inVPre && !isVPre(currentProp)) return;
 		const arg = getSlice(start, end);
-		if (inVPre && !isVPre(currentProp)) {
-			currentProp.name += arg;
-			setLocEnd(currentProp.nameLoc, end);
-		} else {
-			const isStatic = arg[0] !== `[`;
-			currentProp.arg = createExp(isStatic ? arg : arg.slice(1, -1), isStatic, getLoc(start, end), isStatic ? 3 : 0);
-		}
+		const isStatic = arg[0] !== `[`;
+		currentProp.arg = createExp(isStatic ? arg : arg.slice(1, -1), isStatic, getLoc(start, end), isStatic ? 3 : 0);
 	},
 	ondirmodifier(start, end) {
+		if (inVPre && !isVPre(currentProp)) return;
 		const mod = getSlice(start, end);
-		if (inVPre && !isVPre(currentProp)) {
-			currentProp.name += "." + mod;
-			setLocEnd(currentProp.nameLoc, end);
-		} else if (currentProp.name === "slot") {
+		if (currentProp.name === "slot") {
 			const arg = currentProp.arg;
 			if (arg) {
 				arg.content += "." + mod;
@@ -9312,6 +9326,10 @@ var tokenizer = new Tokenizer(stack, {
 		const start = currentProp.loc.start.offset;
 		const name = getSlice(start, end);
 		if (currentProp.type === 7) currentProp.rawName = name;
+		else if (inVPre) {
+			currentProp.name = name;
+			setLocEnd(currentProp.nameLoc, end);
+		}
 		if (currentOpenTag.props.some((p) => (p.type === 7 ? p.rawName : p.name) === name)) emitError(2, start);
 	},
 	onattribend(quote, end) {
@@ -9365,7 +9383,7 @@ var tokenizer = new Tokenizer(stack, {
 		if ((stack[0] ? stack[0].ns : currentOptions.ns) === 0) emitError(21, start - 1);
 	}
 });
-var forIteratorRE = /,([^,\}\]]*)(?:,([^,\}\]]*))?$/;
+var forIteratorRE = /,([^,}\]]*)(?:,([^,}\]]*))?$/;
 var stripParensRE = /^\(|\)$/g;
 function parseForExpression(input) {
 	const loc = input.loc;
@@ -9674,7 +9692,10 @@ function walk$1(node, parent, context, doNotHoistNode = false, inFor = false) {
 			}
 		} else if (child.type === 12) {
 			if ((doNotHoistNode ? 0 : getConstantType(child, context)) >= 2) {
-				if (child.codegenNode.type === 14 && child.codegenNode.arguments.length > 0) child.codegenNode.arguments.push("-1");
+				if (child.codegenNode.type === 14) {
+					if (child.codegenNode.arguments.length === 0) child.codegenNode.arguments.push(child.content);
+					child.codegenNode.arguments.push("-1");
+				}
 				toCache.push(child);
 				continue;
 			}
@@ -11478,7 +11499,7 @@ function baseCompile(source, options = {}) {
 var noopDirectiveTransform = () => ({ props: [] });
 // ../../node_modules/@vue/compiler-dom/dist/compiler-dom.esm-bundler.js
 /**
-* @vue/compiler-dom v3.5.47
+* @vue/compiler-dom v3.5.48
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -11730,7 +11751,7 @@ function compile(src, options = {}) {
 }
 // ../../node_modules/vue/dist/vue.esm-bundler.js
 /**
-* vue v3.5.47
+* vue v3.5.48
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -11890,42 +11911,16 @@ function validLimit(limit) {
 	if (!DATE_REGEXP_WITH_DASH.test(limitAsString)) throw new Error(`limit has invalid format`);
 	return limitAsString;
 }
-/**
-* Executes a function when it stops being invoked for n seconds. Usually used together with resize,
-* scroll and keyup/keydown-events to improve application's performance.
-*
-* Example:
-*
-* ```
-*    window.addEventListener(
-*        'resize',
-*        debounce(computationalHeavyFunction, 1000),
-*    );
-* ```
-*
-* This will call the `computationalHeavyFunction` once if the resize-event hasn't been sent for 1000 ms.
-*
-* Example with immediate-flag:
-*
-* ```
-*    window.addEventListener(
-*        'resize',
-*        debounce(computationalHeavyFunction, 1000, true),
-*    );
-* ```
-*
-* This will call the `computationalHeavyFunction` once BEFORE the resize-event has finished,
-* and thereafter will not be able to be called again until the timeout has finished
-*
-* @public
-* @param func - Function to be debounced.
-* @param delay - Function execution threshold in milliseconds.
-* @param immediate - Whether the function should be called at the beginning of the delay (Before the timeout) instead of the end.
-* Default is false.
-*/
-function debounce(func, delay, immediate = false) {
+function debounce(func, delay, options = {}) {
+	const { immediate = false, signal } = typeof options === "boolean" ? { immediate: options } : options;
 	let timeout = null;
+	signal?.addEventListener("abort", () => {
+		if (timeout === null) return;
+		clearTimeout(timeout);
+		timeout = null;
+	}, { once: true });
 	return function functionToExecute(...args) {
+		if (signal?.aborted) return;
 		const timedOutFunction = () => {
 			timeout = null;
 			if (!immediate) func.apply(this, args);
@@ -11933,7 +11928,7 @@ function debounce(func, delay, immediate = false) {
 		const callNow = immediate && !timeout;
 		if (timeout !== null) clearTimeout(timeout);
 		timeout = setTimeout(timedOutFunction, delay);
-		if (callNow) func.apply(this);
+		if (callNow) func.apply(this, args);
 	};
 }
 var commonjsGlobal = typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : {};
@@ -13926,17 +13921,18 @@ var Weekday$1;
 	Weekday[Weekday["SUNDAY"] = 7] = "SUNDAY";
 })(Weekday$1 || (Weekday$1 = {}));
 Locale$1.SWEDISH, Weekday$1.MONDAY, Weekday$1.TUESDAY, Weekday$1.WEDNESDAY, Weekday$1.THURSDAY, Weekday$1.FRIDAY, Weekday$1.SATURDAY, Weekday$1.SUNDAY, Locale$1.ENGLISH, Weekday$1.MONDAY, Weekday$1.TUESDAY, Weekday$1.WEDNESDAY, Weekday$1.THURSDAY, Weekday$1.FRIDAY, Weekday$1.SATURDAY, Weekday$1.SUNDAY;
+var NBSP$2 = "\xA0";
 var ISO8601_YYYY_MM_DD$1 = "YYYY-MM-DD";
 var formatter$1 = {
 	[Locale$1.SWEDISH]: {
-		[DateFormat$1.FULL]: "dddd\xA0D\xA0MMMM\xA0YYYY",
-		[DateFormat$1.LONG]: "D\xA0MMMM\xA0YYYY",
+		[DateFormat$1.FULL]: `dddd${NBSP$2}D${NBSP$2}MMMM${NBSP$2}YYYY`,
+		[DateFormat$1.LONG]: `D${NBSP$2}MMMM${NBSP$2}YYYY`,
 		[DateFormat$1.ISO8601]: ISO8601_YYYY_MM_DD$1,
 		[DateFormat$1.YYYYMMDD]: "YYYYMMDD"
 	},
 	[Locale$1.ENGLISH]: {
-		[DateFormat$1.FULL]: "dddd,\xA0D\xA0MMMM\xA0YYYY",
-		[DateFormat$1.LONG]: "D\xA0MMMM\xA0YYYY",
+		[DateFormat$1.FULL]: `dddd,${NBSP$2}D${NBSP$2}MMMM${NBSP$2}YYYY`,
+		[DateFormat$1.LONG]: `D${NBSP$2}MMMM${NBSP$2}YYYY`,
 		[DateFormat$1.ISO8601]: ISO8601_YYYY_MM_DD$1,
 		[DateFormat$1.YYYYMMDD]: "YYYYMMDD"
 	}
@@ -14392,11 +14388,11 @@ function resolveCentury(year, month, day, hasPlus, now) {
 	let subtractCenturies = 0;
 	if (hasPlus) subtractCenturies += 1;
 	if (year > nowYear || year === nowYear && !hasPlus && `${month}${day}` > nowMonthDay) subtractCenturies += 1;
-	return (Number(nowCentury) - subtractCenturies).toString();
+	return String(Number(nowCentury) - subtractCenturies);
 }
 var PERSONNUMMER_REGEXP = /^(?<century>\d{2})?(?<year>\d{2})(?<month>\d{2})(?<day>\d{2})(?<sign>[+-])?(?<check>\d{4})$/;
 function getDayWithoutSamordning(day) {
-	return (Number(day) % 60).toString().padStart(2, "0");
+	return String(Number(day) % 60).padStart(2, "0");
 }
 function getPersonnummerString(century, year, month, day, check) {
 	return `${century}${year}${month}${day}-${check}`;
@@ -14841,10 +14837,7 @@ var ValidationErrorMessageBuilder = class ValidationErrorMessageBuilder {
 	static create() {
 		return new ValidationErrorMessageBuilder();
 	}
-	validatorMessageMap;
-	constructor() {
-		this.validatorMessageMap = {};
-	}
+	validatorMessageMap = {};
 	/**
 	* Map the validator name message towards an error message.
 	*
@@ -15438,8 +15431,9 @@ var dateFormatValidator = {
 		return Boolean(normalized);
 	}
 };
+var MINUS_SIGN = "−";
 function createNumberRegexp(minDecimals = 0, maxDecimals = 2) {
-	return new RegExp(`^([-\u{2212}]?[0-9]+)([,.][0-9]{${String(minDecimals)},${String(maxDecimals)}})(?<![,.])$`);
+	return new RegExp(`^([-${MINUS_SIGN}]?[0-9]+)([,.][0-9]{${String(minDecimals)},${String(maxDecimals)}})(?<![,.])$`);
 }
 var decimalValidator = {
 	name: "decimal",
@@ -16300,17 +16294,18 @@ var Weekday;
 	Weekday[Weekday["SUNDAY"] = 7] = "SUNDAY";
 })(Weekday || (Weekday = {}));
 Locale.SWEDISH, Weekday.MONDAY, Weekday.TUESDAY, Weekday.WEDNESDAY, Weekday.THURSDAY, Weekday.FRIDAY, Weekday.SATURDAY, Weekday.SUNDAY, Locale.ENGLISH, Weekday.MONDAY, Weekday.TUESDAY, Weekday.WEDNESDAY, Weekday.THURSDAY, Weekday.FRIDAY, Weekday.SATURDAY, Weekday.SUNDAY;
+var NBSP$1 = "\xA0";
 var ISO8601_YYYY_MM_DD = "YYYY-MM-DD";
 var formatter = {
 	[Locale.SWEDISH]: {
-		[DateFormat.FULL]: "dddd\xA0D\xA0MMMM\xA0YYYY",
-		[DateFormat.LONG]: "D\xA0MMMM\xA0YYYY",
+		[DateFormat.FULL]: `dddd${NBSP$1}D${NBSP$1}MMMM${NBSP$1}YYYY`,
+		[DateFormat.LONG]: `D${NBSP$1}MMMM${NBSP$1}YYYY`,
 		[DateFormat.ISO8601]: ISO8601_YYYY_MM_DD,
 		[DateFormat.YYYYMMDD]: "YYYYMMDD"
 	},
 	[Locale.ENGLISH]: {
-		[DateFormat.FULL]: "dddd,\xA0D\xA0MMMM\xA0YYYY",
-		[DateFormat.LONG]: "D\xA0MMMM\xA0YYYY",
+		[DateFormat.FULL]: `dddd,${NBSP$1}D${NBSP$1}MMMM${NBSP$1}YYYY`,
+		[DateFormat.LONG]: `D${NBSP$1}MMMM${NBSP$1}YYYY`,
 		[DateFormat.ISO8601]: ISO8601_YYYY_MM_DD,
 		[DateFormat.YYYYMMDD]: "YYYYMMDD"
 	}
@@ -18254,7 +18249,7 @@ function _sfc_render$50(_ctx, _cache, $props, $setup, $data, $options) {
 		"aria-hidden": _ctx.ariaHidden
 	}), [
 		renderSlot(_ctx.$slots, "default"),
-		_cache[0] || (_cache[0] = createTextVNode()),
+		_cache[0] || (_cache[0] = createTextVNode(" ", -1)),
 		createBaseVNode("use", { href: _ctx.spriteId }, null, 8, _hoisted_2$58)
 	], 16, _hoisted_1$81);
 }
@@ -18459,15 +18454,15 @@ var FButton_default = /* @__PURE__ */ defineComponent({
 					name: props.iconLeft,
 					library: props.iconLibrary
 				}, null, 8, ["name", "library"])) : createCommentVNode("v-if", true)], 64)) : createCommentVNode("v-if", true),
-				_cache[0] || (_cache[0] = createTextVNode()),
+				_cache[0] || (_cache[0] = createTextVNode(" ", -1)),
 				!hasIcon.value ? (openBlock(), createElementBlock("span", _hoisted_2$57, [hasIconInflight.value ? (openBlock(), createBlock(unref(FIcon_default), {
 					key: 0,
 					name: "circle-notch-solid",
 					class: "button__icon button__spinner"
 				})) : createCommentVNode("v-if", true)])) : createCommentVNode("v-if", true),
-				_cache[1] || (_cache[1] = createTextVNode()),
+				_cache[1] || (_cache[1] = createTextVNode(" ", -1)),
 				createBaseVNode("span", null, [renderSlot(_ctx.$slots, "default")]),
-				_cache[2] || (_cache[2] = createTextVNode()),
+				_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
 				hasIconRight.value ? (openBlock(), createElementBlock(Fragment, { key: 2 }, [hasIconInflight.value ? (openBlock(), createBlock(unref(FIcon_default), {
 					key: 0,
 					name: "circle-notch-solid",
@@ -18478,7 +18473,7 @@ var FButton_default = /* @__PURE__ */ defineComponent({
 					name: props.iconRight,
 					library: props.iconLibrary
 				}, null, 8, ["name", "library"])) : createCommentVNode("v-if", true)], 64)) : createCommentVNode("v-if", true),
-				_cache[3] || (_cache[3] = createTextVNode()),
+				_cache[3] || (_cache[3] = createTextVNode(" ", -1)),
 				!hasIcon.value ? (openBlock(), createElementBlock("span", _hoisted_3$43)) : createCommentVNode("v-if", true)
 			], 16, _hoisted_1$80);
 		};
@@ -21286,7 +21281,7 @@ function createContainer(options) {
 	const { attachTo, attachFirst } = options;
 	const parent = getTargetElement(attachTo);
 	const element = document.createElement("div");
-	if (attachFirst) parent.insertBefore(element, parent.firstChild);
+	if (attachFirst) parent.prepend(element);
 	else parent.append(element);
 	return element;
 }
@@ -21629,15 +21624,15 @@ function _sfc_render$49(_ctx, _cache, $props, $setup, $data, $options) {
 					tabindex: "0",
 					onFocus: _cache[0] || (_cache[0] = (...args) => _ctx.onFocusFirst && _ctx.onFocusFirst(...args))
 				}, null, 32),
-				_cache[4] || (_cache[4] = createTextVNode()),
+				_cache[4] || (_cache[4] = createTextVNode(" ", -1)),
 				_ctx.hasHeaderSlot ? (openBlock(), createElementBlock("h1", _hoisted_7$14, [renderSlot(_ctx.$slots, "header")], 512)) : createCommentVNode("v-if", true)
 			]),
-			_cache[5] || (_cache[5] = createTextVNode()),
+			_cache[5] || (_cache[5] = createTextVNode(" ", -1)),
 			createBaseVNode("div", _hoisted_8$9, [renderSlot(_ctx.$slots, "content")], 512),
-			_cache[6] || (_cache[6] = createTextVNode()),
+			_cache[6] || (_cache[6] = createTextVNode(" ", -1)),
 			createBaseVNode("div", _hoisted_9$7, [renderSlot(_ctx.$slots, "footer")])
 		]),
-		_cache[9] || (_cache[9] = createTextVNode()),
+		_cache[9] || (_cache[9] = createTextVNode(" ", -1)),
 		createBaseVNode("div", _hoisted_10$5, [
 			createBaseVNode("button", {
 				type: "button",
@@ -21646,10 +21641,10 @@ function _sfc_render$49(_ctx, _cache, $props, $setup, $data, $options) {
 				onClick: _cache[1] || (_cache[1] = (...args) => _ctx.onClose && _ctx.onClose(...args))
 			}, [
 				createBaseVNode("span", null, toDisplayString(_ctx.$t("fkui.modal.close", "Stäng")), 1),
-				_cache[7] || (_cache[7] = createTextVNode()),
+				_cache[7] || (_cache[7] = createTextVNode(" ", -1)),
 				createVNode(_component_f_icon, { name: "close" })
 			], 8, _hoisted_11$4),
-			_cache[8] || (_cache[8] = createTextVNode()),
+			_cache[8] || (_cache[8] = createTextVNode(" ", -1)),
 			createBaseVNode("div", {
 				tabindex: "0",
 				onFocus: _cache[2] || (_cache[2] = (...args) => _ctx.onFocusLast && _ctx.onFocusLast(...args))
@@ -21826,7 +21821,7 @@ function _sfc_render$48(_ctx, _cache, $props, $setup, $data, $options) {
 				onClick: ($event) => _ctx.onClick(button)
 			}, [
 				createBaseVNode("span", null, toDisplayString(button.label), 1),
-				_cache[0] || (_cache[0] = createTextVNode()),
+				_cache[0] || (_cache[0] = createTextVNode(" ", -1)),
 				button.screenreader ? (openBlock(), createElementBlock("span", _hoisted_3$41, "\xA0" + toDisplayString(button.screenreader), 1)) : createCommentVNode("v-if", true)
 			], 10, _hoisted_2$55);
 		}), 128))])]),
@@ -21860,7 +21855,10 @@ var FLOAT = [
 	"center",
 	"right"
 ];
-var IFlex_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
+function _sfc_render$47(_ctx, _cache, $props, $setup, $data, $options) {
+	return openBlock(), createElementBlock("div", { class: normalizeClass(["iflex", _ctx.classList]) }, [renderSlot(_ctx.$slots, "default")], 2);
+}
+var IFlex_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(/* @__PURE__ */ defineComponent({
 	name: "IFlex",
 	inheritAttrs: true,
 	props: {
@@ -21918,12 +21916,11 @@ var IFlex_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
 		if (this.float) classes.push(`iflex--float-${this.float}`);
 		return classes;
 	} }
-});
-function _sfc_render$47(_ctx, _cache, $props, $setup, $data, $options) {
-	return openBlock(), createElementBlock("div", { class: normalizeClass(["iflex", _ctx.classList]) }, [renderSlot(_ctx.$slots, "default")], 2);
+}), [["render", _sfc_render$47]]);
+function _sfc_render$46(_ctx, _cache, $props, $setup, $data, $options) {
+	return openBlock(), createElementBlock("div", { class: normalizeClass(["iflex__item", _ctx.classList]) }, [renderSlot(_ctx.$slots, "default")], 2);
 }
-var IFlex_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(IFlex_vue_vue_type_script_lang_default, [["render", _sfc_render$47]]);
-var IFlexItem_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
+var IFlexItem_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(/* @__PURE__ */ defineComponent({
 	name: "IFlexItem",
 	inheritAttrs: true,
 	props: {
@@ -21958,11 +21955,7 @@ var IFlexItem_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
 		else if (this.shrink) classList.push("iflex--shrink");
 		return classList;
 	} }
-});
-function _sfc_render$46(_ctx, _cache, $props, $setup, $data, $options) {
-	return openBlock(), createElementBlock("div", { class: normalizeClass(["iflex__item", _ctx.classList]) }, [renderSlot(_ctx.$slots, "default")], 2);
-}
-var IFlexItem_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(IFlexItem_vue_vue_type_script_lang_default, [["render", _sfc_render$46]]);
+}), [["render", _sfc_render$46]]);
 function focusError(item, root) {
 	const element = root.querySelector(`#${String(item.id)}`);
 	if (!element) throw new Error(`Can not find element with id "${String(item.id)}"`);
@@ -22028,7 +22021,7 @@ function _sfc_render$45(_ctx, _cache, $props, $setup, $data, $options) {
 				})]),
 				_: 1
 			})) : createCommentVNode("v-if", true),
-			_cache[6] || (_cache[6] = createTextVNode()),
+			_cache[6] || (_cache[6] = createTextVNode(" ", -1)),
 			_ctx.hasTitleSlot ? (openBlock(), createBlock(_component_i_flex_item, {
 				key: 1,
 				shrink: ""
@@ -22036,11 +22029,11 @@ function _sfc_render$45(_ctx, _cache, $props, $setup, $data, $options) {
 				default: withCtx(() => [..._cache[0] || (_cache[0] = [createTextVNode("\xA0", -1)])]),
 				_: 1
 			})) : createCommentVNode("v-if", true),
-			_cache[7] || (_cache[7] = createTextVNode()),
+			_cache[7] || (_cache[7] = createTextVNode(" ", -1)),
 			createVNode(_component_i_flex_item, { grow: "" }, {
 				default: withCtx(() => [
 					_ctx.hasTitleSlot ? (openBlock(), createElementBlock("div", _hoisted_2$54, [renderSlot(_ctx.$slots, "title")])) : createCommentVNode("v-if", true),
-					_cache[5] || (_cache[5] = createTextVNode()),
+					_cache[5] || (_cache[5] = createTextVNode(" ", -1)),
 					createBaseVNode("ul", _hoisted_3$40, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.items, (item) => {
 						return openBlock(), createElementBlock("li", { key: item.id }, [item.id ? (openBlock(), createElementBlock("a", {
 							key: 0,
@@ -22051,14 +22044,14 @@ function _sfc_render$45(_ctx, _cache, $props, $setup, $data, $options) {
 								class: "error-list__bullet",
 								"aria-hidden": "true"
 							}, null, -1)),
-							_cache[2] || (_cache[2] = createTextVNode()),
+							_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
 							createBaseVNode("span", _hoisted_5$24, toDisplayString(item.title), 1)
 						], 8, _hoisted_4$32)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
 							_cache[3] || (_cache[3] = createBaseVNode("span", {
 								class: "error-list__bullet",
 								"aria-hidden": "true"
 							}, null, -1)),
-							_cache[4] || (_cache[4] = createTextVNode()),
+							_cache[4] || (_cache[4] = createTextVNode(" ", -1)),
 							createBaseVNode("span", null, toDisplayString(item.title), 1)
 						], 64))]);
 					}), 128))])
@@ -22166,7 +22159,13 @@ function cleanUpElements(vm) {
 		}, 0);
 	});
 }
-var FValidationGroup_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
+function _sfc_render$44(_ctx, _cache, $props, $setup, $data, $options) {
+	return openBlock(), createElementBlock("div", {
+		onComponentValidity: _cache[0] || (_cache[0] = (...args) => _ctx.onComponentValidity && _ctx.onComponentValidity(...args)),
+		onComponentUnmount: _cache[1] || (_cache[1] = (...args) => _ctx.onComponentUnmount && _ctx.onComponentUnmount(...args))
+	}, [renderSlot(_ctx.$slots, "default")], 32);
+}
+var FValidationGroup_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(/* @__PURE__ */ defineComponent({
 	name: "FValidationGroup",
 	props: {
 		/**
@@ -22229,14 +22228,7 @@ var FValidationGroup_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComp
 			});
 		}
 	}
-});
-function _sfc_render$44(_ctx, _cache, $props, $setup, $data, $options) {
-	return openBlock(), createElementBlock("div", {
-		onComponentValidity: _cache[0] || (_cache[0] = (...args) => _ctx.onComponentValidity && _ctx.onComponentValidity(...args)),
-		onComponentUnmount: _cache[1] || (_cache[1] = (...args) => _ctx.onComponentUnmount && _ctx.onComponentUnmount(...args))
-	}, [renderSlot(_ctx.$slots, "default")], 32);
-}
-var FValidationGroup_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(FValidationGroup_vue_vue_type_script_lang_default, [["render", _sfc_render$44]]);
+}), [["render", _sfc_render$44]]);
 /**
 * @public
 */
@@ -22429,7 +22421,7 @@ function _sfc_render$43(_ctx, _cache, $props, $setup, $data, $options) {
 				title: withCtx(() => [renderSlot(_ctx.$slots, "error-message")]),
 				_: 3
 			}, 8, ["items", "before-navigate"])], 512)) : createCommentVNode("v-if", true),
-			_cache[2] || (_cache[2] = createTextVNode()),
+			_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
 			renderSlot(_ctx.$slots, "default")
 		], 16, _hoisted_1$76)]),
 		_: 3
@@ -22612,7 +22604,7 @@ function _sfc_render$42(_ctx, _cache, $props, $setup, $data, $options) {
 		header: withCtx(() => [renderSlot(_ctx.$slots, "header")]),
 		content: withCtx(() => [
 			createBaseVNode("div", null, [renderSlot(_ctx.$slots, "default")]),
-			_cache[1] || (_cache[1] = createTextVNode()),
+			_cache[1] || (_cache[1] = createTextVNode(" ", -1)),
 			createVNode(_component_f_validation_form, {
 				id: _ctx.formId,
 				"before-submit": _ctx.beforeSubmit,
@@ -22622,7 +22614,7 @@ function _sfc_render$42(_ctx, _cache, $props, $setup, $data, $options) {
 				onCancel: _ctx.onCancel
 			}, {
 				"error-message": withCtx(() => [renderSlot(_ctx.$slots, "error-message")]),
-				default: withCtx(() => [_cache[0] || (_cache[0] = createTextVNode()), renderSlot(_ctx.$slots, "input-text-fields")]),
+				default: withCtx(() => [_cache[0] || (_cache[0] = createTextVNode(" ", -1)), renderSlot(_ctx.$slots, "input-text-fields")]),
 				_: 3
 			}, 8, [
 				"id",
@@ -22642,7 +22634,7 @@ function _sfc_render$42(_ctx, _cache, $props, $setup, $data, $options) {
 				onClick: ($event) => button.buttonType === "button" ? _ctx.onCancel() : false
 			}, [
 				createBaseVNode("span", null, toDisplayString(button.label), 1),
-				_cache[2] || (_cache[2] = createTextVNode()),
+				_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
 				button.screenreader ? (openBlock(), createElementBlock("span", _hoisted_3$39, "\xA0" + toDisplayString(button.screenreader), 1)) : createCommentVNode("v-if", true)
 			], 10, _hoisted_2$52);
 		}), 128))])]),
@@ -22976,6 +22968,43 @@ var ValidationPlugin = { install(app) {
 	app.directive("validationPrefix", ValidationPrefixDirective);
 } };
 /* istanbul ignore file */
+/**
+* Creates an `AbortSignal` which is aborted when the underlying component is
+* unmounted. Useful for cancelling pending work, e.g. debounced functions or
+* event listeners, when the component goes away.
+*
+* @internal
+*/
+function useAbortSignal() {
+	const controller = new AbortController();
+	onUnmounted(() => {
+		controller.abort();
+	});
+	return controller.signal;
+}
+/**
+* Uses event listener while the underlying component is mounted.
+* Currently there is no support for replacing the `target` element.
+*
+* @internal
+*/
+function useEventListener$1(target, event, callback) {
+	onMounted(() => {
+		toValue(target)?.addEventListener(event, callback);
+	});
+	onUnmounted(() => {
+		toValue(target)?.removeEventListener(event, callback);
+	});
+}
+/**
+* @public
+*/
+function useSlotUtils() {
+	const $slots = useSlots();
+	return { hasSlot(...args) {
+		return hasSlot({ $slots }, ...args);
+	} };
+}
 var require_get_iterator_flattenable = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var call = require_function_call();
 	var anObject = require_an_object();
@@ -24741,7 +24770,7 @@ function unrefElement(elRef) {
 	const plain = toValue(elRef);
 	return (_$el = plain === null || plain === void 0 ? void 0 : plain.$el) !== null && _$el !== void 0 ? _$el : plain;
 }
-function useEventListener$1(...args) {
+function useEventListener(...args) {
 	const register = (el, event, listener, options) => {
 		el.addEventListener(event, listener, options);
 		return () => el.removeEventListener(event, listener, options);
@@ -24900,11 +24929,11 @@ function useActiveElement(options = {}) {
 			capture: true,
 			passive: true
 		};
-		useEventListener$1(window, "blur", (event) => {
+		useEventListener(window, "blur", (event) => {
 			if (event.relatedTarget !== null) return;
 			trigger();
 		}, listenerOptions);
-		useEventListener$1(window, "focus", trigger, listenerOptions);
+		useEventListener(window, "focus", trigger, listenerOptions);
 	}
 	if (triggerOnRemoval) onElementRemoval(activeElement, trigger, { document });
 	trigger();
@@ -24924,8 +24953,8 @@ function useElementHover(el, options = {}) {
 		else isHovered.value = entering;
 	};
 	if (!window) return isHovered;
-	useEventListener$1(el, "mouseenter", () => toggle(true), { passive: true });
-	useEventListener$1(el, "mouseleave", () => toggle(false), { passive: true });
+	useEventListener(el, "mouseenter", () => toggle(true), { passive: true });
+	useEventListener(el, "mouseleave", () => toggle(false), { passive: true });
 	if (triggerOnRemoval) onElementRemoval(computed(() => unrefElement(el)), () => toggle(false));
 	return isHovered;
 }
@@ -24947,35 +24976,12 @@ function useFocusWithin(target, options = {}) {
 	const activeElement = useActiveElement(options);
 	if (!window || !activeElement.value) return { focused };
 	const listenerOptions = { passive: true };
-	useEventListener$1(targetElement, EVENT_FOCUS_IN, () => _focused.value = true, listenerOptions);
-	useEventListener$1(targetElement, EVENT_FOCUS_OUT, () => {
+	useEventListener(targetElement, EVENT_FOCUS_IN, () => _focused.value = true, listenerOptions);
+	useEventListener(targetElement, EVENT_FOCUS_OUT, () => {
 		var _targetElement$value$, _targetElement$value, _targetElement$value$2;
 		return _focused.value = (_targetElement$value$ = (_targetElement$value = targetElement.value) === null || _targetElement$value === void 0 || (_targetElement$value$2 = _targetElement$value.matches) === null || _targetElement$value$2 === void 0 ? void 0 : _targetElement$value$2.call(_targetElement$value, PSEUDO_CLASS_FOCUS_WITHIN)) !== null && _targetElement$value$ !== void 0 ? _targetElement$value$ : false;
 	}, listenerOptions);
 	return { focused };
-}
-/**
-* Uses event listener while the underlying component is mounted.
-* Currently there is no support for replacing the `target` element.
-*
-* @internal
-*/
-function useEventListener(target, event, callback) {
-	onMounted(() => {
-		toValue(target)?.addEventListener(event, callback);
-	});
-	onUnmounted(() => {
-		toValue(target)?.removeEventListener(event, callback);
-	});
-}
-/**
-* @public
-*/
-function useSlotUtils() {
-	const $slots = useSlots();
-	return { hasSlot(...args) {
-		return hasSlot({ $slots }, ...args);
-	} };
 }
 /**
 * Get container element from one of the following sources (in order):
@@ -25309,7 +25315,24 @@ function isTeleportDisabled(options) {
 	else if (placement === Placement.NotCalculated && !isMobileSize) disableTeleport = false;
 	return disableTeleport;
 }
-var IPopup_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
+function _sfc_render$34(_ctx, _cache, $props, $setup, $data, $options) {
+	return _ctx.isOpen ? (openBlock(), createBlock(Teleport, {
+		key: 0,
+		to: _ctx.teleportTarget,
+		disabled: _ctx.teleportDisabled
+	}, [createBaseVNode("div", mergeProps({ ref: "popup" }, _ctx.$attrs, { class: _ctx.popupClasses }), [createBaseVNode("div", {
+		ref: "wrapper",
+		role: "none",
+		class: "popup__wrapper",
+		onClick: _cache[0] || (_cache[0] = (...args) => _ctx.onPopupClickHandler && _ctx.onPopupClickHandler(...args)),
+		onKeyup: _cache[1] || (_cache[1] = withKeys(withModifiers((...args) => _ctx.onKeyEsc && _ctx.onKeyEsc(...args), ["stop"]), ["esc"])),
+		onKeydown: _cache[2] || (_cache[2] = withKeys((...args) => _ctx.onKeyTab && _ctx.onKeyTab(...args), ["tab"]))
+	}, [renderSlot(_ctx.$slots, "default", normalizeProps(guardReactiveProps({
+		toggleIsOpen: _ctx.toggleIsOpen,
+		placement: _ctx.placement
+	})))], 544)], 16)], 8, ["to", "disabled"])) : createCommentVNode("v-if", true);
+}
+var IPopup_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(/* @__PURE__ */ defineComponent({
 	name: "IPopup",
 	inheritAttrs: false,
 	props: {
@@ -25400,6 +25423,9 @@ var IPopup_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
 		}
 	},
 	emits: ["open", "close"],
+	setup() {
+		return { abortSignal: useAbortSignal() };
+	},
 	data() {
 		return {
 			teleportDisabled: false,
@@ -25460,8 +25486,8 @@ var IPopup_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
 		}
 	},
 	created() {
-		this.onWindowResizeDebounced = debounce(this.onWindowResize, 100).bind(this);
-		this.onScrollDebounced = debounce(this.onScroll, 100).bind(this);
+		this.onWindowResizeDebounced = debounce(this.onWindowResize, 100, { signal: this.abortSignal }).bind(this);
+		this.onScrollDebounced = debounce(this.onScroll, 100, { signal: this.abortSignal }).bind(this);
 	},
 	unmounted() {
 		document.removeEventListener("click", this.onDocumentClickHandler);
@@ -25606,25 +25632,7 @@ var IPopup_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
 			handleTab(event, getHTMLElementFromVueRef(this.$refs.wrapper));
 		}
 	}
-});
-function _sfc_render$34(_ctx, _cache, $props, $setup, $data, $options) {
-	return _ctx.isOpen ? (openBlock(), createBlock(Teleport, {
-		key: 0,
-		to: _ctx.teleportTarget,
-		disabled: _ctx.teleportDisabled
-	}, [createBaseVNode("div", mergeProps({ ref: "popup" }, _ctx.$attrs, { class: _ctx.popupClasses }), [createBaseVNode("div", {
-		ref: "wrapper",
-		role: "none",
-		class: "popup__wrapper",
-		onClick: _cache[0] || (_cache[0] = (...args) => _ctx.onPopupClickHandler && _ctx.onPopupClickHandler(...args)),
-		onKeyup: _cache[1] || (_cache[1] = withKeys(withModifiers((...args) => _ctx.onKeyEsc && _ctx.onKeyEsc(...args), ["stop"]), ["esc"])),
-		onKeydown: _cache[2] || (_cache[2] = withKeys((...args) => _ctx.onKeyTab && _ctx.onKeyTab(...args), ["tab"]))
-	}, [renderSlot(_ctx.$slots, "default", normalizeProps(guardReactiveProps({
-		toggleIsOpen: _ctx.toggleIsOpen,
-		placement: _ctx.placement
-	})))], 544)], 16)], 8, ["to", "disabled"])) : createCommentVNode("v-if", true);
-}
-var IPopup_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(IPopup_vue_vue_type_script_lang_default, [["render", _sfc_render$34]]);
+}), [["render", _sfc_render$34]]);
 function computeArrowOffset(placement, inputIconRect, wrapperRect) {
 	switch (placement) {
 		case Placement.A: return {
@@ -25747,8 +25755,9 @@ var IPopupError_default = /* @__PURE__ */ defineComponent({
 			if (event.target instanceof HTMLElement && Boolean(event.target.closest(".popup-error"))) return;
 			toggleIsOpen(__props.isOpen);
 		}
-		const debouncedOnResize = debounce(onResize, 100);
-		const debouncedOnScroll = debounce(onScroll, 100);
+		const abortSignal = useAbortSignal();
+		const debouncedOnResize = debounce(onResize, 100, { signal: abortSignal });
+		const debouncedOnScroll = debounce(onScroll, 100, { signal: abortSignal });
 		watch(() => __props.anchor, (anchorElement, _, onCleanup) => {
 			if (!anchorElement) return;
 			anchorElement.addEventListener("keyup", onKeyEsc);
@@ -25780,9 +25789,9 @@ var IPopupError_default = /* @__PURE__ */ defineComponent({
 					class: "popup-error__icon",
 					name: "error"
 				})) : createCommentVNode("v-if", true),
-				_cache[0] || (_cache[0] = createTextVNode()),
+				_cache[0] || (_cache[0] = createTextVNode(" ", -1)),
 				createBaseVNode("span", null, toDisplayString(__props.errorMessage), 1),
-				_cache[1] || (_cache[1] = createTextVNode()),
+				_cache[1] || (_cache[1] = createTextVNode(" ", -1)),
 				__props.layout === "f-interactive-table" ? (openBlock(), createElementBlock("button", {
 					key: 1,
 					tabindex: "-1",
@@ -25877,11 +25886,12 @@ var IPopupListbox_default = /* @__PURE__ */ defineComponent({
 		const contentRef = useTemplateRef("content");
 		const popupClasses = ["popup", "popup--overlay"];
 		const teleportTarget = computed(() => config.teleportTarget);
-		const debouncedOnResize = debounce(onResize, 100);
-		const debouncedOnScroll = debounce(onScroll, 100);
+		const abortSignal = useAbortSignal();
+		const debouncedOnResize = debounce(onResize, 100, { signal: abortSignal });
+		const debouncedOnScroll = debounce(onScroll, 100, { signal: abortSignal });
 		let guessedItemHeight = void 0;
 		let verticalSpacing = void 0;
-		useEventListener(__props.anchor, "keyup", onKeyEsc);
+		useEventListener$1(__props.anchor, "keyup", onKeyEsc);
 		watchEffect(() => {
 			if (!wrapperRef.value || __props.activeElement === void 0) return;
 			const centerPosition = __props.activeElement.offsetTop - (wrapperRef.value.getBoundingClientRect().height - __props.activeElement.getBoundingClientRect().height) / 2;
@@ -26013,10 +26023,10 @@ function useCombobox(inputRef, options, onOptionSelected) {
 		selectOption() {},
 		closeDropdown() {}
 	};
-	useEventListener(inputRef, "click", onInputClick);
-	useEventListener(inputRef, "focus", onInputFocus);
-	useEventListener(inputRef, "keydown", onInputKeyDown);
-	useEventListener(inputRef, "keyup", onInputKeyUp);
+	useEventListener$1(inputRef, "click", onInputClick);
+	useEventListener$1(inputRef, "focus", onInputFocus);
+	useEventListener$1(inputRef, "keydown", onInputKeyDown);
+	useEventListener$1(inputRef, "keyup", onInputKeyUp);
 	const dropdownId = ElementIdService.generateElementId();
 	const dropdownIsOpen = /* @__PURE__ */ ref(false);
 	const activeOptionId = ElementIdService.generateElementId();
@@ -26409,6 +26419,7 @@ var FFieldset_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
 			return renderSlotText(slots.label);
 		});
 		provide(tooltipAttachTo, useTemplateRef("tooltipAttachTo"));
+		return { abortSignal: useAbortSignal() };
 	},
 	data() {
 		return {
@@ -26469,7 +26480,7 @@ var FFieldset_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
 			return this.children.filter((child) => child.checked);
 		},
 		debouncedUpdateChildren() {
-			return debounce(this.updateCheckboxChildren.bind(this), 150);
+			return debounce(this.updateCheckboxChildren.bind(this), 150, { signal: this.abortSignal });
 		},
 		numberOfCheckboxesScreenReaderText() {
 			return this.$t("fkui.checkbox-group.count", "Grupp med {{ count }} kryssrutor", { count: String(this.children.length) });
@@ -26547,14 +26558,14 @@ function _sfc_render$28(_ctx, _cache, $props, $setup, $data, $options) {
 			class: normalizeClass(["label", _ctx.legendClass])
 		}, [
 			renderSlot(_ctx.$slots, "label"),
-			_cache[1] || (_cache[1] = createTextVNode()),
+			_cache[1] || (_cache[1] = createTextVNode(" ", -1)),
 			_ctx.hasCheckbox && _ctx.children.length > 1 ? (openBlock(), createElementBlock("span", _hoisted_2$42, [createBaseVNode("span", null, toDisplayString(_ctx.numberOfCheckboxesScreenReaderText), 1)])) : createCommentVNode("v-if", true),
-			_cache[2] || (_cache[2] = createTextVNode()),
+			_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
 			renderSlot(_ctx.$slots, "description", {
 				descriptionClass: _ctx.descriptionClass,
 				formatDescriptionClass: _ctx.formatDescriptionClass
 			}),
-			_cache[3] || (_cache[3] = createTextVNode()),
+			_cache[3] || (_cache[3] = createTextVNode(" ", -1)),
 			renderSlot(_ctx.$slots, "error-message", normalizeProps(guardReactiveProps({
 				hasError: _ctx.hasError,
 				validationMessage: _ctx.validity.validationMessage
@@ -26563,15 +26574,15 @@ function _sfc_render$28(_ctx, _cache, $props, $setup, $data, $options) {
 				name: "error"
 			}), createTextVNode(" " + toDisplayString(_ctx.validity.validationMessage), 1)])) : createCommentVNode("v-if", true)])
 		], 2)),
-		_cache[7] || (_cache[7] = createTextVNode()),
+		_cache[7] || (_cache[7] = createTextVNode(" ", -1)),
 		_ctx.hasTooltipSlot ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
 			createBaseVNode("div", {
 				ref: "tooltipAttachTo",
 				class: normalizeClass(["label", _ctx.groupLabelClassTooltip])
 			}, [createBaseVNode("span", _hoisted_4$25, [renderSlot(_ctx.$slots, "label")])], 2),
-			_cache[5] || (_cache[5] = createTextVNode()),
+			_cache[5] || (_cache[5] = createTextVNode(" ", -1)),
 			renderSlot(_ctx.$slots, "tooltip"),
-			_cache[6] || (_cache[6] = createTextVNode()),
+			_cache[6] || (_cache[6] = createTextVNode(" ", -1)),
 			_ctx.hasDescriptionSlot || _ctx.hasErrorMessageSlot || _ctx.hasError ? (openBlock(), createElementBlock("div", {
 				key: 0,
 				class: normalizeClass(["label", _ctx.groupLabelClass]),
@@ -26581,7 +26592,7 @@ function _sfc_render$28(_ctx, _cache, $props, $setup, $data, $options) {
 					descriptionClass: _ctx.descriptionClass,
 					formatDescriptionClass: _ctx.formatDescriptionClass
 				}),
-				_cache[4] || (_cache[4] = createTextVNode()),
+				_cache[4] || (_cache[4] = createTextVNode(" ", -1)),
 				renderSlot(_ctx.$slots, "error-message", normalizeProps(guardReactiveProps({
 					hasError: _ctx.hasError,
 					validationMessage: _ctx.validity.validationMessage
@@ -26591,7 +26602,7 @@ function _sfc_render$28(_ctx, _cache, $props, $setup, $data, $options) {
 				}), createTextVNode(" " + toDisplayString(_ctx.validity.validationMessage), 1)])) : createCommentVNode("v-if", true)])
 			], 2)) : createCommentVNode("v-if", true)
 		], 64)) : createCommentVNode("v-if", true),
-		_cache[8] || (_cache[8] = createTextVNode()),
+		_cache[8] || (_cache[8] = createTextVNode(" ", -1)),
 		createBaseVNode("div", { class: normalizeClass(_ctx.groupContentClass) }, [renderSlot(_ctx.$slots, "default")], 2)
 	], 42, _hoisted_1$59);
 }
@@ -26781,16 +26792,16 @@ function _sfc_render$27(_ctx, _cache, $props, $setup, $data, $options) {
 			onKeydown: _cache[0] || (_cache[0] = withKeys((...args) => _ctx.onKeydown && _ctx.onKeydown(...args), ["space"])),
 			onChange: _cache[1] || (_cache[1] = ($event) => _ctx.updateExpandedFlag())
 		}), null, 16, _hoisted_1$58),
-		_cache[5] || (_cache[5] = createTextVNode()),
+		_cache[5] || (_cache[5] = createTextVNode(" ", -1)),
 		createBaseVNode("label", {
 			class: normalizeClass(_ctx.$slots.details ? "checkbox__label checkbox__width" : "checkbox__label"),
 			for: _ctx.id
 		}, [
 			renderSlot(_ctx.$slots, "default"),
-			_cache[4] || (_cache[4] = createTextVNode()),
+			_cache[4] || (_cache[4] = createTextVNode(" ", -1)),
 			_ctx.$slots.details ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
 				_ctx.showDetails === "always" ? (openBlock(), createElementBlock("span", _hoisted_3$30, [renderSlot(_ctx.$slots, "details")])) : createCommentVNode("v-if", true),
-				_cache[3] || (_cache[3] = createTextVNode()),
+				_cache[3] || (_cache[3] = createTextVNode(" ", -1)),
 				_ctx.showDetails === "when-selected" ? (openBlock(), createBlock(Transition, {
 					key: 1,
 					onEnter: _ctx.enter,
@@ -27033,13 +27044,13 @@ var FContextMenu_default = /* @__PURE__ */ defineComponent({
 								name: item.icon ? item.icon : "",
 								library: item.iconLibrary ? item.iconLibrary : "f"
 							}, null, 8, ["name", "library"])) : createCommentVNode("v-if", true),
-							_cache[1] || (_cache[1] = createTextVNode()),
+							_cache[1] || (_cache[1] = createTextVNode(" ", -1)),
 							createBaseVNode("a", {
 								ref_for: true,
 								ref: "anchors"
 							}, toDisplayString(item.label), 513)
 						], 8, _hoisted_4$23),
-						_cache[2] || (_cache[2] = createTextVNode()),
+						_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
 						hasSeparatorAfterItemAt(index) ? (openBlock(), createElementBlock("hr", _hoisted_5$18)) : createCommentVNode("v-if", true)
 					], 8, _hoisted_3$29);
 				}), 128))], 512)], 40, _hoisted_1$57)]),
@@ -27181,8 +27192,8 @@ var FCrudDataset_default = /* @__PURE__ */ defineComponent({
 			*/
 			deleteItem
 		});
-		watch(() => __props.modelValue, (value) => {
-			items.value = [...value !== null && value !== void 0 ? value : []];
+		watch(() => __props.modelValue, (value = []) => {
+			items.value = [...value];
 		}, {
 			immediate: true,
 			deep: true
@@ -27245,22 +27256,22 @@ var FCrudDataset_default = /* @__PURE__ */ defineComponent({
 							class: "button__icon",
 							name: "plus"
 						}),
-						_cache[2] || (_cache[2] = createTextVNode()),
+						_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
 						renderSlot(_ctx.$slots, "add-button", {}, () => [createTextVNode(toDisplayString(unref(addButtonText)), 1)])
 					]),
-					_cache[3] || (_cache[3] = createTextVNode()),
+					_cache[3] || (_cache[3] = createTextVNode(" ", -1)),
 					renderSlot(_ctx.$slots, "buttons", normalizeProps(guardReactiveProps({ buttonClasses: [
 						"button",
 						"button--tertiary",
 						"crud-dataset__add-button"
 					] })))
 				], 64)) : createCommentVNode("v-if", true),
-				_cache[6] || (_cache[6] = createTextVNode()),
+				_cache[6] || (_cache[6] = createTextVNode(" ", -1)),
 				renderSlot(_ctx.$slots, "default", normalizeProps(guardReactiveProps({
 					updateItem,
 					deleteItem
 				}))),
-				_cache[7] || (_cache[7] = createTextVNode()),
+				_cache[7] || (_cache[7] = createTextVNode(" ", -1)),
 				__props.buttonPosition === "bottom" && hasAdd.value ? (openBlock(), createElementBlock(Fragment, { key: 1 }, [
 					createBaseVNode("button", {
 						"data-test": "f-crud-dataset-add-button",
@@ -27272,10 +27283,10 @@ var FCrudDataset_default = /* @__PURE__ */ defineComponent({
 							class: "button__icon",
 							name: "plus"
 						}),
-						_cache[4] || (_cache[4] = createTextVNode()),
+						_cache[4] || (_cache[4] = createTextVNode(" ", -1)),
 						renderSlot(_ctx.$slots, "add-button", {}, () => [createTextVNode(toDisplayString(unref(addButtonText)), 1)])
 					]),
-					_cache[5] || (_cache[5] = createTextVNode()),
+					_cache[5] || (_cache[5] = createTextVNode(" ", -1)),
 					renderSlot(_ctx.$slots, "buttons", normalizeProps(guardReactiveProps({ buttonClasses: [
 						"button",
 						"button--tertiary",
@@ -27357,9 +27368,9 @@ function _sfc_render$26(_ctx, _cache, $props, $setup, $data, $options) {
 			class: "label",
 			for: _ctx.forProperty
 		}, [renderSlot(_ctx.$slots, "default")], 8, _hoisted_3$28)], 512)) : createCommentVNode("v-if", true),
-		_cache[2] || (_cache[2] = createTextVNode()),
+		_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
 		renderSlot(_ctx.$slots, "tooltip"),
-		_cache[3] || (_cache[3] = createTextVNode()),
+		_cache[3] || (_cache[3] = createTextVNode(" ", -1)),
 		_ctx.hasDescriptionSlot || _ctx.hasErrorMessageSlot ? (openBlock(), createElementBlock("label", {
 			key: 1,
 			class: "label sr-separator",
@@ -27369,13 +27380,13 @@ function _sfc_render$26(_ctx, _cache, $props, $setup, $data, $options) {
 				descriptionClass: _ctx.descriptionClass,
 				formatDescriptionClass: _ctx.formatDescriptionClass
 			}),
-			_cache[1] || (_cache[1] = createTextVNode()),
+			_cache[1] || (_cache[1] = createTextVNode(" ", -1)),
 			_ctx.hasErrorMessageSlot ? (openBlock(), createElementBlock("span", _hoisted_5$17, [
 				createVNode(_component_f_icon, {
 					class: "label__icon--left",
 					name: "error"
 				}),
-				_cache[0] || (_cache[0] = createTextVNode()),
+				_cache[0] || (_cache[0] = createTextVNode(" ", -1)),
 				renderSlot(_ctx.$slots, "error-message")
 			])) : createCommentVNode("v-if", true)
 		], 8, _hoisted_4$22)) : createCommentVNode("v-if", true)
@@ -27385,18 +27396,18 @@ function _sfc_render$26(_ctx, _cache, $props, $setup, $data, $options) {
 		for: _ctx.forProperty
 	}, [
 		renderSlot(_ctx.$slots, "default"),
-		_cache[5] || (_cache[5] = createTextVNode()),
+		_cache[5] || (_cache[5] = createTextVNode(" ", -1)),
 		renderSlot(_ctx.$slots, "description", {
 			descriptionClass: _ctx.descriptionClass,
 			formatDescriptionClass: _ctx.formatDescriptionClass
 		}),
-		_cache[6] || (_cache[6] = createTextVNode()),
+		_cache[6] || (_cache[6] = createTextVNode(" ", -1)),
 		_ctx.hasErrorMessageSlot ? (openBlock(), createElementBlock("span", _hoisted_7$11, [
 			createVNode(_component_f_icon, {
 				class: "label__icon--left",
 				name: "error"
 			}),
-			_cache[4] || (_cache[4] = createTextVNode()),
+			_cache[4] || (_cache[4] = createTextVNode(" ", -1)),
 			renderSlot(_ctx.$slots, "error-message")
 		])) : createCommentVNode("v-if", true)
 	], 8, _hoisted_6$14));
@@ -27559,21 +27570,21 @@ function _sfc_render$25(_ctx, _cache, $props, $setup, $data, $options) {
 			fn: withCtx(() => [renderSlot(_ctx.$slots, "tooltip")]),
 			key: "0"
 		} : void 0]), 1032, ["for", "class"])], 2),
-		_cache[7] || (_cache[7] = createTextVNode()),
+		_cache[7] || (_cache[7] = createTextVNode(" ", -1)),
 		createBaseVNode("div", { class: normalizeClass(["select-field__icon-wrapper", _ctx.selectWrapperClass]) }, [
 			withDirectives(createBaseVNode("select", mergeProps({
 				id: _ctx.id,
 				"onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => _ctx.vModel = $event),
 				class: "select-field__select"
 			}, _ctx.attrs), [renderSlot(_ctx.$slots, "default")], 16, _hoisted_1$54), [[vModelSelect, _ctx.vModel]]),
-			_cache[5] || (_cache[5] = createTextVNode()),
+			_cache[5] || (_cache[5] = createTextVNode(" ", -1)),
 			_ctx.hasError && _ctx.textFieldTableMode ? (openBlock(), createBlock(_component_f_icon, {
 				key: 0,
 				ref: "icon",
 				class: "text-field__icon input-icon select-field__error-popup-icon",
 				name: "error"
 			}, null, 512)) : createCommentVNode("v-if", true),
-			_cache[6] || (_cache[6] = createTextVNode()),
+			_cache[6] || (_cache[6] = createTextVNode(" ", -1)),
 			createVNode(_component_f_icon, {
 				class: "select-field__icon",
 				name: "arrow-down"
@@ -28002,7 +28013,7 @@ var ITableHeader_default = /* @__PURE__ */ defineComponent({
 							default: withCtx(() => [createTextVNode(toDisplayString(__props.column.header), 1)]),
 							_: 1
 						}),
-						_cache[0] || (_cache[0] = createTextVNode()),
+						_cache[0] || (_cache[0] = createTextVNode(" ", -1)),
 						__props.sortEnabled ? (openBlock(), createBlock(unref(IFlexItem_default), {
 							key: 0,
 							shrink: "",
@@ -28017,7 +28028,7 @@ var ITableHeader_default = /* @__PURE__ */ defineComponent({
 					]),
 					_: 1
 				}, 8, ["float"]),
-				_cache[1] || (_cache[1] = createTextVNode()),
+				_cache[1] || (_cache[1] = createTextVNode(" ", -1)),
 				__props.column.description.value ? (openBlock(), createBlock(unref(IFlex_default), {
 					key: 0,
 					gap: "1x",
@@ -28055,7 +28066,7 @@ var ITableHeaderSelectable_default = /* @__PURE__ */ defineComponent({
 		const $t = useTranslate();
 		const indeterminate = computed(() => __props.state === "indeterminate");
 		const checked = computed(() => __props.state === "indeterminate" ? false : __props.state);
-		const expose = {};
+		const expose = { tabstopEl: useTemplateRef("input") };
 		const ariaLabel = computed(() => {
 			if (!checked.value || indeterminate.value)
  /** Screenreader text for "toggle all" checkbox when not all rows are selected. */
@@ -28063,7 +28074,6 @@ var ITableHeaderSelectable_default = /* @__PURE__ */ defineComponent({
 			/** Screenreader text for "toggle all" checkbox when all rows are selected. */
 			return $t("fkui.ftable.unselect-all.aria-label", "Avmarkera alla rader");
 		});
-		if (__props.selectable === "multi") expose.tabstopEl = useTemplateRef("input");
 		__expose(expose);
 		return (_ctx, _cache) => {
 			return openBlock(), createElementBlock("th", _hoisted_1$50, [__props.selectable === "multi" ? (openBlock(), createElementBlock("input", {
@@ -28656,7 +28666,7 @@ var ITableButton_default = /* @__PURE__ */ defineComponent({
 					library: __props.column.iconLibrary,
 					name: __props.column.icon
 				}, null, 8, ["library", "name"])) : createCommentVNode("v-if", true),
-				_cache[0] || (_cache[0] = createTextVNode()),
+				_cache[0] || (_cache[0] = createTextVNode(" ", -1)),
 				createBaseVNode("span", _hoisted_2$33, toDisplayString(__props.column.screenreaderText(__props.row)), 1)
 			], 512)) : createCommentVNode("v-if", true)]);
 		};
@@ -28729,10 +28739,10 @@ var ITableMenu_default = /* @__PURE__ */ defineComponent({
 						library: __props.column.iconLibrary,
 						name: __props.column.icon
 					}, null, 8, ["library", "name"]),
-					_cache[0] || (_cache[0] = createTextVNode()),
+					_cache[0] || (_cache[0] = createTextVNode(" ", -1)),
 					createBaseVNode("span", _hoisted_1$44, toDisplayString(__props.column.screenreaderText(__props.row)), 1)
 				], 512),
-				_cache[1] || (_cache[1] = createTextVNode()),
+				_cache[1] || (_cache[1] = createTextVNode(" ", -1)),
 				createVNode(unref(FContextMenu_default), {
 					"is-open": isOpen.value,
 					items: menuitems.value,
@@ -28922,10 +28932,10 @@ var ITableSelect_default = /* @__PURE__ */ defineComponent({
 							value: option.value
 						}, toDisplayString(option.label), 9, _hoisted_4$21);
 					}), 128))], 40, _hoisted_3$26), [[vModelSelect, viewValue.value]]),
-					_cache[1] || (_cache[1] = createTextVNode()),
+					_cache[1] || (_cache[1] = createTextVNode(" ", -1)),
 					createBaseVNode("span", _hoisted_5$16, null, 512)
 				]),
-				_cache[2] || (_cache[2] = createTextVNode()),
+				_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
 				createVNode(unref(IPopupError_default), {
 					anchor: tdElement.value,
 					"is-open": openPopupError.value,
@@ -29031,7 +29041,6 @@ var errors = {
 /** Convenience shortcuts */
 var baseMinusTMin = 35;
 var floor = Math.floor;
-String.fromCharCode;
 /**
 * A generic error utility function.
 * @private
@@ -29305,7 +29314,7 @@ var ITableText_default = /* @__PURE__ */ defineComponent({
 					elementId: String(input.id)
 				} }));
 			}
-			for (const nativeEvent of ["change", "blur"]) useEventListener$1(el, nativeEvent, () => {
+			for (const nativeEvent of ["change", "blur"]) useEventListener(el, nativeEvent, () => {
 				emitFakeValidity(nativeEvent);
 			});
 			validationFacade = {
@@ -29320,8 +29329,8 @@ var ITableText_default = /* @__PURE__ */ defineComponent({
 				},
 				dispatchComponentValidityEvent: () => void 0
 			};
-			useEventListener$1(el, "input", onPendingValidity);
-			useEventListener$1(el, "component-validity", (e) => {
+			useEventListener(el, "input", onPendingValidity);
+			useEventListener(el, "component-validity", (e) => {
 				e.stopPropagation();
 			});
 		}
@@ -29516,9 +29525,9 @@ var ITableText_default = /* @__PURE__ */ defineComponent({
 			}, [visible.value ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
 				createBaseVNode("div", { class: normalizeClass(divClasses.value) }, [
 					createBaseVNode("span", { class: normalizeClass(["table-ng__editable__text", { "table-ng__editable__text--wrap": __props.column.wrap }]) }, toDisplayString(displayValue()), 3),
-					_cache[2] || (_cache[2] = createTextVNode()),
+					_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
 					viewModeErrorMessage.value ? (openBlock(), createElementBlock("span", _hoisted_2$31, toDisplayString(viewModeErrorMessage.value), 1)) : createCommentVNode("v-if", true),
-					_cache[3] || (_cache[3] = createTextVNode()),
+					_cache[3] || (_cache[3] = createTextVNode(" ", -1)),
 					withDirectives(createBaseVNode("input", mergeProps({
 						id: unref(inputId),
 						ref: "input",
@@ -29536,10 +29545,10 @@ var ITableText_default = /* @__PURE__ */ defineComponent({
 						onValidity,
 						onPendingValidity
 					}), null, 16, _hoisted_3$25), [[vModelText, viewValue.value]]),
-					_cache[4] || (_cache[4] = createTextVNode()),
+					_cache[4] || (_cache[4] = createTextVNode(" ", -1)),
 					createBaseVNode("span", _hoisted_4$20, null, 512)
 				], 2),
-				_cache[5] || (_cache[5] = createTextVNode()),
+				_cache[5] || (_cache[5] = createTextVNode(" ", -1)),
 				createVNode(unref(IPopupError_default), {
 					anchor: tdElement.value,
 					"is-open": openPopupError.value,
@@ -29907,17 +29916,15 @@ function rowKey(row) {
 /** @internal */
 function useSelectable(options) {
 	const { selectable, selectedRows, rows } = options;
-	if (!selectable) return {
-		selectableHeaderState: () => false,
-		toggleSelectableHeader: () => void 0,
-		selectableRowState: () => false,
-		toggleSelectableRow: () => void 0
-	};
 	const headerState = /* @__PURE__ */ ref(false);
 	function selectableHeaderState() {
 		return headerState.value;
 	}
 	watchEffect(() => {
+		if (toValue(selectable) !== "multi") {
+			headerState.value = false;
+			return;
+		}
 		switch (selectedRows.value.length) {
 			case 0:
 				headerState.value = false;
@@ -29929,6 +29936,7 @@ function useSelectable(options) {
 		}
 	});
 	function toggleSelectableHeader() {
+		if (toValue(selectable) !== "multi") return;
 		if (toValue(rows).length === 0) {
 			headerState.value = headerState.value !== true;
 			return;
@@ -29938,18 +29946,28 @@ function useSelectable(options) {
 	}
 	function toggleSelectableRow(row) {
 		assertRef(selectedRows);
-		if (selectable === "single") selectedRows.value = [row];
-		else {
-			const index = selectedRows.value.indexOf(row);
-			if (index === -1) selectedRows.value.push(row);
-			else selectedRows.value.splice(index, 1);
+		const selectionMode = toValue(selectable);
+		if (!selectionMode) return;
+		if (selectionMode === "single") {
+			selectedRows.value = [row];
+			return;
 		}
+		const index = selectedRows.value.indexOf(row);
+		if (index === -1) selectedRows.value.push(row);
+		else selectedRows.value.splice(index, 1);
 	}
 	function selectableRowState(row) {
+		if (!toValue(selectable)) return false;
 		const key = rowKey(row);
 		return selectedRows.value.some((selectedRow) => rowKey(selectedRow) === key);
 	}
+	watch(() => toValue(selectable), () => {
+		headerState.value = false;
+		if (selectedRows.value.length === 0) return;
+		selectedRows.value = [];
+	});
 	watch(() => toValue(rows), (newValue) => {
+		if (!toValue(selectable)) return;
 		selectedRows.value = selectedRows.value.filter((it) => newValue.includes(it));
 	}, {
 		deep: 1,
@@ -30268,7 +30286,7 @@ var FTable_default = /* @__PURE__ */ defineComponent({
 		}
 		const { onPopupError, onClosePopupError, activeErrorAnchor } = usePopupError();
 		const { selectableHeaderState, toggleSelectableHeader, selectableRowState, toggleSelectableRow } = useSelectable({
-			selectable: __props.selectable,
+			selectable: () => __props.selectable,
 			selectedRows,
 			rows: selectableRows
 		});
@@ -30302,13 +30320,13 @@ var FTable_default = /* @__PURE__ */ defineComponent({
 				onKeydown
 			}, [
 				hasCaption.value ? (openBlock(), createElementBlock("caption", _hoisted_2$30, [renderSlot(_ctx.$slots, "caption")])) : createCommentVNode("v-if", true),
-				_cache[6] || (_cache[6] = createTextVNode()),
+				_cache[6] || (_cache[6] = createTextVNode(" ", -1)),
 				hasColumns.value ? (openBlock(), createElementBlock("thead", _hoisted_3$24, [createBaseVNode("tr", {
 					class: "table-ng__row",
 					"aria-rowindex": isTreegrid.value ? 1 : void 0
 				}, [
 					isTreegrid.value ? (openBlock(), createElementBlock("th", _hoisted_5$15)) : createCommentVNode("v-if", true),
-					_cache[2] || (_cache[2] = createTextVNode()),
+					_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
 					__props.selectable ? (openBlock(), createBlock(ITableHeaderSelectable_default, {
 						key: 1,
 						ref: bindCellApiRef,
@@ -30320,7 +30338,7 @@ var FTable_default = /* @__PURE__ */ defineComponent({
 						"selectable",
 						"onToggle"
 					])) : createCommentVNode("v-if", true),
-					_cache[3] || (_cache[3] = createTextVNode()),
+					_cache[3] || (_cache[3] = createTextVNode(" ", -1)),
 					(openBlock(true), createElementBlock(Fragment, null, renderList(columns.value, (column) => {
 						return openBlock(), createBlock(ITableHeader_default, {
 							key: column.id,
@@ -30336,7 +30354,7 @@ var FTable_default = /* @__PURE__ */ defineComponent({
 						]);
 					}), 128))
 				], 8, _hoisted_4$19)])) : createCommentVNode("v-if", true),
-				_cache[7] || (_cache[7] = createTextVNode()),
+				_cache[7] || (_cache[7] = createTextVNode(" ", -1)),
 				hasColumns.value ? (openBlock(), createElementBlock("tbody", _hoisted_6$12, [isEmpty.value ? (openBlock(), createElementBlock("tr", _hoisted_7$9, [createBaseVNode("td", {
 					colspan: fullColspan.value,
 					class: "table-ng__cell",
@@ -30364,7 +30382,7 @@ var FTable_default = /* @__PURE__ */ defineComponent({
 							"is-expanded",
 							"row-key"
 						])) : createCommentVNode("v-if", true),
-						_cache[5] || (_cache[5] = createTextVNode()),
+						_cache[5] || (_cache[5] = createTextVNode(" ", -1)),
 						level > 1 && hasExpandableSlot.value ? (openBlock(), createBlock(ITableExpandable_default, {
 							key: 1,
 							colspan: expandedColspan.value
@@ -30388,7 +30406,7 @@ var FTable_default = /* @__PURE__ */ defineComponent({
 								"row",
 								"onToggle"
 							])) : createCommentVNode("v-if", true),
-							_cache[4] || (_cache[4] = createTextVNode()),
+							_cache[4] || (_cache[4] = createTextVNode(" ", -1)),
 							(openBlock(true), createElementBlock(Fragment, null, renderList(columns.value, (column) => {
 								return openBlock(), createElementBlock(Fragment, { key: column.id }, ["component" in column ? (openBlock(), createBlock(resolveDynamicComponent(column.component), {
 									key: 0,
@@ -30413,7 +30431,7 @@ var FTable_default = /* @__PURE__ */ defineComponent({
 						], 64))
 					], 10, _hoisted_9$4);
 				}), 128))])) : createCommentVNode("v-if", true),
-				_cache[8] || (_cache[8] = createTextVNode()),
+				_cache[8] || (_cache[8] = createTextVNode(" ", -1)),
 				hasFooter.value ? (openBlock(), createElementBlock("tfoot", _hoisted_10$2, [createBaseVNode("tr", {
 					class: "table-ng__row",
 					"aria-rowindex": ariaRowcount.value
@@ -30849,16 +30867,16 @@ function _sfc_render$24(_ctx, _cache, $props, $setup, $data, $options) {
 					class: normalizeClass(descriptionClass)
 				}, [
 					_ctx.descriptionScreenReaderText ? (openBlock(), createElementBlock("span", _hoisted_2$29, toDisplayString(_ctx.descriptionScreenReaderText), 1)) : createCommentVNode("v-if", true),
-					_cache[8] || (_cache[8] = createTextVNode()),
+					_cache[8] || (_cache[8] = createTextVNode(" ", -1)),
 					createBaseVNode("span", null, toDisplayString(_ctx.descriptionText), 1)
 				], 2)) : createCommentVNode("v-if", true),
-				_cache[10] || (_cache[10] = createTextVNode()),
+				_cache[10] || (_cache[10] = createTextVNode(" ", -1)),
 				_ctx.discreteDescriptionText ? (openBlock(), createElementBlock("span", {
 					key: 1,
 					class: normalizeClass(formatDescriptionClass)
 				}, [
 					_ctx.discreteDescriptionScreenReaderText ? (openBlock(), createElementBlock("span", _hoisted_3$23, toDisplayString(_ctx.discreteDescriptionScreenReaderText), 1)) : createCommentVNode("v-if", true),
-					_cache[9] || (_cache[9] = createTextVNode()),
+					_cache[9] || (_cache[9] = createTextVNode(" ", -1)),
 					createBaseVNode("span", null, toDisplayString(_ctx.discreteDescriptionText), 1)
 				], 2)) : createCommentVNode("v-if", true)
 			])]),
@@ -30872,10 +30890,10 @@ function _sfc_render$24(_ctx, _cache, $props, $setup, $data, $options) {
 			fn: withCtx(() => [renderSlot(_ctx.$slots, "tooltip")]),
 			key: "0"
 		} : void 0]), 1032, ["for", "class"])], 2),
-		_cache[20] || (_cache[20] = createTextVNode()),
+		_cache[20] || (_cache[20] = createTextVNode(" ", -1)),
 		createBaseVNode("div", { class: normalizeClass(["text-field__input-wrapper", _ctx.inputWrapperClass]) }, [
 			renderSlot(_ctx.$slots, "input-left"),
-			_cache[18] || (_cache[18] = createTextVNode()),
+			_cache[18] || (_cache[18] = createTextVNode(" ", -1)),
 			createBaseVNode("div", _hoisted_4$18, [
 				withDirectives(createBaseVNode("input", mergeProps({
 					id: _ctx.id,
@@ -30893,14 +30911,14 @@ function _sfc_render$24(_ctx, _cache, $props, $setup, $data, $options) {
 					onValidity: _cache[6] || (_cache[6] = (...args) => _ctx.onValidity && _ctx.onValidity(...args)),
 					onPendingValidity: _cache[7] || (_cache[7] = (...args) => _ctx.onPendingValidity && _ctx.onPendingValidity(...args))
 				}), null, 16, _hoisted_5$14), [[vModelDynamic, _ctx.viewValue]]),
-				_cache[14] || (_cache[14] = createTextVNode()),
+				_cache[14] || (_cache[14] = createTextVNode(" ", -1)),
 				_ctx.hasError && _ctx.textFieldTableMode ? (openBlock(), createBlock(_component_f_icon, {
 					key: 0,
 					ref: "icon",
 					class: "text-field__icon input-icon text-field__append-inner text-field__error-popup-icon",
 					name: "error"
 				}, null, 512)) : createCommentVNode("v-if", true),
-				_cache[15] || (_cache[15] = createTextVNode()),
+				_cache[15] || (_cache[15] = createTextVNode(" ", -1)),
 				_ctx.textFieldTableMode ? (openBlock(), createBlock(_component_i_popup_error, {
 					key: 1,
 					anchor: _ctx.getErrorPopupAnchor(),
@@ -30914,9 +30932,9 @@ function _sfc_render$24(_ctx, _cache, $props, $setup, $data, $options) {
 					"error-message",
 					"onClose"
 				])) : createCommentVNode("v-if", true),
-				_cache[16] || (_cache[16] = createTextVNode()),
+				_cache[16] || (_cache[16] = createTextVNode(" ", -1)),
 				_ctx.$slots["append-inner"] ? (openBlock(), createElementBlock("div", _hoisted_6$11, [renderSlot(_ctx.$slots, "append-inner")])) : createCommentVNode("v-if", true),
-				_cache[17] || (_cache[17] = createTextVNode()),
+				_cache[17] || (_cache[17] = createTextVNode(" ", -1)),
 				_ctx.options ? (openBlock(), createElementBlock("div", _hoisted_7$8, [createVNode(_component_i_combobox_toggle_button, {
 					disabled: _ctx.disabled,
 					"is-open": _ctx.dropdownIsOpen,
@@ -30931,10 +30949,10 @@ function _sfc_render$24(_ctx, _cache, $props, $setup, $data, $options) {
 					"onToggle"
 				])])) : createCommentVNode("v-if", true)
 			]),
-			_cache[19] || (_cache[19] = createTextVNode()),
+			_cache[19] || (_cache[19] = createTextVNode(" ", -1)),
 			renderSlot(_ctx.$slots, "input-right")
 		], 2),
-		_cache[21] || (_cache[21] = createTextVNode()),
+		_cache[21] || (_cache[21] = createTextVNode(" ", -1)),
 		_ctx.options && _ctx.$refs.input ? (openBlock(), createBlock(_component_i_combobox_dropdown, {
 			key: 0,
 			id: _ctx.dropdownId,
@@ -31046,12 +31064,12 @@ function _sfc_render$21(_ctx, _cache, $props, $setup, $data, $options) {
 		})]),
 		default: withCtx(() => [
 			renderSlot(_ctx.$slots, "default", {}, () => [createTextVNode(toDisplayString(_ctx.defaultText), 1)]),
-			_cache[2] || (_cache[2] = createTextVNode()),
-			_cache[3] || (_cache[3] = createTextVNode()),
-			_cache[4] || (_cache[4] = createTextVNode()),
-			_cache[5] || (_cache[5] = createTextVNode()),
-			_cache[6] || (_cache[6] = createTextVNode()),
-			_cache[7] || (_cache[7] = createTextVNode())
+			_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
+			_cache[3] || (_cache[3] = createTextVNode(" ", -1)),
+			_cache[4] || (_cache[4] = createTextVNode(" ", -1)),
+			_cache[5] || (_cache[5] = createTextVNode(" ", -1)),
+			_cache[6] || (_cache[6] = createTextVNode(" ", -1)),
+			_cache[7] || (_cache[7] = createTextVNode(" ", -1))
 		]),
 		_: 2
 	}, [_ctx.$slots.tooltip ? {
@@ -31069,7 +31087,7 @@ function _sfc_render$21(_ctx, _cache, $props, $setup, $data, $options) {
 				name: "cross",
 				class: "clear-button__icon"
 			}),
-			_cache[1] || (_cache[1] = createTextVNode()),
+			_cache[1] || (_cache[1] = createTextVNode(" ", -1)),
 			createBaseVNode("span", _hoisted_1$37, toDisplayString(_ctx.clearableScreenReaderText), 1)
 		])]),
 		key: "1"
@@ -31371,6 +31389,7 @@ var _hoisted_1$36 = { class: "sort-filter-dataset" };
 var _hoisted_2$28 = { class: "sort-filter-dataset__search" };
 var _hoisted_3$22 = ["value"];
 var _hoisted_4$17 = ["value"];
+var NBSP = "\xA0";
 var FSortFilterDataset_default = /* @__PURE__ */ defineComponent({
 	__name: "FSortFilterDataset",
 	props: {
@@ -31417,7 +31436,7 @@ var FSortFilterDataset_default = /* @__PURE__ */ defineComponent({
 				search: searchString.value
 			}));
 		}
-		const debouncedFilterResultset = debounce(filterResultset, 250);
+		const debouncedFilterResultset = debounce(filterResultset, 250, { signal: useAbortSignal() });
 		let tableCallbackOnSort = () => {};
 		let tableCallbackSortableColumns = () => {};
 		const { isProvided: hasSelectableRowsProvider } = useSelectableRowSource();
@@ -31479,7 +31498,7 @@ var FSortFilterDataset_default = /* @__PURE__ */ defineComponent({
 							default: withCtx(() => [renderSlot(_ctx.$slots, "header", normalizeProps(guardReactiveProps({ slotClass: "sort-filter-dataset__toolbar__header" })))]),
 							_: 3
 						}),
-						_cache[5] || (_cache[5] = createTextVNode()),
+						_cache[5] || (_cache[5] = createTextVNode(" ", -1)),
 						createVNode(unref(IFlexItem_default), { grow: "" }, {
 							default: withCtx(() => [createVNode(unref(IFlex_default), {
 								collapse: "",
@@ -31505,7 +31524,7 @@ var FSortFilterDataset_default = /* @__PURE__ */ defineComponent({
 										}, 8, ["modelValue", "clearable-screen-reader-text"])])]),
 										_: 1
 									})) : createCommentVNode("v-if", true),
-									_cache[4] || (_cache[4] = createTextVNode()),
+									_cache[4] || (_cache[4] = createTextVNode(" ", -1)),
 									__props.showSort ? (openBlock(), createBlock(unref(IFlexItem_default), {
 										key: 1,
 										shrink: "",
@@ -31518,11 +31537,11 @@ var FSortFilterDataset_default = /* @__PURE__ */ defineComponent({
 											inline: "",
 											onChange: unref(onUserChangeSortAttribute)
 										}, {
-											label: withCtx(() => [createTextVNode(toDisplayString(unref($t)("fkui.sort-filter-dataset.label.sort", "Sortera\xA0på")), 1)]),
+											label: withCtx(() => [createTextVNode(toDisplayString(unref($t)("fkui.sort-filter-dataset.label.sort", `Sortera${NBSP}på`)), 1)]),
 											default: withCtx(() => [
-												_cache[2] || (_cache[2] = createTextVNode()),
+												_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
 												createBaseVNode("option", { value: unref(defaultSortValue) }, toDisplayString(unref($t)("fkui.sort-filter-dataset.label.unsorted", "Välj")), 9, _hoisted_3$22),
-												_cache[3] || (_cache[3] = createTextVNode()),
+												_cache[3] || (_cache[3] = createTextVNode(" ", -1)),
 												(openBlock(true), createElementBlock(Fragment, null, renderList(unref(sortOrders), (sortOrder) => {
 													return openBlock(), createElementBlock("option", {
 														key: sortOrder.id,
@@ -31542,7 +31561,7 @@ var FSortFilterDataset_default = /* @__PURE__ */ defineComponent({
 					]),
 					_: 3
 				}),
-				_cache[6] || (_cache[6] = createTextVNode()),
+				_cache[6] || (_cache[6] = createTextVNode(" ", -1)),
 				renderSlot(_ctx.$slots, "default", normalizeProps(guardReactiveProps({ sortFilterResult: unref(sortFilterResult) })))
 			]);
 		};
@@ -31842,16 +31861,16 @@ function _sfc_render$13(_ctx, _cache, $props, $setup, $data, $options) {
 			class: "radio-button__input",
 			disabled: _ctx.disabled
 		}, _ctx.attrs), null, 16, _hoisted_1$21),
-		_cache[3] || (_cache[3] = createTextVNode()),
+		_cache[3] || (_cache[3] = createTextVNode(" ", -1)),
 		createBaseVNode("label", {
 			class: normalizeClass(_ctx.$slots.details ? "radio-button__label radio-button__width" : "radio-button__label"),
 			for: _ctx.id
 		}, [
 			renderSlot(_ctx.$slots, "default"),
-			_cache[2] || (_cache[2] = createTextVNode()),
+			_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
 			_ctx.$slots.details ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
 				_ctx.showDetails === "always" ? (openBlock(), createElementBlock("span", _hoisted_3$11, [renderSlot(_ctx.$slots, "details")])) : createCommentVNode("v-if", true),
-				_cache[1] || (_cache[1] = createTextVNode()),
+				_cache[1] || (_cache[1] = createTextVNode(" ", -1)),
 				_ctx.showDetails === "when-selected" ? (openBlock(), createBlock(Transition, {
 					key: 1,
 					onEnter: _ctx.enter,
@@ -32132,10 +32151,10 @@ page });
 					onClick: onClickPreviousButton
 				}, [
 					createVNode(unref(FIcon_default), { name: "chevrons-left" }),
-					_cache[0] || (_cache[0] = createTextVNode()),
+					_cache[0] || (_cache[0] = createTextVNode(" ", -1)),
 					createBaseVNode("span", null, toDisplayString(previousButtonLabel.value), 1)
 				], 8, _hoisted_2$3),
-				_cache[3] || (_cache[3] = createTextVNode()),
+				_cache[3] || (_cache[3] = createTextVNode(" ", -1)),
 				(openBlock(true), createElementBlock(Fragment, null, renderList(pages.value, (page, index) => {
 					return openBlock(), createElementBlock("button", {
 						key: page,
@@ -32152,13 +32171,13 @@ page });
 						onClick: ($event) => onClickPageButton(page)
 					}, toDisplayString(showGap(page) ? "..." : page), 11, _hoisted_3$2);
 				}), 128)),
-				_cache[4] || (_cache[4] = createTextVNode()),
+				_cache[4] || (_cache[4] = createTextVNode(" ", -1)),
 				createBaseVNode("div", _hoisted_4$1, [
 					createBaseVNode("span", _hoisted_5$1, toDisplayString(pageCounterAriaLabel.value), 1),
-					_cache[1] || (_cache[1] = createTextVNode()),
+					_cache[1] || (_cache[1] = createTextVNode(" ", -1)),
 					createBaseVNode("span", _hoisted_6$1, toDisplayString(pageCounterLabel.value), 1)
 				]),
-				_cache[5] || (_cache[5] = createTextVNode()),
+				_cache[5] || (_cache[5] = createTextVNode(" ", -1)),
 				createBaseVNode("button", {
 					type: "button",
 					class: "paginator__next",
@@ -32166,16 +32185,16 @@ page });
 					onClick: onClickNextButton
 				}, [
 					createBaseVNode("span", null, toDisplayString(nextButtonLabel.value), 1),
-					_cache[2] || (_cache[2] = createTextVNode()),
+					_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
 					createVNode(unref(FIcon_default), { name: "arrow-right" })
 				], 8, _hoisted_7$1)
 			], 8, _hoisted_1$6);
 		};
 	}
 });
-// ../../node_modules/vue-router/dist/injectionSymbols-B38fr3Ur.js
+// ../../node_modules/vue-router/dist/injectionSymbols-2bf5de2c.js
 /*!
-* vue-router v5.6.1
+* vue-router v5.7.5
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -32280,13 +32299,12 @@ var routerViewLocationKey = Symbol("");
 * @internal
 */
 var routerViewOnRouteRenderedKey = Symbol("");
-// ../../node_modules/vue-router/dist/RouterLink-CPUnr16d.js
+// ../../node_modules/vue-router/dist/typeGuards-a487bc08.js
 /*!
-* vue-router v5.6.1
+* vue-router v5.7.5
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
-var isBrowser = typeof document !== "undefined";
 /**
 * Encoding Rules (␣ = Space)
 * - Path: ␣ " < > # ? { }
@@ -32495,6 +32513,7 @@ function isSameRouteLocation(stringifyQuery, a, b) {
 *
 * @param a - first {@link RouteRecord}
 * @param b - second {@link RouteRecord}
+* @internal Exposed for integrations (e.g. Nuxt). Not covered by semver.
 */
 function isSameRouteRecord(a, b) {
 	return (a.aliasOf || a) === (b.aliasOf || b);
@@ -32587,6 +32606,13 @@ function isRouteLocation(route) {
 function isRouteName(name) {
 	return typeof name === "string" || typeof name === "symbol";
 }
+// ../../node_modules/vue-router/dist/RouterView-9b4182bc.js
+/*!
+* vue-router v5.7.5
+* (c) 2026 Eduardo San Martin Morote
+* @license MIT
+*/
+var isBrowser = typeof document !== "undefined";
 /**
 * Returns the internal behavior of a {@link RouterLink} without the rendering part.
 *
@@ -32712,9 +32738,132 @@ function getOriginalPath(record) {
 * @param defaultClass
 */
 var getLinkClass = (propClass, globalClass, defaultClass) => propClass != null ? propClass : globalClass != null ? globalClass : defaultClass;
-// ../../node_modules/vue-router/dist/devtools-BbgG-2Xl.js
+/**
+* State shared by the VDOM and Vapor `RouterView`.
+* @internal
+*/
+function useRouterViewState(props, onViewEnter) {
+	const injectedRoute = inject(routerViewLocationKey);
+	const routeToDisplay = computed(() => props.route || injectedRoute.value);
+	const injectedDepth = inject(viewDepthKey, 0);
+	const depth = computed(() => {
+		let initialDepth = unref(injectedDepth);
+		const { matched } = routeToDisplay.value;
+		let matchedRoute;
+		while ((matchedRoute = matched[initialDepth]) && !matchedRoute.components) initialDepth++;
+		return initialDepth;
+	});
+	const matchedRouteRef = computed(() => routeToDisplay.value.matched[depth.value]);
+	provide(viewDepthKey, computed(() => depth.value + 1));
+	provide(matchedRouteKey, matchedRouteRef);
+	provide(routerViewLocationKey, routeToDisplay);
+	provide(routeLocationKey, createReactiveRoute(routeToDisplay));
+	const onRouteRenderedCallbacks = /* @__PURE__ */ new Set();
+	provide(routerViewOnRouteRenderedKey, onRouteRenderedCallbacks);
+	const viewRef = /* @__PURE__ */ shallowRef();
+	let settledRoute = START_LOCATION_NORMALIZED;
+	watch(() => [
+		viewRef.value,
+		matchedRouteRef.value,
+		props.name
+	], ([instance, to, name], [oldInstance, from, _oldName]) => {
+		if (to) {
+			if (from && from !== to && instance && instance === oldInstance) {
+				if (!to.leaveGuards.size) to.leaveGuards = from.leaveGuards;
+				if (!to.updateGuards.size) to.updateGuards = from.updateGuards;
+			}
+		}
+		if (onViewEnter && instance && to && (!from || !isSameRouteRecord(to, from) || !oldInstance)) onViewEnter(instance, to, name);
+	}, { flush: "post" });
+	/**
+	* Calls the `onRouteRendered()` callbacks if `route` is displayed. Call it
+	* in a `nextTick()` after the view is in the document: other views and hooks
+	* of the same flush (nested RouterView, onActivated) run before it.
+	*
+	* @param route - route being displayed, read before the `nextTick()`
+	*/
+	const settle = (route) => {
+		if (settledRoute !== route && routeToDisplay.value === route) {
+			const from = settledRoute;
+			settledRoute = route;
+			for (const callback of onRouteRenderedCallbacks) callback(route, from);
+		}
+	};
+	return [
+		routeToDisplay,
+		matchedRouteRef,
+		viewRef,
+		settle
+	];
+}
+/**
+* Calls the callbacks passed to `next()` in `beforeRouteEnter()`.
+*
+* @internal
+*/
+function callEnterCallbacks(instance, record, name) {
+	(record.enterCallbacks && record.enterCallbacks[name] || []).forEach((callback) => callback(instance));
+}
+/**
+* @internal
+*/
+function normalizeSlot(slot, data) {
+	if (!slot) return null;
+	const slotContent = slot(data);
+	return slotContent.length === 1 ? slotContent[0] : slotContent;
+}
+/**
+* Component to display the current route the user is at.
+*/
+var RouterView = /* @__PURE__ */ defineComponent({
+	name: "RouterView",
+	inheritAttrs: false,
+	props: {
+		name: {
+			type: String,
+			default: "default"
+		},
+		route: Object
+	},
+	compatConfig: { MODE: 3 },
+	setup(props, { attrs, slots }) {
+		const [routeToDisplay, matchedRouteRef, viewRef, settle, depth] = useRouterViewState(props, callEnterCallbacks);
+		const { app } = getCurrentInstance().appContext;
+		return () => {
+			const route = routeToDisplay.value;
+			const currentName = props.name;
+			const matchedRoute = matchedRouteRef.value;
+			const ViewComponent = matchedRoute && matchedRoute.components[currentName];
+			if (!ViewComponent) return normalizeSlot(slots.default, {
+				Component: ViewComponent,
+				route
+			});
+			const onVnodeSettled = (vnode) => {
+				if (matchedRoute.instances) matchedRoute.instances[currentName] = viewRef.value;
+				nextTick(() => {
+					while (!vnode.el && vnode.component) vnode = vnode.component.subTree;
+					if (vnode.el?.getRootNode() === app._container.getRootNode()) settle(route);
+				});
+			};
+			const routePropsOption = matchedRoute.props[currentName];
+			const component = h$1(ViewComponent, assign({}, routePropsOption ? routePropsOption === true ? route.params : typeof routePropsOption === "function" ? routePropsOption(route) : routePropsOption : null, attrs, {
+				onVnodeUnmounted: (0, (vnode) => {
+					if (vnode.component.isUnmounted && matchedRoute.instances) matchedRoute.instances[currentName] = null;
+				}),
+				onVnodeMounted: onVnodeSettled,
+				onVnodeUpdated: onVnodeSettled,
+				ref: viewRef
+			}));
+			return normalizeSlot(slots.default, {
+				Component: component,
+				route
+			}) || component;
+		};
+	}
+});
+// ../../node_modules/vue-router/dist/devtools-e9b65c50.js
 /*!
-* vue-router v5.6.1
+* vue-router v5.7.5
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -32779,7 +32928,8 @@ function persistScrollPositions() {
 	} catch {}
 }
 function getScrollKey(path, delta) {
-	return (history.state ? history.state.position - delta : -1) + path;
+	const position = history.state?.position ?? window.navigation?.currentEntry?.index;
+	return (position == null ? -1 : position - delta) + path;
 }
 /**
 * Saves the position of the entry `delta` steps before the current one.
@@ -32815,325 +32965,9 @@ function invalidateScrollPositions(position, replace = false) {
 * position when navigating.
 */
 /**
-* Transforms a queryString into a {@link LocationQuery} object. Accept both, a
-* version with the leading `?` and without Should work as URLSearchParams
-
-* @internal
-*
-* @param search - search string to parse
-* @returns a query object
-*/
-function parseQuery(search) {
-	const query = {};
-	if (search === "" || search === "?") return query;
-	const searchParams = (search[0] === "?" ? search.slice(1) : search).split("&");
-	for (let i = 0; i < searchParams.length; ++i) {
-		const searchParam = searchParams[i].replace(PLUS_RE, " ");
-		const eqPos = searchParam.indexOf("=");
-		const key = decode(eqPos < 0 ? searchParam : searchParam.slice(0, eqPos));
-		const value = eqPos < 0 ? null : decode(searchParam.slice(eqPos + 1));
-		if (key in query) {
-			let currentValue = query[key];
-			if (!isArray(currentValue)) currentValue = query[key] = [currentValue];
-			currentValue.push(value);
-		} else query[key] = value;
-	}
-	return query;
-}
-/**
-* Stringifies a {@link LocationQueryRaw} object. Like `URLSearchParams`, it
-* doesn't prepend a `?`
-*
-* @internal
-*
-* @param query - query object to stringify
-* @returns string version of the query without the leading `?`
-*/
-function stringifyQuery(query) {
-	let search = "";
-	for (let key in query) {
-		const value = query[key];
-		key = encodeQueryKey(key);
-		if (value == null) {
-			if (value !== void 0) search += (search.length ? "&" : "") + key;
-			continue;
-		}
-		(isArray(value) ? value.map((v) => v && encodeQueryValue(v)) : [value && encodeQueryValue(value)]).forEach((value) => {
-			if (value !== void 0) {
-				search += (search.length ? "&" : "") + key;
-				if (value != null) search += "=" + value;
-			}
-		});
-	}
-	return search;
-}
-/**
-* Transforms a {@link LocationQueryRaw} into a {@link LocationQuery} by casting
-* numbers into strings, removing keys with an undefined value and replacing
-* undefined with null in arrays
-*
-* @param query - query object to normalize
-* @returns a normalized query object
-*/
-function normalizeQuery(query) {
-	const normalizedQuery = {};
-	for (const key in query) {
-		const value = query[key];
-		if (value !== void 0) normalizedQuery[key] = isArray(value) ? value.map((v) => v == null ? null : "" + v) : value == null ? value : "" + value;
-	}
-	return normalizedQuery;
-}
-/**
-* Create a list of callbacks that can be reset. Used to create before and after navigation guards list
-*/
-function useCallbacks() {
-	let handlers = [];
-	function add(handler) {
-		handlers.push(handler);
-		return () => {
-			const i = handlers.indexOf(handler);
-			if (i > -1) handlers.splice(i, 1);
-		};
-	}
-	function reset() {
-		handlers = [];
-	}
-	return {
-		add,
-		list: () => handlers.slice(),
-		reset
-	};
-}
-function guardToPromiseFn(guard, to, from, record, name, runWithContext = (fn) => fn()) {
-	const enterCallbackArray = record && (record.enterCallbacks[name] = record.enterCallbacks[name] || []);
-	return () => new Promise((resolve, reject) => {
-		const next = (valid) => {
-			if (valid === false) reject(createRouterError(4, {
-				from,
-				to
-			}));
-			else if (valid instanceof Error) reject(valid);
-			else if (isRouteLocation(valid)) reject(createRouterError(2, {
-				from: to,
-				to: valid
-			}));
-			else {
-				if (enterCallbackArray && record.enterCallbacks[name] === enterCallbackArray && typeof valid === "function") enterCallbackArray.push(valid);
-				resolve();
-			}
-		};
-		const guardReturn = runWithContext(() => guard.call(record ? record.instances[name] : void 0, to, from, next));
-		let guardCall = Promise.resolve(guardReturn);
-		if (guard.length < 3) guardCall = guardCall.then(next);
-		guardCall.catch((err) => reject(err));
-	});
-}
-/**
-* Returns the guard defined in the options of a route component. Vapor
-* components have no Options API.
-*/
-function getOptionGuard(component, guardType) {
-	return !component.__vapor ? (component.__vccOpts || component)[guardType] : void 0;
-}
-function extractComponentsGuards(matched, guardType, to, from, runWithContext = (fn) => fn()) {
-	const guards = [];
-	for (const record of matched) for (const name in record.components) {
-		let rawComponent = record.components[name];
-		if (guardType !== "beforeRouteEnter" && !record.instances[name]) continue;
-		if (isRouteComponent(rawComponent)) {
-			const guard = getOptionGuard(rawComponent, guardType);
-			guard && guards.push(guardToPromiseFn(guard, to, from, record, name, runWithContext));
-		} else {
-			let componentPromise = rawComponent();
-			guards.push(() => componentPromise.then((resolved) => {
-				if (!resolved) throw new Error(`Couldn't resolve component "${name}" at "${record.path}"`);
-				const resolvedComponent = isESModule(resolved) ? resolved.default : resolved;
-				record.mods[name] = resolved;
-				record.components[name] = resolvedComponent;
-				const guard = getOptionGuard(resolvedComponent, guardType);
-				return guard && guardToPromiseFn(guard, to, from, record, name, runWithContext)();
-			}));
-		}
-	}
-	return guards;
-}
-/**
-* Split the leaving, updating, and entering records.
-* @internal
-*
-* @param  to - Location we are navigating to
-* @param from - Location we are navigating from
-*/
-function extractChangingRecords(to, from) {
-	const leavingRecords = [];
-	const updatingRecords = [];
-	const enteringRecords = [];
-	const len = Math.max(from.matched.length, to.matched.length);
-	for (let i = 0; i < len; i++) {
-		const recordFrom = from.matched[i];
-		if (recordFrom) {
-			if (to.matched.find((record) => isSameRouteRecord(record, recordFrom))) updatingRecords.push(recordFrom);
-			else leavingRecords.push(recordFrom);
-		}
-		const recordTo = to.matched[i];
-		if (recordTo) {
-			if (!from.matched.find((record) => isSameRouteRecord(record, recordTo))) enteringRecords.push(recordTo);
-		}
-	}
-	return [
-		leavingRecords,
-		updatingRecords,
-		enteringRecords
-	];
-}
-// ../../node_modules/vue-router/dist/RouterView-CuTPa8eW.js
-/*!
-* vue-router v5.6.1
-* (c) 2026 Eduardo San Martin Morote
-* @license MIT
-*/
-/**
-* Props of the VDOM and Vapor `RouterView`.
-* @internal
-*/
-var routerViewProps = {
-	name: {
-		type: String,
-		default: "default"
-	},
-	route: Object
-};
-/**
-* State shared by the VDOM and Vapor `RouterView`.
-* @internal
-*/
-function useRouterViewState(props) {
-	const injectedRoute = inject(routerViewLocationKey);
-	const routeToDisplay = computed(() => props.route || injectedRoute.value);
-	const injectedDepth = inject(viewDepthKey, 0);
-	const depth = computed(() => {
-		let initialDepth = unref(injectedDepth);
-		const { matched } = routeToDisplay.value;
-		let matchedRoute;
-		while ((matchedRoute = matched[initialDepth]) && !matchedRoute.components) initialDepth++;
-		return initialDepth;
-	});
-	const matchedRouteRef = computed(() => routeToDisplay.value.matched[depth.value]);
-	provide(viewDepthKey, computed(() => depth.value + 1));
-	provide(matchedRouteKey, matchedRouteRef);
-	provide(routerViewLocationKey, routeToDisplay);
-	provide(routeLocationKey, createReactiveRoute(routeToDisplay));
-	const onRouteRenderedCallbacks = /* @__PURE__ */ new Set();
-	provide(routerViewOnRouteRenderedKey, onRouteRenderedCallbacks);
-	const viewRef = /* @__PURE__ */ shallowRef();
-	let settledRoute = START_LOCATION_NORMALIZED;
-	watch(() => [
-		viewRef.value,
-		matchedRouteRef.value,
-		props.name
-	], ([instance, to, name], [oldInstance, from, _oldName]) => {
-		if (to) {
-			if (from && from !== to && instance && instance === oldInstance) {
-				if (!to.leaveGuards.size) to.leaveGuards = from.leaveGuards;
-				if (!to.updateGuards.size) to.updateGuards = from.updateGuards;
-			}
-		}
-		if (instance && to && (!from || !isSameRouteRecord(to, from) || !oldInstance)) (to.enterCallbacks[name] || []).forEach((callback) => callback(instance));
-	}, { flush: "post" });
-	/**
-	* Calls the `onRouteRendered()` callbacks if `route` is displayed. Call it
-	* in a `nextTick()` after the view is in the document: other views and hooks
-	* of the same flush (nested RouterView, onActivated) run before it.
-	*
-	* @param route - route being displayed, read before the `nextTick()`
-	*/
-	const settle = (route) => {
-		if (settledRoute !== route && routeToDisplay.value === route) {
-			const from = settledRoute;
-			settledRoute = route;
-			for (const callback of onRouteRenderedCallbacks) callback(route, from);
-		}
-	};
-	return [
-		routeToDisplay,
-		matchedRouteRef,
-		viewRef,
-		settle
-	];
-}
-var RouterViewImpl = /*#__PURE__*/ defineComponent({
-	name: "RouterView",
-	inheritAttrs: false,
-	props: routerViewProps,
-	compatConfig: { MODE: 3 },
-	setup(props, { attrs, slots }) {
-		const [routeToDisplay, matchedRouteRef, viewRef, settle, depth] = useRouterViewState(props);
-		const { app } = getCurrentInstance().appContext;
-		return () => {
-			const route = routeToDisplay.value;
-			const currentName = props.name;
-			const matchedRoute = matchedRouteRef.value;
-			const ViewComponent = matchedRoute && matchedRoute.components[currentName];
-			if (!ViewComponent) return normalizeSlot(slots.default, {
-				Component: ViewComponent,
-				route
-			});
-			const onVnodeSettled = (vnode) => {
-				matchedRoute.instances[currentName] = viewRef.value;
-				nextTick(() => {
-					while (!vnode.el && vnode.component) vnode = vnode.component.subTree;
-					if (vnode.el?.getRootNode() === app._container.getRootNode()) settle(route);
-				});
-			};
-			const routePropsOption = matchedRoute.props[currentName];
-			const component = h$1(ViewComponent, assign({}, routePropsOption ? routePropsOption === true ? route.params : typeof routePropsOption === "function" ? routePropsOption(route) : routePropsOption : null, attrs, {
-				onVnodeUnmounted: (0, (vnode) => {
-					if (vnode.component.isUnmounted) matchedRoute.instances[currentName] = null;
-				}),
-				onVnodeMounted: onVnodeSettled,
-				onVnodeUpdated: onVnodeSettled,
-				ref: viewRef
-			}));
-			return normalizeSlot(slots.default, {
-				Component: component,
-				route
-			}) || component;
-		};
-	}
-});
-function normalizeSlot(slot, data) {
-	if (!slot) return null;
-	const slotContent = slot(data);
-	return slotContent.length === 1 ? slotContent[0] : slotContent;
-}
-/**
-* Component to display the current route the user is at.
-*/
-var RouterView = RouterViewImpl;
-// ../../node_modules/vue-router/dist/useApi--qCRhwkd.js
-/*!
-* vue-router v5.6.1
-* (c) 2026 Eduardo San Martin Morote
-* @license MIT
-*/
-/**
-* Returns the current route location. Equivalent to using `$route` inside
-* templates. Inside a `<RouterView>` with a `route` prop, returns that route
-* instead.
-*/
-function useRoute(_name) {
-	return inject(routeLocationKey);
-}
-// ../../node_modules/vue-router/dist/vue-router.js
-/*!
-* vue-router v5.6.1
-* (c) 2026 Eduardo San Martin Morote
-* @license MIT
-*/
-/**
 * Creates a normalized history location from a window.location object
 * @param base - The base path
-* @param location - The window.location object
+* @param location - The window.location object or a URL
 */
 function createCurrentLocation(base, location) {
 	const { pathname, search, hash } = location;
@@ -33163,7 +32997,14 @@ function useHistoryListeners(base, historyState, currentLocation, replace) {
 				return;
 			}
 			delta = fromState ? state.position - fromState.position : 0;
-		} else replace(to);
+		} else {
+			historyState.value = assign({}, fromState, {
+				back: from,
+				forward: null,
+				position: fromState.position + 1
+			});
+			replace(to);
+		}
 		listeners.forEach((listener) => {
 			listener(currentLocation.value, from, {
 				delta,
@@ -33294,35 +33135,6 @@ function createWebHistory(base) {
 	});
 	return routerHistory;
 }
-/**
-* Creates a hash history. Useful for web applications with no host (e.g. `file://`) or when configuring a server to
-* handle any URL is not possible.
-*
-* @param base - optional base to provide. Defaults to `location.pathname + location.search` If there is a `<base>` tag
-* in the `head`, its value will be ignored in favor of this parameter **but note it affects all the history.pushState()
-* calls**, meaning that if you use a `<base>` tag, it's `href` value **has to match this parameter** (ignoring anything
-* after the `#`).
-*
-* @example
-* ```js
-* // at https://example.com/folder
-* createWebHashHistory() // gives a url of `https://example.com/folder#`
-* createWebHashHistory('/folder/') // gives a url of `https://example.com/folder/#`
-* // if the `#` is provided in the base, it won't be added by `createWebHashHistory`
-* createWebHashHistory('/folder/#/app/') // gives a url of `https://example.com/folder/#/app/`
-* // you should avoid doing this because it changes the original url and breaks copying urls
-* createWebHashHistory('/other-folder/') // gives a url of `https://example.com/other-folder/#`
-*
-* // at file:///usr/etc/folder/index.html
-* // for locations with no `host`, the base is ignored
-* createWebHashHistory('/iAmIgnored') // gives a url of `file:///usr/etc/folder/index.html#`
-* ```
-*/
-function createWebHashHistory(base) {
-	base = location.host ? base || location.pathname + location.search : "";
-	if (!base.includes("#")) base += "#";
-	return createWebHistory(base);
-}
 var ROOT_TOKEN = {
 	type: 0,
 	value: ""
@@ -33417,6 +33229,235 @@ function tokenizePath(path) {
 	consumeBuffer();
 	finalizeSegment();
 	return tokens;
+}
+/**
+* Transforms a queryString into a {@link LocationQuery} object. Accept both, a
+* version with the leading `?` and without Should work as URLSearchParams
+
+* @internal
+*
+* @param search - search string to parse
+* @returns a query object
+*/
+function parseQuery(search) {
+	const query = {};
+	if (search === "" || search === "?") return query;
+	const searchParams = (search[0] === "?" ? search.slice(1) : search).split("&");
+	for (let i = 0; i < searchParams.length; ++i) {
+		const searchParam = searchParams[i].replace(PLUS_RE, " ");
+		const eqPos = searchParam.indexOf("=");
+		const key = decode(eqPos < 0 ? searchParam : searchParam.slice(0, eqPos));
+		const value = eqPos < 0 ? null : decode(searchParam.slice(eqPos + 1));
+		if (key in query) {
+			let currentValue = query[key];
+			if (!isArray(currentValue)) currentValue = query[key] = [currentValue];
+			currentValue.push(value);
+		} else query[key] = value;
+	}
+	return query;
+}
+/**
+* Stringifies a {@link LocationQueryRaw} object. Like `URLSearchParams`, it
+* doesn't prepend a `?`
+*
+* @internal
+*
+* @param query - query object to stringify
+* @returns string version of the query without the leading `?`
+*/
+function stringifyQuery(query) {
+	let search = "";
+	for (let key in query) {
+		const value = query[key];
+		key = encodeQueryKey(key);
+		if (value == null) {
+			if (value !== void 0) search += (search.length ? "&" : "") + key;
+			continue;
+		}
+		(isArray(value) ? value.map((v) => v && encodeQueryValue(v)) : [value && encodeQueryValue(value)]).forEach((value) => {
+			if (value !== void 0) {
+				search += (search.length ? "&" : "") + key;
+				if (value != null) search += "=" + value;
+			}
+		});
+	}
+	return search;
+}
+/**
+* Transforms a {@link LocationQueryRaw} into a {@link LocationQuery} by casting
+* numbers into strings, removing keys with an undefined value and replacing
+* undefined with null in arrays
+*
+* @param query - query object to normalize
+* @returns a normalized query object
+*/
+function normalizeQuery(query) {
+	const normalizedQuery = {};
+	for (const key in query) {
+		const value = query[key];
+		if (value !== void 0) normalizedQuery[key] = isArray(value) ? value.map((v) => v == null ? null : "" + v) : value == null ? value : "" + value;
+	}
+	return normalizedQuery;
+}
+/**
+* Create a list of callbacks that can be reset. Used to create before and after navigation guards list
+*/
+function useCallbacks() {
+	let handlers = [];
+	function add(handler) {
+		handlers.push(handler);
+		return () => {
+			const i = handlers.indexOf(handler);
+			if (i > -1) handlers.splice(i, 1);
+		};
+	}
+	function reset() {
+		handlers = [];
+	}
+	return {
+		add,
+		list: () => handlers.slice(),
+		reset
+	};
+}
+// ../../node_modules/vue-router/dist/navigationGuards-a8eb8303.js
+/*!
+* vue-router v5.7.5
+* (c) 2026 Eduardo San Martin Morote
+* @license MIT
+*/
+function guardToPromiseFn(guard, to, from, record, name, runWithContext = (fn) => fn()) {
+	const enterCallbackArray = record && (record.enterCallbacks[name] = record.enterCallbacks[name] || []);
+	return () => new Promise((resolve, reject) => {
+		const next = (valid) => {
+			if (valid === false) reject(createRouterError(4, {
+				from,
+				to
+			}));
+			else if (valid instanceof Error) reject(valid);
+			else if (isRouteLocation(valid)) reject(createRouterError(2, {
+				from: to,
+				to: valid
+			}));
+			else {
+				if (enterCallbackArray && record.enterCallbacks[name] === enterCallbackArray && typeof valid === "function") enterCallbackArray.push(valid);
+				resolve();
+			}
+		};
+		const guardReturn = runWithContext(() => guard.call(record ? record.instances[name] : void 0, to, from, next));
+		let guardCall = Promise.resolve(guardReturn);
+		if (guard.length < 3) guardCall = guardCall.then(next);
+		guardCall.catch((err) => reject(err));
+	});
+}
+/**
+* Returns the guard defined in the options of a route component. Vapor
+* components have no Options API.
+*
+* @internal
+*/
+function getOptionGuard(component, guardType) {
+	return !component.__vapor ? (component.__vccOpts || component)[guardType] : void 0;
+}
+function extractComponentsGuards(matched, guardType, to, from, runWithContext = (fn) => fn()) {
+	const guards = [];
+	for (const record of matched) for (const name in record.components) {
+		let rawComponent = record.components[name];
+		if (guardType !== "beforeRouteEnter" && !record.instances[name]) continue;
+		if (isRouteComponent(rawComponent)) {
+			const guard = getOptionGuard(rawComponent, guardType);
+			guard && guards.push(guardToPromiseFn(guard, to, from, record, name, runWithContext));
+		} else {
+			let componentPromise = rawComponent();
+			guards.push(() => componentPromise.then((resolved) => {
+				if (!resolved) throw new Error(`Couldn't resolve component "${name}" at "${record.path}"`);
+				const resolvedComponent = isESModule(resolved) ? resolved.default : resolved;
+				record.mods[name] = resolved;
+				record.components[name] = resolvedComponent;
+				const guard = getOptionGuard(resolvedComponent, guardType);
+				return guard && guardToPromiseFn(guard, to, from, record, name, runWithContext)();
+			}));
+		}
+	}
+	return guards;
+}
+/**
+* Split the leaving, updating, and entering records.
+* @internal
+*
+* @param  to - Location we are navigating to
+* @param from - Location we are navigating from
+*/
+function extractChangingRecords(to, from) {
+	const leavingRecords = [];
+	const updatingRecords = [];
+	const enteringRecords = [];
+	const len = Math.max(from.matched.length, to.matched.length);
+	for (let i = 0; i < len; i++) {
+		const recordFrom = from.matched[i];
+		if (recordFrom) {
+			if (to.matched.find((record) => isSameRouteRecord(record, recordFrom))) updatingRecords.push(recordFrom);
+			else leavingRecords.push(recordFrom);
+		}
+		const recordTo = to.matched[i];
+		if (recordTo) {
+			if (!from.matched.find((record) => isSameRouteRecord(record, recordTo))) enteringRecords.push(recordTo);
+		}
+	}
+	return [
+		leavingRecords,
+		updatingRecords,
+		enteringRecords
+	];
+}
+// ../../node_modules/vue-router/dist/useApi-d90e6499.js
+/*!
+* vue-router v5.7.5
+* (c) 2026 Eduardo San Martin Morote
+* @license MIT
+*/
+/**
+* Returns the current route location. Equivalent to using `$route` inside
+* templates. Inside a `<RouterView>` with a `route` prop, returns that route
+* instead.
+*/
+function useRoute(_name) {
+	return inject(routeLocationKey);
+}
+// ../../node_modules/vue-router/dist/vue-router.js
+/*!
+* vue-router v5.7.5
+* (c) 2026 Eduardo San Martin Morote
+* @license MIT
+*/
+/**
+* Creates a hash history. Useful for web applications with no host (e.g. `file://`) or when configuring a server to
+* handle any URL is not possible.
+*
+* @param base - optional base to provide. Defaults to `location.pathname + location.search` If there is a `<base>` tag
+* in the `head`, its value will be ignored in favor of this parameter **but note it affects all the history.pushState()
+* calls**, meaning that if you use a `<base>` tag, it's `href` value **has to match this parameter** (ignoring anything
+* after the `#`).
+*
+* @example
+* ```js
+* // at https://example.com/folder
+* createWebHashHistory() // gives a url of `https://example.com/folder#`
+* createWebHashHistory('/folder/') // gives a url of `https://example.com/folder/#`
+* // if the `#` is provided in the base, it won't be added by `createWebHashHistory`
+* createWebHashHistory('/folder/#/app/') // gives a url of `https://example.com/folder/#/app/`
+* // you should avoid doing this because it changes the original url and breaks copying urls
+* createWebHashHistory('/other-folder/') // gives a url of `https://example.com/other-folder/#`
+*
+* // at file:///usr/etc/folder/index.html
+* // for locations with no `host`, the base is ignored
+* createWebHashHistory('/iAmIgnored') // gives a url of `file:///usr/etc/folder/index.html#`
+* ```
+*/
+function createWebHashHistory(base) {
+	base = location.host ? base || location.pathname + location.search : "";
+	if (!base.includes("#")) base += "#";
+	return createWebHistory(base);
 }
 var BASE_PARAM_PATTERN = "[^/]+?";
 var BASE_PATH_PARSER_OPTIONS = {
@@ -35124,7 +35165,11 @@ async function En$1(e, t, r) {
 	return i;
 }
 var rr$1 = (e) => (t, r, n) => x(k$1(n.node), t, { parser: e }, V$1);
-var ra = [
+function na(e, t, { node: r }) {
+	let n = k$1(r);
+	return Y$1(gt$1(P(_, y$1.split(n.trim()))), !n.includes("@@"));
+}
+var bn$1 = [
 	{
 		test(e) {
 			let t = e.node.fullName;
@@ -35155,11 +35200,6 @@ var ra = [
 	test: (r, n) => n.parser === "angular" && e(r),
 	print: t
 }));
-function na(e, t, { node: r }) {
-	let n = k$1(r);
-	return Y$1(gt$1(P(_, y$1.split(n.trim()))), !n.includes("@@"));
-}
-var bn$1 = ra;
 var wn$1 = ({ node: e }, t) => !t.parentParser && e.fullName === "class" && !e.value.includes("{{");
 var kn$1 = (e, t, r) => w$1(0, k$1(r.node).trim(), /\s+/g, " ");
 var sa = /* @__PURE__ */ new Set([
@@ -35412,7 +35452,21 @@ function ga(e) {
 		right: n.for
 	};
 }
-var _a = [
+async function Sa(e, t, r, n) {
+	try {
+		return await Vn$1(e, t, r, n);
+	} catch (a) {
+		if (a.cause?.code !== "BABEL_PARSER_SYNTAX_ERROR") throw a;
+	}
+	return x(k$1(r.node), e, { parser: U$1(r, n) ? "__vue_ts_event_binding" : "__vue_event_binding" }, V$1);
+}
+function va(e, t, r, n) {
+	return x(k$1(r.node), e, { parser: U$1(r, n) ? "__vue_ts_expression" : "__vue_expression" }, V$1);
+}
+function Vn$1(e, t, r, n) {
+	return x(k$1(r.node), e, { parser: U$1(r, n) ? "__ts_expression" : "__js_expression" }, V$1);
+}
+var Un$1 = [
 	{
 		test: (e) => e.node.fullName === "v-for",
 		print: Hn$1
@@ -35447,20 +35501,6 @@ var _a = [
 	test: (r, n) => n.parser === "vue" && e(r, n),
 	print: t
 }));
-async function Sa(e, t, r, n) {
-	try {
-		return await Vn$1(e, t, r, n);
-	} catch (a) {
-		if (a.cause?.code !== "BABEL_PARSER_SYNTAX_ERROR") throw a;
-	}
-	return x(k$1(r.node), e, { parser: U$1(r, n) ? "__vue_ts_event_binding" : "__vue_event_binding" }, V$1);
-}
-function va(e, t, r, n) {
-	return x(k$1(r.node), e, { parser: U$1(r, n) ? "__vue_ts_expression" : "__vue_expression" }, V$1);
-}
-function Vn$1(e, t, r, n) {
-	return x(k$1(r.node), e, { parser: U$1(r, n) ? "__ts_expression" : "__js_expression" }, V$1);
-}
 var Ca = [
 	{
 		test: In$1,
@@ -35482,7 +35522,7 @@ var Ca = [
 		test: An$1,
 		print: Ln$1
 	},
-	..._a,
+	...Un$1,
 	...bn$1
 ].map(({ test: e, print: t }) => ({
 	test: e,
@@ -40429,7 +40469,6 @@ function Do$1(e, t) {
 		}
 	});
 }
-var $i$1 = Co$1;
 function Io$1(e, t, r) {
 	let { node: n } = e;
 	switch (n.kind) {
@@ -40487,7 +40526,7 @@ var ji$1 = {
 		embed: !0,
 		print: !0
 	} },
-	preprocess: $i$1,
+	preprocess: Co$1,
 	print: Io$1,
 	insertPragma: ti$1,
 	massageAstNode: sr$1,
@@ -47803,105 +47842,6 @@ function getColumn(options) {
 	if (enabled !== void 0 && isEnableColumn(column)) column.enabled = enabled;
 	return column;
 }
-var FTableColumnLiveExample_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
-	name: "FTableColumnLiveExample",
-	components: {
-		LiveExample: LiveExample_default2,
-		FSelectField: FSelectField_default,
-		FFieldset: FFieldset_default,
-		FCheckboxField: FCheckboxField_default,
-		FRadioField: FRadioField_default
-	},
-	data() {
-		return {
-			columnType: "text",
-			textType: "text",
-			descriptionChecked: false,
-			tnum: false,
-			wrap: false,
-			align: "left",
-			editableChecked: true,
-			enabledChecked: true
-		};
-	},
-	computed: {
-		livedata() {
-			return { rows: /* @__PURE__ */ ref(rowData[this.columnType].map((it, index) => ({
-				id: index + 1,
-				value: it
-			}))) };
-		},
-		livemethods() {
-			return { defineTableColumns };
-		},
-		components() {
-			return { FTable: FTable_default };
-		},
-		tnumSupport() {
-			return this.columnType.includes("text");
-		},
-		wrapSupport() {
-			return this.columnType.includes("text");
-		},
-		alignSupport() {
-			return this.columnType.includes("text");
-		},
-		defaultTNUM() {
-			return defaultTnumValue(this.textType);
-		},
-		defaultAlign() {
-			if (this.columnType.includes("text")) return [
-				"text:currency",
-				"text:number",
-				"text:percent"
-			].includes(this.textType) ? "right" : "left";
-			return "left";
-		},
-		alignLeftText() {
-			return this.defaultAlign === "left" ? "Vänster (default)" : "Vänster";
-		},
-		alignRightText() {
-			return this.defaultAlign === "right" ? "Höger (default)" : "Höger";
-		},
-		tnumOffText() {
-			return !this.defaultTNUM ? "Av (default)" : "Av";
-		},
-		tnumOnText() {
-			return this.defaultTNUM ? "På (default)" : "På";
-		},
-		enabledSupport() {
-			return ["anchor", "button"].includes(this.columnType);
-		},
-		editableSupport() {
-			return this.columnType.includes("text") || this.columnType === "select";
-		},
-		normalizedKey() {
-			return this.columnType === "text" ? this.textType : this.columnType;
-		},
-		columns() {
-			return `defineTableColumns([${stringifyObject(getColumn({
-				columnType: this.normalizedKey,
-				description: this.descriptionChecked,
-				tnum: this.tnumSupport && this.tnum !== this.defaultTNUM ? this.tnum : void 0,
-				wrap: this.wrapSupport && this.wrap ? this.wrap : void 0,
-				align: this.alignSupport && this.align !== this.defaultAlign ? this.align : void 0,
-				editable: this.editableSupport ? this.editableChecked : void 0,
-				enabled: this.enabledSupport ? this.enabledChecked : void 0
-			}))}])`;
-		},
-		template() {
-			return createElement("f-table", {
-				":columns": this.columns,
-				":rows": "rows"
-			});
-		}
-	},
-	methods: { onTypeChange() {
-		this.align = this.defaultAlign;
-		this.tnum = this.defaultTNUM;
-		this.wrap = false;
-	} }
-});
 // ../../packages/vue/src/components/FTable/docs/FTableColumnLiveExample.vue
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
 	const _component_f_select_field = resolveComponent("f-select-field");
@@ -48051,7 +47991,105 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
 		"livedata"
 	]);
 }
-var FTableColumnLiveExample_default = /*#__PURE__*/ _plugin_vue_export_helper_default(FTableColumnLiveExample_vue_vue_type_script_lang_default, [["render", _sfc_render]]);
+var FTableColumnLiveExample_default = /*#__PURE__*/ _plugin_vue_export_helper_default(/* @__PURE__ */ defineComponent({
+	name: "FTableColumnLiveExample",
+	components: {
+		LiveExample: LiveExample_default2,
+		FSelectField: FSelectField_default,
+		FFieldset: FFieldset_default,
+		FCheckboxField: FCheckboxField_default,
+		FRadioField: FRadioField_default
+	},
+	data() {
+		return {
+			columnType: "text",
+			textType: "text",
+			descriptionChecked: false,
+			tnum: false,
+			wrap: false,
+			align: "left",
+			editableChecked: true,
+			enabledChecked: true
+		};
+	},
+	computed: {
+		livedata() {
+			return { rows: /* @__PURE__ */ ref(rowData[this.columnType].map((it, index) => ({
+				id: index + 1,
+				value: it
+			}))) };
+		},
+		livemethods() {
+			return { defineTableColumns };
+		},
+		components() {
+			return { FTable: FTable_default };
+		},
+		tnumSupport() {
+			return this.columnType.includes("text");
+		},
+		wrapSupport() {
+			return this.columnType.includes("text");
+		},
+		alignSupport() {
+			return this.columnType.includes("text");
+		},
+		defaultTNUM() {
+			return defaultTnumValue(this.textType);
+		},
+		defaultAlign() {
+			if (this.columnType.includes("text")) return [
+				"text:currency",
+				"text:number",
+				"text:percent"
+			].includes(this.textType) ? "right" : "left";
+			return "left";
+		},
+		alignLeftText() {
+			return this.defaultAlign === "left" ? "Vänster (default)" : "Vänster";
+		},
+		alignRightText() {
+			return this.defaultAlign === "right" ? "Höger (default)" : "Höger";
+		},
+		tnumOffText() {
+			return !this.defaultTNUM ? "Av (default)" : "Av";
+		},
+		tnumOnText() {
+			return this.defaultTNUM ? "På (default)" : "På";
+		},
+		enabledSupport() {
+			return ["anchor", "button"].includes(this.columnType);
+		},
+		editableSupport() {
+			return this.columnType.includes("text") || this.columnType === "select";
+		},
+		normalizedKey() {
+			return this.columnType === "text" ? this.textType : this.columnType;
+		},
+		columns() {
+			return `defineTableColumns([${stringifyObject(getColumn({
+				columnType: this.normalizedKey,
+				description: this.descriptionChecked,
+				tnum: this.tnumSupport && this.tnum !== this.defaultTNUM ? this.tnum : void 0,
+				wrap: this.wrapSupport && this.wrap ? this.wrap : void 0,
+				align: this.alignSupport && this.align !== this.defaultAlign ? this.align : void 0,
+				editable: this.editableSupport ? this.editableChecked : void 0,
+				enabled: this.enabledSupport ? this.enabledChecked : void 0
+			}))}])`;
+		},
+		template() {
+			return createElement("f-table", {
+				":columns": this.columns,
+				":rows": "rows"
+			});
+		}
+	},
+	methods: { onTypeChange() {
+		this.align = this.defaultAlign;
+		this.tnum = this.defaultTNUM;
+		this.wrap = false;
+	} }
+}), [["render", _sfc_render]]);
 // ../../packages/vue/src/components/FTable/tests/FTableCrudDatasetModal.vue
 var FTableCrudDatasetModal_default = /* @__PURE__ */ defineComponent({
 	__name: "FTableCrudDatasetModal",

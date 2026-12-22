@@ -1,5 +1,5 @@
 // packages/vue-labs/dist/esm/index.esm.js
-import { computed, createBlock, createCommentVNode, createElementBlock, createElementVNode, createTextVNode, createVNode, defineComponent, guardReactiveProps, normalizeClass, normalizeProps, openBlock, ref, renderSlot, resolveDirective, toDisplayString, unref, withCtx, withDirectives } from "vue";
+import { computed, createBlock, createCommentVNode, createElementBlock, createElementVNode, createTextVNode, createVNode, defineComponent, guardReactiveProps, normalizeClass, normalizeProps, onUnmounted, openBlock, ref, renderSlot, resolveDirective, toDisplayString, unref, withCtx, withDirectives } from "vue";
 import { TranslationService, ValidationService, alertScreenReader, debounce, isEmpty, isSet, stripWhitespace } from "@fkui/logic";
 import { EventBus, FButton, FFileItem, FFileSelector, FIcon, FTextField, TranslationMixin, useTextFieldSetup, useTranslate } from "@fkui/vue";
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
@@ -2590,11 +2590,11 @@ var XFileDragdrop_default = /* @__PURE__ */ defineComponent({
         onDrop: drop
       }, [
         renderSlot(_ctx.$slots, "image"),
-        _cache[6] || (_cache[6] = createTextVNode()),
+        _cache[6] || (_cache[6] = createTextVNode(" ", -1)),
         _cache[7] || (_cache[7] = createElementVNode("h3", null, "Ladda upp ett dokument", -1)),
         _cache[8] || (_cache[8] = createTextVNode("\n        dra och sl\xE4pp eller\n        ", -1)),
         filValidering.value !== "" ? (openBlock(), createElementBlock("div", _hoisted_1$2, [createElementVNode("span", _hoisted_2, [createVNode(unref(FIcon), { name: "error" })]), createTextVNode(" " + toDisplayString(filValidering.value), 1)])) : createCommentVNode("v-if", true),
-        _cache[9] || (_cache[9] = createTextVNode()),
+        _cache[9] || (_cache[9] = createTextVNode(" ", -1)),
         createElementVNode("div", null, [withDirectives((openBlock(), createBlock(unref(FFileSelector), {
           id: "valjFil",
           modelValue: valdFil.value,
@@ -2612,10 +2612,10 @@ var XFileDragdrop_default = /* @__PURE__ */ defineComponent({
           "accept",
           "aria-label"
         ])), [[_directive_test, "valdFil"]])]),
-        _cache[10] || (_cache[10] = createTextVNode()),
+        _cache[10] || (_cache[10] = createTextVNode(" ", -1)),
         harValtFil.value || harMisslyckats.value ? (openBlock(), createElementBlock("div", _hoisted_3, [
           _cache[4] || (_cache[4] = createElementVNode("hr", { class: "file-item__separator" }, null, -1)),
-          _cache[5] || (_cache[5] = createTextVNode()),
+          _cache[5] || (_cache[5] = createTextVNode(" ", -1)),
           withDirectives((openBlock(), createBlock(unref(FFileItem), {
             id: "fillista",
             "file-name": fileName.value,
@@ -2626,9 +2626,9 @@ var XFileDragdrop_default = /* @__PURE__ */ defineComponent({
           }, {
             row: withCtx(() => [createElementVNode("span", _hoisted_4, [
               createElementVNode("span", _hoisted_5, toDisplayString(fileName.value) + " " + toDisplayString(filstorlek.value) + " kb ", 1),
-              _cache[2] || (_cache[2] = createTextVNode()),
+              _cache[2] || (_cache[2] = createTextVNode(" ", -1)),
               createElementVNode("span", _hoisted_6, toDisplayString(filstorlek.value) + " KB", 1),
-              _cache[3] || (_cache[3] = createTextVNode()),
+              _cache[3] || (_cache[3] = createTextVNode(" ", -1)),
               createVNode(unref(FButton), {
                 "data-test": "file-item__file-remove",
                 "icon-left": "trashcan",
@@ -3373,7 +3373,11 @@ var XSortFilterDatasetNg_default = /* @__PURE__ */ defineComponent({
     const props = __props;
     const filtered = ref(props.filter(props.data));
     const result = ref(props.data);
-    const debouncedUpdate = debounce(update, 250);
+    const abortController = new AbortController();
+    const debouncedUpdate = debounce(update, 250, { signal: abortController.signal });
+    onUnmounted(() => {
+      abortController.abort();
+    });
     function update() {
       filtered.value = props.filter(props.data);
       result.value = props.sort(filtered.value);
@@ -3381,7 +3385,7 @@ var XSortFilterDatasetNg_default = /* @__PURE__ */ defineComponent({
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock("div", _hoisted_1, [
         renderSlot(_ctx.$slots, "filter", normalizeProps(guardReactiveProps({ update: unref(debouncedUpdate) }))),
-        _cache[0] || (_cache[0] = createTextVNode()),
+        _cache[0] || (_cache[0] = createTextVNode(" ", -1)),
         renderSlot(_ctx.$slots, "default", normalizeProps(guardReactiveProps({ result: result.value })))
       ]);
     };
@@ -3458,9 +3462,9 @@ function hoursMinutesStringToMinutes(valueString, extraForgiving = false) {
   const totalMinutes = hours * 60 + minutes;
   return !Number.isNaN(totalMinutes) ? totalMinutes : void 0;
 }
-function minutesToHoursMinutesString(value) {
+function minutesToHoursMinutesString(value = NaN) {
   let valueString = "";
-  const safeValue = value !== null && value !== void 0 ? value : NaN;
+  const safeValue = value;
   if (!Number.isNaN(safeValue)) {
     const { hours, minutes } = minutesToObject(safeValue);
     valueString = [hours, minutes].map((value2) => String(value2).padStart(2, "0")).join(":");
