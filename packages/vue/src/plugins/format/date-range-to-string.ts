@@ -3,6 +3,7 @@ import { type DateRange } from "./date-range";
 /**
  * Formats a date period according to Swedish text rules.
  *
+ * Same date: "2 oktober 2026"
  * Same month: "3–5 maj 2000"
  * Same year: "5 juni – 5 juli 2000"
  * Different years: "4 juni 2000 – 16 februari 2001"
@@ -16,6 +17,14 @@ export function dateRangeToString(range: DateRange): string {
 
     if (!fromDate.isValid() || !toDate.isValid()) {
         return "";
+    }
+
+    const sameDate = fromDate.equals(toDate);
+
+    if (sameDate) {
+        return format === "iso"
+            ? fromDate.toString()
+            : fromDate.toString(DateFormat.LONG);
     }
 
     if (format === "iso") {

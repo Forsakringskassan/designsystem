@@ -137,6 +137,20 @@ export interface ContextMenuTextItem {
 // @public
 export function copyItemIdentifier<T extends object>(from: T, to: T): void;
 
+// @public
+export type DateRange = {
+    from: string;
+    to: string;
+    format?: "human" | "iso";
+} | {
+    from: FDate;
+    to: FDate;
+    format?: "human" | "iso";
+};
+
+// @public
+export function dateRangeToString(range: DateRange): string;
+
 // Warning: (ae-forgotten-export) The symbol "__VLS_export_67" needs to be exported by the entry point index.d.ts
 //
 // @public (undocumented)
