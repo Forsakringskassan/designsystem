@@ -9,16 +9,16 @@
         <!-- prettier-ignore -->
         <link
             rel="stylesheet"
-            href="../../assets/docs-7fc851.css"
+            href="../../assets/docs-1b2c11.css"
             crossorigin
-            integrity="sha384-ytbihzHj9Q35gEmuy/3321RST1i+bqYPV3o3tOBllafBk62FvZ+84b9Nmwi6I1QO"
+            integrity="sha384-TXf6eDv5rKEJBMN0KYJLIOaj+Eh03oc/zJtcKGPk6Gb//KyG2Mo07oG/ZF6bb7qe"
             
         />
         <link
             rel="stylesheet"
-            href="../../assets/docs-fkui-9b3e99.css"
+            href="../../assets/docs-fkui-aa8f67.css"
             crossorigin
-            integrity="sha384-fIrszhGH7mTh3N/8kcoUnAU0E/MjnCoAXVfd8P7Mx3dFevA9gdXQQFKTPQjnluT6"
+            integrity="sha384-vdxyU+cG+anGCw1uM0loRcq04cuVZTEfkl9K8LqADKERQkHnMrkcq89cowBoitFb"
             
         />
 
@@ -124,25 +124,57 @@
             integrity="sha384-WUx9VYX7tJH3PhljH5EqI+IptokgZ1JINForzpvAyaTUT4ZALKim9P+Vqq1vbdIx"
             
         ></script> 
-        <div id="example-45acfd"></div>
+        <div id="example-e56644"></div>
         <!-- [html-validate-disable-next element-permitted-content -- technical debt, should be inserted into <head>] -->
         <style>
             
-.my-awesome-popup {
-    border: 1px dashed lightgray;
-    padding: 2rem;
-    background: white;
+.wrapper {
+    position: relative;
 }
-.popup--overlay .my-awesome-popup {
-    width: 25rem;
+.area {
+    margin-top: 1rem;
+    height: 400px;
+    border: 1px dashed grey;
+    position: relative;
 }
-.popup--inline .my-awesome-popup {
-    width: 100%;
+.pos-anchor {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    top: 10px;
+    left: 10px;
+    color: #000;
+    background: rgb(200, 200, 255);
+    border: 1px solid rgb(0, 0, 0);
+    cursor: move;
+    user-select: none;
+    z-index: 1;
+}
+.pos-target {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    height: 250px;
+    max-width: calc(100% - 20px);
+    top: 100px;
+    left: 25px;
+    background: var(--fkds-color-background-primary);
+    color: var(--fkds-color-text-primary);
+    border: 1px solid var(--fkds-color-border-primary);
+    z-index: 1;
+}
+.pos-target--inline {
+    position: static;
 }
 
         </style>
         <!-- [html-validate-disable-next require-sri -- technical debt, should generate integrity but we don't know the hash of the compiled file yet] -->
-        <script type="module" src="./IPopupExample-45acfd.js"></script>
+        <script type="module" src="./IPopupPositioning-e56644.js"></script>
     
     </body>
 </html>

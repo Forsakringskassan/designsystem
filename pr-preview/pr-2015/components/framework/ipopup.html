@@ -6,16 +6,16 @@
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <title>Popup - FK Designsystem</title><link
             rel="stylesheet"
-            href="../../assets/docs-7fc851.css"
+            href="../../assets/docs-1b2c11.css"
             crossorigin
-            integrity="sha384-ytbihzHj9Q35gEmuy/3321RST1i+bqYPV3o3tOBllafBk62FvZ+84b9Nmwi6I1QO"
+            integrity="sha384-TXf6eDv5rKEJBMN0KYJLIOaj+Eh03oc/zJtcKGPk6Gb//KyG2Mo07oG/ZF6bb7qe"
             
         />
         <link
             rel="stylesheet"
-            href="../../assets/docs-fkui-9b3e99.css"
+            href="../../assets/docs-fkui-aa8f67.css"
             crossorigin
-            integrity="sha384-fIrszhGH7mTh3N/8kcoUnAU0E/MjnCoAXVfd8P7Mx3dFevA9gdXQQFKTPQjnluT6"
+            integrity="sha384-vdxyU+cG+anGCw1uM0loRcq04cuVZTEfkl9K8LqADKERQkHnMrkcq89cowBoitFb"
             
         />
 
@@ -7684,7 +7684,7 @@
         <div class="docs-badge-list">
             
             
-            <a class="docs-badge docs-badge--component docs-badge-link" href="https://github.com/Forsakringskassan/designsystem/blob/25d98b80c44f114979833e19d0fa88149b213550/packages/vue/src/internal-components/IPopup/IPopup.vue">
+            <a class="docs-badge docs-badge--component docs-badge-link" href="https://github.com/Forsakringskassan/designsystem/blob/48adc2ec935d6a194cadcd4575bc6634c25fb49a/packages/vue/src/internal-components/IPopup/IPopup.vue">
                 IPopup
             </a>
             
@@ -7739,14 +7739,15 @@
                 
                 <div class="code-preview__preview user-background">
                     
-        <div id="example-45acfd"></div>
+        <div id="example-1981b3"></div>
         <!-- [html-validate-disable-next element-permitted-content -- technical debt, should be inserted into <head>] -->
         <style>
             
 .my-awesome-popup {
     border: 1px dashed lightgray;
     padding: 2rem;
-    background: white;
+    background: var(--fkds-color-background-primary);
+    color: var(--fkds-color-text-primary);
 }
 .popup--overlay .my-awesome-popup {
     width: 25rem;
@@ -7757,7 +7758,7 @@
 
         </style>
         <!-- [html-validate-disable-next require-sri -- technical debt, should generate integrity but we don't know the hash of the compiled file yet] -->
-        <script type="module" src="./IPopupExample-45acfd.js"></script>
+        <script type="module" src="./IPopupExample-1981b3.js"></script>
     
                 </div>
                 <div>
@@ -7829,7 +7830,8 @@
 <span class="hljs-selector-class">.my-awesome-popup</span> {
     <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> dashed lightgray;
     <span class="hljs-attribute">padding</span>: <span class="hljs-number">2rem</span>;
-    <span class="hljs-attribute">background</span>: white;
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--fkds-color-background-primary);
+    <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--fkds-color-text-primary);
 }
 
 <span class="hljs-selector-class">.popup--overlay</span> <span class="hljs-selector-class">.my-awesome-popup</span> {
@@ -7985,7 +7987,7 @@ Då utesluts placeringar som överlappar ankaret, medan ordningen för övriga p
                 
                 <div class="code-preview__preview user-background">
                     
-        <div id="example-252f58"></div>
+        <div id="example-e56644"></div>
         <!-- [html-validate-disable-next element-permitted-content -- technical debt, should be inserted into <head>] -->
         <style>
             
@@ -8024,8 +8026,9 @@ Då utesluts placeringar som överlappar ankaret, medan ordningen för övriga p
     max-width: calc(100% - 20px);
     top: 100px;
     left: 25px;
-    background: rgb(255, 255, 255);
-    border: 1px solid rgb(0, 0, 0);
+    background: var(--fkds-color-background-primary);
+    color: var(--fkds-color-text-primary);
+    border: 1px solid var(--fkds-color-border-primary);
     z-index: 1;
 }
 .pos-target--inline {
@@ -8034,7 +8037,7 @@ Då utesluts placeringar som överlappar ankaret, medan ordningen för övriga p
 
         </style>
         <!-- [html-validate-disable-next require-sri -- technical debt, should generate integrity but we don't know the hash of the compiled file yet] -->
-        <script type="module" src="./IPopupPositioning-252f58.js"></script>
+        <script type="module" src="./IPopupPositioning-e56644.js"></script>
     
                 </div>
                 <div>
@@ -8239,8 +8242,9 @@ Då utesluts placeringar som överlappar ankaret, medan ordningen för övriga p
     <span class="hljs-attribute">max-width</span>: <span class="hljs-built_in">calc</span>(<span class="hljs-number">100%</span> - <span class="hljs-number">20px</span>);
     <span class="hljs-attribute">top</span>: <span class="hljs-number">100px</span>;
     <span class="hljs-attribute">left</span>: <span class="hljs-number">25px</span>;
-    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">rgb</span>(<span class="hljs-number">255</span>, <span class="hljs-number">255</span>, <span class="hljs-number">255</span>);
-    <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-built_in">rgb</span>(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>);
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">var</span>(--fkds-color-background-primary);
+    <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--fkds-color-text-primary);
+    <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-built_in">var</span>(--fkds-color-border-primary);
     <span class="hljs-attribute">z-index</span>: <span class="hljs-number">1</span>;
 }
 
@@ -8569,9 +8573,9 @@ När popupen öppnas nästa gång väljs placeringen på nytt.</p>
         <a class="docs-footer__anchor" href="../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">playground-pr-preview</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/25d98b80c44f114979833e19d0fa88149b213550">25d98b8</a>)<br />
+<div class="version"><span class="version-text-block">playground-pr-preview</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/48adc2ec935d6a194cadcd4575bc6634c25fb49a">48adc2e</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/2015">PR 2015</a><br />
-       <span class="version-text-block">2026-12-22 06:03</span>
+       <span class="version-text-block">2026-12-22 09:32</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">

@@ -6,16 +6,16 @@
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <title>Grid - FK Designsystem</title><link
             rel="stylesheet"
-            href="../assets/docs-7fc851.css"
+            href="../assets/docs-1b2c11.css"
             crossorigin
-            integrity="sha384-ytbihzHj9Q35gEmuy/3321RST1i+bqYPV3o3tOBllafBk62FvZ+84b9Nmwi6I1QO"
+            integrity="sha384-TXf6eDv5rKEJBMN0KYJLIOaj+Eh03oc/zJtcKGPk6Gb//KyG2Mo07oG/ZF6bb7qe"
             
         />
         <link
             rel="stylesheet"
-            href="../assets/docs-fkui-9b3e99.css"
+            href="../assets/docs-fkui-aa8f67.css"
             crossorigin
-            integrity="sha384-fIrszhGH7mTh3N/8kcoUnAU0E/MjnCoAXVfd8P7Mx3dFevA9gdXQQFKTPQjnluT6"
+            integrity="sha384-vdxyU+cG+anGCw1uM0loRcq04cuVZTEfkl9K8LqADKERQkHnMrkcq89cowBoitFb"
             
         />
 
@@ -6400,6 +6400,17 @@
       margin-bottom: 1.5rem;
           }
 }
+
+    @media (prefers-color-scheme: dark) {
+        .container-fluid {
+            background-color: var(--fkds-palette-color-neutral-100);
+        }
+
+        .container-fluid .label,
+        .example-grid .example-content {
+            color: var(--fkds-color-text-inverted);
+        }
+    }
 </style>
 <p class="docs-paragraph">Grid används för att skapa responsiva gränssnitt som anpassar sig till olika skärm- och fönsterstorlekar.
 Det definierar den yta som komponenter kan placeras på och styr hur stor del av ytans bredd som komponenterna får uppta vid olika brytpunkter för skärmbredden.</p>
@@ -6424,7 +6435,7 @@ Bredden på en kolumn anges i hur många av radens 12 möjliga kolumner som den 
 Komponenter som placeras i kolumnen tar sedan hela kolumnens bredd.</p>
 <h3 id="exempel_kolumner" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel_kolumner">Exempel kolumner</a></h3>
                 <div
-                    id="example-92a2a8"
+                    id="example-450865"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -6447,7 +6458,7 @@ Komponenter som placeras i kolumnen tar sedan hela kolumnens bredd.</p>
 <h4 id="exempel_med_olika_komponentstorlekar" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#exempel_med_olika_komponentstorlekar">Exempel med olika komponentstorlekar</a></h4><p class="docs-paragraph">Komponenternas bredd styrs av bredden på den kolumn de placeras i.</p>
 
                 <div
-                    id="example-da8174"
+                    id="example-02c1b3"
                     class="code-preview code-preview--borderless"
                     
                     data-tags="nomarkup borderless"
@@ -6554,7 +6565,7 @@ Varje brytpunkt har ett standardvärde för vilken skärmbredd den kommer att br
 Ett där föräldern tar upp hela bredden på 12 kolumner och ett exempel där föräldern tar 8 kolumner medan dess barn tar hela bredden på 12 kolumner inuti dess förälder.</p>
 <h4 id="foralder_med_12_kolumner" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#foralder_med_12_kolumner">Förälder med 12 kolumner</a></h4>
             <div
-                id="example-93ef31"
+                id="example-774a75"
                 class="code-preview code-preview--default"
                 
                 
@@ -6664,7 +6675,7 @@ Ett där föräldern tar upp hela bredden på 12 kolumner och ett exempel där f
 Det innebär att kolumernas storlek kommer motsvara tolftedelar utav förälderns 8 kolumner och inte längre skärmstorleken.</p>
 
                 <div
-                    id="example-f717bc"
+                    id="example-c35812"
                     class="code-preview code-preview--default"
                     
                     data-tags="static"
@@ -6682,7 +6693,7 @@ Det innebär att kolumernas storlek kommer motsvara tolftedelar utav föräldern
                 </div>
             
                 <div
-                    id="example-7c996e"
+                    id="example-e08392"
                     class="code-preview code-preview--default"
                     
                     data-tags="nomarkup"
@@ -6725,7 +6736,7 @@ Det innebär att kolumernas storlek kommer motsvara tolftedelar utav föräldern
             <h2 id="placering" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#placering">Placering</a></h2><p class="docs-paragraph">Grid stödjer dynamisk placering av kolumner både horisontellt och vertikalt.</p>
 <h3 id="horisontellt" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#horisontellt">Horisontellt</a></h3>
             <div
-                id="example-cfcc2b"
+                id="example-d05ba5"
                 class="code-preview code-preview--default"
                 
                 
@@ -6837,7 +6848,7 @@ Det innebär att kolumernas storlek kommer motsvara tolftedelar utav föräldern
             </div>
         <h3 id="vertikalt" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#vertikalt">Vertikalt</a></h3>
             <div
-                id="example-3edb11"
+                id="example-7ca651"
                 class="code-preview code-preview--default"
                 
                 
@@ -6941,7 +6952,7 @@ Det innebär att kolumernas storlek kommer motsvara tolftedelar utav föräldern
             </div>
         <h4 id="vertikal_placering_av_kolumner" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#vertikal_placering_av_kolumner">Vertikal placering av kolumner</a></h4>
             <div
-                id="example-7cced3"
+                id="example-6422bf"
                 class="code-preview code-preview--default"
                 
                 
@@ -7011,7 +7022,7 @@ Det innebär att kolumernas storlek kommer motsvara tolftedelar utav föräldern
 <h4 id="hjalpklasser_for_dynamisk_ordning" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#hjalpklasser_for_dynamisk_ordning">Hjälpklasser för dynamisk ordning</a></h4><p class="docs-paragraph">Grid inkluderar flera hjälpklasser för dynamisk ordning, <code>col--order-$ORDNING</code> och <code>col--$BRYTPUNKT-order-$ORDNING</code> så att det är lättare att byta ordning på kolumner dynamiskt mellan olika brytpunkter.</p>
 
             <div
-                id="example-cff93c"
+                id="example-a76cb8"
                 class="code-preview code-preview--default"
                 
                 
@@ -7125,9 +7136,9 @@ Det innebär att kolumernas storlek kommer motsvara tolftedelar utav föräldern
         <a class="docs-footer__anchor" href="../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">playground-pr-preview</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/25d98b80c44f114979833e19d0fa88149b213550">25d98b8</a>)<br />
+<div class="version"><span class="version-text-block">playground-pr-preview</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/48adc2ec935d6a194cadcd4575bc6634c25fb49a">48adc2e</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/2015">PR 2015</a><br />
-       <span class="version-text-block">2026-12-22 06:03</span>
+       <span class="version-text-block">2026-12-22 09:32</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">

@@ -28,7 +28,7 @@ function setup(options) {
   app.mount(selector);
 }
 
-// virtual-entry:virtual:packages/vue/src/components/FCalendar/examples/FCalendarCustom.vue:FCalendarCustom-00908e.js
+// virtual-entry:virtual:packages/vue/src/components/FCalendar/examples/FCalendarCustom.vue:FCalendarCustom-1812c1.js
 import { defineComponent, shallowRef } from "vue";
 import { FDate } from "@fkui/date";
 import { FCalendar } from "@fkui/vue";
@@ -160,7 +160,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
 exampleComponent.render = render;
 setup({
   rootComponent: exampleComponent,
-  selector: "#example-00908e"
+  selector: "#example-1812c1"
 });
 export {
   render
