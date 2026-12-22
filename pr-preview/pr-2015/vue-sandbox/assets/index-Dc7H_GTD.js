@@ -30,7 +30,7 @@
 })();
 // ../../node_modules/@vue/shared/dist/shared.esm-bundler.js
 /**
-* @vue/shared v3.5.47
+* @vue/shared v3.5.48
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -262,7 +262,7 @@ var stringifySymbol = (v, i = "") => {
 };
 // ../../node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
 /**
-* @vue/reactivity v3.5.47
+* @vue/reactivity v3.5.48
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -1667,7 +1667,7 @@ function traverse(value, depth = 1e400, seen) {
 }
 // ../../node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
 /**
-* @vue/runtime-core v3.5.47
+* @vue/runtime-core v3.5.48
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -1885,7 +1885,11 @@ function withDirectives(vnode, directives) {
 	const instance = getComponentPublicInstance(currentRenderingInstance);
 	const bindings = vnode.dirs || (vnode.dirs = []);
 	for (let i = 0; i < directives.length; i++) {
-		let [dir, value, arg, modifiers = EMPTY_OBJ] = directives[i];
+		const directive = directives[i];
+		let dir = directive[0];
+		const value = directive[1];
+		const arg = directive[2];
+		const modifiers = directive[3] === void 0 ? EMPTY_OBJ : directive[3];
 		if (dir) {
 			if (isFunction(dir)) dir = {
 				mounted: dir,
@@ -3181,7 +3185,7 @@ function updateProps(instance, rawProps, rawPrevProps, optimized) {
 	const rawCurrentProps = /* @__PURE__ */ toRaw(props);
 	const [options] = instance.propsOptions;
 	let hasAttrsChanged = false;
-	if ((optimized || patchFlag > 0) && !(patchFlag & 16)) {
+	if ((optimized || patchFlag > 0) && !(patchFlag & 16) && true) {
 		if (patchFlag & 8) {
 			const propsToUpdate = instance.vnode.dynamicProps;
 			for (let i = 0; i < propsToUpdate.length; i++) {
@@ -4077,6 +4081,11 @@ function traverseStaticChildren(n1, n2, shallow = false) {
 			if (c2.patchFlag === -1) c2 = ch2[i] = cloneIfMounted(c2);
 			c2.el = c1.el;
 		}
+		if (c2.type === Static) {
+			c2 = ch2[i] = cloneIfMounted(c2);
+			c2.el = c1.el;
+			c2.anchor = c1.anchor;
+		}
 		if (c2.type === Comment && !c2.el) c2.el = c1.el;
 	}
 }
@@ -4231,7 +4240,8 @@ function _createVNode(type, props = null, children = null, patchFlag = 0, dynami
 		const cloned = cloneVNode(type, props, true);
 		if (children) normalizeChildren(cloned, children);
 		if (isBlockTreeEnabled > 0 && !isBlockNode && currentBlock) {
-			if (cloned.shapeFlag & 6) currentBlock[currentBlock.indexOf(type)] = cloned;
+			const index = cloned.shapeFlag & 6 ? currentBlock.indexOf(type) : -1;
+			if (index > -1) currentBlock[index] = cloned;
 			else currentBlock.push(cloned);
 		}
 		cloned.patchFlag = -2;
@@ -4603,10 +4613,10 @@ function h(type, propsOrChildren, children) {
 		setBlockTracking(1);
 	}
 }
-var version = "3.5.47";
+var version = "3.5.48";
 // ../../node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
 /**
-* @vue/runtime-dom v3.5.47
+* @vue/runtime-dom v3.5.48
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -10849,7 +10859,7 @@ function _sfc_render$50(_ctx, _cache, $props, $setup, $data, $options) {
 		"aria-hidden": _ctx.ariaHidden
 	}), [
 		renderSlot(_ctx.$slots, "default"),
-		_cache[0] || (_cache[0] = createTextVNode()),
+		_cache[0] || (_cache[0] = createTextVNode(" ", -1)),
 		createBaseVNode("use", { href: _ctx.spriteId }, null, 8, _hoisted_2$58)
 	], 16, _hoisted_1$81);
 }
@@ -16079,9 +16089,9 @@ var IPopupError_default = /* @__PURE__ */ defineComponent({
 					class: "popup-error__icon",
 					name: "error"
 				})) : createCommentVNode("v-if", true),
-				_cache[0] || (_cache[0] = createTextVNode()),
+				_cache[0] || (_cache[0] = createTextVNode(" ", -1)),
 				createBaseVNode("span", null, toDisplayString(__props.errorMessage), 1),
-				_cache[1] || (_cache[1] = createTextVNode()),
+				_cache[1] || (_cache[1] = createTextVNode(" ", -1)),
 				__props.layout === "f-interactive-table" ? (openBlock(), createElementBlock("button", {
 					key: 1,
 					tabindex: "-1",
@@ -16635,9 +16645,9 @@ function _sfc_render$26(_ctx, _cache, $props, $setup, $data, $options) {
 			class: "label",
 			for: _ctx.forProperty
 		}, [renderSlot(_ctx.$slots, "default")], 8, _hoisted_3$28)], 512)) : createCommentVNode("v-if", true),
-		_cache[2] || (_cache[2] = createTextVNode()),
+		_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
 		renderSlot(_ctx.$slots, "tooltip"),
-		_cache[3] || (_cache[3] = createTextVNode()),
+		_cache[3] || (_cache[3] = createTextVNode(" ", -1)),
 		_ctx.hasDescriptionSlot || _ctx.hasErrorMessageSlot ? (openBlock(), createElementBlock("label", {
 			key: 1,
 			class: "label sr-separator",
@@ -16647,13 +16657,13 @@ function _sfc_render$26(_ctx, _cache, $props, $setup, $data, $options) {
 				descriptionClass: _ctx.descriptionClass,
 				formatDescriptionClass: _ctx.formatDescriptionClass
 			}),
-			_cache[1] || (_cache[1] = createTextVNode()),
+			_cache[1] || (_cache[1] = createTextVNode(" ", -1)),
 			_ctx.hasErrorMessageSlot ? (openBlock(), createElementBlock("span", _hoisted_5$17, [
 				createVNode(_component_f_icon, {
 					class: "label__icon--left",
 					name: "error"
 				}),
-				_cache[0] || (_cache[0] = createTextVNode()),
+				_cache[0] || (_cache[0] = createTextVNode(" ", -1)),
 				renderSlot(_ctx.$slots, "error-message")
 			])) : createCommentVNode("v-if", true)
 		], 8, _hoisted_4$22)) : createCommentVNode("v-if", true)
@@ -16663,18 +16673,18 @@ function _sfc_render$26(_ctx, _cache, $props, $setup, $data, $options) {
 		for: _ctx.forProperty
 	}, [
 		renderSlot(_ctx.$slots, "default"),
-		_cache[5] || (_cache[5] = createTextVNode()),
+		_cache[5] || (_cache[5] = createTextVNode(" ", -1)),
 		renderSlot(_ctx.$slots, "description", {
 			descriptionClass: _ctx.descriptionClass,
 			formatDescriptionClass: _ctx.formatDescriptionClass
 		}),
-		_cache[6] || (_cache[6] = createTextVNode()),
+		_cache[6] || (_cache[6] = createTextVNode(" ", -1)),
 		_ctx.hasErrorMessageSlot ? (openBlock(), createElementBlock("span", _hoisted_7$11, [
 			createVNode(_component_f_icon, {
 				class: "label__icon--left",
 				name: "error"
 			}),
-			_cache[4] || (_cache[4] = createTextVNode()),
+			_cache[4] || (_cache[4] = createTextVNode(" ", -1)),
 			renderSlot(_ctx.$slots, "error-message")
 		])) : createCommentVNode("v-if", true)
 	], 8, _hoisted_6$14));
@@ -17084,16 +17094,16 @@ function _sfc_render$24(_ctx, _cache, $props, $setup, $data, $options) {
 					class: normalizeClass(descriptionClass)
 				}, [
 					_ctx.descriptionScreenReaderText ? (openBlock(), createElementBlock("span", _hoisted_2$29, toDisplayString(_ctx.descriptionScreenReaderText), 1)) : createCommentVNode("v-if", true),
-					_cache[8] || (_cache[8] = createTextVNode()),
+					_cache[8] || (_cache[8] = createTextVNode(" ", -1)),
 					createBaseVNode("span", null, toDisplayString(_ctx.descriptionText), 1)
 				], 2)) : createCommentVNode("v-if", true),
-				_cache[10] || (_cache[10] = createTextVNode()),
+				_cache[10] || (_cache[10] = createTextVNode(" ", -1)),
 				_ctx.discreteDescriptionText ? (openBlock(), createElementBlock("span", {
 					key: 1,
 					class: normalizeClass(formatDescriptionClass)
 				}, [
 					_ctx.discreteDescriptionScreenReaderText ? (openBlock(), createElementBlock("span", _hoisted_3$23, toDisplayString(_ctx.discreteDescriptionScreenReaderText), 1)) : createCommentVNode("v-if", true),
-					_cache[9] || (_cache[9] = createTextVNode()),
+					_cache[9] || (_cache[9] = createTextVNode(" ", -1)),
 					createBaseVNode("span", null, toDisplayString(_ctx.discreteDescriptionText), 1)
 				], 2)) : createCommentVNode("v-if", true)
 			])]),
@@ -17107,10 +17117,10 @@ function _sfc_render$24(_ctx, _cache, $props, $setup, $data, $options) {
 			fn: withCtx(() => [renderSlot(_ctx.$slots, "tooltip")]),
 			key: "0"
 		} : void 0]), 1032, ["for", "class"])], 2),
-		_cache[20] || (_cache[20] = createTextVNode()),
+		_cache[20] || (_cache[20] = createTextVNode(" ", -1)),
 		createBaseVNode("div", { class: normalizeClass(["text-field__input-wrapper", _ctx.inputWrapperClass]) }, [
 			renderSlot(_ctx.$slots, "input-left"),
-			_cache[18] || (_cache[18] = createTextVNode()),
+			_cache[18] || (_cache[18] = createTextVNode(" ", -1)),
 			createBaseVNode("div", _hoisted_4$18, [
 				withDirectives(createBaseVNode("input", mergeProps({
 					id: _ctx.id,
@@ -17128,14 +17138,14 @@ function _sfc_render$24(_ctx, _cache, $props, $setup, $data, $options) {
 					onValidity: _cache[6] || (_cache[6] = (...args) => _ctx.onValidity && _ctx.onValidity(...args)),
 					onPendingValidity: _cache[7] || (_cache[7] = (...args) => _ctx.onPendingValidity && _ctx.onPendingValidity(...args))
 				}), null, 16, _hoisted_5$14), [[vModelDynamic, _ctx.viewValue]]),
-				_cache[14] || (_cache[14] = createTextVNode()),
+				_cache[14] || (_cache[14] = createTextVNode(" ", -1)),
 				_ctx.hasError && _ctx.textFieldTableMode ? (openBlock(), createBlock(_component_f_icon, {
 					key: 0,
 					ref: "icon",
 					class: "text-field__icon input-icon text-field__append-inner text-field__error-popup-icon",
 					name: "error"
 				}, null, 512)) : createCommentVNode("v-if", true),
-				_cache[15] || (_cache[15] = createTextVNode()),
+				_cache[15] || (_cache[15] = createTextVNode(" ", -1)),
 				_ctx.textFieldTableMode ? (openBlock(), createBlock(_component_i_popup_error, {
 					key: 1,
 					anchor: _ctx.getErrorPopupAnchor(),
@@ -17149,9 +17159,9 @@ function _sfc_render$24(_ctx, _cache, $props, $setup, $data, $options) {
 					"error-message",
 					"onClose"
 				])) : createCommentVNode("v-if", true),
-				_cache[16] || (_cache[16] = createTextVNode()),
+				_cache[16] || (_cache[16] = createTextVNode(" ", -1)),
 				_ctx.$slots["append-inner"] ? (openBlock(), createElementBlock("div", _hoisted_6$11, [renderSlot(_ctx.$slots, "append-inner")])) : createCommentVNode("v-if", true),
-				_cache[17] || (_cache[17] = createTextVNode()),
+				_cache[17] || (_cache[17] = createTextVNode(" ", -1)),
 				_ctx.options ? (openBlock(), createElementBlock("div", _hoisted_7$8, [createVNode(_component_i_combobox_toggle_button, {
 					disabled: _ctx.disabled,
 					"is-open": _ctx.dropdownIsOpen,
@@ -17166,10 +17176,10 @@ function _sfc_render$24(_ctx, _cache, $props, $setup, $data, $options) {
 					"onToggle"
 				])])) : createCommentVNode("v-if", true)
 			]),
-			_cache[19] || (_cache[19] = createTextVNode()),
+			_cache[19] || (_cache[19] = createTextVNode(" ", -1)),
 			renderSlot(_ctx.$slots, "input-right")
 		], 2),
-		_cache[21] || (_cache[21] = createTextVNode()),
+		_cache[21] || (_cache[21] = createTextVNode(" ", -1)),
 		_ctx.options && _ctx.$refs.input ? (openBlock(), createBlock(_component_i_combobox_dropdown, {
 			key: 0,
 			id: _ctx.dropdownId,

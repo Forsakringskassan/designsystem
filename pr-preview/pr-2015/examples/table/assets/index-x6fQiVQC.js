@@ -41,7 +41,7 @@ var __exportAll = (all, flags) => {
 })();
 // ../../node_modules/@vue/shared/dist/shared.esm-bundler.js
 /**
-* @vue/shared v3.5.47
+* @vue/shared v3.5.48
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -296,7 +296,7 @@ function normalizeCssVarValue(value) {
 }
 // ../../node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js
 /**
-* @vue/reactivity v3.5.47
+* @vue/reactivity v3.5.48
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -1769,7 +1769,7 @@ function traverse(value, depth = 1e400, seen) {
 }
 // ../../node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
 /**
-* @vue/runtime-core v3.5.47
+* @vue/runtime-core v3.5.48
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -2086,7 +2086,11 @@ function withDirectives(vnode, directives) {
 	const instance = getComponentPublicInstance(currentRenderingInstance);
 	const bindings = vnode.dirs || (vnode.dirs = []);
 	for (let i = 0; i < directives.length; i++) {
-		let [dir, value, arg, modifiers = EMPTY_OBJ] = directives[i];
+		const directive = directives[i];
+		let dir = directive[0];
+		const value = directive[1];
+		const arg = directive[2];
+		const modifiers = directive[3] === void 0 ? EMPTY_OBJ : directive[3];
 		if (dir) {
 			if (isFunction(dir)) dir = {
 				mounted: dir,
@@ -2870,15 +2874,11 @@ var isComment = (node) => node.nodeType === 8;
 function createHydrationFunctions(rendererInternals) {
 	const { mt: mountComponent, p: patch, o: { patchProp, createText, nextSibling, parentNode, remove, insert, createComment } } = rendererInternals;
 	const hydrate = (vnode, container) => {
-		if (!container.hasChildNodes()) {
-			patch(null, vnode, container);
-			flushPostFlushCbs();
+		flushOnAppMount(() => {
+			if (!container.hasChildNodes()) patch(null, vnode, container);
+			else hydrateNode(container.firstChild, vnode, null, null, null);
 			container._vnode = vnode;
-			return;
-		}
-		hydrateNode(container.firstChild, vnode, null, null, null);
-		flushPostFlushCbs();
-		container._vnode = vnode;
+		}, vnode.component ? vnode.component.uid : getNextUid());
 	};
 	const hydrateNode = (node, vnode, parentComponent, parentSuspense, slotScopeIds, optimized = false) => {
 		optimized = optimized || !!vnode.dynamicChildren;
@@ -3002,7 +3002,7 @@ function createHydrationFunctions(rendererInternals) {
 					const isCustomElement = el.tagName.includes("-");
 					const namespace = el.namespaceURI.includes("svg") ? "svg" : el.namespaceURI.includes("MathML") ? "mathml" : void 0;
 					for (const key in props) if (forcePatch && (key.endsWith("value") || key === "indeterminate") || isOn(key) && !isReservedProp(key) || key[0] === "." || isCustomElement && !isReservedProp(key) || dynamicProps && dynamicProps.includes(key)) {
-						if (isUnchangedResourceProp(el, key, props[key])) continue;
+						if (isUnchangedResourceProp(el, key, props[key]) || isUnchangedContentProp(el, key, props[key])) continue;
 						patchProp(el, key, null, props[key], namespace, parentComponent);
 					}
 				} else if (props.onClick) patchProp(el, "onClick", null, props.onClick, void 0, parentComponent);
@@ -3026,7 +3026,7 @@ function createHydrationFunctions(rendererInternals) {
 		const isFragment = parentVNode.type === Fragment;
 		let hasCheckedMismatch = false;
 		for (let i = 0; i < l; i++) {
-			const vnode = optimized ? children[i] : children[i] = normalizeVNode(children[i]);
+			const vnode = children[i] = optimized ? cloneIfMounted(children[i]) : normalizeVNode(children[i]);
 			const isText = vnode.type === Text;
 			if (isFragment && node && isComment(node) && node.data === "]") anchor = node;
 			if (node && node !== anchor) {
@@ -3055,7 +3055,7 @@ function createHydrationFunctions(rendererInternals) {
 		const next = hydrateChildren(nextSibling(node), vnode, container, parentComponent, parentSuspense, slotScopeIds, optimized);
 		if (next && isComment(next) && next.data === "]") return nextSibling(vnode.anchor = next);
 		else {
-			logMismatchError();
+			if (!isMismatchAllowed(container, 1)) logMismatchError();
 			insert(vnode.anchor = createComment(`]`), container, next);
 			return next;
 		}
@@ -3119,6 +3119,9 @@ function isUnchangedResourceProp(el, key, clientValue) {
 	if (!resourceProps.has(key)) return false;
 	return el.getAttribute(key) === (clientValue == null ? null : `${clientValue}`);
 }
+function isUnchangedContentProp(el, key, clientValue) {
+	return (key === "innerHTML" || key === "textContent") && clientValue != null && el[key] === `${clientValue}`;
+}
 var allowMismatchAttr = "data-allow-mismatch";
 var MismatchTypeString = {
 	[0]: "text",
@@ -3128,6 +3131,7 @@ var MismatchTypeString = {
 	[4]: "attribute"
 };
 function isMismatchAllowed(el, allowedType) {
+	if (el && el.nodeType !== 1) return false;
 	if (allowedType === 0 || allowedType === 1) while (el && !el.hasAttribute(allowMismatchAttr)) el = el.parentElement;
 	return isMismatchAllowedByAttr(el && el.getAttribute(allowMismatchAttr), allowedType);
 }
@@ -4435,7 +4439,7 @@ function updateProps(instance, rawProps, rawPrevProps, optimized) {
 	const rawCurrentProps = /* @__PURE__ */ toRaw(props);
 	const [options] = instance.propsOptions;
 	let hasAttrsChanged = false;
-	if ((optimized || patchFlag > 0) && !(patchFlag & 16)) {
+	if ((optimized || patchFlag > 0) && !(patchFlag & 16) && true) {
 		if (patchFlag & 8) {
 			const propsToUpdate = instance.vnode.dynamicProps;
 			for (let i = 0; i < propsToUpdate.length; i++) {
@@ -5334,6 +5338,11 @@ function traverseStaticChildren(n1, n2, shallow = false) {
 			if (c2.patchFlag === -1) c2 = ch2[i] = cloneIfMounted(c2);
 			c2.el = c1.el;
 		}
+		if (c2.type === Static) {
+			c2 = ch2[i] = cloneIfMounted(c2);
+			c2.el = c1.el;
+			c2.anchor = c1.anchor;
+		}
 		if (c2.type === Comment && !c2.el) c2.el = c1.el;
 	}
 }
@@ -5559,21 +5568,26 @@ function createSuspenseBoundary(vnode, parentSuspense, parentComponent, containe
 			else if (!resume) {
 				delayEnter = activeBranch && pendingBranch.transition && pendingBranch.transition.mode === "out-in";
 				let hasUpdatedAnchor = false;
-				if (delayEnter) activeBranch.transition.afterLeave = () => {
-					if (pendingId === suspense.pendingId && !suspense.isUnmounted) {
-						enterDeferred(pendingBranch);
-						move(pendingBranch, container2, anchor === initialAnchor && !hasUpdatedAnchor ? next(activeBranch) : anchor, 0);
-						let hidden = false;
-						if (pendingAncestor) {
-							let top = container2;
-							let parent;
-							while (parent = parentNode(top)) top = parent;
-							hidden = top === pendingAncestor.hiddenContainer;
+				if (delayEnter) {
+					const leavingHooks = activeBranch.transition;
+					const afterLeave = () => {
+						if (leavingHooks.afterLeave === afterLeave) delete leavingHooks.afterLeave;
+						if (pendingId === suspense.pendingId && !suspense.isUnmounted) {
+							enterDeferred(pendingBranch);
+							move(pendingBranch, container2, anchor === initialAnchor && !hasUpdatedAnchor ? next(activeBranch) : anchor, 0);
+							let hidden = false;
+							if (pendingAncestor) {
+								let top = container2;
+								let parent;
+								while (parent = parentNode(top)) top = parent;
+								hidden = top === pendingAncestor.hiddenContainer;
+							}
+							if (!hidden) queuePostFlushCb(effects);
+							if (isInFallback && vnode2.ssFallback) vnode2.ssFallback.el = null;
 						}
-						if (!hidden) queuePostFlushCb(effects);
-						if (isInFallback && vnode2.ssFallback) vnode2.ssFallback.el = null;
-					}
-				};
+					};
+					leavingHooks.afterLeave = afterLeave;
+				}
 				if (activeBranch && !suspense.isFallbackMountPending) {
 					if (parentNode(activeBranch.el || resolveAsyncComponentPlaceholder(activeBranch)) === container2) {
 						anchor = next(activeBranch);
@@ -5661,8 +5675,8 @@ function createSuspenseBoundary(vnode, parentSuspense, parentComponent, containe
 				if (instance.scope.active) handleError(err, instance, 0, false, true);
 				return () => null;
 			}).then((asyncSetupResult) => {
-				if (instance.isUnmounted || suspense.isUnmounted) return;
 				const isPendingDep = isInPendingSuspense && suspense.pendingId === instance.suspenseId;
+				if (suspense.isUnmounted || instance.isUnmounted && !(isPendingDep && suspense.pendingBranch)) return;
 				unsetCurrentInstance();
 				if (!instance.scope.active) {
 					if (isPendingDep && --suspense.deps === 0) suspense.resolve();
@@ -5858,7 +5872,8 @@ function _createVNode(type, props = null, children = null, patchFlag = 0, dynami
 		const cloned = cloneVNode(type, props, true);
 		if (children) normalizeChildren(cloned, children);
 		if (isBlockTreeEnabled > 0 && !isBlockNode && currentBlock) {
-			if (cloned.shapeFlag & 6) currentBlock[currentBlock.indexOf(type)] = cloned;
+			const index = cloned.shapeFlag & 6 ? currentBlock.indexOf(type) : -1;
+			if (index > -1) currentBlock[index] = cloned;
 			else currentBlock.push(cloned);
 		}
 		cloned.patchFlag = -2;
@@ -6275,7 +6290,7 @@ function isMemoSame(cached, memo) {
 	if (isBlockTreeEnabled > 0 && currentBlock) currentBlock.push(cached);
 	return true;
 }
-var version = "3.5.47";
+var version = "3.5.48";
 var warn = NOOP;
 var ErrorTypeStrings = ErrorTypeStrings$1;
 var devtools = devtools$1;
@@ -6294,7 +6309,7 @@ var ssrUtils = {
 };
 // ../../node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js
 /**
-* @vue/runtime-dom v3.5.47
+* @vue/runtime-dom v3.5.48
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -6764,8 +6779,9 @@ var vShowOriginalDisplay = /* @__PURE__ */ Symbol("_vod");
 var vShowHidden = /* @__PURE__ */ Symbol("_vsh");
 var vShow = {
 	name: "show",
-	beforeMount(el, { value }, { transition }) {
-		el[vShowOriginalDisplay] = el.style.display === "none" ? "" : el.style.display;
+	beforeMount(el, { value }, vnode) {
+		el[vShowOriginalDisplay] = resolveOriginalDisplay(el, vnode);
+		const { transition } = vnode;
 		if (transition && value) transition.beforeEnter(el);
 		else setDisplay(el, value);
 	},
@@ -6791,6 +6807,17 @@ var vShow = {
 function setDisplay(el, value) {
 	el.style.display = value ? el[vShowOriginalDisplay] : "none";
 	el[vShowHidden] = !value;
+}
+var scratch;
+function resolveOriginalDisplay(el, { props }) {
+	let display = el.style.display;
+	const style = props && props.style;
+	if (display === "none" && style) {
+		patchStyle(scratch || (scratch = document.createElement("div")), null, style);
+		display = scratch.style.display;
+		scratch.style.cssText = "";
+	}
+	return display === "none" ? "" : display;
 }
 function initVShowForSSR() {
 	vShow.getSSRProps = ({ value }) => {
@@ -7985,7 +8012,7 @@ var initDirectivesForSSR = () => {
 };
 // ../../node_modules/@vue/compiler-core/dist/compiler-core.esm-bundler.js
 /**
-* @vue/compiler-core v3.5.47
+* @vue/compiler-core v3.5.48
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -9211,7 +9238,8 @@ var tokenizer = new Tokenizer(stack, {
 		const name = getSlice(start, end);
 		if (!currentOptions.isVoidTag(name)) {
 			let found = false;
-			for (let i = 0; i < stack.length; i++) if (stack[i].tag.toLowerCase() === name.toLowerCase()) {
+			const lowerName = name.toLowerCase();
+			for (let i = 0; i < stack.length; i++) if (stack[i].tag.toLowerCase() === lowerName) {
 				found = true;
 				if (i > 0) emitError(24, stack[0].loc.start.offset);
 				for (let j = 0; j <= i; j++) onCloseTag(stack.shift(), end, j < i);
@@ -9265,22 +9293,15 @@ var tokenizer = new Tokenizer(stack, {
 		}
 	},
 	ondirarg(start, end) {
-		if (start === end) return;
+		if (start === end || inVPre && !isVPre(currentProp)) return;
 		const arg = getSlice(start, end);
-		if (inVPre && !isVPre(currentProp)) {
-			currentProp.name += arg;
-			setLocEnd(currentProp.nameLoc, end);
-		} else {
-			const isStatic = arg[0] !== `[`;
-			currentProp.arg = createExp(isStatic ? arg : arg.slice(1, -1), isStatic, getLoc(start, end), isStatic ? 3 : 0);
-		}
+		const isStatic = arg[0] !== `[`;
+		currentProp.arg = createExp(isStatic ? arg : arg.slice(1, -1), isStatic, getLoc(start, end), isStatic ? 3 : 0);
 	},
 	ondirmodifier(start, end) {
+		if (inVPre && !isVPre(currentProp)) return;
 		const mod = getSlice(start, end);
-		if (inVPre && !isVPre(currentProp)) {
-			currentProp.name += "." + mod;
-			setLocEnd(currentProp.nameLoc, end);
-		} else if (currentProp.name === "slot") {
+		if (currentProp.name === "slot") {
 			const arg = currentProp.arg;
 			if (arg) {
 				arg.content += "." + mod;
@@ -9305,6 +9326,10 @@ var tokenizer = new Tokenizer(stack, {
 		const start = currentProp.loc.start.offset;
 		const name = getSlice(start, end);
 		if (currentProp.type === 7) currentProp.rawName = name;
+		else if (inVPre) {
+			currentProp.name = name;
+			setLocEnd(currentProp.nameLoc, end);
+		}
 		if (currentOpenTag.props.some((p) => (p.type === 7 ? p.rawName : p.name) === name)) emitError(2, start);
 	},
 	onattribend(quote, end) {
@@ -9358,7 +9383,7 @@ var tokenizer = new Tokenizer(stack, {
 		if ((stack[0] ? stack[0].ns : currentOptions.ns) === 0) emitError(21, start - 1);
 	}
 });
-var forIteratorRE = /,([^,\}\]]*)(?:,([^,\}\]]*))?$/;
+var forIteratorRE = /,([^,}\]]*)(?:,([^,}\]]*))?$/;
 var stripParensRE = /^\(|\)$/g;
 function parseForExpression(input) {
 	const loc = input.loc;
@@ -9667,7 +9692,10 @@ function walk$1(node, parent, context, doNotHoistNode = false, inFor = false) {
 			}
 		} else if (child.type === 12) {
 			if ((doNotHoistNode ? 0 : getConstantType(child, context)) >= 2) {
-				if (child.codegenNode.type === 14 && child.codegenNode.arguments.length > 0) child.codegenNode.arguments.push("-1");
+				if (child.codegenNode.type === 14) {
+					if (child.codegenNode.arguments.length === 0) child.codegenNode.arguments.push(child.content);
+					child.codegenNode.arguments.push("-1");
+				}
 				toCache.push(child);
 				continue;
 			}
@@ -11471,7 +11499,7 @@ function baseCompile(source, options = {}) {
 var noopDirectiveTransform = () => ({ props: [] });
 // ../../node_modules/@vue/compiler-dom/dist/compiler-dom.esm-bundler.js
 /**
-* @vue/compiler-dom v3.5.47
+* @vue/compiler-dom v3.5.48
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -11723,7 +11751,7 @@ function compile(src, options = {}) {
 }
 // ../../node_modules/vue/dist/vue.esm-bundler.js
 /**
-* vue v3.5.47
+* vue v3.5.48
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
@@ -18221,7 +18249,7 @@ function _sfc_render$50(_ctx, _cache, $props, $setup, $data, $options) {
 		"aria-hidden": _ctx.ariaHidden
 	}), [
 		renderSlot(_ctx.$slots, "default"),
-		_cache[0] || (_cache[0] = createTextVNode()),
+		_cache[0] || (_cache[0] = createTextVNode(" ", -1)),
 		createBaseVNode("use", { href: _ctx.spriteId }, null, 8, _hoisted_2$58)
 	], 16, _hoisted_1$81);
 }
@@ -18426,15 +18454,15 @@ var FButton_default = /* @__PURE__ */ defineComponent({
 					name: props.iconLeft,
 					library: props.iconLibrary
 				}, null, 8, ["name", "library"])) : createCommentVNode("v-if", true)], 64)) : createCommentVNode("v-if", true),
-				_cache[0] || (_cache[0] = createTextVNode()),
+				_cache[0] || (_cache[0] = createTextVNode(" ", -1)),
 				!hasIcon.value ? (openBlock(), createElementBlock("span", _hoisted_2$57, [hasIconInflight.value ? (openBlock(), createBlock(unref(FIcon_default), {
 					key: 0,
 					name: "circle-notch-solid",
 					class: "button__icon button__spinner"
 				})) : createCommentVNode("v-if", true)])) : createCommentVNode("v-if", true),
-				_cache[1] || (_cache[1] = createTextVNode()),
+				_cache[1] || (_cache[1] = createTextVNode(" ", -1)),
 				createBaseVNode("span", null, [renderSlot(_ctx.$slots, "default")]),
-				_cache[2] || (_cache[2] = createTextVNode()),
+				_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
 				hasIconRight.value ? (openBlock(), createElementBlock(Fragment, { key: 2 }, [hasIconInflight.value ? (openBlock(), createBlock(unref(FIcon_default), {
 					key: 0,
 					name: "circle-notch-solid",
@@ -18445,7 +18473,7 @@ var FButton_default = /* @__PURE__ */ defineComponent({
 					name: props.iconRight,
 					library: props.iconLibrary
 				}, null, 8, ["name", "library"])) : createCommentVNode("v-if", true)], 64)) : createCommentVNode("v-if", true),
-				_cache[3] || (_cache[3] = createTextVNode()),
+				_cache[3] || (_cache[3] = createTextVNode(" ", -1)),
 				!hasIcon.value ? (openBlock(), createElementBlock("span", _hoisted_3$43)) : createCommentVNode("v-if", true)
 			], 16, _hoisted_1$80);
 		};
@@ -21596,15 +21624,15 @@ function _sfc_render$49(_ctx, _cache, $props, $setup, $data, $options) {
 					tabindex: "0",
 					onFocus: _cache[0] || (_cache[0] = (...args) => _ctx.onFocusFirst && _ctx.onFocusFirst(...args))
 				}, null, 32),
-				_cache[4] || (_cache[4] = createTextVNode()),
+				_cache[4] || (_cache[4] = createTextVNode(" ", -1)),
 				_ctx.hasHeaderSlot ? (openBlock(), createElementBlock("h1", _hoisted_7$14, [renderSlot(_ctx.$slots, "header")], 512)) : createCommentVNode("v-if", true)
 			]),
-			_cache[5] || (_cache[5] = createTextVNode()),
+			_cache[5] || (_cache[5] = createTextVNode(" ", -1)),
 			createBaseVNode("div", _hoisted_8$9, [renderSlot(_ctx.$slots, "content")], 512),
-			_cache[6] || (_cache[6] = createTextVNode()),
+			_cache[6] || (_cache[6] = createTextVNode(" ", -1)),
 			createBaseVNode("div", _hoisted_9$7, [renderSlot(_ctx.$slots, "footer")])
 		]),
-		_cache[9] || (_cache[9] = createTextVNode()),
+		_cache[9] || (_cache[9] = createTextVNode(" ", -1)),
 		createBaseVNode("div", _hoisted_10$5, [
 			createBaseVNode("button", {
 				type: "button",
@@ -21613,10 +21641,10 @@ function _sfc_render$49(_ctx, _cache, $props, $setup, $data, $options) {
 				onClick: _cache[1] || (_cache[1] = (...args) => _ctx.onClose && _ctx.onClose(...args))
 			}, [
 				createBaseVNode("span", null, toDisplayString(_ctx.$t("fkui.modal.close", "Stäng")), 1),
-				_cache[7] || (_cache[7] = createTextVNode()),
+				_cache[7] || (_cache[7] = createTextVNode(" ", -1)),
 				createVNode(_component_f_icon, { name: "close" })
 			], 8, _hoisted_11$4),
-			_cache[8] || (_cache[8] = createTextVNode()),
+			_cache[8] || (_cache[8] = createTextVNode(" ", -1)),
 			createBaseVNode("div", {
 				tabindex: "0",
 				onFocus: _cache[2] || (_cache[2] = (...args) => _ctx.onFocusLast && _ctx.onFocusLast(...args))
@@ -21793,7 +21821,7 @@ function _sfc_render$48(_ctx, _cache, $props, $setup, $data, $options) {
 				onClick: ($event) => _ctx.onClick(button)
 			}, [
 				createBaseVNode("span", null, toDisplayString(button.label), 1),
-				_cache[0] || (_cache[0] = createTextVNode()),
+				_cache[0] || (_cache[0] = createTextVNode(" ", -1)),
 				button.screenreader ? (openBlock(), createElementBlock("span", _hoisted_3$41, "\xA0" + toDisplayString(button.screenreader), 1)) : createCommentVNode("v-if", true)
 			], 10, _hoisted_2$55);
 		}), 128))])]),
@@ -21993,7 +22021,7 @@ function _sfc_render$45(_ctx, _cache, $props, $setup, $data, $options) {
 				})]),
 				_: 1
 			})) : createCommentVNode("v-if", true),
-			_cache[6] || (_cache[6] = createTextVNode()),
+			_cache[6] || (_cache[6] = createTextVNode(" ", -1)),
 			_ctx.hasTitleSlot ? (openBlock(), createBlock(_component_i_flex_item, {
 				key: 1,
 				shrink: ""
@@ -22001,11 +22029,11 @@ function _sfc_render$45(_ctx, _cache, $props, $setup, $data, $options) {
 				default: withCtx(() => [..._cache[0] || (_cache[0] = [createTextVNode("\xA0", -1)])]),
 				_: 1
 			})) : createCommentVNode("v-if", true),
-			_cache[7] || (_cache[7] = createTextVNode()),
+			_cache[7] || (_cache[7] = createTextVNode(" ", -1)),
 			createVNode(_component_i_flex_item, { grow: "" }, {
 				default: withCtx(() => [
 					_ctx.hasTitleSlot ? (openBlock(), createElementBlock("div", _hoisted_2$54, [renderSlot(_ctx.$slots, "title")])) : createCommentVNode("v-if", true),
-					_cache[5] || (_cache[5] = createTextVNode()),
+					_cache[5] || (_cache[5] = createTextVNode(" ", -1)),
 					createBaseVNode("ul", _hoisted_3$40, [(openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.items, (item) => {
 						return openBlock(), createElementBlock("li", { key: item.id }, [item.id ? (openBlock(), createElementBlock("a", {
 							key: 0,
@@ -22016,14 +22044,14 @@ function _sfc_render$45(_ctx, _cache, $props, $setup, $data, $options) {
 								class: "error-list__bullet",
 								"aria-hidden": "true"
 							}, null, -1)),
-							_cache[2] || (_cache[2] = createTextVNode()),
+							_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
 							createBaseVNode("span", _hoisted_5$24, toDisplayString(item.title), 1)
 						], 8, _hoisted_4$32)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
 							_cache[3] || (_cache[3] = createBaseVNode("span", {
 								class: "error-list__bullet",
 								"aria-hidden": "true"
 							}, null, -1)),
-							_cache[4] || (_cache[4] = createTextVNode()),
+							_cache[4] || (_cache[4] = createTextVNode(" ", -1)),
 							createBaseVNode("span", null, toDisplayString(item.title), 1)
 						], 64))]);
 					}), 128))])
@@ -22393,7 +22421,7 @@ function _sfc_render$43(_ctx, _cache, $props, $setup, $data, $options) {
 				title: withCtx(() => [renderSlot(_ctx.$slots, "error-message")]),
 				_: 3
 			}, 8, ["items", "before-navigate"])], 512)) : createCommentVNode("v-if", true),
-			_cache[2] || (_cache[2] = createTextVNode()),
+			_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
 			renderSlot(_ctx.$slots, "default")
 		], 16, _hoisted_1$76)]),
 		_: 3
@@ -22576,7 +22604,7 @@ function _sfc_render$42(_ctx, _cache, $props, $setup, $data, $options) {
 		header: withCtx(() => [renderSlot(_ctx.$slots, "header")]),
 		content: withCtx(() => [
 			createBaseVNode("div", null, [renderSlot(_ctx.$slots, "default")]),
-			_cache[1] || (_cache[1] = createTextVNode()),
+			_cache[1] || (_cache[1] = createTextVNode(" ", -1)),
 			createVNode(_component_f_validation_form, {
 				id: _ctx.formId,
 				"before-submit": _ctx.beforeSubmit,
@@ -22586,7 +22614,7 @@ function _sfc_render$42(_ctx, _cache, $props, $setup, $data, $options) {
 				onCancel: _ctx.onCancel
 			}, {
 				"error-message": withCtx(() => [renderSlot(_ctx.$slots, "error-message")]),
-				default: withCtx(() => [_cache[0] || (_cache[0] = createTextVNode()), renderSlot(_ctx.$slots, "input-text-fields")]),
+				default: withCtx(() => [_cache[0] || (_cache[0] = createTextVNode(" ", -1)), renderSlot(_ctx.$slots, "input-text-fields")]),
 				_: 3
 			}, 8, [
 				"id",
@@ -22606,7 +22634,7 @@ function _sfc_render$42(_ctx, _cache, $props, $setup, $data, $options) {
 				onClick: ($event) => button.buttonType === "button" ? _ctx.onCancel() : false
 			}, [
 				createBaseVNode("span", null, toDisplayString(button.label), 1),
-				_cache[2] || (_cache[2] = createTextVNode()),
+				_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
 				button.screenreader ? (openBlock(), createElementBlock("span", _hoisted_3$39, "\xA0" + toDisplayString(button.screenreader), 1)) : createCommentVNode("v-if", true)
 			], 10, _hoisted_2$52);
 		}), 128))])]),
@@ -25761,9 +25789,9 @@ var IPopupError_default = /* @__PURE__ */ defineComponent({
 					class: "popup-error__icon",
 					name: "error"
 				})) : createCommentVNode("v-if", true),
-				_cache[0] || (_cache[0] = createTextVNode()),
+				_cache[0] || (_cache[0] = createTextVNode(" ", -1)),
 				createBaseVNode("span", null, toDisplayString(__props.errorMessage), 1),
-				_cache[1] || (_cache[1] = createTextVNode()),
+				_cache[1] || (_cache[1] = createTextVNode(" ", -1)),
 				__props.layout === "f-interactive-table" ? (openBlock(), createElementBlock("button", {
 					key: 1,
 					tabindex: "-1",
@@ -26530,14 +26558,14 @@ function _sfc_render$28(_ctx, _cache, $props, $setup, $data, $options) {
 			class: normalizeClass(["label", _ctx.legendClass])
 		}, [
 			renderSlot(_ctx.$slots, "label"),
-			_cache[1] || (_cache[1] = createTextVNode()),
+			_cache[1] || (_cache[1] = createTextVNode(" ", -1)),
 			_ctx.hasCheckbox && _ctx.children.length > 1 ? (openBlock(), createElementBlock("span", _hoisted_2$42, [createBaseVNode("span", null, toDisplayString(_ctx.numberOfCheckboxesScreenReaderText), 1)])) : createCommentVNode("v-if", true),
-			_cache[2] || (_cache[2] = createTextVNode()),
+			_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
 			renderSlot(_ctx.$slots, "description", {
 				descriptionClass: _ctx.descriptionClass,
 				formatDescriptionClass: _ctx.formatDescriptionClass
 			}),
-			_cache[3] || (_cache[3] = createTextVNode()),
+			_cache[3] || (_cache[3] = createTextVNode(" ", -1)),
 			renderSlot(_ctx.$slots, "error-message", normalizeProps(guardReactiveProps({
 				hasError: _ctx.hasError,
 				validationMessage: _ctx.validity.validationMessage
@@ -26546,15 +26574,15 @@ function _sfc_render$28(_ctx, _cache, $props, $setup, $data, $options) {
 				name: "error"
 			}), createTextVNode(" " + toDisplayString(_ctx.validity.validationMessage), 1)])) : createCommentVNode("v-if", true)])
 		], 2)),
-		_cache[7] || (_cache[7] = createTextVNode()),
+		_cache[7] || (_cache[7] = createTextVNode(" ", -1)),
 		_ctx.hasTooltipSlot ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
 			createBaseVNode("div", {
 				ref: "tooltipAttachTo",
 				class: normalizeClass(["label", _ctx.groupLabelClassTooltip])
 			}, [createBaseVNode("span", _hoisted_4$25, [renderSlot(_ctx.$slots, "label")])], 2),
-			_cache[5] || (_cache[5] = createTextVNode()),
+			_cache[5] || (_cache[5] = createTextVNode(" ", -1)),
 			renderSlot(_ctx.$slots, "tooltip"),
-			_cache[6] || (_cache[6] = createTextVNode()),
+			_cache[6] || (_cache[6] = createTextVNode(" ", -1)),
 			_ctx.hasDescriptionSlot || _ctx.hasErrorMessageSlot || _ctx.hasError ? (openBlock(), createElementBlock("div", {
 				key: 0,
 				class: normalizeClass(["label", _ctx.groupLabelClass]),
@@ -26564,7 +26592,7 @@ function _sfc_render$28(_ctx, _cache, $props, $setup, $data, $options) {
 					descriptionClass: _ctx.descriptionClass,
 					formatDescriptionClass: _ctx.formatDescriptionClass
 				}),
-				_cache[4] || (_cache[4] = createTextVNode()),
+				_cache[4] || (_cache[4] = createTextVNode(" ", -1)),
 				renderSlot(_ctx.$slots, "error-message", normalizeProps(guardReactiveProps({
 					hasError: _ctx.hasError,
 					validationMessage: _ctx.validity.validationMessage
@@ -26574,7 +26602,7 @@ function _sfc_render$28(_ctx, _cache, $props, $setup, $data, $options) {
 				}), createTextVNode(" " + toDisplayString(_ctx.validity.validationMessage), 1)])) : createCommentVNode("v-if", true)])
 			], 2)) : createCommentVNode("v-if", true)
 		], 64)) : createCommentVNode("v-if", true),
-		_cache[8] || (_cache[8] = createTextVNode()),
+		_cache[8] || (_cache[8] = createTextVNode(" ", -1)),
 		createBaseVNode("div", { class: normalizeClass(_ctx.groupContentClass) }, [renderSlot(_ctx.$slots, "default")], 2)
 	], 42, _hoisted_1$59);
 }
@@ -26764,16 +26792,16 @@ function _sfc_render$27(_ctx, _cache, $props, $setup, $data, $options) {
 			onKeydown: _cache[0] || (_cache[0] = withKeys((...args) => _ctx.onKeydown && _ctx.onKeydown(...args), ["space"])),
 			onChange: _cache[1] || (_cache[1] = ($event) => _ctx.updateExpandedFlag())
 		}), null, 16, _hoisted_1$58),
-		_cache[5] || (_cache[5] = createTextVNode()),
+		_cache[5] || (_cache[5] = createTextVNode(" ", -1)),
 		createBaseVNode("label", {
 			class: normalizeClass(_ctx.$slots.details ? "checkbox__label checkbox__width" : "checkbox__label"),
 			for: _ctx.id
 		}, [
 			renderSlot(_ctx.$slots, "default"),
-			_cache[4] || (_cache[4] = createTextVNode()),
+			_cache[4] || (_cache[4] = createTextVNode(" ", -1)),
 			_ctx.$slots.details ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
 				_ctx.showDetails === "always" ? (openBlock(), createElementBlock("span", _hoisted_3$30, [renderSlot(_ctx.$slots, "details")])) : createCommentVNode("v-if", true),
-				_cache[3] || (_cache[3] = createTextVNode()),
+				_cache[3] || (_cache[3] = createTextVNode(" ", -1)),
 				_ctx.showDetails === "when-selected" ? (openBlock(), createBlock(Transition, {
 					key: 1,
 					onEnter: _ctx.enter,
@@ -27016,13 +27044,13 @@ var FContextMenu_default = /* @__PURE__ */ defineComponent({
 								name: item.icon ? item.icon : "",
 								library: item.iconLibrary ? item.iconLibrary : "f"
 							}, null, 8, ["name", "library"])) : createCommentVNode("v-if", true),
-							_cache[1] || (_cache[1] = createTextVNode()),
+							_cache[1] || (_cache[1] = createTextVNode(" ", -1)),
 							createBaseVNode("a", {
 								ref_for: true,
 								ref: "anchors"
 							}, toDisplayString(item.label), 513)
 						], 8, _hoisted_4$23),
-						_cache[2] || (_cache[2] = createTextVNode()),
+						_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
 						hasSeparatorAfterItemAt(index) ? (openBlock(), createElementBlock("hr", _hoisted_5$18)) : createCommentVNode("v-if", true)
 					], 8, _hoisted_3$29);
 				}), 128))], 512)], 40, _hoisted_1$57)]),
@@ -27228,22 +27256,22 @@ var FCrudDataset_default = /* @__PURE__ */ defineComponent({
 							class: "button__icon",
 							name: "plus"
 						}),
-						_cache[2] || (_cache[2] = createTextVNode()),
+						_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
 						renderSlot(_ctx.$slots, "add-button", {}, () => [createTextVNode(toDisplayString(unref(addButtonText)), 1)])
 					]),
-					_cache[3] || (_cache[3] = createTextVNode()),
+					_cache[3] || (_cache[3] = createTextVNode(" ", -1)),
 					renderSlot(_ctx.$slots, "buttons", normalizeProps(guardReactiveProps({ buttonClasses: [
 						"button",
 						"button--tertiary",
 						"crud-dataset__add-button"
 					] })))
 				], 64)) : createCommentVNode("v-if", true),
-				_cache[6] || (_cache[6] = createTextVNode()),
+				_cache[6] || (_cache[6] = createTextVNode(" ", -1)),
 				renderSlot(_ctx.$slots, "default", normalizeProps(guardReactiveProps({
 					updateItem,
 					deleteItem
 				}))),
-				_cache[7] || (_cache[7] = createTextVNode()),
+				_cache[7] || (_cache[7] = createTextVNode(" ", -1)),
 				__props.buttonPosition === "bottom" && hasAdd.value ? (openBlock(), createElementBlock(Fragment, { key: 1 }, [
 					createBaseVNode("button", {
 						"data-test": "f-crud-dataset-add-button",
@@ -27255,10 +27283,10 @@ var FCrudDataset_default = /* @__PURE__ */ defineComponent({
 							class: "button__icon",
 							name: "plus"
 						}),
-						_cache[4] || (_cache[4] = createTextVNode()),
+						_cache[4] || (_cache[4] = createTextVNode(" ", -1)),
 						renderSlot(_ctx.$slots, "add-button", {}, () => [createTextVNode(toDisplayString(unref(addButtonText)), 1)])
 					]),
-					_cache[5] || (_cache[5] = createTextVNode()),
+					_cache[5] || (_cache[5] = createTextVNode(" ", -1)),
 					renderSlot(_ctx.$slots, "buttons", normalizeProps(guardReactiveProps({ buttonClasses: [
 						"button",
 						"button--tertiary",
@@ -27340,9 +27368,9 @@ function _sfc_render$26(_ctx, _cache, $props, $setup, $data, $options) {
 			class: "label",
 			for: _ctx.forProperty
 		}, [renderSlot(_ctx.$slots, "default")], 8, _hoisted_3$28)], 512)) : createCommentVNode("v-if", true),
-		_cache[2] || (_cache[2] = createTextVNode()),
+		_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
 		renderSlot(_ctx.$slots, "tooltip"),
-		_cache[3] || (_cache[3] = createTextVNode()),
+		_cache[3] || (_cache[3] = createTextVNode(" ", -1)),
 		_ctx.hasDescriptionSlot || _ctx.hasErrorMessageSlot ? (openBlock(), createElementBlock("label", {
 			key: 1,
 			class: "label sr-separator",
@@ -27352,13 +27380,13 @@ function _sfc_render$26(_ctx, _cache, $props, $setup, $data, $options) {
 				descriptionClass: _ctx.descriptionClass,
 				formatDescriptionClass: _ctx.formatDescriptionClass
 			}),
-			_cache[1] || (_cache[1] = createTextVNode()),
+			_cache[1] || (_cache[1] = createTextVNode(" ", -1)),
 			_ctx.hasErrorMessageSlot ? (openBlock(), createElementBlock("span", _hoisted_5$17, [
 				createVNode(_component_f_icon, {
 					class: "label__icon--left",
 					name: "error"
 				}),
-				_cache[0] || (_cache[0] = createTextVNode()),
+				_cache[0] || (_cache[0] = createTextVNode(" ", -1)),
 				renderSlot(_ctx.$slots, "error-message")
 			])) : createCommentVNode("v-if", true)
 		], 8, _hoisted_4$22)) : createCommentVNode("v-if", true)
@@ -27368,18 +27396,18 @@ function _sfc_render$26(_ctx, _cache, $props, $setup, $data, $options) {
 		for: _ctx.forProperty
 	}, [
 		renderSlot(_ctx.$slots, "default"),
-		_cache[5] || (_cache[5] = createTextVNode()),
+		_cache[5] || (_cache[5] = createTextVNode(" ", -1)),
 		renderSlot(_ctx.$slots, "description", {
 			descriptionClass: _ctx.descriptionClass,
 			formatDescriptionClass: _ctx.formatDescriptionClass
 		}),
-		_cache[6] || (_cache[6] = createTextVNode()),
+		_cache[6] || (_cache[6] = createTextVNode(" ", -1)),
 		_ctx.hasErrorMessageSlot ? (openBlock(), createElementBlock("span", _hoisted_7$11, [
 			createVNode(_component_f_icon, {
 				class: "label__icon--left",
 				name: "error"
 			}),
-			_cache[4] || (_cache[4] = createTextVNode()),
+			_cache[4] || (_cache[4] = createTextVNode(" ", -1)),
 			renderSlot(_ctx.$slots, "error-message")
 		])) : createCommentVNode("v-if", true)
 	], 8, _hoisted_6$14));
@@ -27542,21 +27570,21 @@ function _sfc_render$25(_ctx, _cache, $props, $setup, $data, $options) {
 			fn: withCtx(() => [renderSlot(_ctx.$slots, "tooltip")]),
 			key: "0"
 		} : void 0]), 1032, ["for", "class"])], 2),
-		_cache[7] || (_cache[7] = createTextVNode()),
+		_cache[7] || (_cache[7] = createTextVNode(" ", -1)),
 		createBaseVNode("div", { class: normalizeClass(["select-field__icon-wrapper", _ctx.selectWrapperClass]) }, [
 			withDirectives(createBaseVNode("select", mergeProps({
 				id: _ctx.id,
 				"onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => _ctx.vModel = $event),
 				class: "select-field__select"
 			}, _ctx.attrs), [renderSlot(_ctx.$slots, "default")], 16, _hoisted_1$54), [[vModelSelect, _ctx.vModel]]),
-			_cache[5] || (_cache[5] = createTextVNode()),
+			_cache[5] || (_cache[5] = createTextVNode(" ", -1)),
 			_ctx.hasError && _ctx.textFieldTableMode ? (openBlock(), createBlock(_component_f_icon, {
 				key: 0,
 				ref: "icon",
 				class: "text-field__icon input-icon select-field__error-popup-icon",
 				name: "error"
 			}, null, 512)) : createCommentVNode("v-if", true),
-			_cache[6] || (_cache[6] = createTextVNode()),
+			_cache[6] || (_cache[6] = createTextVNode(" ", -1)),
 			createVNode(_component_f_icon, {
 				class: "select-field__icon",
 				name: "arrow-down"
@@ -27985,7 +28013,7 @@ var ITableHeader_default = /* @__PURE__ */ defineComponent({
 							default: withCtx(() => [createTextVNode(toDisplayString(__props.column.header), 1)]),
 							_: 1
 						}),
-						_cache[0] || (_cache[0] = createTextVNode()),
+						_cache[0] || (_cache[0] = createTextVNode(" ", -1)),
 						__props.sortEnabled ? (openBlock(), createBlock(unref(IFlexItem_default), {
 							key: 0,
 							shrink: "",
@@ -28000,7 +28028,7 @@ var ITableHeader_default = /* @__PURE__ */ defineComponent({
 					]),
 					_: 1
 				}, 8, ["float"]),
-				_cache[1] || (_cache[1] = createTextVNode()),
+				_cache[1] || (_cache[1] = createTextVNode(" ", -1)),
 				__props.column.description.value ? (openBlock(), createBlock(unref(IFlex_default), {
 					key: 0,
 					gap: "1x",
@@ -28638,7 +28666,7 @@ var ITableButton_default = /* @__PURE__ */ defineComponent({
 					library: __props.column.iconLibrary,
 					name: __props.column.icon
 				}, null, 8, ["library", "name"])) : createCommentVNode("v-if", true),
-				_cache[0] || (_cache[0] = createTextVNode()),
+				_cache[0] || (_cache[0] = createTextVNode(" ", -1)),
 				createBaseVNode("span", _hoisted_2$33, toDisplayString(__props.column.screenreaderText(__props.row)), 1)
 			], 512)) : createCommentVNode("v-if", true)]);
 		};
@@ -28711,10 +28739,10 @@ var ITableMenu_default = /* @__PURE__ */ defineComponent({
 						library: __props.column.iconLibrary,
 						name: __props.column.icon
 					}, null, 8, ["library", "name"]),
-					_cache[0] || (_cache[0] = createTextVNode()),
+					_cache[0] || (_cache[0] = createTextVNode(" ", -1)),
 					createBaseVNode("span", _hoisted_1$44, toDisplayString(__props.column.screenreaderText(__props.row)), 1)
 				], 512),
-				_cache[1] || (_cache[1] = createTextVNode()),
+				_cache[1] || (_cache[1] = createTextVNode(" ", -1)),
 				createVNode(unref(FContextMenu_default), {
 					"is-open": isOpen.value,
 					items: menuitems.value,
@@ -28904,10 +28932,10 @@ var ITableSelect_default = /* @__PURE__ */ defineComponent({
 							value: option.value
 						}, toDisplayString(option.label), 9, _hoisted_4$21);
 					}), 128))], 40, _hoisted_3$26), [[vModelSelect, viewValue.value]]),
-					_cache[1] || (_cache[1] = createTextVNode()),
+					_cache[1] || (_cache[1] = createTextVNode(" ", -1)),
 					createBaseVNode("span", _hoisted_5$16, null, 512)
 				]),
-				_cache[2] || (_cache[2] = createTextVNode()),
+				_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
 				createVNode(unref(IPopupError_default), {
 					anchor: tdElement.value,
 					"is-open": openPopupError.value,
@@ -29497,9 +29525,9 @@ var ITableText_default = /* @__PURE__ */ defineComponent({
 			}, [visible.value ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
 				createBaseVNode("div", { class: normalizeClass(divClasses.value) }, [
 					createBaseVNode("span", { class: normalizeClass(["table-ng__editable__text", { "table-ng__editable__text--wrap": __props.column.wrap }]) }, toDisplayString(displayValue()), 3),
-					_cache[2] || (_cache[2] = createTextVNode()),
+					_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
 					viewModeErrorMessage.value ? (openBlock(), createElementBlock("span", _hoisted_2$31, toDisplayString(viewModeErrorMessage.value), 1)) : createCommentVNode("v-if", true),
-					_cache[3] || (_cache[3] = createTextVNode()),
+					_cache[3] || (_cache[3] = createTextVNode(" ", -1)),
 					withDirectives(createBaseVNode("input", mergeProps({
 						id: unref(inputId),
 						ref: "input",
@@ -29517,10 +29545,10 @@ var ITableText_default = /* @__PURE__ */ defineComponent({
 						onValidity,
 						onPendingValidity
 					}), null, 16, _hoisted_3$25), [[vModelText, viewValue.value]]),
-					_cache[4] || (_cache[4] = createTextVNode()),
+					_cache[4] || (_cache[4] = createTextVNode(" ", -1)),
 					createBaseVNode("span", _hoisted_4$20, null, 512)
 				], 2),
-				_cache[5] || (_cache[5] = createTextVNode()),
+				_cache[5] || (_cache[5] = createTextVNode(" ", -1)),
 				createVNode(unref(IPopupError_default), {
 					anchor: tdElement.value,
 					"is-open": openPopupError.value,
@@ -30292,13 +30320,13 @@ var FTable_default = /* @__PURE__ */ defineComponent({
 				onKeydown
 			}, [
 				hasCaption.value ? (openBlock(), createElementBlock("caption", _hoisted_2$30, [renderSlot(_ctx.$slots, "caption")])) : createCommentVNode("v-if", true),
-				_cache[6] || (_cache[6] = createTextVNode()),
+				_cache[6] || (_cache[6] = createTextVNode(" ", -1)),
 				hasColumns.value ? (openBlock(), createElementBlock("thead", _hoisted_3$24, [createBaseVNode("tr", {
 					class: "table-ng__row",
 					"aria-rowindex": isTreegrid.value ? 1 : void 0
 				}, [
 					isTreegrid.value ? (openBlock(), createElementBlock("th", _hoisted_5$15)) : createCommentVNode("v-if", true),
-					_cache[2] || (_cache[2] = createTextVNode()),
+					_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
 					__props.selectable ? (openBlock(), createBlock(ITableHeaderSelectable_default, {
 						key: 1,
 						ref: bindCellApiRef,
@@ -30310,7 +30338,7 @@ var FTable_default = /* @__PURE__ */ defineComponent({
 						"selectable",
 						"onToggle"
 					])) : createCommentVNode("v-if", true),
-					_cache[3] || (_cache[3] = createTextVNode()),
+					_cache[3] || (_cache[3] = createTextVNode(" ", -1)),
 					(openBlock(true), createElementBlock(Fragment, null, renderList(columns.value, (column) => {
 						return openBlock(), createBlock(ITableHeader_default, {
 							key: column.id,
@@ -30326,7 +30354,7 @@ var FTable_default = /* @__PURE__ */ defineComponent({
 						]);
 					}), 128))
 				], 8, _hoisted_4$19)])) : createCommentVNode("v-if", true),
-				_cache[7] || (_cache[7] = createTextVNode()),
+				_cache[7] || (_cache[7] = createTextVNode(" ", -1)),
 				hasColumns.value ? (openBlock(), createElementBlock("tbody", _hoisted_6$12, [isEmpty.value ? (openBlock(), createElementBlock("tr", _hoisted_7$9, [createBaseVNode("td", {
 					colspan: fullColspan.value,
 					class: "table-ng__cell",
@@ -30354,7 +30382,7 @@ var FTable_default = /* @__PURE__ */ defineComponent({
 							"is-expanded",
 							"row-key"
 						])) : createCommentVNode("v-if", true),
-						_cache[5] || (_cache[5] = createTextVNode()),
+						_cache[5] || (_cache[5] = createTextVNode(" ", -1)),
 						level > 1 && hasExpandableSlot.value ? (openBlock(), createBlock(ITableExpandable_default, {
 							key: 1,
 							colspan: expandedColspan.value
@@ -30378,7 +30406,7 @@ var FTable_default = /* @__PURE__ */ defineComponent({
 								"row",
 								"onToggle"
 							])) : createCommentVNode("v-if", true),
-							_cache[4] || (_cache[4] = createTextVNode()),
+							_cache[4] || (_cache[4] = createTextVNode(" ", -1)),
 							(openBlock(true), createElementBlock(Fragment, null, renderList(columns.value, (column) => {
 								return openBlock(), createElementBlock(Fragment, { key: column.id }, ["component" in column ? (openBlock(), createBlock(resolveDynamicComponent(column.component), {
 									key: 0,
@@ -30403,7 +30431,7 @@ var FTable_default = /* @__PURE__ */ defineComponent({
 						], 64))
 					], 10, _hoisted_9$4);
 				}), 128))])) : createCommentVNode("v-if", true),
-				_cache[8] || (_cache[8] = createTextVNode()),
+				_cache[8] || (_cache[8] = createTextVNode(" ", -1)),
 				hasFooter.value ? (openBlock(), createElementBlock("tfoot", _hoisted_10$2, [createBaseVNode("tr", {
 					class: "table-ng__row",
 					"aria-rowindex": ariaRowcount.value
@@ -30839,16 +30867,16 @@ function _sfc_render$24(_ctx, _cache, $props, $setup, $data, $options) {
 					class: normalizeClass(descriptionClass)
 				}, [
 					_ctx.descriptionScreenReaderText ? (openBlock(), createElementBlock("span", _hoisted_2$29, toDisplayString(_ctx.descriptionScreenReaderText), 1)) : createCommentVNode("v-if", true),
-					_cache[8] || (_cache[8] = createTextVNode()),
+					_cache[8] || (_cache[8] = createTextVNode(" ", -1)),
 					createBaseVNode("span", null, toDisplayString(_ctx.descriptionText), 1)
 				], 2)) : createCommentVNode("v-if", true),
-				_cache[10] || (_cache[10] = createTextVNode()),
+				_cache[10] || (_cache[10] = createTextVNode(" ", -1)),
 				_ctx.discreteDescriptionText ? (openBlock(), createElementBlock("span", {
 					key: 1,
 					class: normalizeClass(formatDescriptionClass)
 				}, [
 					_ctx.discreteDescriptionScreenReaderText ? (openBlock(), createElementBlock("span", _hoisted_3$23, toDisplayString(_ctx.discreteDescriptionScreenReaderText), 1)) : createCommentVNode("v-if", true),
-					_cache[9] || (_cache[9] = createTextVNode()),
+					_cache[9] || (_cache[9] = createTextVNode(" ", -1)),
 					createBaseVNode("span", null, toDisplayString(_ctx.discreteDescriptionText), 1)
 				], 2)) : createCommentVNode("v-if", true)
 			])]),
@@ -30862,10 +30890,10 @@ function _sfc_render$24(_ctx, _cache, $props, $setup, $data, $options) {
 			fn: withCtx(() => [renderSlot(_ctx.$slots, "tooltip")]),
 			key: "0"
 		} : void 0]), 1032, ["for", "class"])], 2),
-		_cache[20] || (_cache[20] = createTextVNode()),
+		_cache[20] || (_cache[20] = createTextVNode(" ", -1)),
 		createBaseVNode("div", { class: normalizeClass(["text-field__input-wrapper", _ctx.inputWrapperClass]) }, [
 			renderSlot(_ctx.$slots, "input-left"),
-			_cache[18] || (_cache[18] = createTextVNode()),
+			_cache[18] || (_cache[18] = createTextVNode(" ", -1)),
 			createBaseVNode("div", _hoisted_4$18, [
 				withDirectives(createBaseVNode("input", mergeProps({
 					id: _ctx.id,
@@ -30883,14 +30911,14 @@ function _sfc_render$24(_ctx, _cache, $props, $setup, $data, $options) {
 					onValidity: _cache[6] || (_cache[6] = (...args) => _ctx.onValidity && _ctx.onValidity(...args)),
 					onPendingValidity: _cache[7] || (_cache[7] = (...args) => _ctx.onPendingValidity && _ctx.onPendingValidity(...args))
 				}), null, 16, _hoisted_5$14), [[vModelDynamic, _ctx.viewValue]]),
-				_cache[14] || (_cache[14] = createTextVNode()),
+				_cache[14] || (_cache[14] = createTextVNode(" ", -1)),
 				_ctx.hasError && _ctx.textFieldTableMode ? (openBlock(), createBlock(_component_f_icon, {
 					key: 0,
 					ref: "icon",
 					class: "text-field__icon input-icon text-field__append-inner text-field__error-popup-icon",
 					name: "error"
 				}, null, 512)) : createCommentVNode("v-if", true),
-				_cache[15] || (_cache[15] = createTextVNode()),
+				_cache[15] || (_cache[15] = createTextVNode(" ", -1)),
 				_ctx.textFieldTableMode ? (openBlock(), createBlock(_component_i_popup_error, {
 					key: 1,
 					anchor: _ctx.getErrorPopupAnchor(),
@@ -30904,9 +30932,9 @@ function _sfc_render$24(_ctx, _cache, $props, $setup, $data, $options) {
 					"error-message",
 					"onClose"
 				])) : createCommentVNode("v-if", true),
-				_cache[16] || (_cache[16] = createTextVNode()),
+				_cache[16] || (_cache[16] = createTextVNode(" ", -1)),
 				_ctx.$slots["append-inner"] ? (openBlock(), createElementBlock("div", _hoisted_6$11, [renderSlot(_ctx.$slots, "append-inner")])) : createCommentVNode("v-if", true),
-				_cache[17] || (_cache[17] = createTextVNode()),
+				_cache[17] || (_cache[17] = createTextVNode(" ", -1)),
 				_ctx.options ? (openBlock(), createElementBlock("div", _hoisted_7$8, [createVNode(_component_i_combobox_toggle_button, {
 					disabled: _ctx.disabled,
 					"is-open": _ctx.dropdownIsOpen,
@@ -30921,10 +30949,10 @@ function _sfc_render$24(_ctx, _cache, $props, $setup, $data, $options) {
 					"onToggle"
 				])])) : createCommentVNode("v-if", true)
 			]),
-			_cache[19] || (_cache[19] = createTextVNode()),
+			_cache[19] || (_cache[19] = createTextVNode(" ", -1)),
 			renderSlot(_ctx.$slots, "input-right")
 		], 2),
-		_cache[21] || (_cache[21] = createTextVNode()),
+		_cache[21] || (_cache[21] = createTextVNode(" ", -1)),
 		_ctx.options && _ctx.$refs.input ? (openBlock(), createBlock(_component_i_combobox_dropdown, {
 			key: 0,
 			id: _ctx.dropdownId,
@@ -31036,12 +31064,12 @@ function _sfc_render$21(_ctx, _cache, $props, $setup, $data, $options) {
 		})]),
 		default: withCtx(() => [
 			renderSlot(_ctx.$slots, "default", {}, () => [createTextVNode(toDisplayString(_ctx.defaultText), 1)]),
-			_cache[2] || (_cache[2] = createTextVNode()),
-			_cache[3] || (_cache[3] = createTextVNode()),
-			_cache[4] || (_cache[4] = createTextVNode()),
-			_cache[5] || (_cache[5] = createTextVNode()),
-			_cache[6] || (_cache[6] = createTextVNode()),
-			_cache[7] || (_cache[7] = createTextVNode())
+			_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
+			_cache[3] || (_cache[3] = createTextVNode(" ", -1)),
+			_cache[4] || (_cache[4] = createTextVNode(" ", -1)),
+			_cache[5] || (_cache[5] = createTextVNode(" ", -1)),
+			_cache[6] || (_cache[6] = createTextVNode(" ", -1)),
+			_cache[7] || (_cache[7] = createTextVNode(" ", -1))
 		]),
 		_: 2
 	}, [_ctx.$slots.tooltip ? {
@@ -31059,7 +31087,7 @@ function _sfc_render$21(_ctx, _cache, $props, $setup, $data, $options) {
 				name: "cross",
 				class: "clear-button__icon"
 			}),
-			_cache[1] || (_cache[1] = createTextVNode()),
+			_cache[1] || (_cache[1] = createTextVNode(" ", -1)),
 			createBaseVNode("span", _hoisted_1$37, toDisplayString(_ctx.clearableScreenReaderText), 1)
 		])]),
 		key: "1"
@@ -31470,7 +31498,7 @@ var FSortFilterDataset_default = /* @__PURE__ */ defineComponent({
 							default: withCtx(() => [renderSlot(_ctx.$slots, "header", normalizeProps(guardReactiveProps({ slotClass: "sort-filter-dataset__toolbar__header" })))]),
 							_: 3
 						}),
-						_cache[5] || (_cache[5] = createTextVNode()),
+						_cache[5] || (_cache[5] = createTextVNode(" ", -1)),
 						createVNode(unref(IFlexItem_default), { grow: "" }, {
 							default: withCtx(() => [createVNode(unref(IFlex_default), {
 								collapse: "",
@@ -31496,7 +31524,7 @@ var FSortFilterDataset_default = /* @__PURE__ */ defineComponent({
 										}, 8, ["modelValue", "clearable-screen-reader-text"])])]),
 										_: 1
 									})) : createCommentVNode("v-if", true),
-									_cache[4] || (_cache[4] = createTextVNode()),
+									_cache[4] || (_cache[4] = createTextVNode(" ", -1)),
 									__props.showSort ? (openBlock(), createBlock(unref(IFlexItem_default), {
 										key: 1,
 										shrink: "",
@@ -31511,9 +31539,9 @@ var FSortFilterDataset_default = /* @__PURE__ */ defineComponent({
 										}, {
 											label: withCtx(() => [createTextVNode(toDisplayString(unref($t)("fkui.sort-filter-dataset.label.sort", `Sortera${NBSP}på`)), 1)]),
 											default: withCtx(() => [
-												_cache[2] || (_cache[2] = createTextVNode()),
+												_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
 												createBaseVNode("option", { value: unref(defaultSortValue) }, toDisplayString(unref($t)("fkui.sort-filter-dataset.label.unsorted", "Välj")), 9, _hoisted_3$22),
-												_cache[3] || (_cache[3] = createTextVNode()),
+												_cache[3] || (_cache[3] = createTextVNode(" ", -1)),
 												(openBlock(true), createElementBlock(Fragment, null, renderList(unref(sortOrders), (sortOrder) => {
 													return openBlock(), createElementBlock("option", {
 														key: sortOrder.id,
@@ -31533,7 +31561,7 @@ var FSortFilterDataset_default = /* @__PURE__ */ defineComponent({
 					]),
 					_: 3
 				}),
-				_cache[6] || (_cache[6] = createTextVNode()),
+				_cache[6] || (_cache[6] = createTextVNode(" ", -1)),
 				renderSlot(_ctx.$slots, "default", normalizeProps(guardReactiveProps({ sortFilterResult: unref(sortFilterResult) })))
 			]);
 		};
@@ -31833,16 +31861,16 @@ function _sfc_render$13(_ctx, _cache, $props, $setup, $data, $options) {
 			class: "radio-button__input",
 			disabled: _ctx.disabled
 		}, _ctx.attrs), null, 16, _hoisted_1$21),
-		_cache[3] || (_cache[3] = createTextVNode()),
+		_cache[3] || (_cache[3] = createTextVNode(" ", -1)),
 		createBaseVNode("label", {
 			class: normalizeClass(_ctx.$slots.details ? "radio-button__label radio-button__width" : "radio-button__label"),
 			for: _ctx.id
 		}, [
 			renderSlot(_ctx.$slots, "default"),
-			_cache[2] || (_cache[2] = createTextVNode()),
+			_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
 			_ctx.$slots.details ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
 				_ctx.showDetails === "always" ? (openBlock(), createElementBlock("span", _hoisted_3$11, [renderSlot(_ctx.$slots, "details")])) : createCommentVNode("v-if", true),
-				_cache[1] || (_cache[1] = createTextVNode()),
+				_cache[1] || (_cache[1] = createTextVNode(" ", -1)),
 				_ctx.showDetails === "when-selected" ? (openBlock(), createBlock(Transition, {
 					key: 1,
 					onEnter: _ctx.enter,
@@ -32123,10 +32151,10 @@ page });
 					onClick: onClickPreviousButton
 				}, [
 					createVNode(unref(FIcon_default), { name: "chevrons-left" }),
-					_cache[0] || (_cache[0] = createTextVNode()),
+					_cache[0] || (_cache[0] = createTextVNode(" ", -1)),
 					createBaseVNode("span", null, toDisplayString(previousButtonLabel.value), 1)
 				], 8, _hoisted_2$3),
-				_cache[3] || (_cache[3] = createTextVNode()),
+				_cache[3] || (_cache[3] = createTextVNode(" ", -1)),
 				(openBlock(true), createElementBlock(Fragment, null, renderList(pages.value, (page, index) => {
 					return openBlock(), createElementBlock("button", {
 						key: page,
@@ -32143,13 +32171,13 @@ page });
 						onClick: ($event) => onClickPageButton(page)
 					}, toDisplayString(showGap(page) ? "..." : page), 11, _hoisted_3$2);
 				}), 128)),
-				_cache[4] || (_cache[4] = createTextVNode()),
+				_cache[4] || (_cache[4] = createTextVNode(" ", -1)),
 				createBaseVNode("div", _hoisted_4$1, [
 					createBaseVNode("span", _hoisted_5$1, toDisplayString(pageCounterAriaLabel.value), 1),
-					_cache[1] || (_cache[1] = createTextVNode()),
+					_cache[1] || (_cache[1] = createTextVNode(" ", -1)),
 					createBaseVNode("span", _hoisted_6$1, toDisplayString(pageCounterLabel.value), 1)
 				]),
-				_cache[5] || (_cache[5] = createTextVNode()),
+				_cache[5] || (_cache[5] = createTextVNode(" ", -1)),
 				createBaseVNode("button", {
 					type: "button",
 					class: "paginator__next",
@@ -32157,7 +32185,7 @@ page });
 					onClick: onClickNextButton
 				}, [
 					createBaseVNode("span", null, toDisplayString(nextButtonLabel.value), 1),
-					_cache[2] || (_cache[2] = createTextVNode()),
+					_cache[2] || (_cache[2] = createTextVNode(" ", -1)),
 					createVNode(unref(FIcon_default), { name: "arrow-right" })
 				], 8, _hoisted_7$1)
 			], 8, _hoisted_1$6);
