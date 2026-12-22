@@ -15,14 +15,15 @@ const playgroundFolder = path.join(import.meta.dirname, "../docs/playground");
 
 /* Must match the paths the packages are copied to in the pr-preview workflow */
 const importMapEntries = {
-    "@fkui/date": "packages/date/index.js",
-    "@fkui/logic": "packages/logic/index.js",
-    "@fkui/vue": "packages/vue/index.esm.js",
-    "@fkui/vue-labs": "packages/vue-labs/index.esm.js",
+    "@fkui/date": "packages/date/dist/esm/index.js",
+    "@fkui/design": "packages/design/lib/fkui.css",
     "@fkui/icon-lib-default/dist/f/injectSpritesheet":
-        "packages/icon-lib-default/injectSpritesheet.js",
-    "@fkui/theme-default/theme-light": "packages/theme-default/theme-light.css",
-    "@fkui/design": "packages/design/fkui.css",
+        "packages/icon-lib-default/dist/f/injectSpritesheet.js",
+    "@fkui/logic": "packages/logic/dist/esm/index.js",
+    "@fkui/theme-default/theme-light":
+        "packages/theme-default/dist/theme-light.css",
+    "@fkui/vue": "packages/vue/dist/esm/index.esm.js",
+    "@fkui/vue-labs": "packages/vue-labs/dist/esm/index.esm.js",
 };
 
 /**
