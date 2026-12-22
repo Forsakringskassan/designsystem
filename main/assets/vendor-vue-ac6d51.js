@@ -3347,7 +3347,11 @@ function withDirectives(vnode, directives) {
   const instance = getComponentPublicInstance(currentRenderingInstance);
   const bindings = vnode.dirs || (vnode.dirs = []);
   for (let i = 0; i < directives.length; i++) {
-    let [dir, value, arg, modifiers = EMPTY_OBJ] = directives[i];
+    const directive = directives[i];
+    let dir = directive[0];
+    const value = directive[1];
+    const arg = directive[2];
+    const modifiers = directive[3] === void 0 ? EMPTY_OBJ : directive[3];
     if (dir) {
       if (isFunction(dir)) {
         dir = {
@@ -4613,18 +4617,18 @@ function createHydrationFunctions(rendererInternals) {
     }
   } = rendererInternals;
   const hydrate2 = (vnode, container) => {
-    if (!container.hasChildNodes()) {
-      warn$1(
-        `Attempting to hydrate existing markup but container is empty. Performing full mount instead.`
-      );
-      patch(null, vnode, container);
-      flushPostFlushCbs();
+    const minUid = vnode.component ? vnode.component.uid : getNextUid();
+    flushOnAppMount(() => {
+      if (!container.hasChildNodes()) {
+        warn$1(
+          `Attempting to hydrate existing markup but container is empty. Performing full mount instead.`
+        );
+        patch(null, vnode, container);
+      } else {
+        hydrateNode(container.firstChild, vnode, null, null, null);
+      }
       container._vnode = vnode;
-      return;
-    }
-    hydrateNode(container.firstChild, vnode, null, null, null);
-    flushPostFlushCbs();
-    container._vnode = vnode;
+    }, minUid);
   };
   const hydrateNode = (node, vnode, parentComponent, parentSuspense, slotScopeIds, optimized = false) => {
     optimized = optimized || !!vnode.dynamicChildren;
@@ -4905,7 +4909,7 @@ Server rendered element contains more child nodes than client vdom.`
             }
             if (forcePatch && (key.endsWith("value") || key === "indeterminate") || isOn(key) && !isReservedProp(key) || // force hydrate v-bind with .prop modifiers
             key[0] === "." || isCustomElement && !isReservedProp(key) || dynamicProps && dynamicProps.includes(key)) {
-              if (isUnchangedResourceProp(el, key, props[key])) {
+              if (isUnchangedResourceProp(el, key, props[key]) || isUnchangedContentProp(el, key, props[key])) {
                 continue;
               }
               patchProp2(el, key, null, props[key], namespace, parentComponent);
@@ -4948,7 +4952,7 @@ Server rendered element contains more child nodes than client vdom.`
     const isFragment = parentVNode.type === Fragment;
     let hasCheckedMismatch = false;
     for (let i = 0; i < l; i++) {
-      const vnode = optimized ? children[i] : children[i] = normalizeVNode(children[i]);
+      const vnode = children[i] = optimized ? cloneIfMounted(children[i]) : normalizeVNode(children[i]);
       const isText2 = vnode.type === Text;
       if (isFragment && node && isComment(node) && node.data === "]") {
         anchor = node;
@@ -5025,7 +5029,13 @@ Server rendered element contains fewer child nodes than client vdom.`
     if (next && isComment(next) && next.data === "]") {
       return nextSibling(vnode.anchor = next);
     } else {
-      logMismatchError();
+      if (!isMismatchAllowed(
+        container,
+        1
+        /* CHILDREN */
+      )) {
+        logMismatchError();
+      }
       insert(vnode.anchor = createComment(`]`), container, next);
       return next;
     }
@@ -5115,6 +5125,9 @@ function isUnchangedResourceProp(el, key, clientValue) {
     return false;
   }
   return el.getAttribute(key) === (clientValue == null ? null : `${clientValue}`);
+}
+function isUnchangedContentProp(el, key, clientValue) {
+  return (key === "innerHTML" || key === "textContent") && clientValue != null && el[key] === `${clientValue}`;
 }
 function propHasMismatch(el, key, clientValue, vnode, instance) {
   let mismatchType;
@@ -5278,6 +5291,9 @@ var MismatchTypeString = {
   ]: "attribute"
 };
 function isMismatchAllowed(el, allowedType) {
+  if (el && el.nodeType !== 1) {
+    return false;
+  }
   if (allowedType === 0 || allowedType === 1) {
     while (el && !el.hasAttribute(allowMismatchAttr)) {
       el = el.parentElement;
@@ -6843,9 +6859,7 @@ function resolveMergedOptions(instance) {
   if (cached) {
     resolved = cached;
   } else if (!globalMixins.length && !mixins && !extendsOptions) {
-    {
-      resolved = base;
-    }
+    resolved = base;
   } else {
     resolved = {};
     if (globalMixins.length) {
@@ -7732,7 +7746,9 @@ function updateProps(instance, rawProps, rawPrevProps, optimized) {
     // always force full diff in dev
     // - #1942 if hmr is enabled with sfc component
     // - vite#872 non-sfc component used by sfc component
-    !isInHmrContext(instance) && (optimized || patchFlag > 0) && !(patchFlag & 16)
+    !isInHmrContext(instance) && (optimized || patchFlag > 0) && !(patchFlag & 16) && // In compat mode, native and ordinary listeners can share an attr key.
+    // Use raw prop order when either listener is dynamic.
+    true
   ) {
     if (patchFlag & 8) {
       const propsToUpdate = instance.vnode.dynamicProps;
@@ -9799,6 +9815,11 @@ function traverseStaticChildren(n1, n2, shallow = false) {
         }
         c2.el = c1.el;
       }
+      if (c2.type === Static) {
+        c2 = ch2[i] = cloneIfMounted(c2);
+        c2.el = c1.el;
+        c2.anchor = c1.anchor;
+      }
       if (c2.type === Comment && !c2.el) {
         c2.el = c1.el;
       }
@@ -10261,7 +10282,11 @@ function createSuspenseBoundary(vnode, parentSuspense, parentComponent, containe
         delayEnter = activeBranch && pendingBranch.transition && pendingBranch.transition.mode === "out-in";
         let hasUpdatedAnchor = false;
         if (delayEnter) {
-          activeBranch.transition.afterLeave = () => {
+          const leavingHooks = activeBranch.transition;
+          const afterLeave = () => {
+            if (leavingHooks.afterLeave === afterLeave) {
+              delete leavingHooks.afterLeave;
+            }
             if (pendingId === suspense.pendingId && !suspense.isUnmounted) {
               enterDeferred(pendingBranch);
               move(
@@ -10285,6 +10310,7 @@ function createSuspenseBoundary(vnode, parentSuspense, parentComponent, containe
               }
             }
           };
+          leavingHooks.afterLeave = afterLeave;
         }
         if (activeBranch && !suspense.isFallbackMountPending) {
           if (parentNode(
@@ -10439,10 +10465,10 @@ function createSuspenseBoundary(vnode, parentSuspense, parentComponent, containe
         }
         return () => null;
       }).then((asyncSetupResult) => {
-        if (instance.isUnmounted || suspense.isUnmounted) {
+        const isPendingDep = isInPendingSuspense && suspense.pendingId === instance.suspenseId;
+        if (suspense.isUnmounted || instance.isUnmounted && !(isPendingDep && suspense.pendingBranch)) {
           return;
         }
-        const isPendingDep = isInPendingSuspense && suspense.pendingId === instance.suspenseId;
         unsetCurrentInstance();
         if (!instance.scope.active) {
           if (isPendingDep && --suspense.deps === 0) {
@@ -10554,7 +10580,10 @@ function normalizeSuspenseSlot(s) {
   }
   if (isArray(s)) {
     const singleChild = filterSingleRoot(s);
-    if (!singleChild && s.filter((child) => child !== NULL_DYNAMIC_COMPONENT).length > 0) {
+    if (!singleChild && s.some(
+      (child) => child !== NULL_DYNAMIC_COMPONENT && // a comment is no root, e.g. the one a null dynamic component renders
+      !(isVNode(child) && child.type === Comment && child.children !== "v-if")
+    )) {
       warn$1(`<Suspense> slots expect a single root node.`);
     }
     s = singleChild;
@@ -10777,8 +10806,9 @@ function _createVNode(type, props = null, children = null, patchFlag = 0, dynami
       normalizeChildren(cloned, children);
     }
     if (isBlockTreeEnabled > 0 && !isBlockNode && currentBlock) {
-      if (cloned.shapeFlag & 6) {
-        currentBlock[currentBlock.indexOf(type)] = cloned;
+      const index = cloned.shapeFlag & 6 ? currentBlock.indexOf(type) : -1;
+      if (index > -1) {
+        currentBlock[index] = cloned;
       } else {
         currentBlock.push(cloned);
       }
@@ -11692,7 +11722,7 @@ function isMemoSame(cached, memo) {
   }
   return true;
 }
-var version = "3.5.47";
+var version = "3.5.48";
 var warn2 = true ? warn$1 : NOOP;
 var ErrorTypeStrings = ErrorTypeStrings$1;
 var devtools = true ? devtools$1 : void 0;
@@ -12108,8 +12138,9 @@ var vShowHidden = /* @__PURE__ */ Symbol("_vsh");
 var vShow = {
   // used for prop mismatch check during hydration
   name: "show",
-  beforeMount(el, { value }, { transition }) {
-    el[vShowOriginalDisplay] = el.style.display === "none" ? "" : el.style.display;
+  beforeMount(el, { value }, vnode) {
+    el[vShowOriginalDisplay] = resolveOriginalDisplay(el, vnode);
+    const { transition } = vnode;
     if (transition && value) {
       transition.beforeEnter(el);
     } else {
@@ -12144,6 +12175,17 @@ var vShow = {
 function setDisplay(el, value) {
   el.style.display = value ? el[vShowOriginalDisplay] : "none";
   el[vShowHidden] = !value;
+}
+var scratch;
+function resolveOriginalDisplay(el, { props }) {
+  let display = el.style.display;
+  const style = props && props.style;
+  if (display === "none" && style) {
+    patchStyle(scratch || (scratch = document.createElement("div")), null, style);
+    display = scratch.style.display;
+    scratch.style.cssText = "";
+  }
+  return display === "none" ? "" : display;
 }
 function initVShowForSSR() {
   vShow.getSSRProps = ({ value }) => {
@@ -15445,9 +15487,10 @@ var tokenizer = new Tokenizer(stack2, {
     const name = getSlice(start, end);
     if (!currentOptions.isVoidTag(name)) {
       let found = false;
+      const lowerName = name.toLowerCase();
       for (let i = 0; i < stack2.length; i++) {
         const e = stack2[i];
-        if (e.tag.toLowerCase() === name.toLowerCase()) {
+        if (e.tag.toLowerCase() === lowerName) {
           found = true;
           if (i > 0) {
             emitError(24, stack2[0].loc.start.offset);
@@ -15518,27 +15561,20 @@ var tokenizer = new Tokenizer(stack2, {
     }
   },
   ondirarg(start, end) {
-    if (start === end) return;
+    if (start === end || inVPre && !isVPre(currentProp)) return;
     const arg = getSlice(start, end);
-    if (inVPre && !isVPre(currentProp)) {
-      currentProp.name += arg;
-      setLocEnd(currentProp.nameLoc, end);
-    } else {
-      const isStatic = arg[0] !== `[`;
-      currentProp.arg = createExp(
-        isStatic ? arg : arg.slice(1, -1),
-        isStatic,
-        getLoc(start, end),
-        isStatic ? 3 : 0
-      );
-    }
+    const isStatic = arg[0] !== `[`;
+    currentProp.arg = createExp(
+      isStatic ? arg : arg.slice(1, -1),
+      isStatic,
+      getLoc(start, end),
+      isStatic ? 3 : 0
+    );
   },
   ondirmodifier(start, end) {
+    if (inVPre && !isVPre(currentProp)) return;
     const mod = getSlice(start, end);
-    if (inVPre && !isVPre(currentProp)) {
-      currentProp.name += "." + mod;
-      setLocEnd(currentProp.nameLoc, end);
-    } else if (currentProp.name === "slot") {
+    if (currentProp.name === "slot") {
       const arg = currentProp.arg;
       if (arg) {
         arg.content += "." + mod;
@@ -15564,6 +15600,9 @@ var tokenizer = new Tokenizer(stack2, {
     const name = getSlice(start, end);
     if (currentProp.type === 7) {
       currentProp.rawName = name;
+    } else if (inVPre) {
+      currentProp.name = name;
+      setLocEnd(currentProp.nameLoc, end);
     }
     if (currentOpenTag.props.some(
       (p2) => (p2.type === 7 ? p2.rawName : p2.name) === name
@@ -15701,7 +15740,7 @@ var tokenizer = new Tokenizer(stack2, {
     }
   }
 });
-var forIteratorRE = /,([^,\}\]]*)(?:,([^,\}\]]*))?$/;
+var forIteratorRE = /,([^,}\]]*)(?:,([^,}\]]*))?$/;
 var stripParensRE = /^\(|\)$/g;
 function parseForExpression(input) {
   const loc = input.loc;
@@ -16164,7 +16203,10 @@ function walk(node, parent, context, doNotHoistNode = false, inFor = false) {
     } else if (child.type === 12) {
       const constantType = doNotHoistNode ? 0 : getConstantType(child, context);
       if (constantType >= 2) {
-        if (child.codegenNode.type === 14 && child.codegenNode.arguments.length > 0) {
+        if (child.codegenNode.type === 14) {
+          if (child.codegenNode.arguments.length === 0) {
+            child.codegenNode.arguments.push(child.content);
+          }
           child.codegenNode.arguments.push(
             -1 + (true ? ` /* ${PatchFlagNames[-1]} */` : ``)
           );
@@ -20116,49 +20158,49 @@ export {
 
 @vue/shared/dist/shared.esm-bundler.js:
   (**
-  * @vue/shared v3.5.47
+  * @vue/shared v3.5.48
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **)
 
 @vue/reactivity/dist/reactivity.esm-bundler.js:
   (**
-  * @vue/reactivity v3.5.47
+  * @vue/reactivity v3.5.48
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **)
 
 @vue/runtime-core/dist/runtime-core.esm-bundler.js:
   (**
-  * @vue/runtime-core v3.5.47
+  * @vue/runtime-core v3.5.48
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **)
 
 @vue/runtime-dom/dist/runtime-dom.esm-bundler.js:
   (**
-  * @vue/runtime-dom v3.5.47
+  * @vue/runtime-dom v3.5.48
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **)
 
 @vue/compiler-core/dist/compiler-core.esm-bundler.js:
   (**
-  * @vue/compiler-core v3.5.47
+  * @vue/compiler-core v3.5.48
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **)
 
 @vue/compiler-dom/dist/compiler-dom.esm-bundler.js:
   (**
-  * @vue/compiler-dom v3.5.47
+  * @vue/compiler-dom v3.5.48
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **)
 
 vue/dist/vue.esm-bundler.js:
   (**
-  * vue v3.5.47
+  * vue v3.5.48
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **)
