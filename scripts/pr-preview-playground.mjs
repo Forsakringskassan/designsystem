@@ -11,7 +11,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 
-const playgroundFolder = "docs/playground";
+const playgroundFolder = path.join(import.meta.dirname, "../docs/playground");
 
 /* Must match the paths the packages are copied to in the pr-preview workflow */
 const importMapEntries = {
