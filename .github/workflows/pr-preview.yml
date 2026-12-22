@@ -52,14 +52,17 @@ jobs:
             - name: Copy packages for playground
               if: github.event.action != 'closed'
               run: |
-                  mkdir -p public/packages/{vue,vue-labs,logic,date,theme-default,design,icon-lib-default}
-                  cp packages/vue/dist/esm/index.esm.js public/packages/vue/
-                  cp packages/vue-labs/dist/esm/index.esm.js public/packages/vue-labs/
-                  cp packages/logic/dist/esm/index.js public/packages/logic/
-                  cp packages/date/dist/esm/index.js public/packages/date/
-                  cp packages/theme-default/dist/theme-light.css public/packages/theme-default/
-                  cp packages/design/lib/fkui.css public/packages/design/
-                  cp packages/icon-lib-default/dist/f/injectSpritesheet.js public/packages/icon-lib-default/
+                  # Keep the same paths as inside the npm packages so the
+                  # playground import map can swap the unpkg prefix only
+                  cp --parents \
+                      packages/vue/dist/esm/index.esm.js \
+                      packages/vue-labs/dist/esm/index.esm.js \
+                      packages/logic/dist/esm/index.js \
+                      packages/date/dist/esm/index.js \
+                      packages/theme-default/dist/theme-light.css \
+                      packages/design/lib/fkui.css \
+                      packages/icon-lib-default/dist/f/injectSpritesheet.js \
+                      public/
             - uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1
               id: preview
               with:
