@@ -5648,7 +5648,7 @@ function dateRangeToString(range2) {
   const fromDate = typeof from === "string" ? FDate.fromIso(from) : from;
   const toDate = typeof to === "string" ? FDate.fromIso(to) : to;
   if (!fromDate.isValid() || !toDate.isValid()) return "";
-  if (fromDate.year === toDate.year && fromDate.month === toDate.month && fromDate.day === toDate.day) return format === "iso" ? fromDate.toString() : fromDate.toString(DateFormat.LONG);
+  if (fromDate.equals(toDate)) return format === "iso" ? fromDate.toString() : fromDate.toString(DateFormat.LONG);
   if (format === "iso") return `${fromDate.toString()} \u2013 ${toDate.toString()}`;
   const sameYear = fromDate.year === toDate.year;
   const sameMonth = sameYear && fromDate.month === toDate.month;
