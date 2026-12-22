@@ -14,7 +14,7 @@ function createComponent(options?: {
     variant?: string;
 }): {
     /* eslint-disable-next-line @typescript-eslint/no-explicit-any -- technical debt */
-    ButtonComponent: DefineComponent<any, any>;
+    ButtonComponent: DefineComponent<any, any, any, any, any>;
     resolve(this: void): void;
     reject(this: void): void;
 } {
