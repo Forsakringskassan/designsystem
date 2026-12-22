@@ -1660,7 +1660,7 @@ function setup(options) {
   app.mount(selector);
 }
 
-// virtual-entry:virtual:packages/vue/src/internal-components/IPopup/examples/IPopupPositioning.vue:IPopupPositioning-252f58.js
+// virtual-entry:virtual:packages/vue/src/internal-components/IPopup/examples/IPopupPositioning.vue:IPopupPositioning-e56644.js
 import { defineComponent as defineComponent12 } from "vue";
 
 // packages/vue/src/utils/list-utils.ts
@@ -4069,7 +4069,7 @@ function getFallbackPosition(anchor, target, clippedArea, spacing) {
   };
 }
 
-// virtual-entry:virtual:packages/vue/src/internal-components/IPopup/examples/IPopupPositioning.vue:IPopupPositioning-252f58.js
+// virtual-entry:virtual:packages/vue/src/internal-components/IPopup/examples/IPopupPositioning.vue:IPopupPositioning-e56644.js
 import { createElementVNode as _createElementVNode9, vModelSelect as _vModelSelect, withDirectives as _withDirectives, createTextVNode as _createTextVNode3, openBlock as _openBlock13, createElementBlock as _createElementBlock13 } from "vue";
 var SPACING = 10;
 var exampleComponent = defineComponent12({
@@ -4289,7 +4289,7 @@ function render13(_ctx, _cache, $props, $setup, $data, $options) {
 exampleComponent.render = render13;
 setup({
   rootComponent: exampleComponent,
-  selector: "#example-252f58"
+  selector: "#example-e56644"
 });
 export {
   render13 as render
