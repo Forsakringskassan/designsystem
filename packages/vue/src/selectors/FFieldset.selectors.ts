@@ -4,7 +4,7 @@ import { FLabelSelectors } from "./FLabel.selectors";
  * Selectors for `FFieldset`.
  *
  * @public
- * @since %version%
+ * @since v7.2.0
  * @param selector - The selector for the FFieldset component.
  * @returns An object with selector methods for the FFieldset component.
  */
@@ -18,7 +18,7 @@ export function FFieldsetSelectors(selector: string = ":scope") {
          * This is the same selector that the consumer provided.
          *
          * @public
-         * @since %version%
+         * @since v7.2.0
          * @returns The root selector for the component.
          */
         get selector(): string {
@@ -46,7 +46,7 @@ export function FFieldsetSelectors(selector: string = ":scope") {
          * ```
          *
          * @public
-         * @since %version%
+         * @since v7.2.0
          * @returns A selector for the content wrapper element.
          */
         content(): string {
@@ -73,7 +73,7 @@ export function FFieldsetSelectors(selector: string = ":scope") {
          * ```
          *
          * @public
-         * @since %version%
+         * @since v7.2.0
          * @returns A selector for all radio button elements.
          */
         radioButtons(): string {
@@ -100,7 +100,7 @@ export function FFieldsetSelectors(selector: string = ":scope") {
          * ```
          *
          * @public
-         * @since %version%
+         * @since v7.2.0
          * @returns A selector for all checkbox elements.
          */
         checkboxes(): string {
@@ -127,7 +127,7 @@ export function FFieldsetSelectors(selector: string = ":scope") {
          * ```
          *
          * @public
-         * @since %version%
+         * @since v7.2.0
          * @returns A selector for the label element.
          */
         label(): string {
@@ -154,7 +154,7 @@ export function FFieldsetSelectors(selector: string = ":scope") {
          * ```
          *
          * @public
-         * @since %version%
+         * @since v7.2.0
          * @returns A selector for the description element.
          */
         description(): string {
@@ -182,7 +182,7 @@ export function FFieldsetSelectors(selector: string = ":scope") {
          * ```
          *
          * @public
-         * @since %version%
+         * @since v7.2.0
          * @returns A selector for the format description element.
          */
         formatDescription(): string {
@@ -209,7 +209,7 @@ export function FFieldsetSelectors(selector: string = ":scope") {
          * ```
          *
          * @public
-         * @since %version%
+         * @since v7.2.0
          * @returns A selector for the error message element.
          */
         errorMessage(): string {

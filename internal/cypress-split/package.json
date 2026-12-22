@@ -1,6 +1,6 @@
 {
   "name": "@fkui/cypress-split",
-  "version": "7.1.0",
+  "version": "7.2.0",
   "private": true,
   "description": "Split Cypress specs across parallel CI machines for speed",
   "keywords": [

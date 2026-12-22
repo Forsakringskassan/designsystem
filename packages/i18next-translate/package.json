@@ -1,6 +1,6 @@
 {
   "name": "@fkui/i18next-translate",
-  "version": "7.1.0",
+  "version": "7.2.0",
   "description": "i18next translation provider for FKUI TranslationService",
   "keywords": [
     "fkui",
@@ -41,7 +41,7 @@
     "i18next": "27.2.13"
   },
   "devDependencies": {
-    "@fkui/logic": "7.1.0",
+    "@fkui/logic": "7.2.0",
     "@forsakringskassan/vitest-config": "5.2.0",
     "@rollup/plugin-commonjs": "29.1.2",
     "@rollup/plugin-node-resolve": "16.1.0",
@@ -50,7 +50,7 @@
     "vitest": "5.1.2"
   },
   "peerDependencies": {
-    "@fkui/logic": "^7.1.0"
+    "@fkui/logic": "^7.2.0"
   },
   "engines": {
     "node": "^22.16 || >= 24",

@@ -1,5 +1,36 @@
 # CHANGELOG
 
+## 7.2.0 (2026-12-22)
+
+### Features
+
+* **@fkui/logic:** add options object to `debounce()` (refs SFKUI-6500) d8bdec3
+* **@fkui/logic:** support `AbortSignal` in `debounce()` (refs SFKUI-6500) dbb61fb
+* **@fkui/vue:** adding selectorobject to ffieldset (refs SFKUI-8230) 7dfa21d
+* **deps:** support sass v2 (refs SFKUI-6500) ecc1a8a
+
+### Bug Fixes
+
+* **@fkui/design, @fkui/vue:** remove `FTable` bulk checkbox focus outline in forced colors (fixes SFKUI-7951) 446c219
+* **@fkui/design:** radio-button-group use vertical layout below md breakpoint (refs SFKUI-8125) 0970fb2
+* **@fkui/logic:** pass arguments to debounced function when `immediate` is set (refs SFKUI-6500) 3f21f91
+* **@fkui/theme-default:** align monospace font stack with docs-generator (refs SFKUI-6500) 4ec415a
+* **@fkui/vue-labs:** cancel pending debounce on unmount in `XSortFilterDatasetNg` (refs SFKUI-6500) ab2868c
+* **@fkui/vue:** cancel pending debounce on unmount in `FFieldset` (refs SFKUI-6500) e0ddd8a
+* **@fkui/vue:** cancel pending debounce on unmount in `FNavigationMenu` (refs SFKUI-6500) d840f39
+* **@fkui/vue:** cancel pending debounce on unmount in `FResizePane` (refs SFKUI-6500) 97c024f
+* **@fkui/vue:** cancel pending debounce on unmount in `FSortFilterDataset` (refs SFKUI-6500) e3c3501
+* **@fkui/vue:** cancel pending debounce on unmount in `ICalendarMonthGrid` (refs SFKUI-6500) 12b114c
+* **@fkui/vue:** cancel pending debounce on unmount in `IPopup` (refs SFKUI-6500) 1f0c7aa
+* **@fkui/vue:** cancel pending debounce on unmount in `IPopupError` (refs SFKUI-6500) f0bbb40
+* **@fkui/vue:** cancel pending debounce on unmount in `IPopupListbox` (refs SFKUI-6500) d15c86f
+* **@fkui/vue:** fix changing selectable on mounted `FTable` (fixes SFKUI-8426) 2a1478a
+* **@fkui/vue:** update screenshot test FStaticFIeld (refs SFKUI-6500) c988cc1
+* **deps:** update dependency i18next to v27.2.13 7610e35
+* **deps:** update dependency vue-router to v5.7.2 a961be0
+* **deps:** update dependency vue-router to v5.7.5 ([#2011](undefined/Forsakringskassan/designsystem/issues/2011)) 125bd28
+* **deps:** update vue monorepo to v3.5.48 ([#2022](undefined/Forsakringskassan/designsystem/issues/2022)) 12db485
+
 ## 7.1.0 (2026-12-17)
 
 ### Features

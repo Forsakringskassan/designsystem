@@ -2,8 +2,8 @@ publiccodeYmlVersion: "0.4"
 name: Försäkringskassans designsystem
 url: https://github.com/Forsakringskassan/designsystem.git
 landingURL: https://designsystem.forsakringskassan.se/
-softwareVersion: 7.1.0
-releaseDate: 2026-12-17
+softwareVersion: 7.2.0
+releaseDate: 2026-12-22
 logo: docs/src/assets/images/fk-logo-primary.svg
 platforms:
     - web

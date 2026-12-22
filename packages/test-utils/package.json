@@ -1,6 +1,6 @@
 {
   "name": "@fkui/test-utils",
-  "version": "7.1.0",
+  "version": "7.2.0",
   "description": "FKUI test utils for Jest och Vitest",
   "keywords": [
     "fkui",
