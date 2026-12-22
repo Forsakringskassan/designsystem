@@ -21,12 +21,8 @@ const importMapEntries = {
     "@fkui/vue-labs": "packages/vue-labs/index.esm.js",
     "@fkui/icon-lib-default/dist/f/injectSpritesheet":
         "packages/icon-lib-default/injectSpritesheet.js",
-};
-
-const setupReplacements = {
-    "https://unpkg.com/@fkui/theme-default@latest/dist/theme-light.css":
-        "packages/theme-default/theme-light.css",
-    "https://unpkg.com/@fkui/design@latest": "packages/design/fkui.css",
+    "@fkui/theme-default/theme-light": "packages/theme-default/theme-light.css",
+    "@fkui/design": "packages/design/fkui.css",
 };
 
 /**
@@ -49,22 +45,6 @@ async function updateImportMap(previewUrl) {
     );
 }
 
-/**
- * @param {string} previewUrl
- * @returns {Promise<void>}
- */
-async function updateSetup(previewUrl) {
-    const filePath = path.join(playgroundFolder, "setup.ts");
-    let content = await fs.readFile(filePath, "utf8");
-    for (const [from, target] of Object.entries(setupReplacements)) {
-        if (!content.includes(from)) {
-            throw new Error(`"${from}" not found in ${filePath}`);
-        }
-        content = content.replace(from, () => previewUrl + target);
-    }
-    await fs.writeFile(filePath, content, "utf8");
-}
-
 const [arg] = process.argv.slice(2);
 if (!arg) {
     throw new Error("Usage: pr-preview-playground.mjs <preview-url>");
@@ -72,4 +52,3 @@ if (!arg) {
 const previewUrl = arg.endsWith("/") ? arg : `${arg}/`;
 
 await updateImportMap(previewUrl);
-await updateSetup(previewUrl);
