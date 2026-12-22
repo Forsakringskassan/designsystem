@@ -728,7 +728,7 @@ function FFieldsetSelectors(selector = ":scope") {
      * This is the same selector that the consumer provided.
      *
      * @public
-     * @since %version%
+     * @since v7.2.0
      * @returns The root selector for the component.
      */
     get selector() {
@@ -755,7 +755,7 @@ function FFieldsetSelectors(selector = ":scope") {
      * ```
      *
      * @public
-     * @since %version%
+     * @since v7.2.0
      * @returns A selector for the content wrapper element.
      */
     content() {
@@ -781,7 +781,7 @@ function FFieldsetSelectors(selector = ":scope") {
      * ```
      *
      * @public
-     * @since %version%
+     * @since v7.2.0
      * @returns A selector for all radio button elements.
      */
     radioButtons() {
@@ -807,7 +807,7 @@ function FFieldsetSelectors(selector = ":scope") {
      * ```
      *
      * @public
-     * @since %version%
+     * @since v7.2.0
      * @returns A selector for all checkbox elements.
      */
     checkboxes() {
@@ -833,7 +833,7 @@ function FFieldsetSelectors(selector = ":scope") {
      * ```
      *
      * @public
-     * @since %version%
+     * @since v7.2.0
      * @returns A selector for the label element.
      */
     label() {
@@ -859,7 +859,7 @@ function FFieldsetSelectors(selector = ":scope") {
      * ```
      *
      * @public
-     * @since %version%
+     * @since v7.2.0
      * @returns A selector for the description element.
      */
     description() {
@@ -886,7 +886,7 @@ function FFieldsetSelectors(selector = ":scope") {
      * ```
      *
      * @public
-     * @since %version%
+     * @since v7.2.0
      * @returns A selector for the format description element.
      */
     formatDescription() {
@@ -912,7 +912,7 @@ function FFieldsetSelectors(selector = ":scope") {
      * ```
      *
      * @public
-     * @since %version%
+     * @since v7.2.0
      * @returns A selector for the error message element.
      */
     errorMessage() {
