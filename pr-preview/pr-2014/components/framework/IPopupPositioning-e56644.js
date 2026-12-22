@@ -1660,7 +1660,7 @@ function setup(options) {
   app.mount(selector);
 }
 
-// virtual-entry:virtual:packages/vue/src/internal-components/IPopup/examples/IPopupPositioning.vue:IPopupPositioning-252f58.js
+// virtual-entry:virtual:packages/vue/src/internal-components/IPopup/examples/IPopupPositioning.vue:IPopupPositioning-e56644.js
 import { defineComponent as defineComponent12 } from "vue";
 
 // packages/vue/src/utils/list-utils.ts
@@ -2231,7 +2231,7 @@ var FModal_default = defineComponent4({
 });
 
 // sfc-template:/home/runner/work/designsystem/designsystem/packages/vue/src/components/FModal/FModal.vue?type=template
-import { createElementVNode as _createElementVNode3, createCommentVNode as _createCommentVNode3, renderSlot as _renderSlot3, openBlock as _openBlock4, createElementBlock as _createElementBlock4, toDisplayString as _toDisplayString, resolveComponent as _resolveComponent, createVNode as _createVNode, normalizeClass as _normalizeClass, withKeys as _withKeys } from "vue";
+import { createCommentVNode as _createCommentVNode3, createElementVNode as _createElementVNode3, renderSlot as _renderSlot3, openBlock as _openBlock4, createElementBlock as _createElementBlock4, toDisplayString as _toDisplayString, resolveComponent as _resolveComponent, createVNode as _createVNode, normalizeClass as _normalizeClass, withKeys as _withKeys } from "vue";
 var _hoisted_13 = ["id"];
 var _hoisted_22 = { class: "modal__backdrop" };
 var _hoisted_3 = { class: "modal__inner-container" };
@@ -2259,6 +2259,7 @@ function render4(_ctx, _cache, $props, $setup, $data, $options) {
     class: _normalizeClass(["modal", _ctx.modalClass])
   }, [
     _createElementVNode3("div", _hoisted_22, [
+      _createCommentVNode3(" html-validate-disable-next dialog-name -- technical debt, should probably use <h1> with aria-labelled-by "),
       _createElementVNode3(
         "div",
         {
@@ -4068,7 +4069,7 @@ function getFallbackPosition(anchor, target, clippedArea, spacing) {
   };
 }
 
-// virtual-entry:virtual:packages/vue/src/internal-components/IPopup/examples/IPopupPositioning.vue:IPopupPositioning-252f58.js
+// virtual-entry:virtual:packages/vue/src/internal-components/IPopup/examples/IPopupPositioning.vue:IPopupPositioning-e56644.js
 import { createElementVNode as _createElementVNode9, vModelSelect as _vModelSelect, withDirectives as _withDirectives, createTextVNode as _createTextVNode3, openBlock as _openBlock13, createElementBlock as _createElementBlock13 } from "vue";
 var SPACING = 10;
 var exampleComponent = defineComponent12({
@@ -4288,7 +4289,7 @@ function render13(_ctx, _cache, $props, $setup, $data, $options) {
 exampleComponent.render = render13;
 setup({
   rootComponent: exampleComponent,
-  selector: "#example-252f58"
+  selector: "#example-e56644"
 });
 export {
   render13 as render

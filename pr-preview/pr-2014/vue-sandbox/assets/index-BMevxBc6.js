@@ -5250,42 +5250,16 @@ function validLimit(limit) {
 	if (!DATE_REGEXP_WITH_DASH.test(limitAsString)) throw new Error(`limit has invalid format`);
 	return limitAsString;
 }
-/**
-* Executes a function when it stops being invoked for n seconds. Usually used together with resize,
-* scroll and keyup/keydown-events to improve application's performance.
-*
-* Example:
-*
-* ```
-*    window.addEventListener(
-*        'resize',
-*        debounce(computationalHeavyFunction, 1000),
-*    );
-* ```
-*
-* This will call the `computationalHeavyFunction` once if the resize-event hasn't been sent for 1000 ms.
-*
-* Example with immediate-flag:
-*
-* ```
-*    window.addEventListener(
-*        'resize',
-*        debounce(computationalHeavyFunction, 1000, true),
-*    );
-* ```
-*
-* This will call the `computationalHeavyFunction` once BEFORE the resize-event has finished,
-* and thereafter will not be able to be called again until the timeout has finished
-*
-* @public
-* @param func - Function to be debounced.
-* @param delay - Function execution threshold in milliseconds.
-* @param immediate - Whether the function should be called at the beginning of the delay (Before the timeout) instead of the end.
-* Default is false.
-*/
-function debounce(func, delay, immediate = false) {
+function debounce(func, delay, options = {}) {
+	const { immediate = false, signal } = typeof options === "boolean" ? { immediate: options } : options;
 	let timeout = null;
+	signal?.addEventListener("abort", () => {
+		if (timeout === null) return;
+		clearTimeout(timeout);
+		timeout = null;
+	}, { once: true });
 	return function functionToExecute(...args) {
+		if (signal?.aborted) return;
 		const timedOutFunction = () => {
 			timeout = null;
 			if (!immediate) func.apply(this, args);
@@ -5293,7 +5267,7 @@ function debounce(func, delay, immediate = false) {
 		const callNow = immediate && !timeout;
 		if (timeout !== null) clearTimeout(timeout);
 		timeout = setTimeout(timedOutFunction, delay);
-		if (callNow) func.apply(this);
+		if (callNow) func.apply(this, args);
 	};
 }
 var commonjsGlobal = typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : {};
@@ -13923,6 +13897,34 @@ var ValidationPlugin = { install(app) {
 	app.directive("validationPrefix", ValidationPrefixDirective);
 } };
 /* istanbul ignore file */
+/**
+* Creates an `AbortSignal` which is aborted when the underlying component is
+* unmounted. Useful for cancelling pending work, e.g. debounced functions or
+* event listeners, when the component goes away.
+*
+* @internal
+*/
+function useAbortSignal() {
+	const controller = new AbortController();
+	onUnmounted(() => {
+		controller.abort();
+	});
+	return controller.signal;
+}
+/**
+* Uses event listener while the underlying component is mounted.
+* Currently there is no support for replacing the `target` element.
+*
+* @internal
+*/
+function useEventListener$1(target, event, callback) {
+	onMounted(() => {
+		toValue(target)?.addEventListener(event, callback);
+	});
+	onUnmounted(() => {
+		toValue(target)?.removeEventListener(event, callback);
+	});
+}
 var require_get_iterator_flattenable = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var call = require_function_call();
 	var anObject = require_an_object();
@@ -15648,20 +15650,6 @@ isClient && window.document;
 isClient && window.navigator;
 isClient && window.location;
 /**
-* Uses event listener while the underlying component is mounted.
-* Currently there is no support for replacing the `target` element.
-*
-* @internal
-*/
-function useEventListener(target, event, callback) {
-	onMounted(() => {
-		toValue(target)?.addEventListener(event, callback);
-	});
-	onUnmounted(() => {
-		toValue(target)?.removeEventListener(event, callback);
-	});
-}
-/**
 * @public
 */
 var Placement = /* @__PURE__ */ function(Placement) {
@@ -16057,8 +16045,9 @@ var IPopupError_default = /* @__PURE__ */ defineComponent({
 			if (event.target instanceof HTMLElement && Boolean(event.target.closest(".popup-error"))) return;
 			toggleIsOpen(__props.isOpen);
 		}
-		const debouncedOnResize = debounce(onResize, 100);
-		const debouncedOnScroll = debounce(onScroll, 100);
+		const abortSignal = useAbortSignal();
+		const debouncedOnResize = debounce(onResize, 100, { signal: abortSignal });
+		const debouncedOnScroll = debounce(onScroll, 100, { signal: abortSignal });
 		watch(() => __props.anchor, (anchorElement, _, onCleanup) => {
 			if (!anchorElement) return;
 			anchorElement.addEventListener("keyup", onKeyEsc);
@@ -16187,11 +16176,12 @@ var IPopupListbox_default = /* @__PURE__ */ defineComponent({
 		const contentRef = useTemplateRef("content");
 		const popupClasses = ["popup", "popup--overlay"];
 		const teleportTarget = computed(() => config.teleportTarget);
-		const debouncedOnResize = debounce(onResize, 100);
-		const debouncedOnScroll = debounce(onScroll, 100);
+		const abortSignal = useAbortSignal();
+		const debouncedOnResize = debounce(onResize, 100, { signal: abortSignal });
+		const debouncedOnScroll = debounce(onScroll, 100, { signal: abortSignal });
 		let guessedItemHeight = void 0;
 		let verticalSpacing = void 0;
-		useEventListener(__props.anchor, "keyup", onKeyEsc);
+		useEventListener$1(__props.anchor, "keyup", onKeyEsc);
 		watchEffect(() => {
 			if (!wrapperRef.value || __props.activeElement === void 0) return;
 			const centerPosition = __props.activeElement.offsetTop - (wrapperRef.value.getBoundingClientRect().height - __props.activeElement.getBoundingClientRect().height) / 2;
@@ -16323,10 +16313,10 @@ function useCombobox(inputRef, options, onOptionSelected) {
 		selectOption() {},
 		closeDropdown() {}
 	};
-	useEventListener(inputRef, "click", onInputClick);
-	useEventListener(inputRef, "focus", onInputFocus);
-	useEventListener(inputRef, "keydown", onInputKeyDown);
-	useEventListener(inputRef, "keyup", onInputKeyUp);
+	useEventListener$1(inputRef, "click", onInputClick);
+	useEventListener$1(inputRef, "focus", onInputFocus);
+	useEventListener$1(inputRef, "keydown", onInputKeyDown);
+	useEventListener$1(inputRef, "keyup", onInputKeyUp);
 	const dropdownId = ElementIdService.generateElementId();
 	const dropdownIsOpen = /* @__PURE__ */ ref(false);
 	const activeOptionId = ElementIdService.generateElementId();
@@ -17380,7 +17370,7 @@ function _sfc_render$1(_ctx, _cache) {
 var App_default = /*#__PURE__*/ _plugin_vue_export_helper_default({}, [["render", _sfc_render$1]]);
 // ../../node_modules/vue-router/dist/injectionSymbols-2bf5de2c.js
 /*!
-* vue-router v5.7.2
+* vue-router v5.7.5
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -17487,7 +17477,7 @@ var routerViewLocationKey = Symbol("");
 var routerViewOnRouteRenderedKey = Symbol("");
 // ../../node_modules/vue-router/dist/typeGuards-a487bc08.js
 /*!
-* vue-router v5.7.2
+* vue-router v5.7.5
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -17699,6 +17689,7 @@ function isSameRouteLocation(stringifyQuery, a, b) {
 *
 * @param a - first {@link RouteRecord}
 * @param b - second {@link RouteRecord}
+* @internal Exposed for integrations (e.g. Nuxt). Not covered by semver.
 */
 function isSameRouteRecord(a, b) {
 	return (a.aliasOf || a) === (b.aliasOf || b);
@@ -17793,7 +17784,7 @@ function isRouteName(name) {
 }
 // ../../node_modules/vue-router/dist/RouterView-9b4182bc.js
 /*!
-* vue-router v5.7.2
+* vue-router v5.7.5
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -18048,7 +18039,7 @@ var RouterView = /* @__PURE__ */ defineComponent({
 });
 // ../../node_modules/vue-router/dist/devtools-e9b65c50.js
 /*!
-* vue-router v5.7.2
+* vue-router v5.7.5
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -18507,7 +18498,7 @@ function useCallbacks() {
 }
 // ../../node_modules/vue-router/dist/navigationGuards-a8eb8303.js
 /*!
-* vue-router v5.7.2
+* vue-router v5.7.5
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -18597,7 +18588,7 @@ function extractChangingRecords(to, from) {
 }
 // ../../node_modules/vue-router/dist/vue-router.js
 /*!
-* vue-router v5.7.2
+* vue-router v5.7.5
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */

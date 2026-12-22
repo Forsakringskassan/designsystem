@@ -94,9 +94,20 @@ function validLimit(limit) {
   }
   return limitAsString;
 }
-function debounce(func, delay, immediate = false) {
+function debounce(func, delay, options = {}) {
+  const { immediate = false, signal } = typeof options === "boolean" ? { immediate: options } : options;
   let timeout = null;
+  signal?.addEventListener("abort", () => {
+    if (timeout === null) {
+      return;
+    }
+    clearTimeout(timeout);
+    timeout = null;
+  }, { once: true });
   return function functionToExecute(...args) {
+    if (signal?.aborted) {
+      return;
+    }
     const timedOutFunction = () => {
       timeout = null;
       if (!immediate) {
@@ -109,7 +120,7 @@ function debounce(func, delay, immediate = false) {
     }
     timeout = setTimeout(timedOutFunction, delay);
     if (callNow) {
-      func.apply(this);
+      func.apply(this, args);
     }
   };
 }
