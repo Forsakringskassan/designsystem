@@ -1,6 +1,7 @@
 import { type DefineComponent, defineComponent } from "vue";
 import { FDate } from "@fkui/date";
 import { CalendarPageObject } from "../../cypress";
+import { colorSchemes } from "../../cypress/color-scheme";
 import FCalendar from "./FCalendar.vue";
 import FCalendarDay from "./FCalendarDay.vue";
 
@@ -28,7 +29,7 @@ before(() => {
     cy.clock(date, ["Date"]);
 });
 
-describe("FCalendar default", () => {
+describe("Default", () => {
     beforeEach(() => {
         const template = /* HTML */ `
             <f-calendar v-model="month" :min-date="min" :max-date="max">
@@ -46,7 +47,7 @@ describe("FCalendar default", () => {
         calendar.navigationBar
             .title()
             .should("have.trimmedText", "Oktober 2022");
-        calendar.navigationBar.nextButton().click();
+        calendar.navigationBar.nextButton().realClick();
         calendar.navigationBar
             .title()
             .should("have.trimmedText", "November 2022");
@@ -96,13 +97,26 @@ describe("FCalendar default", () => {
         calendar.day(-3).number().should("have.trimmedText", "28");
     });
 
-    /* eslint-disable-next-line mocha/no-pending-tests -- temporary to get builds running */
-    it.skip("should match screenshot", () => {
-        cy.toMatchScreenshot();
+    describe("Visual", () => {
+        beforeEach(() => {
+            cy.viewport(250, 400);
+        });
+
+        for (const colorScheme of colorSchemes) {
+            it(colorScheme.description, () => {
+                cy.get('[data-date="2022-10-01"]').focus();
+                cy.focused().press(Cypress.Keyboard.Keys.RIGHT);
+                cy.prefersColorScheme(colorScheme.value);
+                cy.forcedColors(colorScheme.mode);
+                cy.toMatchScreenshot({
+                    baseDelay: 500,
+                });
+            });
+        }
     });
 });
 
-describe("FCalendar with year selector", () => {
+describe("year selector", () => {
     const id = "my-calendar";
 
     beforeEach(() => {
@@ -136,7 +150,7 @@ describe("FCalendar with year selector", () => {
 
     it("should open when button is clicked", () => {
         calendar.yearSelector().should("not.exist");
-        calendar.navYearSelectorButton().click();
+        calendar.navYearSelectorButton().realClick();
         calendar.yearSelector().should("exist");
 
         calendar
@@ -168,16 +182,16 @@ describe("FCalendar with year selector", () => {
     it("should change year when a year is selected", () => {
         calendar.yearSelector().should("not.exist");
         calendar.calendarCaption().should("contain.text", "Oktober 2022");
-        calendar.navYearSelectorButton().click();
+        calendar.navYearSelectorButton().realClick();
         calendar.yearSelector().should("exist");
-        calendar.availableYears().eq(1).click();
+        calendar.availableYears().eq(1).realClick();
         calendar.yearSelector().should("not.exist");
         calendar.calendarCaption().should("contain.text", "Oktober 2021");
     });
 
     it("should have keyboard navigation", () => {
         calendar.yearSelector().should("not.exist");
-        calendar.navYearSelectorButton().click();
+        calendar.navYearSelectorButton().realClick();
         calendar.yearSelector().should("exist");
         calendar
             .highlightedYear()
@@ -193,10 +207,21 @@ describe("FCalendar with year selector", () => {
         calendar.navYearSelectorButton().should("have.focus");
     });
 
-    /* eslint-disable-next-line mocha/no-pending-tests -- temporary to get builds running */
-    it.skip("should match screenshot", () => {
-        calendar.navYearSelectorButton().click();
-        calendar.yearSelector().should("exist");
-        cy.toMatchScreenshot();
+    describe("Visual", () => {
+        beforeEach(() => {
+            cy.viewport(250, 400);
+        });
+
+        for (const colorScheme of colorSchemes) {
+            it(colorScheme.description, () => {
+                cy.prefersColorScheme(colorScheme.value);
+                cy.forcedColors(colorScheme.mode);
+                calendar.navYearSelectorButton().realClick();
+                calendar.yearSelector().should("exist");
+                cy.toMatchScreenshot({
+                    baseDelay: 500,
+                });
+            });
+        }
     });
 });
