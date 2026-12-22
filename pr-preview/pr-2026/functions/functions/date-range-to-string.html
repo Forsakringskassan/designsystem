@@ -23,7 +23,7 @@
             {
   "imports": {
     "vue": "../../assets/vendor-vue-ac6d51.js",
-    "@fkui/vue/selectors": "../../assets/vendor-fkui-vue-selectors-b34e6e.js",
+    "@fkui/vue/selectors": "../../assets/vendor-fkui-vue-selectors-3cad61.js",
     "@fkui/logic": "../../assets/vendor-fkui-logic-007cdb.js",
     "@fkui/date": "../../assets/vendor-fkui-date-a709f2.js",
     "@fkui/vue": "../../assets/vendor-fkui-vue-b5f555.js",
@@ -32,7 +32,7 @@
   },
   "integrity": {
     "../../assets/vendor-vue-ac6d51.js": "sha384-lgTCulslm5bVKOMUfYMAGVSPwwwlDKpqP56MNb+P31b3fUZB+xqOj52cDs5fe8wX",
-    "../../assets/vendor-fkui-vue-selectors-b34e6e.js": "sha384-FTy4AUIJsqsI3+AAxlDX6lLh3veH+IHMcdNlLzi16AsfIiaRByIqzpWBtTsz816/",
+    "../../assets/vendor-fkui-vue-selectors-3cad61.js": "sha384-O8Lfw+IuXikWCQtAnv2yy8+Af5vspR1sDXnWwjKa1w0gkS4bFOMd46bDUt6E9Vg6",
     "../../assets/vendor-fkui-logic-007cdb.js": "sha384-MoeJBOsqLtlgCCcgKP3J4VBiNaE61GC0EHWakUQc109Gcq7v66GyxIQXxQtxJRqM",
     "../../assets/vendor-fkui-date-a709f2.js": "sha384-y0LkIX759I18YSgTP3Hv+96hS0JWj79dOlNB0RUMJm2ZEwhfkVoOd50ZCEYH8D7l",
     "../../assets/vendor-fkui-vue-b5f555.js": "sha384-AvUh47byvUd4wxUiCxyEYhdg9u1LSDVkEYAvcE1G9T6vjLL3dA/rJcI/EfV5CUel",
@@ -7955,16 +7955,18 @@
                     </div>
                     
 
-                    <div id="docs-content"><p class="docs-paragraph">Formaterar ett datumintervall till en sträng enligt svenska datumregler. Funktionen stödjer både datum av typen <code>string</code> (ISO-format) och <code>FDate</code>.</p>
+                    <div id="docs-content"><p class="docs-paragraph">Formaterar ett datumintervall till en sträng enligt svenska datumregler.
+Funktionen stödjer både datum av typen <code>string</code> (ISO-format) och <code>FDate</code>.</p>
 <p class="docs-paragraph">Funktionen kan returnera datumintervallet i två olika format:</p>
 <ul>
-<li><code>iso</code>: Returnerar datum i ISO-format (<code>YYYY-MM-DD</code>). Detta är standardformatet.</li>
+<li><code>iso</code>: Returnerar datum i ISO-format (<code>YYYY-MM-DD</code>).
+Detta är standardformatet.</li>
 <li><code>human</code>: Returnerar datumintervallet i ett mer lättläst svenskt format.</li>
 </ul>
 <p class="docs-paragraph">Om startdatum och slutdatum är identiska returneras ett enskilt datum istället för ett datumintervall.</p>
 <h2 id="syntax" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#syntax">Syntax</a></h2>
                 <div
-                    id="example-e663ec"
+                    id="example-ea90e2"
                     class="code-preview code-preview--default"
                     
                     data-tags="nocompile"
@@ -7975,12 +7977,15 @@
 </code></pre>
                 </div>
             <h2 id="parametrar" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#parametrar">Parametrar</a></h2><p class="docs-paragraph"><code>range: DateRange</code> : Objekt som innehåller startdatum (<code>from</code>), slutdatum (<code>to</code>) och ett valfritt format (<code>format</code>).</p>
-<p class="docs-paragraph"><code>from: string | FDate</code> : Datumintervallets startdatum. Strängar anges i ISO-format (<code>YYYY-MM-DD</code>).</p>
-<p class="docs-paragraph"><code>to: string | FDate</code> : Datumintervallets slutdatum. Strängar anges i ISO-format (<code>YYYY-MM-DD</code>).</p>
-<p class="docs-paragraph"><code>format: &quot;iso&quot; | &quot;human&quot;</code> <span class="docs-tag docs-tag--default">Optional</span> : Anger hur det returnerade datumintervallet ska formateras. Standardvärdet är <code>&quot;iso&quot;</code>.</p>
+<p class="docs-paragraph"><code>from: string | FDate</code> : Datumintervallets startdatum.
+Strängar anges i ISO-format (<code>YYYY-MM-DD</code>).</p>
+<p class="docs-paragraph"><code>to: string | FDate</code> : Datumintervallets slutdatum.
+Strängar anges i ISO-format (<code>YYYY-MM-DD</code>).</p>
+<p class="docs-paragraph"><code>format: &quot;iso&quot; | &quot;human&quot;</code> <span class="docs-tag docs-tag--default">Optional</span> : Anger hur det returnerade datumintervallet ska formateras.
+Standardvärdet är <code>&quot;iso&quot;</code>.</p>
 <h2 id="anvandning" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#anvandning">Användning</a></h2>
                 <div
-                    id="example-2391ba"
+                    id="example-4b41da"
                     class="code-preview code-preview--default"
                     
                     data-tags="nocompile"
@@ -8003,7 +8008,7 @@
             <h3 id="exempel_pa_olika_datumintervall" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel_pa_olika_datumintervall">Exempel på olika datumintervall</a></h3><p class="docs-paragraph">Med formatet <code>human</code> anpassas resultatet efter datumintervallet:</p>
 
                 <div
-                    id="example-e3593d"
+                    id="example-6ad913"
                     class="code-preview code-preview--default"
                     
                     data-tags="nocompile"
@@ -8046,7 +8051,7 @@
             <h3 id="anvandning_med_fdate" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#anvandning_med_fdate">Användning med FDate</a></h3><p class="docs-paragraph">Funktionen kan även användas med datum av typen <code>FDate</code>.</p>
 
                 <div
-                    id="example-789ac6"
+                    id="example-166046"
                     class="code-preview code-preview--default"
                     
                     data-tags="nocompile"
@@ -8134,9 +8139,9 @@
         <a class="docs-footer__anchor" href="../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">feature/format-date-range</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/5e3a76dbafe686f0596065ebdc6996af7a852c1c">5e3a76d</a>)<br />
+<div class="version"><span class="version-text-block">feature/format-date-range</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/1e950753185333275f72483abbe436b9916b4d0c">1e95075</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/2026">PR 2026</a><br />
-       <span class="version-text-block">2026-12-22 12:19</span>
+       <span class="version-text-block">2026-12-22 12:30</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">
