@@ -261,6 +261,27 @@ export default defineComponent({
             this.$emit("change", date.toString());
             await this.updateTextFieldValue(date.toString());
             updateCalendarValue(this, date.toString());
+
+            if (this.isCalendarOpen) {
+                return;
+            }
+
+            // Wait for error message to be removed since the field moves up when it disappears.
+            await this.$nextTick();
+            this.keepFocusedFieldInView();
+        },
+        keepFocusedFieldInView(): void {
+            const { calendarInputs } = this;
+            if (!calendarInputs) {
+                return;
+            }
+
+            const hasInputFocus = calendarInputs.matches(":focus-within");
+            if (!hasInputFocus) {
+                return;
+            }
+
+            calendarInputs.scrollIntoView({ block: "nearest" });
         },
         onKeyupEsc(): void {
             this.isCalendarOpen = false;

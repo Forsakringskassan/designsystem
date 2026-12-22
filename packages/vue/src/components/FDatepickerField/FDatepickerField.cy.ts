@@ -135,6 +135,54 @@ describe("enter an invalid date format and leave textfield", () => {
     });
 });
 
+describe("enter an invalid date and open calendar", () => {
+    beforeEach(() => {
+        const template = /* HTML */ `
+            <div>
+                <div style="height: 1000px;"></div>
+                <f-datepicker-field />
+                <div style="height: 1000px;"></div>
+            </div>
+        `;
+
+        setDate(today);
+        setViewport(VIEWPORT.MOBILE);
+        cy.mount(
+            defineComponent({
+                template,
+                components: { FDatepickerField },
+            }),
+        );
+    });
+
+    it("should keep field in view when error message is removed", () => {
+        datepickerField.input().type("invalid");
+        datepickerField.input().blur();
+        datepickerField.textFieldErrorMessage().should("exist");
+        datepickerField.toggleCalendarButton().click();
+        datepickerField.calendarCaption().should("have.focus");
+
+        /* place the input just below the top of the viewport, so the error
+         * message above it is only partially visible, and prevent cypress from
+         * scrolling when clicking */
+        datepickerField
+            .input()
+            .scrollIntoView({ offset: { top: -7, left: 0 } });
+        datepickerField
+            .dayButton("2022-12-15")
+            .click({ scrollBehavior: false });
+
+        datepickerField.input().should("have.value", "2022-12-15");
+        datepickerField.calendar().should("not.exist");
+        datepickerField.textFieldErrorMessage().should("not.exist");
+        datepickerField.el().should(($field) => {
+            const { top, bottom } = $field[0].getBoundingClientRect();
+            expect(top).to.be.at.least(0);
+            expect(bottom).to.be.at.most(VIEWPORT.MOBILE.height);
+        });
+    });
+});
+
 describe("enter default mindate", () => {
     it("should not show error message", () => {
         setDate(today);
