@@ -20,7 +20,7 @@ jobs:
             - name: Minimal build
               run: npm exec lerna -- run --include-dependencies --scope=@fkui/theme-default --scope=@fkui/vue --scope=@fkui/vue-labs --scope=@fkui/cypress-split --scope=@fkui/skills build
             - name: Prettier
-              uses: Forsakringskassan/prettier-config@d518252f9420ddf6cd55d89e1059c8210b1b162a # v3.7.18
+              uses: Forsakringskassan/prettier-config@5bd42c6c9ecb10bc016ec39a3f81f5ebe3f2868d # v3.7.19
             - name: ESLint
               if: success() || failure()
               uses: Forsakringskassan/eslint-config@b277af82d0c2192648e86ef791ef078c816ff9de # v15.15.5
