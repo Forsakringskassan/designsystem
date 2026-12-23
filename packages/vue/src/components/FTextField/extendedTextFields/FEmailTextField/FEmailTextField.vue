@@ -101,6 +101,11 @@ export default defineComponent({
             return false;
         },
         onValidity({ detail }: CustomEvent<ValidityEvent>): void {
+            /* validity event can be triggered when unmounted, the slot must not be rendered then as the parent context may be gone */
+            if (!this.$refs.textField) {
+                return;
+            }
+
             this.showPasteErrorMessage = false;
             this.validityMode = detail.validityMode;
             const errorMessage = renderSlotText(this.$slots.default) ?? this.defaultText;
@@ -152,6 +157,7 @@ export default defineComponent({
     <div>
         <f-text-field
             :id
+            ref="textField"
             type="email"
             :maxlength="maxLength"
             v-bind="$attrs"

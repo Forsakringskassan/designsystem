@@ -390,6 +390,11 @@ export default defineComponent({
             }
         },
         triggerComponentValidityEvent(validityEvent: ValidityEvent) {
+            /* validity event can be triggered when unmounted, the slot must not be rendered then as the parent context may be gone */
+            if (!this.$refs.input) {
+                return;
+            }
+
             const errorMessage = renderSlotText(this.$slots.default, {}, { stripClasses: [] }) ?? this.defaultText;
             const element = this.$el.querySelector(`#${validityEvent.elementId}`);
             if (element) {
