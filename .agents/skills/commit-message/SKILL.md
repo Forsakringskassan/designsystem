@@ -56,6 +56,7 @@ fixes #1234
 
 ## Subject and body
 
+- Write the commit message in English, regardless of the language used in the conversation with the user.
 - The full header line (type, subject and issue reference) must be at most 100 characters, enforced by commitlint.
   Aim for 72 characters or less when possible, as recommended by the commit template.
 - Start the subject with a lowercase letter, use imperative mood, and don't end with a period (before the issue reference).
