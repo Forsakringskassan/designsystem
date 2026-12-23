@@ -11,6 +11,7 @@ import {
     FDatepickerFieldPageobject,
     IPopupPageObject,
 } from "../../cypress";
+import { colorSchemes } from "../../cypress/color-scheme";
 import FDatepickerField from "./FDatepickerField.vue";
 import FDatepickerFieldIconExample from "./examples/FDatepickerFieldIconExample.vue";
 
@@ -28,8 +29,6 @@ const VIEWPORT = {
 };
 
 const today = new Date(2022, 11, 24);
-
-const forcedColorModes = ["none", "dark", "light"] as const;
 
 /* eslint-disable-next-line unicorn/no-unnecessary-parameters -- dont want to use global variable */
 function setDate(date: Date): void {
@@ -180,7 +179,7 @@ describe("open calendar", () => {
         setDate(today);
         setViewport(VIEWPORT.MOBILE);
         cy.mount(FDatepickerField);
-        datepickerField.toggleCalendarButton().click();
+        datepickerField.toggleCalendarButton().realClick();
     });
 
     it("should exist", () => {
@@ -254,17 +253,17 @@ describe("open calendar with year selector enabled", () => {
     });
 
     it("should open year selector when pressing year selector button", () => {
-        datepickerField.toggleCalendarButton().click();
+        datepickerField.toggleCalendarButton().realClick();
         datepickerField.yearSelector().should("not.exist");
-        datepickerField.navYearSelectorButton().click();
+        datepickerField.navYearSelectorButton().realClick();
         datepickerField.yearSelector().should("exist");
     });
 
     it("should use current year if no date has been selected yet", () => {
         datepickerField.input().clear();
         datepickerField.input().blur();
-        datepickerField.toggleCalendarButton().click();
-        datepickerField.navYearSelectorButton().click();
+        datepickerField.toggleCalendarButton().realClick();
+        datepickerField.navYearSelectorButton().realClick();
         datepickerField.yearSelector().should("exist");
         datepickerField.highlightedYear().should("have.text", "2022");
     });
@@ -272,8 +271,8 @@ describe("open calendar with year selector enabled", () => {
     it("should use year from entered date", () => {
         datepickerField.input().type("2020-10-31");
         datepickerField.input().blur();
-        datepickerField.toggleCalendarButton().click();
-        datepickerField.navYearSelectorButton().click();
+        datepickerField.toggleCalendarButton().realClick();
+        datepickerField.navYearSelectorButton().realClick();
         datepickerField.yearSelector().should("exist");
         datepickerField.highlightedYear().should("have.text", "2020");
     });
@@ -281,34 +280,32 @@ describe("open calendar with year selector enabled", () => {
     it("should update value to selected year", () => {
         datepickerField.input().type("2020-10-31");
         datepickerField.input().blur();
-        datepickerField.toggleCalendarButton().click();
+        datepickerField.toggleCalendarButton().realClick();
         datepickerField
             .calendarCaption()
             .should("contain.text", "Oktober 2020");
-        datepickerField.navYearSelectorButton().click();
+        datepickerField.navYearSelectorButton().realClick();
         datepickerField.yearSelector().should("exist");
-        datepickerField.availableYears().eq(1).click();
+        datepickerField.availableYears().eq(1).realClick();
         datepickerField.yearSelector().should("not.exist");
         datepickerField
             .calendarCaption()
             .should("contain.text", "Oktober 2013");
-        datepickerField.dayButton("2013-10-10").click();
+        datepickerField.dayButton("2013-10-10").realClick();
         datepickerField.input().should("have.value", "2013-10-10");
     });
 
-    for (const mode of Object.values(forcedColorModes)) {
-        it(`should have approved design, ${mode} (visual)`, () => {
+    for (const colorScheme of colorSchemes) {
+        it(`should have approved design, ${colorScheme.description} (visual)`, () => {
             cy.viewport(500, 600);
-            if (mode !== "none") {
-                cy.prefersColorScheme(mode);
-                cy.forcedColors("active");
-            }
+            cy.prefersColorScheme(colorScheme.value);
+            cy.forcedColors(colorScheme.mode);
             datepickerField.input().type("2020-10-31");
             datepickerField.input().blur();
-            datepickerField.toggleCalendarButton().click();
+            datepickerField.toggleCalendarButton().realClick();
             datepickerField.calendarCaption().should("have.focus");
             cy.realPress("Tab");
-            cy.toMatchScreenshot();
+            cy.toMatchScreenshot({ baseDelay: 500 });
         });
     }
 });
@@ -321,9 +318,9 @@ describe("open calendar with year selector enabled and open", () => {
                 yearSelector: true,
             },
         });
-        datepickerField.toggleCalendarButton().click();
+        datepickerField.toggleCalendarButton().realClick();
         datepickerField.calendarCaption().should("have.focus");
-        datepickerField.navYearSelectorButton().click();
+        datepickerField.navYearSelectorButton().realClick();
         datepickerField.yearSelector().should("exist");
     });
 
@@ -363,7 +360,7 @@ describe("open calendar with year selector enabled and open", () => {
     });
 
     it("should close year selector when pressing year selector button", () => {
-        datepickerField.navYearSelectorButton().click();
+        datepickerField.navYearSelectorButton().realClick();
         datepickerField.yearSelector().should("not.exist");
     });
 
@@ -372,8 +369,8 @@ describe("open calendar with year selector enabled and open", () => {
         datepickerField.input().type(`2012-12-31`).blur();
 
         // Open year selector
-        datepickerField.toggleCalendarButton().click();
-        datepickerField.navYearSelectorButton().click();
+        datepickerField.toggleCalendarButton().realClick();
+        datepickerField.navYearSelectorButton().realClick();
         datepickerField.highlightedYear().should("contain.text", "2012");
 
         // Perform user input
@@ -386,8 +383,8 @@ describe("open calendar with year selector enabled and open", () => {
         datepickerField.input().type(`2032-01-01`).blur();
 
         // Open year selector
-        datepickerField.toggleCalendarButton().click();
-        datepickerField.navYearSelectorButton().click();
+        datepickerField.toggleCalendarButton().realClick();
+        datepickerField.navYearSelectorButton().realClick();
         datepickerField.highlightedYear().should("contain.text", "2032");
 
         // Perform user input
@@ -444,7 +441,7 @@ describe("open calendar with year selector enabled and open", () => {
     });
 
     it("should close year selector when pressing highlighted year", () => {
-        datepickerField.highlightedYear().click();
+        datepickerField.highlightedYear().realClick();
         datepickerField.navYearSelectorButton().should("have.focus");
         datepickerField.yearSelector().should("not.exist");
     });
@@ -495,7 +492,7 @@ describe("open calendar where only a centered overlay fits", () => {
     });
 
     it("should use fallback instead of overlapping the field", () => {
-        datepickerField.toggleCalendarButton().click();
+        datepickerField.toggleCalendarButton().realClick();
 
         popup.el().should("have.class", "popup--inline");
     });
@@ -506,8 +503,8 @@ describe("open calendar and go to previous month", () => {
         setDate(today);
         setViewport(VIEWPORT.MOBILE);
         cy.mount(FDatepickerField);
-        datepickerField.toggleCalendarButton().click();
-        datepickerField.navPrevButton().click();
+        datepickerField.toggleCalendarButton().realClick();
+        datepickerField.navPrevButton().realClick();
     });
 
     it("should set caption to previous month", () => {
@@ -526,8 +523,8 @@ describe("open calendar and go to next month", () => {
         setDate(today);
         setViewport(VIEWPORT.MOBILE);
         cy.mount(FDatepickerField);
-        datepickerField.toggleCalendarButton().click();
-        datepickerField.navNextButton().click();
+        datepickerField.toggleCalendarButton().realClick();
+        datepickerField.navNextButton().realClick();
     });
 
     it("should set caption to next month", () => {
@@ -546,7 +543,7 @@ describe("open calendar and focus on a day", () => {
         setDate(today);
         setViewport(VIEWPORT.MOBILE);
         cy.mount(FDatepickerField);
-        datepickerField.toggleCalendarButton().click();
+        datepickerField.toggleCalendarButton().realClick();
 
         // Wait for programmatic focus on caption before refocusing.
         datepickerField.calendarCaption().should("have.focus");
@@ -595,8 +592,8 @@ describe("open calendar and select day", () => {
         setDate(today);
         setViewport(VIEWPORT.MOBILE);
         cy.mount(FDatepickerField);
-        datepickerField.toggleCalendarButton().click();
-        datepickerField.dayButton("2022-12-23").click();
+        datepickerField.toggleCalendarButton().realClick();
+        datepickerField.dayButton("2022-12-23").realClick();
     });
 
     it("should set textfield value", () => {
@@ -623,8 +620,8 @@ describe("open calendar and click close button", () => {
         setDate(today);
         setViewport(VIEWPORT.MOBILE);
         cy.mount(FDatepickerField);
-        datepickerField.toggleCalendarButton().click();
-        datepickerField.closeCalendarButton().click();
+        datepickerField.toggleCalendarButton().realClick();
+        datepickerField.closeCalendarButton().realClick();
     });
 
     it("should close calendar, focus on toggle button and set it not expanded", () => {
@@ -641,7 +638,7 @@ describe("open calendar and press ESC", () => {
         setDate(today);
         setViewport(VIEWPORT.MOBILE);
         cy.mount(FDatepickerField);
-        datepickerField.toggleCalendarButton().click();
+        datepickerField.toggleCalendarButton().realClick();
         datepickerField.calendar().trigger("keyup", { key: "Escape" });
     });
 
@@ -689,7 +686,7 @@ describe("open calendar with low height", () => {
     });
 
     it("should show calendar inline", () => {
-        datepickerField.toggleCalendarButton().click();
+        datepickerField.toggleCalendarButton().realClick();
         datepickerField.popup().should("have.class", "popup--inline");
     });
 });
@@ -746,7 +743,7 @@ describe("required field", () => {
     });
 
     it("should show error message when submitted", () => {
-        cy.get("button[type='submit']").click();
+        cy.get("button[type='submit']").realClick();
         datepickerField.textFieldErrorMessage().should("exist");
     });
 });
@@ -759,7 +756,7 @@ describe("initial month set", () => {
             cy.mount(FDatepickerField, {
                 props: { initialMonth: FDate.fromIso("2020-02-01") },
             });
-            datepickerField.toggleCalendarButton().click();
+            datepickerField.toggleCalendarButton().realClick();
         });
 
         it("should show initial month", () => {
@@ -781,7 +778,7 @@ describe("initial month set and invalid date", () => {
                     modelValue: "asdf",
                 },
             });
-            datepickerField.toggleCalendarButton().click();
+            datepickerField.toggleCalendarButton().realClick();
         });
 
         it("should show initial month and not indicate any day is selected", () => {
@@ -806,7 +803,7 @@ describe("initial month set and invalid date format", () => {
                 },
             });
             datepickerField.input().type("2022-02-31");
-            datepickerField.toggleCalendarButton().click();
+            datepickerField.toggleCalendarButton().realClick();
         });
 
         it("should show initial month and not indicate any day is selected", () => {
@@ -873,8 +870,8 @@ describe("valid date", () => {
 
     describe("open calendar and navigate to prev month", () => {
         it("should have entry focus on day 1 if selected day is not within current month", () => {
-            datepickerField.toggleCalendarButton().click();
-            datepickerField.navPrevButton().click();
+            datepickerField.toggleCalendarButton().realClick();
+            datepickerField.navPrevButton().realClick();
             datepickerField.selectedDay().should("not.exist");
             datepickerField
                 .dayButton("2022-11-01")
@@ -934,7 +931,7 @@ describe("invalid date", () => {
 
     describe("open calendar", () => {
         beforeEach(() => {
-            datepickerField.toggleCalendarButton().click();
+            datepickerField.toggleCalendarButton().realClick();
         });
 
         it("should default show current month and not indicate any day is selected", () => {
@@ -966,7 +963,7 @@ describe("invalid date and initial month set", () => {
 
     describe("open calendar", () => {
         it("should show initial month and not indicate any day is selected", () => {
-            datepickerField.toggleCalendarButton().click();
+            datepickerField.toggleCalendarButton().realClick();
             datepickerField
                 .calendarCaption()
                 .should("contain.text", "April 2020");
@@ -989,7 +986,7 @@ describe("no highlight today", () => {
 
     describe("open calendar", () => {
         it("should not highlight today", () => {
-            datepickerField.toggleCalendarButton().click();
+            datepickerField.toggleCalendarButton().realClick();
             datepickerField.highlightedDay().should("not.exist");
         });
     });
@@ -1052,7 +1049,7 @@ describe("disabled days", () => {
 
     describe("open calendar", () => {
         it("should set disabled day sr-text", () => {
-            datepickerField.toggleCalendarButton().click();
+            datepickerField.toggleCalendarButton().realClick();
             datepickerField
                 .dayButton("2022-12-01")
                 .should(
@@ -1062,7 +1059,7 @@ describe("disabled days", () => {
         });
 
         it("should set corresponding days as disabled", () => {
-            datepickerField.toggleCalendarButton().click();
+            datepickerField.toggleCalendarButton().realClick();
             datepickerField.disabledDay("2022-12-01").should("exist");
             datepickerField.disabledDay("2022-12-13").should("exist");
         });
@@ -1070,8 +1067,8 @@ describe("disabled days", () => {
 
     describe("open calendar and select disabled day", () => {
         beforeEach(() => {
-            datepickerField.toggleCalendarButton().click();
-            datepickerField.dayButton("2022-12-01").click();
+            datepickerField.toggleCalendarButton().realClick();
+            datepickerField.dayButton("2022-12-01").realClick();
         });
 
         it("should set value and show error message but not close calendar", () => {
@@ -1111,7 +1108,7 @@ describe("disabled weekdays", () => {
 
     describe("open calendar", () => {
         it("should set corresponding days as disabled", () => {
-            datepickerField.toggleCalendarButton().click();
+            datepickerField.toggleCalendarButton().realClick();
             datepickerField.disabledDay("2022-12-05").should("not.exist"); // Monday
             datepickerField.disabledDay("2022-12-06").should("exist");
             datepickerField.disabledDay("2022-12-07").should("not.exist");
@@ -1151,14 +1148,14 @@ describe("mindate within month", () => {
         });
 
         it("should set corresponding days to disabled", () => {
-            datepickerField.toggleCalendarButton().click();
+            datepickerField.toggleCalendarButton().realClick();
             datepickerField.disabledDay("2022-12-09").should("exist");
             datepickerField.disabledDay("2022-12-10").should("not.exist");
             datepickerField.disabledDay("2022-12-11").should("not.exist");
         });
 
         it("should set prevmonth button to `aria-disabled`", () => {
-            datepickerField.toggleCalendarButton().click();
+            datepickerField.toggleCalendarButton().realClick();
             datepickerField
                 .navPrevButton()
                 .should("have.attr", "aria-disabled", "true");
@@ -1167,8 +1164,8 @@ describe("mindate within month", () => {
 
     describe("open calendar and click disabled prev month button", () => {
         beforeEach(() => {
-            datepickerField.toggleCalendarButton().click();
-            datepickerField.navPrevButton().click();
+            datepickerField.toggleCalendarButton().realClick();
+            datepickerField.navPrevButton().realClick();
         });
 
         it("should not navigate", () => {
@@ -1189,7 +1186,7 @@ describe("mindate within month", () => {
 
     describe("open calendar and navigate to prev month by pressing left arrow", () => {
         beforeEach(() => {
-            datepickerField.toggleCalendarButton().click();
+            datepickerField.toggleCalendarButton().realClick();
             datepickerField.dayButton("2022-12-01").focus();
             cy.focused().trigger("keydown", { code: "ArrowLeft" });
         });
@@ -1210,7 +1207,7 @@ describe("mindate within month", () => {
 
     describe("open calendar and navigate to prev month by pressing up arrow", () => {
         beforeEach(() => {
-            datepickerField.toggleCalendarButton().click();
+            datepickerField.toggleCalendarButton().realClick();
             datepickerField.dayButton("2022-12-04").focus();
             cy.focused().trigger("keydown", { code: "ArrowUp" });
         });
@@ -1259,7 +1256,7 @@ describe("maxdate within month", () => {
         });
 
         it("should set corresponding days to disabled", () => {
-            datepickerField.toggleCalendarButton().click();
+            datepickerField.toggleCalendarButton().realClick();
             datepickerField.calendar().should("be.visible");
             datepickerField.disabledDay("2022-12-23").should("not.exist");
             datepickerField.disabledDay("2022-12-24").should("exist");
@@ -1269,9 +1266,9 @@ describe("maxdate within month", () => {
 
     describe("open calendar and click disabled next month button", () => {
         beforeEach(() => {
-            datepickerField.toggleCalendarButton().click();
+            datepickerField.toggleCalendarButton().realClick();
             datepickerField.calendar().should("be.visible");
-            datepickerField.navNextButton().click();
+            datepickerField.navNextButton().realClick();
         });
 
         it("should not navigate", () => {
@@ -1292,7 +1289,7 @@ describe("maxdate within month", () => {
 
     describe("open calendar and navigate to next month by pressing right arrow", () => {
         beforeEach(() => {
-            datepickerField.toggleCalendarButton().click();
+            datepickerField.toggleCalendarButton().realClick();
             datepickerField.calendar().should("be.visible");
             datepickerField.dayButton("2022-12-31").focus();
             cy.focused().trigger("keydown", { code: "ArrowRight" });
@@ -1314,7 +1311,7 @@ describe("maxdate within month", () => {
 
     describe("open calendar and navigate to next month by pressing down arrow", () => {
         beforeEach(() => {
-            datepickerField.toggleCalendarButton().click();
+            datepickerField.toggleCalendarButton().realClick();
             datepickerField.dayButton("2022-12-28").focus();
             cy.focused().trigger("keydown", { code: "ArrowDown" });
         });
@@ -1383,7 +1380,7 @@ describe("popup-target", () => {
     });
 
     it("should not scroll to top when datepicker is clicked", () => {
-        datepickerField.toggleCalendarButton().click();
+        datepickerField.toggleCalendarButton().realClick();
         cy.window().its("scrollY").should("be.greaterThan", 0);
     });
 });
@@ -1414,15 +1411,16 @@ describe("density", () => {
 });
 
 describe("Visual", () => {
-    for (const mode of forcedColorModes) {
-        it(`should render correct styling for forced color mode '${mode}'`, () => {
-            cy.viewport(300, 200);
-            if (mode !== "none") {
-                cy.prefersColorScheme(mode);
-                cy.forcedColors("active");
-            }
+    beforeEach(() => {
+        cy.viewport(300, 200);
+    });
+
+    for (const colorScheme of colorSchemes) {
+        it(colorScheme.description, () => {
+            cy.prefersColorScheme(colorScheme.value);
+            cy.forcedColors(colorScheme.mode);
             cy.mount(FDatepickerFieldIconExample);
-            cy.toMatchScreenshot();
+            cy.toMatchScreenshot({ baseDelay: 500 });
         });
     }
 });
