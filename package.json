@@ -146,7 +146,7 @@
     "sass": "1.109.0",
     "typedoc": "0.28.20",
     "typescript": "npm:@typescript/typescript6@6.0.2",
-    "vite": "8.4.4",
+    "vite": "8.4.5",
     "vitest": "5.1.2",
     "vue": "3.5.48",
     "vue-tsc": "3.4.4"
