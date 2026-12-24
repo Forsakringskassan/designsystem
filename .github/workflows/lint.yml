@@ -56,7 +56,7 @@ jobs:
                   npm run build
                   npm run build:docs
             - name: npm-pkg-lint
-              uses: ext/npm-pkg-lint@b5918dbb74bd48b66dee17cb75746c61c1d5a67b # v5.6.11
+              uses: ext/npm-pkg-lint@6f8d5d566237d53bd705edb67f4383d3fe98c313 # v5.6.12
               with:
                   build: false
                   folders: packages/* docs
