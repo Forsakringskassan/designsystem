@@ -29,7 +29,7 @@ jobs:
                       @forsakringskassan/semantic-release-common@3 \
                       conventional-changelog-conventionalcommits@10
             - name: Pull Requst Changelog
-              uses: ext/pull-request-changelog@4807c1d09f8cbe6f54acc6ff2fd779fba164e980 # v1
+              uses: ext/pull-request-changelog@a55ab9f5e5eb6c1e31e41aa5707591cfad63b23d # v1
               with:
                   config: .github/pull-request-changelog/config.mjs
                   template-dir: .github/pull-request-changelog
