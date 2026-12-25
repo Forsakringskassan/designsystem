@@ -24,7 +24,7 @@
     "@fkui/theme-default": "7.2.0",
     "@fkui/vue": "7.2.0",
     "vue": "3.5.48",
-    "vue-router": "5.7.5"
+    "vue-router": "5.7.6"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "6.1.2",
