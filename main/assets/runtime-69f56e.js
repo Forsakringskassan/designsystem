@@ -182059,7 +182059,6 @@ var expand;
 var inflate;
 var hasConverged;
 var assign$2;
-var isDuplicate;
 var removeDuplicates;
 var markovClustering;
 var markovClustering$1;
@@ -182267,6 +182266,7 @@ var matches31;
 var matching;
 var Selector;
 var selfn;
+var ownEnumerableKeys;
 var elesfn$g;
 var cache;
 var elesfn$f;
@@ -183786,6 +183786,9 @@ var init_cytoscape_esm = __esm({
           return 1;
         };
         var _this$byGroup = this.byGroup(), nodes5 = _this$byGroup.nodes, edges3 = _this$byGroup.edges;
+        edges3 = edges3.filter(function(edge2) {
+          return nodes5.has(edge2.source()) && nodes5.has(edge2.target());
+        });
         var numNodes = nodes5.length;
         var forest = new Array(numNodes);
         var A6 = nodes5;
@@ -184430,14 +184433,13 @@ var init_cytoscape_esm = __esm({
       }
       var off = 0;
       for (var i4 = arr.length - 1; i4 >= 0; i4--) {
-        var v3 = arr[i4];
-        if (includeHoles) {
-          if (!isFinite(v3)) {
+        if (!isFinite(arr[i4])) {
+          if (includeHoles) {
             arr[i4] = -Infinity;
             off++;
+          } else {
+            arr.splice(i4, 1);
           }
-        } else {
-          arr.splice(i4, 1);
         }
       }
       if (sort3) {
@@ -184445,12 +184447,12 @@ var init_cytoscape_esm = __esm({
           return a3 - b11;
         });
       }
-      var len = arr.length;
-      var mid = Math.floor(len / 2);
+      var len = arr.length - off;
+      var mid = Math.floor(len / 2) + off;
       if (len % 2 !== 0) {
-        return arr[mid + 1 + off];
+        return arr[mid];
       } else {
-        return (arr[mid - 1 + off] + arr[mid + off]) / 2;
+        return (arr[mid - 1] + arr[mid]) / 2;
       }
     };
     _gcd = function gcd(a3, b11) {
@@ -185864,23 +185866,18 @@ var init_cytoscape_esm = __esm({
       }
       return clusters;
     };
-    isDuplicate = function isDuplicate2(c1, c22) {
-      for (var i4 = 0; i4 < c1.length; i4++) {
-        if (!c22[i4] || c1[i4].id() !== c22[i4].id()) {
+    removeDuplicates = function removeDuplicates2(clusters) {
+      var seen = new Set$1();
+      return clusters.filter(function(cluster) {
+        var key = JSON.stringify(cluster.map(function(node2) {
+          return node2.id();
+        }));
+        if (seen.has(key)) {
           return false;
         }
-      }
-      return true;
-    };
-    removeDuplicates = function removeDuplicates2(clusters) {
-      for (var i4 = 0; i4 < clusters.length; i4++) {
-        for (var j3 = 0; j3 < clusters.length; j3++) {
-          if (i4 != j3 && isDuplicate(clusters[i4], clusters[j3])) {
-            clusters.splice(j3, 1);
-          }
-        }
-      }
-      return clusters;
+        seen.add(key);
+        return true;
+      });
     };
     markovClustering = function markovClustering2(options2) {
       var nodes5 = this.nodes();
@@ -186117,6 +186114,7 @@ var init_cytoscape_esm = __esm({
         isStillMoving = false;
         for (var c4 = 0; c4 < opts.k; c4++) {
           var cluster = buildCluster(c4, nodes5, assignment);
+          clusters[c4] = cluster;
           if (cluster.length === 0) {
             continue;
           }
@@ -186136,11 +186134,12 @@ var init_cytoscape_esm = __esm({
             }
           }
           centroids[c4] = newCentroid;
-          clusters[c4] = cy.collection(cluster);
         }
         iterations2++;
       }
-      return clusters;
+      return Array.from(clusters, function(cluster2) {
+        return cy.collection(cluster2);
+      });
     };
     kMedoids = function kMedoids2(options2) {
       var cy = this.cy();
@@ -186175,6 +186174,7 @@ var init_cytoscape_esm = __esm({
         isStillMoving = false;
         for (var m3 = 0; m3 < medoids.length; m3++) {
           var cluster = buildCluster(m3, nodes5, assignment);
+          clusters[m3] = cluster;
           if (cluster.length === 0) {
             continue;
           }
@@ -186187,11 +186187,12 @@ var init_cytoscape_esm = __esm({
               isStillMoving = true;
             }
           }
-          clusters[m3] = cy.collection(cluster);
         }
         iterations2++;
       }
-      return clusters;
+      return Array.from(clusters, function(cluster2) {
+        return cy.collection(cluster2);
+      });
     };
     updateCentroids = function updateCentroids2(centroids, nodes5, U3, weight8, opts) {
       var numerator, denominator;
@@ -186571,8 +186572,9 @@ var init_cytoscape_esm = __esm({
       ]
     });
     setOptions4 = function setOptions5(options2) {
-      var dmp = options2.damping;
-      var pref = options2.preference;
+      var opts = defaults$9(options2);
+      var dmp = opts.damping;
+      var pref = opts.preference;
       if (!(0.5 <= dmp && dmp < 1)) {
         error("Damping must range on [0.5, 1).  Got: ".concat(dmp));
       }
@@ -186584,7 +186586,7 @@ var init_cytoscape_esm = __esm({
           return "'".concat(p3, "'");
         }).join(", "), "] or a number.  Got: ").concat(pref));
       }
-      return defaults$9(options2);
+      return opts;
     };
     getSimilarity2 = function getSimilarity3(type3, n1, n2, attributes) {
       var attr = function attr2(n3, i4) {
@@ -186632,8 +186634,8 @@ var init_cytoscape_esm = __esm({
             max10 = S4[i4 * n2 + e3];
           }
         }
-        if (index2 > 0) {
-          clusters.push(index2);
+        if (index2 >= 0) {
+          clusters[i4] = index2;
         }
       }
       for (var _ei = 0; _ei < exemplars.length; _ei++) {
@@ -186824,51 +186826,51 @@ var init_cytoscape_esm = __esm({
           return eles.has(e3.source()) && eles.has(e3.target());
         });
         if (directed) {
-          eles.forEach(function(ele) {
-            var id38 = ele.id();
-            if (ele.isNode()) {
-              var incoming2 = ele.incomers().edges().intersection(subgraphEdges);
-              var outgoing = ele.outgoers().edges().intersection(subgraphEdges);
+          eles.forEach(function(ele2) {
+            var id39 = ele2.id();
+            if (ele2.isNode()) {
+              var incoming2 = ele2.incomers().edges().intersection(subgraphEdges);
+              var outgoing = ele2.outgoers().edges().intersection(subgraphEdges);
               var ind = incoming2.length;
               var outd = outgoing.length;
               var d1 = ind - outd;
               var d22 = outd - ind;
               if (d1 == 1) {
                 if (oddIn) dflag = true;
-                else oddIn = id38;
+                else oddIn = id39;
               } else if (d22 == 1) {
                 if (oddOut) dflag = true;
-                else oddOut = id38;
+                else oddOut = id39;
               } else if (d22 > 1 || d1 > 1) {
                 dflag = true;
               }
-              nodes5[id38] = [];
+              nodes5[id39] = [];
               outgoing.forEach(function(e3) {
-                return nodes5[id38].push(e3.id());
+                return nodes5[id39].push(e3.id());
               });
             } else {
-              edges3[id38] = [void 0, ele.target().id()];
+              edges3[id39] = [void 0, ele2.target().id()];
             }
           });
         } else {
-          eles.forEach(function(ele) {
-            var id38 = ele.id();
-            if (ele.isNode()) {
-              var connected = ele.connectedEdges().intersection(subgraphEdges);
+          eles.forEach(function(ele2) {
+            var id39 = ele2.id();
+            if (ele2.isNode()) {
+              var connected = ele2.connectedEdges().intersection(subgraphEdges);
               var d4 = connected.length + connected.filter(function(e3) {
                 return e3.isLoop();
               }).length;
               if (d4 % 2) {
-                if (!oddIn) oddIn = id38;
-                else if (!oddOut) oddOut = id38;
+                if (!oddIn) oddIn = id39;
+                else if (!oddOut) oddOut = id39;
                 else dflag = true;
               }
-              nodes5[id38] = [];
+              nodes5[id39] = [];
               connected.forEach(function(e3) {
-                return nodes5[id38].push(e3.id());
+                return nodes5[id39].push(e3.id());
               });
             } else {
-              edges3[id38] = [ele.source().id(), ele.target().id()];
+              edges3[id39] = [ele2.source().id(), ele2.target().id()];
             }
           });
         }
@@ -186890,8 +186892,18 @@ var init_cytoscape_esm = __esm({
               startVertex = oddOut;
             }
           }
-        } else {
-          if (!startVertex) startVertex = eles[0].id();
+        } else if (!startVertex) {
+          for (var i4 = 0; i4 < eles.length; i4++) {
+            var ele = eles[i4];
+            if (!ele.isNode()) continue;
+            var id38 = ele.id();
+            if (nodes5[id38].length) {
+              startVertex = id38;
+              break;
+            }
+            if (!startVertex) startVertex = id38;
+          }
+          if (!startVertex) return result;
         }
         var walk = function walk2(v3) {
           var currentNode = v3;
@@ -186918,17 +186930,17 @@ var init_cytoscape_esm = __esm({
           return subtour2;
         };
         var trail = [];
-        var subtour = [];
-        subtour = walk(startVertex);
-        while (subtour.length != 1) {
-          if (nodes5[subtour[0]].length == 0) {
-            trail.unshift(eles.getElementById(subtour.shift()));
-            trail.unshift(eles.getElementById(subtour.shift()));
-          } else {
+        var subtour = walk(startVertex);
+        while (subtour.length) {
+          if (nodes5[subtour[0]].length) {
             subtour = walk(subtour.shift()).concat(subtour);
+          } else {
+            trail.unshift(eles.getElementById(subtour.shift()));
+            if (subtour.length) {
+              trail.unshift(eles.getElementById(subtour.shift()));
+            }
           }
         }
-        trail.unshift(eles.getElementById(subtour.shift()));
         for (var d3 in nodes5) {
           if (nodes5[d3].length) {
             return result;
@@ -188962,8 +188974,24 @@ var init_cytoscape_esm = __esm({
       }
     };
     selfn = Selector.prototype;
+    ownEnumerableKeys = function ownEnumerableKeys2(obj) {
+      var keys3 = Object.keys(obj);
+      if (Object.getOwnPropertySymbols != null) {
+        keys3 = keys3.concat(Object.getOwnPropertySymbols(obj).filter(function(sym) {
+          return Object.prototype.propertyIsEnumerable.call(obj, sym);
+        }));
+      }
+      return keys3;
+    };
     [parse$1, matching].forEach(function(p3) {
-      return extend2(selfn, p3);
+      return ownEnumerableKeys(p3).forEach(function(k4) {
+        return Object.defineProperty(selfn, k4, {
+          value: p3[k4],
+          writable: true,
+          enumerable: true,
+          configurable: true
+        });
+      });
     });
     selfn.text = function() {
       return this.inputText;
@@ -189081,13 +189109,13 @@ var init_cytoscape_esm = __esm({
     };
     elesfn$f = {
       parent: function parent(selector2) {
-        var parents3 = [];
-        if (this.length === 1) {
+        if (selector2 === void 0 && this.length === 1) {
           var parent4 = this[0]._private.parent;
           if (parent4) {
             return parent4;
           }
         }
+        var parents3 = [];
         for (var i4 = 0; i4 < this.length; i4++) {
           var ele = this[i4];
           var _parent = ele._private.parent;
@@ -189949,26 +189977,8 @@ var init_cytoscape_esm = __esm({
           var theta = isAutorotate ? prefixedProperty(_p.rstyle, "labelAngle", prefix) : rotation.pfValue;
           var cos4 = Math.cos(theta);
           var sin4 = Math.sin(theta);
-          var xo = (lx1 + lx2) / 2;
-          var yo = (ly1 + ly2) / 2;
-          if (!isEdge2) {
-            switch (labelHalign(halign.value)) {
-              case "left":
-                xo = lx2;
-                break;
-              case "right":
-                xo = lx1;
-                break;
-            }
-            switch (labelValign(valign.value)) {
-              case "top":
-                yo = ly2;
-                break;
-              case "bottom":
-                yo = ly1;
-                break;
-            }
-          }
+          var xo = labelX + marginX;
+          var yo = labelY + marginY;
           var rotate2 = function rotate3(x6, y6) {
             x6 = x6 - xo;
             y6 = y6 - yo;
@@ -190369,6 +190379,7 @@ var init_cytoscape_esm = __esm({
         this.edges().forEach(isDirty);
         this.nodes().forEach(isDirty);
         if (styleEnabled2) {
+          this.cleanStyle();
           this.recalculateRenderedStyle(useCache);
         }
         this.updateCompoundBounds(!useCache);
@@ -198047,8 +198058,8 @@ var init_cytoscape_esm = __esm({
       var minDist = maxNodeSize + options2.minNodeSpacing;
       if (!options2.avoidOverlap) {
         var firstLvlHasMulti = levels.length > 0 && levels[0].length > 1;
-        var maxR = Math.min(bb.w, bb.h) / 2 - minDist;
-        var rStep = maxR / (levels.length + firstLvlHasMulti ? 1 : 0);
+        var maxR = Math.max(0, Math.min(bb.w, bb.h) / 2 - minDist);
+        var rStep = maxR / (levels.length + (firstLvlHasMulti ? 1 : 0));
         minDist = Math.min(minDist, rStep);
       }
       var r2 = 0;
@@ -201803,8 +201814,9 @@ var init_cytoscape_esm = __esm({
               fn3(willDraw, elesToUpdate);
             }
           }
-          r2.recalculateRenderedStyle(elesToUpdate);
+          var toUpdate = elesToUpdate;
           elesToUpdate = cy.collection();
+          r2.recalculateRenderedStyle(toUpdate);
         }
       };
       r2.flushRenderedStyleQueue = function() {
@@ -207771,7 +207783,7 @@ var init_cytoscape_esm = __esm({
           if (!this.scratch) {
             var r2 = this.r, texSize = this.texSize, texRows = this.texRows, createTextureCanvas2 = this.createTextureCanvas;
             var texHeight = Math.floor(texSize / texRows);
-            this.scratch = createTextureCanvas2(r2, texSize, texHeight, "scratch");
+            this.scratch = createTextureCanvas2(r2, texSize, texHeight);
           }
           return this.scratch;
         }
@@ -208083,10 +208095,10 @@ var init_cytoscape_esm = __esm({
               context.beginPath();
               context.rect(0, 0, bb.w, bb.h);
               context.clip();
-              opts.drawElement(context, ele, bb, true, true);
+              opts.drawElement(context, ele, bb, true, false);
               context.restore();
             } else {
-              opts.drawElement(context, ele, bb, true, true);
+              opts.drawElement(context, ele, bb, true, false);
             }
             drawn = true;
           });
@@ -208342,13 +208354,13 @@ var init_cytoscape_esm = __esm({
         key: "_createShaderProgram",
         value: function _createShaderProgram(renderTarget) {
           var gl = this.gl;
-          var vertexShaderSource = "#version 300 es\n      precision highp float;\n\n      uniform mat3 uPanZoomMatrix;\n      uniform int  uAtlasSize;\n      \n      // instanced\n      in vec2 aPosition; // a vertex from the unit square\n      \n      in mat3 aTransform; // used to transform verticies, eg into a bounding box\n      in int aVertType; // the type of thing we are rendering\n\n      // the z-index that is output when using picking mode\n      in vec4 aIndex;\n      \n      // For textures\n      in int aAtlasId; // which shader unit/atlas to use\n      in vec4 aTex; // x/y/w/h of texture in atlas\n\n      // for edges\n      in vec4 aPointAPointB;\n      in vec4 aPointCPointD;\n      in vec2 aLineWidth; // also used for node border width\n\n      // simple shapes\n      in vec4 aCornerRadius; // for round-rectangle [top-right, bottom-right, top-left, bottom-left]\n      in vec4 aColor; // also used for edges\n      in vec4 aBorderColor; // aLineWidth is used for border width\n\n      // output values passed to the fragment shader\n      out vec2 vTexCoord;\n      out vec4 vColor;\n      out vec2 vPosition;\n      // flat values are not interpolated\n      flat out int vAtlasId; \n      flat out int vVertType;\n      flat out vec2 vTopRight;\n      flat out vec2 vBotLeft;\n      flat out vec4 vCornerRadius;\n      flat out vec4 vBorderColor;\n      flat out vec2 vBorderWidth;\n      flat out vec4 vIndex;\n      \n      void main(void) {\n        int vid = gl_VertexID;\n        vec2 position = aPosition; // TODO make this a vec3, simplifies some code below\n\n        if(aVertType == ".concat(TEXTURE, ") {\n          float texX = aTex.x; // texture coordinates\n          float texY = aTex.y;\n          float texW = aTex.z;\n          float texH = aTex.w;\n\n          if(vid == 1 || vid == 2 || vid == 4) {\n            texX += texW;\n          }\n          if(vid == 2 || vid == 4 || vid == 5) {\n            texY += texH;\n          }\n\n          float d = float(uAtlasSize);\n          vTexCoord = vec2(texX / d, texY / d); // tex coords must be between 0 and 1\n\n          gl_Position = vec4(uPanZoomMatrix * aTransform * vec3(position, 1.0), 1.0);\n        }\n        else if(aVertType == ").concat(RECTANGLE, " || aVertType == ").concat(ELLIPSE, " \n             || aVertType == ").concat(ROUND_RECTANGLE, " || aVertType == ").concat(BOTTOM_ROUND_RECTANGLE, ") { // simple shapes\n\n          // the bounding box is needed by the fragment shader\n          vBotLeft  = (aTransform * vec3(0, 0, 1)).xy; // flat\n          vTopRight = (aTransform * vec3(1, 1, 1)).xy; // flat\n          vPosition = (aTransform * vec3(position, 1)).xy; // will be interpolated\n\n          // calculations are done in the fragment shader, just pass these along\n          vColor = aColor;\n          vCornerRadius = aCornerRadius;\n          vBorderColor = aBorderColor;\n          vBorderWidth = aLineWidth;\n\n          gl_Position = vec4(uPanZoomMatrix * aTransform * vec3(position, 1.0), 1.0);\n        }\n        else if(aVertType == ").concat(EDGE_STRAIGHT, ") {\n          vec2 source = aPointAPointB.xy;\n          vec2 target = aPointAPointB.zw;\n\n          // adjust the geometry so that the line is centered on the edge\n          position.y = position.y - 0.5;\n\n          // stretch the unit square into a long skinny rectangle\n          vec2 xBasis = target - source;\n          vec2 yBasis = normalize(vec2(-xBasis.y, xBasis.x));\n          vec2 point = source + xBasis * position.x + yBasis * aLineWidth[0] * position.y;\n\n          gl_Position = vec4(uPanZoomMatrix * vec3(point, 1.0), 1.0);\n          vColor = aColor;\n        } \n        else if(aVertType == ").concat(EDGE_CURVE_SEGMENT, ") {\n          vec2 pointA = aPointAPointB.xy;\n          vec2 pointB = aPointAPointB.zw;\n          vec2 pointC = aPointCPointD.xy;\n          vec2 pointD = aPointCPointD.zw;\n\n          // adjust the geometry so that the line is centered on the edge\n          position.y = position.y - 0.5;\n\n          vec2 p0, p1, p2, pos;\n          if(position.x == 0.0) { // The left side of the unit square\n            p0 = pointA;\n            p1 = pointB;\n            p2 = pointC;\n            pos = position;\n          } else { // The right side of the unit square, use same approach but flip the geometry upside down\n            p0 = pointD;\n            p1 = pointC;\n            p2 = pointB;\n            pos = vec2(0.0, -position.y);\n          }\n\n          vec2 p01 = p1 - p0;\n          vec2 p12 = p2 - p1;\n          vec2 p21 = p1 - p2;\n\n          // Find the normal vector.\n          vec2 tangent = normalize(normalize(p12) + normalize(p01));\n          vec2 normal = vec2(-tangent.y, tangent.x);\n\n          // Find the vector perpendicular to p0 -> p1.\n          vec2 p01Norm = normalize(vec2(-p01.y, p01.x));\n\n          // Determine the bend direction.\n          float sigma = sign(dot(p01 + p21, normal));\n          float width = aLineWidth[0];\n\n          if(sign(pos.y) == -sigma) {\n            // This is an intersecting vertex. Adjust the position so that there's no overlap.\n            vec2 point = 0.5 * width * normal * -sigma / dot(normal, p01Norm);\n            gl_Position = vec4(uPanZoomMatrix * vec3(p1 + point, 1.0), 1.0);\n          } else {\n            // This is a non-intersecting vertex. Treat it like a mitre join.\n            vec2 point = 0.5 * width * normal * sigma * dot(normal, p01Norm);\n            gl_Position = vec4(uPanZoomMatrix * vec3(p1 + point, 1.0), 1.0);\n          }\n\n          vColor = aColor;\n        } \n        else if(aVertType == ").concat(EDGE_ARROW, " && vid < 3) {\n          // massage the first triangle into an edge arrow\n          if(vid == 0)\n            position = vec2(-0.15, -0.3);\n          if(vid == 1)\n            position = vec2(  0.0,  0.0);\n          if(vid == 2)\n            position = vec2( 0.15, -0.3);\n\n          gl_Position = vec4(uPanZoomMatrix * aTransform * vec3(position, 1.0), 1.0);\n          vColor = aColor;\n        }\n        else {\n          gl_Position = vec4(2.0, 0.0, 0.0, 1.0); // discard vertex by putting it outside webgl clip space\n        }\n\n        vAtlasId = aAtlasId;\n        vVertType = aVertType;\n        vIndex = aIndex;\n      }\n    ");
+          var vertexShaderSource = "#version 300 es\n      precision highp float;\n\n      uniform mat3 uPanZoomMatrix;\n      uniform int  uAtlasSize;\n      \n      // instanced\n      in vec2 aPosition; // a vertex from the unit square\n      \n      in mat3 aTransform; // used to transform verticies, eg into a bounding box\n      in int aVertType; // the type of thing we are rendering\n\n      // the z-index that is output when using picking mode\n      in vec4 aIndex;\n      \n      // For textures\n      in int aAtlasId; // which shader unit/atlas to use\n      in vec4 aTex; // x/y/w/h of texture in atlas\n\n      // for edges\n      in vec4 aPointAPointB;\n      in vec4 aPointCPointD;\n      in vec2 aLineWidth; // also used for node border width\n\n      // simple shapes\n      in vec4 aCornerRadius; // for round-rectangle [top-right, bottom-right, top-left, bottom-left]\n      in vec4 aColor; // also used for edges\n      in vec4 aBorderColor; // aLineWidth is used for border width\n\n      // output values passed to the fragment shader\n      out vec2 vTexCoord;\n      out vec4 vColor;\n      out vec2 vPosition;\n      // flat values are not interpolated\n      flat out int vAtlasId; \n      flat out int vVertType;\n      flat out vec2 vTopRight;\n      flat out vec2 vBotLeft;\n      flat out vec4 vCornerRadius;\n      flat out vec4 vBorderColor;\n      flat out vec2 vBorderWidth;\n      flat out vec4 vIndex;\n      \n      void main(void) {\n        int vid = gl_VertexID;\n        vec2 position = aPosition; // TODO make this a vec3, simplifies some code below\n\n        if(aVertType == ".concat(TEXTURE, ") {\n          float texX = aTex.x; // texture coordinates\n          float texY = aTex.y;\n          float texW = aTex.z;\n          float texH = aTex.w;\n\n          if(vid == 1 || vid == 2 || vid == 4) {\n            texX += texW;\n          }\n          if(vid == 2 || vid == 4 || vid == 5) {\n            texY += texH;\n          }\n\n          float d = float(uAtlasSize);\n          vTexCoord = vec2(texX / d, texY / d); // tex coords must be between 0 and 1\n\n          vColor = aColor; // alpha carries the element's live opacity (textures are drawn at opacity 1)\n\n          gl_Position = vec4(uPanZoomMatrix * aTransform * vec3(position, 1.0), 1.0);\n        }\n        else if(aVertType == ").concat(RECTANGLE, " || aVertType == ").concat(ELLIPSE, " \n             || aVertType == ").concat(ROUND_RECTANGLE, " || aVertType == ").concat(BOTTOM_ROUND_RECTANGLE, ") { // simple shapes\n\n          // the bounding box is needed by the fragment shader\n          vBotLeft  = (aTransform * vec3(0, 0, 1)).xy; // flat\n          vTopRight = (aTransform * vec3(1, 1, 1)).xy; // flat\n          vPosition = (aTransform * vec3(position, 1)).xy; // will be interpolated\n\n          // calculations are done in the fragment shader, just pass these along\n          vColor = aColor;\n          vCornerRadius = aCornerRadius;\n          vBorderColor = aBorderColor;\n          vBorderWidth = aLineWidth;\n\n          gl_Position = vec4(uPanZoomMatrix * aTransform * vec3(position, 1.0), 1.0);\n        }\n        else if(aVertType == ").concat(EDGE_STRAIGHT, ") {\n          vec2 source = aPointAPointB.xy;\n          vec2 target = aPointAPointB.zw;\n\n          // adjust the geometry so that the line is centered on the edge\n          position.y = position.y - 0.5;\n\n          // stretch the unit square into a long skinny rectangle\n          vec2 xBasis = target - source;\n          vec2 yBasis = normalize(vec2(-xBasis.y, xBasis.x));\n          vec2 point = source + xBasis * position.x + yBasis * aLineWidth[0] * position.y;\n\n          gl_Position = vec4(uPanZoomMatrix * vec3(point, 1.0), 1.0);\n          vColor = aColor;\n        } \n        else if(aVertType == ").concat(EDGE_CURVE_SEGMENT, ") {\n          vec2 pointA = aPointAPointB.xy;\n          vec2 pointB = aPointAPointB.zw;\n          vec2 pointC = aPointCPointD.xy;\n          vec2 pointD = aPointCPointD.zw;\n\n          // adjust the geometry so that the line is centered on the edge\n          position.y = position.y - 0.5;\n\n          vec2 p0, p1, p2, pos;\n          if(position.x == 0.0) { // The left side of the unit square\n            p0 = pointA;\n            p1 = pointB;\n            p2 = pointC;\n            pos = position;\n          } else { // The right side of the unit square, use same approach but flip the geometry upside down\n            p0 = pointD;\n            p1 = pointC;\n            p2 = pointB;\n            pos = vec2(0.0, -position.y);\n          }\n\n          vec2 p01 = p1 - p0;\n          vec2 p12 = p2 - p1;\n          vec2 p21 = p1 - p2;\n\n          // Find the normal vector.\n          vec2 tangent = normalize(normalize(p12) + normalize(p01));\n          vec2 normal = vec2(-tangent.y, tangent.x);\n\n          // Find the vector perpendicular to p0 -> p1.\n          vec2 p01Norm = normalize(vec2(-p01.y, p01.x));\n\n          // Determine the bend direction.\n          float sigma = sign(dot(p01 + p21, normal));\n          float width = aLineWidth[0];\n\n          if(sign(pos.y) == -sigma) {\n            // This is an intersecting vertex. Adjust the position so that there's no overlap.\n            vec2 point = 0.5 * width * normal * -sigma / dot(normal, p01Norm);\n            gl_Position = vec4(uPanZoomMatrix * vec3(p1 + point, 1.0), 1.0);\n          } else {\n            // This is a non-intersecting vertex. Treat it like a mitre join.\n            vec2 point = 0.5 * width * normal * sigma * dot(normal, p01Norm);\n            gl_Position = vec4(uPanZoomMatrix * vec3(p1 + point, 1.0), 1.0);\n          }\n\n          vColor = aColor;\n        } \n        else if(aVertType == ").concat(EDGE_ARROW, " && vid < 3) {\n          // massage the first triangle into an edge arrow\n          if(vid == 0)\n            position = vec2(-0.15, -0.3);\n          if(vid == 1)\n            position = vec2(  0.0,  0.0);\n          if(vid == 2)\n            position = vec2( 0.15, -0.3);\n\n          gl_Position = vec4(uPanZoomMatrix * aTransform * vec3(position, 1.0), 1.0);\n          vColor = aColor;\n        }\n        else {\n          gl_Position = vec4(2.0, 0.0, 0.0, 1.0); // discard vertex by putting it outside webgl clip space\n        }\n\n        vAtlasId = aAtlasId;\n        vVertType = aVertType;\n        vIndex = aIndex;\n      }\n    ");
           var idxs = this.batchManager.getIndexArray();
           var fragmentShaderSource = "#version 300 es\n      precision highp float;\n\n      // declare texture unit for each texture atlas in the batch\n      ".concat(idxs.map(function(i5) {
             return "uniform sampler2D uTexture".concat(i5, ";");
           }).join("\n	"), "\n\n      uniform vec4 uBGColor;\n      uniform float uZoom;\n\n      in vec2 vTexCoord;\n      in vec4 vColor;\n      in vec2 vPosition; // model coordinates\n\n      flat in int vAtlasId;\n      flat in vec4 vIndex;\n      flat in int vVertType;\n      flat in vec2 vTopRight;\n      flat in vec2 vBotLeft;\n      flat in vec4 vCornerRadius;\n      flat in vec4 vBorderColor;\n      flat in vec2 vBorderWidth;\n\n      out vec4 outColor;\n\n      ").concat(circleSD, "\n      ").concat(rectangleSD, "\n      ").concat(roundRectangleSD, "\n      ").concat(ellipseSD, "\n\n      vec4 blend(vec4 top, vec4 bot) { // blend colors with premultiplied alpha\n        return vec4( \n          top.rgb + (bot.rgb * (1.0 - top.a)),\n          top.a   + (bot.a   * (1.0 - top.a)) \n        );\n      }\n\n      vec4 distInterp(vec4 cA, vec4 cB, float d) { // interpolate color using Signed Distance\n        // scale to the zoom level so that borders don't look blurry when zoomed in\n        // note 1.5 is an aribitrary value chosen because it looks good\n        return mix(cA, cB, 1.0 - smoothstep(0.0, 1.5 / uZoom, abs(d))); \n      }\n\n      void main(void) {\n        if(vVertType == ").concat(TEXTURE, ") {\n          // look up the texel from the texture unit\n          ").concat(idxs.map(function(i5) {
             return "if(vAtlasId == ".concat(i5, ") outColor = texture(uTexture").concat(i5, ", vTexCoord);");
-          }).join("\n	else "), "\n        } \n        else if(vVertType == ").concat(EDGE_ARROW, ") {\n          // mimics how canvas renderer uses context.globalCompositeOperation = 'destination-out';\n          outColor = blend(vColor, uBGColor);\n          outColor.a = 1.0; // make opaque, masks out line under arrow\n        }\n        else if(vVertType == ").concat(RECTANGLE, " && vBorderWidth == vec2(0.0)) { // simple rectangle with no border\n          outColor = vColor; // unit square is already transformed to the rectangle, nothing else needs to be done\n        }\n        else if(vVertType == ").concat(RECTANGLE, " || vVertType == ").concat(ELLIPSE, " \n          || vVertType == ").concat(ROUND_RECTANGLE, " || vVertType == ").concat(BOTTOM_ROUND_RECTANGLE, ") { // use SDF\n\n          float outerBorder = vBorderWidth[0];\n          float innerBorder = vBorderWidth[1];\n          float borderPadding = outerBorder * 2.0;\n          float w = vTopRight.x - vBotLeft.x - borderPadding;\n          float h = vTopRight.y - vBotLeft.y - borderPadding;\n          vec2 b = vec2(w/2.0, h/2.0); // half width, half height\n          vec2 p = vPosition - vec2(vTopRight.x - b[0] - outerBorder, vTopRight.y - b[1] - outerBorder); // translate to center\n\n          float d; // signed distance\n          if(vVertType == ").concat(RECTANGLE, ") {\n            d = rectangleSD(p, b);\n          } else if(vVertType == ").concat(ELLIPSE, " && w == h) {\n            d = circleSD(p, b.x); // faster than ellipse\n          } else if(vVertType == ").concat(ELLIPSE, ") {\n            d = ellipseSD(p, b);\n          } else {\n            d = roundRectangleSD(p, b, vCornerRadius.wzyx);\n          }\n\n          // use the distance to interpolate a color to smooth the edges of the shape, doesn't need multisampling\n          // we must smooth colors inwards, because we can't change pixels outside the shape's bounding box\n          if(d > 0.0) {\n            if(d > outerBorder) {\n              discard;\n            } else {\n              outColor = distInterp(vBorderColor, vec4(0), d - outerBorder);\n            }\n          } else {\n            if(d > innerBorder) {\n              vec4 outerColor = outerBorder == 0.0 ? vec4(0) : vBorderColor;\n              vec4 innerBorderColor = blend(vBorderColor, vColor);\n              outColor = distInterp(innerBorderColor, outerColor, d);\n            } \n            else {\n              vec4 outerColor;\n              if(innerBorder == 0.0 && outerBorder == 0.0) {\n                outerColor = vec4(0);\n              } else if(innerBorder == 0.0) {\n                outerColor = vBorderColor;\n              } else {\n                outerColor = blend(vBorderColor, vColor);\n              }\n              outColor = distInterp(vColor, outerColor, d - innerBorder);\n            }\n          }\n        }\n        else {\n          outColor = vColor;\n        }\n\n        ").concat(renderTarget.picking ? "if(outColor.a == 0.0) discard;\n             else outColor = vIndex;" : "", "\n      }\n    ");
+          }).join("\n	else "), "\n          outColor *= vColor.a; // apply the element's live opacity (premultiplied alpha, so scale every channel)\n        }\n        else if(vVertType == ").concat(EDGE_ARROW, ") {\n          // mimics how canvas renderer uses context.globalCompositeOperation = 'destination-out';\n          outColor = blend(vColor, uBGColor);\n          outColor.a = 1.0; // make opaque, masks out line under arrow\n        }\n        else if(vVertType == ").concat(RECTANGLE, " && vBorderWidth == vec2(0.0)) { // simple rectangle with no border\n          outColor = vColor; // unit square is already transformed to the rectangle, nothing else needs to be done\n        }\n        else if(vVertType == ").concat(RECTANGLE, " || vVertType == ").concat(ELLIPSE, " \n          || vVertType == ").concat(ROUND_RECTANGLE, " || vVertType == ").concat(BOTTOM_ROUND_RECTANGLE, ") { // use SDF\n\n          float outerBorder = vBorderWidth[0];\n          float innerBorder = vBorderWidth[1];\n          float borderPadding = outerBorder * 2.0;\n          float w = vTopRight.x - vBotLeft.x - borderPadding;\n          float h = vTopRight.y - vBotLeft.y - borderPadding;\n          vec2 b = vec2(w/2.0, h/2.0); // half width, half height\n          vec2 p = vPosition - vec2(vTopRight.x - b[0] - outerBorder, vTopRight.y - b[1] - outerBorder); // translate to center\n\n          float d; // signed distance\n          if(vVertType == ").concat(RECTANGLE, ") {\n            d = rectangleSD(p, b);\n          } else if(vVertType == ").concat(ELLIPSE, " && w == h) {\n            d = circleSD(p, b.x); // faster than ellipse\n          } else if(vVertType == ").concat(ELLIPSE, ") {\n            d = ellipseSD(p, b);\n          } else {\n            d = roundRectangleSD(p, b, vCornerRadius.wzyx);\n          }\n\n          // use the distance to interpolate a color to smooth the edges of the shape, doesn't need multisampling\n          // we must smooth colors inwards, because we can't change pixels outside the shape's bounding box\n          if(d > 0.0) {\n            if(d > outerBorder) {\n              discard;\n            } else {\n              outColor = distInterp(vBorderColor, vec4(0), d - outerBorder);\n            }\n          } else {\n            if(d > innerBorder) {\n              vec4 outerColor = outerBorder == 0.0 ? vec4(0) : vBorderColor;\n              vec4 innerBorderColor = blend(vBorderColor, vColor);\n              outColor = distInterp(innerBorderColor, outerColor, d);\n            } \n            else {\n              vec4 outerColor;\n              if(innerBorder == 0.0 && outerBorder == 0.0) {\n                outerColor = vec4(0);\n              } else if(innerBorder == 0.0) {\n                outerColor = vBorderColor;\n              } else {\n                outerColor = blend(vBorderColor, vColor);\n              }\n              outColor = distInterp(vColor, outerColor, d - innerBorder);\n            }\n          }\n        }\n        else {\n          outColor = vColor;\n        }\n\n        ").concat(renderTarget.picking ? "if(outColor.a == 0.0) discard;\n             else outColor = vIndex;" : "", "\n      }\n    ");
           var program = createProgram(gl, vertexShaderSource, fragmentShaderSource);
           program.aPosition = gl.getAttribLocation(program, "aPosition");
           program.aIndex = gl.getAttribLocation(program, "aIndex");
@@ -208466,6 +208478,13 @@ var init_cytoscape_esm = __esm({
             }
           }
           var atlasInfoArray = atlasManager.getAtlasInfo(ele, type3);
+          var opacity = 1;
+          if (!this.renderTarget.picking) {
+            opacity = ele.effectiveOpacity();
+            if (type3 !== "node-body") {
+              opacity *= ele.pstyle("text-opacity").value;
+            }
+          }
           var _iterator = _createForOfIteratorHelper(atlasInfoArray), _step;
           try {
             for (_iterator.s(); !(_step = _iterator.n()).done; ) {
@@ -208489,6 +208508,11 @@ var init_cytoscape_esm = __esm({
                   texView[1] = tex.y;
                   texView[2] = tex.w;
                   texView[3] = tex.h;
+                  var colorView = this.colorBuffer.getView(instance2);
+                  colorView[0] = opacity;
+                  colorView[1] = opacity;
+                  colorView[2] = opacity;
+                  colorView[3] = opacity;
                   var matrixView = this.transformBuffer.getMatrixView(instance2);
                   this.setTransformMatrix(ele, matrixView, opts, atlasInfo, first4);
                   this.instanceCount++;
@@ -209287,7 +209311,9 @@ var init_cytoscape_esm = __esm({
       var ctrRect = this.findContainerClientCoords();
       var width3 = options2.full ? Math.ceil(bb.w) : ctrRect[2];
       var height2 = options2.full ? Math.ceil(bb.h) : ctrRect[3];
-      var specdMaxDims = number$12(options2.maxWidth) || number$12(options2.maxHeight);
+      var hasMaxWidth = number$12(options2.maxWidth);
+      var hasMaxHeight = number$12(options2.maxHeight);
+      var specdMaxDims = hasMaxWidth || hasMaxHeight;
       var pxRatio = this.getPixelRatio();
       var scale3 = 1;
       if (options2.scale !== void 0) {
@@ -209295,22 +209321,24 @@ var init_cytoscape_esm = __esm({
         height2 *= options2.scale;
         scale3 = options2.scale;
       } else if (specdMaxDims) {
-        var maxScaleW = Infinity;
-        var maxScaleH = Infinity;
-        if (number$12(options2.maxWidth)) {
-          maxScaleW = scale3 * options2.maxWidth / width3;
+        var scaleToWidth = hasMaxWidth && (!options2.full || width3 > 0);
+        var scaleToHeight = hasMaxHeight && (!options2.full || height2 > 0);
+        if (scaleToWidth || scaleToHeight) {
+          var maxScaleW = scaleToWidth ? options2.maxWidth / width3 : Infinity;
+          var maxScaleH = scaleToHeight ? options2.maxHeight / height2 : Infinity;
+          scale3 = Math.min(maxScaleW, maxScaleH);
+          width3 *= scale3;
+          height2 *= scale3;
         }
-        if (number$12(options2.maxHeight)) {
-          maxScaleH = scale3 * options2.maxHeight / height2;
-        }
-        scale3 = Math.min(maxScaleW, maxScaleH);
-        width3 *= scale3;
-        height2 *= scale3;
       }
       if (!specdMaxDims) {
         width3 *= pxRatio;
         height2 *= pxRatio;
         scale3 *= pxRatio;
+      }
+      if (options2.full && scale3 > 0 && Number.isFinite(scale3)) {
+        width3 = Math.max(1, width3);
+        height2 = Math.max(1, height2);
       }
       var buffCanvas = document.createElement("canvas");
       buffCanvas.width = width3;
@@ -209549,7 +209577,7 @@ var init_cytoscape_esm = __esm({
       }
       return style4;
     };
-    version2 = "3.35.0";
+    version2 = "3.35.1";
     cytoscape2 = function cytoscape3(options2) {
       if (options2 === void 0) {
         options2 = {};

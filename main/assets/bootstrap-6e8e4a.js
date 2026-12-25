@@ -134,7 +134,9 @@
     updateLayout();
     document.documentElement.classList.remove("loading");
     void document.fonts.ready.then(updateLayout);
-    new ResizeObserver(updateLayout).observe(document.body);
+    new ResizeObserver(() => {
+      requestAnimationFrame(updateLayout);
+    }).observe(document.body);
     window.addEventListener("docs:navigation", updateLayout);
   }
   function setup() {
