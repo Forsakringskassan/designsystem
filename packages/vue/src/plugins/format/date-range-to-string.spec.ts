@@ -47,7 +47,17 @@ describe("formatDateRange", () => {
             to: "2000-01-02",
             format: "human",
         };
-        expect(dateRangeToString(range)).toBe(`2 – 2${NBSP}januari${NBSP}2000`);
+        expect(dateRangeToString(range)).toBe(`2${NBSP}januari${NBSP}2000`);
+    });
+
+    it("should format single-day period in ISO format", () => {
+        expect.assertions(1);
+        const range: DateRange = {
+            from: "2000-01-02",
+            to: "2000-01-02",
+            format: "iso",
+        };
+        expect(dateRangeToString(range)).toBe("2000-01-02");
     });
 
     it("should return empty string for invalid dates", () => {
