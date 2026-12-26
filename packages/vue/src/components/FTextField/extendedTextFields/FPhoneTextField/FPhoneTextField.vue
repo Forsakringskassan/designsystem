@@ -77,6 +77,11 @@ export default defineComponent({
             this.$emit("update:modelValue", event);
         },
         onValidity({ detail }: CustomEvent<ValidityEvent>): void {
+            /* validity event can be triggered when unmounted, the slot must not be rendered then as the parent context may be gone */
+            if (!this.$refs.textField) {
+                return;
+            }
+
             this.validityMode = detail.validityMode;
             const errorMessage = renderSlotText(this.$slots.default) ?? this.defaultText;
             const element = this.$el.querySelector(`#${detail.elementId}`);
@@ -127,6 +132,7 @@ export default defineComponent({
     <div>
         <f-text-field
             :id
+            ref="textField"
             type="tel"
             :maxlength="maxLength"
             v-bind="$attrs"
