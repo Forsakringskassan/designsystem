@@ -13,4 +13,6 @@
 @mixin theme {
     @include palette.variables;
     @include tokens;
+
+    color-scheme: dark;
 }
