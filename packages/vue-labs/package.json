@@ -61,7 +61,7 @@
     "@fkui/theme-default": "7.2.0",
     "@fkui/vue": "7.2.0",
     "@forsakringskassan/docs-generator": "3.34.1",
-    "@forsakringskassan/vite-lib-config": "7.1.0",
+    "@forsakringskassan/vite-lib-config": "7.1.1",
     "@forsakringskassan/vitest-config-jsdom": "5.2.1",
     "@vue/test-utils": "2.6.0",
     "esbuild": "0.28.2",
