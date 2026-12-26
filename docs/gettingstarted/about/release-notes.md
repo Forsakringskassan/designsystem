@@ -76,7 +76,7 @@ Tabellen kan nu ta emot rader direkt från en vanlig Vue-ref, till exempel `cons
 Du behöver alltså inte längre använda `useDatasetRef()` för att visa data i en tabell.
 I samband med detta deprekerar vi `useDatasetRef()`.
 
-{@link code Läs mer och se exempel på hur du kan definiera rader här.}
+{@link FTable Läs mer och se exempel på hur du kan definiera rader här.}
 
 ## Version v6.62.0
 
