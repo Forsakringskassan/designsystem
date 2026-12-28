@@ -245,8 +245,7 @@ var require_environment_v8_version = /* @__PURE__ */ __commonJSMin(((exports, mo
   var Deno2 = globalThis2.Deno;
   var versions = process && process.versions || Deno2 && Deno2.version;
   var v8 = versions && ENVIRONMENT !== "BUN" && versions.v8;
-  var match;
-  var version;
+  var match, version;
   if (v8) {
     match = v8.split(".");
     version = match[0] > 0 && match[0] < 4 ? 1 : +(match[0] + match[1]);
@@ -570,9 +569,7 @@ var require_internal_state = /* @__PURE__ */ __commonJSMin(((exports, module) =>
   var OBJECT_ALREADY_INITIALIZED = "Object already initialized";
   var TypeError2 = globalThis2.TypeError;
   var WeakMap2 = globalThis2.WeakMap;
-  var set;
-  var get;
-  var has;
+  var set, get, has;
   var enforce = function(it) {
     return has(it) ? get(it) : set(it, {});
   };
@@ -1069,7 +1066,7 @@ var require_add_to_unscopables = /* @__PURE__ */ __commonJSMin(((exports, module
     defineProperty(ArrayPrototype[UNSCOPABLES], key, UNSCOPABLE);
   };
 }));
-(/* @__PURE__ */ __commonJSMin((() => {
+var require_es_array_includes = /* @__PURE__ */ __commonJSMin((() => {
   var $ = require_export();
   var $includes = require_array_includes().includes;
   var fails = require_fails();
@@ -1086,7 +1083,144 @@ var require_add_to_unscopables = /* @__PURE__ */ __commonJSMin(((exports, module
     return $includes(this, el, arguments.length > 1 ? arguments[1] : void 0);
   } });
   addToUnscopables("includes");
-})))();
+}));
+var require_es_array_to_reversed = /* @__PURE__ */ __commonJSMin((() => {
+  var $ = require_export();
+  var lengthOfArrayLike = require_length_of_array_like();
+  var toIndexedObject = require_to_indexed_object();
+  var createProperty = require_create_property();
+  var addToUnscopables = require_add_to_unscopables();
+  var $Array = Array;
+  $({
+    target: "Array",
+    proto: true
+  }, { toReversed: function toReversed() {
+    var O = toIndexedObject(this);
+    var len = lengthOfArrayLike(O);
+    var A = new $Array(len);
+    var k = 0;
+    for (; k < len; k++) createProperty(A, k, O[len - k - 1]);
+    return A;
+  } });
+  addToUnscopables("toReversed");
+}));
+var require_es_iterator_every = /* @__PURE__ */ __commonJSMin((() => {
+  var $ = require_export();
+  var call = require_function_call();
+  var iterate = require_iterate();
+  var aCallable = require_a_callable();
+  var anObject = require_an_object();
+  var getIteratorDirect = require_get_iterator_direct();
+  var iteratorClose = require_iterator_close();
+  var everyWithoutClosingOnEarlyError = require_iterator_helper_without_closing_on_early_error()("every", TypeError);
+  $({
+    target: "Iterator",
+    proto: true,
+    real: true,
+    forced: everyWithoutClosingOnEarlyError
+  }, { every: function every(predicate) {
+    anObject(this);
+    try {
+      aCallable(predicate);
+    } catch (error2) {
+      iteratorClose(this, "throw", error2);
+    }
+    if (everyWithoutClosingOnEarlyError) return call(everyWithoutClosingOnEarlyError, this, predicate);
+    var record = getIteratorDirect(this);
+    var counter = 0;
+    return !iterate(record, function(value, stop) {
+      if (!predicate(value, counter++)) return stop();
+    }, {
+      IS_RECORD: true,
+      INTERRUPTED: true
+    }).stopped;
+  } });
+}));
+var require_es_iterator_filter = /* @__PURE__ */ __commonJSMin((() => {
+  var $ = require_export();
+  var call = require_function_call();
+  var aCallable = require_a_callable();
+  var anObject = require_an_object();
+  var getIteratorDirect = require_get_iterator_direct();
+  var createIteratorProxy = require_iterator_create_proxy();
+  var callWithSafeIterationClosing = require_call_with_safe_iteration_closing();
+  var IS_PURE = require_is_pure();
+  var iteratorClose = require_iterator_close();
+  var iteratorHelperThrowsOnInvalidIterator = require_iterator_helper_throws_on_invalid_iterator();
+  var iteratorHelperWithoutClosingOnEarlyError = require_iterator_helper_without_closing_on_early_error();
+  var FILTER_WITHOUT_THROWING_ON_INVALID_ITERATOR = !IS_PURE && !iteratorHelperThrowsOnInvalidIterator("filter", function() {
+  });
+  var filterWithoutClosingOnEarlyError = !IS_PURE && !FILTER_WITHOUT_THROWING_ON_INVALID_ITERATOR && iteratorHelperWithoutClosingOnEarlyError("filter", TypeError);
+  var FORCED = IS_PURE || FILTER_WITHOUT_THROWING_ON_INVALID_ITERATOR || filterWithoutClosingOnEarlyError;
+  var IteratorProxy = createIteratorProxy(function() {
+    var iterator = this.iterator;
+    var predicate = this.predicate;
+    var next = this.next;
+    var result, done, value;
+    while (true) {
+      result = anObject(call(next, iterator));
+      done = this.done = !!result.done;
+      if (done) return;
+      value = result.value;
+      if (callWithSafeIterationClosing(iterator, predicate, [value, this.counter++], true)) return value;
+    }
+  });
+  $({
+    target: "Iterator",
+    proto: true,
+    real: true,
+    forced: FORCED
+  }, { filter: function filter2(predicate) {
+    anObject(this);
+    try {
+      aCallable(predicate);
+    } catch (error2) {
+      iteratorClose(this, "throw", error2);
+    }
+    if (filterWithoutClosingOnEarlyError) return call(filterWithoutClosingOnEarlyError, this, predicate);
+    return new IteratorProxy(getIteratorDirect(this), { predicate });
+  } });
+}));
+var require_environment_is_cloudflare_or_gas = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+  var ENVIRONMENT = require_environment();
+  module.exports = ENVIRONMENT === "CLOUDFLARE" || ENVIRONMENT === "GAS";
+}));
+var require_es_array_to_sorted = /* @__PURE__ */ __commonJSMin((() => {
+  var $ = require_export();
+  var call = require_function_call();
+  var aCallable = require_a_callable();
+  var isArray = require_is_array();
+  var isCallable = require_is_callable();
+  var toIndexedObject = require_to_indexed_object();
+  var lengthOfArrayLike = require_length_of_array_like();
+  var createProperty = require_create_property();
+  var getBuiltInPrototypeMethod = require_get_built_in_prototype_method();
+  var addToUnscopables = require_add_to_unscopables();
+  var IS_CLOUDFLARE_OR_GAS = require_environment_is_cloudflare_or_gas();
+  var V8_VERSION = require_environment_v8_version();
+  var $Array = Array;
+  var nativeToSorted = $Array.prototype.toSorted;
+  var sort2 = getBuiltInPrototypeMethod("Array", "sort");
+  var FORCED = (V8_VERSION ? V8_VERSION >= 106 : IS_CLOUDFLARE_OR_GAS) && isCallable(nativeToSorted);
+  $({
+    target: "Array",
+    proto: true,
+    forced: FORCED
+  }, { toSorted: function toSorted(compareFn) {
+    if (compareFn !== void 0) aCallable(compareFn);
+    var O = toIndexedObject(this);
+    var length = lengthOfArrayLike(O);
+    if (length === 0) return [];
+    if (length === 1) return [O[0]];
+    if (FORCED && isArray(O)) return call(nativeToSorted, O, compareFn);
+    var A = new $Array(length);
+    var index = 0;
+    for (; index < length; index++) createProperty(A, index, O[index]);
+    return call(sort2, A, compareFn);
+  } });
+  addToUnscopables("toSorted");
+}));
+require_es_array_includes();
 var statuses = [
   "default",
   "warning",
@@ -2103,11 +2237,7 @@ var require__listCacheSet = /* @__PURE__ */ __commonJSMin(((exports, module) => 
   module.exports = listCacheSet;
 }));
 var require__ListCache = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-  var listCacheClear = require__listCacheClear();
-  var listCacheDelete = require__listCacheDelete();
-  var listCacheGet = require__listCacheGet();
-  var listCacheHas = require__listCacheHas();
-  var listCacheSet = require__listCacheSet();
+  var listCacheClear = require__listCacheClear(), listCacheDelete = require__listCacheDelete(), listCacheGet = require__listCacheGet(), listCacheHas = require__listCacheHas(), listCacheSet = require__listCacheSet();
   function ListCache(entries) {
     var index = -1, length = entries == null ? 0 : entries.length;
     this.clear();
@@ -2192,11 +2322,8 @@ var require__objectToString = /* @__PURE__ */ __commonJSMin(((exports, module) =
   module.exports = objectToString;
 }));
 var require__baseGetTag = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-  var Symbol2 = require__Symbol();
-  var getRawTag = require__getRawTag();
-  var objectToString = require__objectToString();
-  var nullTag = "[object Null]";
-  var undefinedTag = "[object Undefined]";
+  var Symbol2 = require__Symbol(), getRawTag = require__getRawTag(), objectToString = require__objectToString();
+  var nullTag = "[object Null]", undefinedTag = "[object Undefined]";
   var symToStringTag = Symbol2 ? Symbol2.toStringTag : void 0;
   function baseGetTag(value) {
     if (value == null) return value === void 0 ? undefinedTag : nullTag;
@@ -2212,12 +2339,8 @@ var require_isObject = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   module.exports = isObject2;
 }));
 var require_isFunction = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-  var baseGetTag = require__baseGetTag();
-  var isObject2 = require_isObject();
-  var asyncTag = "[object AsyncFunction]";
-  var funcTag = "[object Function]";
-  var genTag = "[object GeneratorFunction]";
-  var proxyTag = "[object Proxy]";
+  var baseGetTag = require__baseGetTag(), isObject2 = require_isObject();
+  var asyncTag = "[object AsyncFunction]", funcTag = "[object Function]", genTag = "[object GeneratorFunction]", proxyTag = "[object Proxy]";
   function isFunction(value) {
     if (!isObject2(value)) return false;
     var tag = baseGetTag(value);
@@ -2257,14 +2380,10 @@ var require__toSource = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   module.exports = toSource;
 }));
 var require__baseIsNative = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-  var isFunction = require_isFunction();
-  var isMasked = require__isMasked();
-  var isObject2 = require_isObject();
-  var toSource = require__toSource();
+  var isFunction = require_isFunction(), isMasked = require__isMasked(), isObject2 = require_isObject(), toSource = require__toSource();
   var reRegExpChar = /[\\^$.*+?()[\]{}|]/g;
   var reIsHostCtor = /^\[object .+?Constructor\]$/;
-  var funcProto = Function.prototype;
-  var objectProto = Object.prototype;
+  var funcProto = Function.prototype, objectProto = Object.prototype;
   var funcToString = funcProto.toString;
   var hasOwnProperty = objectProto.hasOwnProperty;
   var reIsNative = RegExp("^" + funcToString.call(hasOwnProperty).replace(reRegExpChar, "\\$&").replace(/hasOwnProperty|(function).*?(?=\\\()| for .+?(?=\\\])/g, "$1.*?") + "$");
@@ -2281,8 +2400,7 @@ var require__getValue = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   module.exports = getValue;
 }));
 var require__getNative = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-  var baseIsNative = require__baseIsNative();
-  var getValue = require__getValue();
+  var baseIsNative = require__baseIsNative(), getValue = require__getValue();
   function getNative(object, key) {
     var value = getValue(object, key);
     return baseIsNative(value) ? value : void 0;
@@ -2346,11 +2464,7 @@ var require__hashSet = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   module.exports = hashSet;
 }));
 var require__Hash = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-  var hashClear = require__hashClear();
-  var hashDelete = require__hashDelete();
-  var hashGet = require__hashGet();
-  var hashHas = require__hashHas();
-  var hashSet = require__hashSet();
+  var hashClear = require__hashClear(), hashDelete = require__hashDelete(), hashGet = require__hashGet(), hashHas = require__hashHas(), hashSet = require__hashSet();
   function Hash(entries) {
     var index = -1, length = entries == null ? 0 : entries.length;
     this.clear();
@@ -2367,9 +2481,7 @@ var require__Hash = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   module.exports = Hash;
 }));
 var require__mapCacheClear = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-  var Hash = require__Hash();
-  var ListCache = require__ListCache();
-  var Map2 = require__Map();
+  var Hash = require__Hash(), ListCache = require__ListCache(), Map2 = require__Map();
   function mapCacheClear() {
     this.size = 0;
     this.__data__ = {
@@ -2442,9 +2554,7 @@ var require_iterators_core = /* @__PURE__ */ __commonJSMin(((exports, module) =>
   var IS_PURE = require_is_pure();
   var ITERATOR = wellKnownSymbol("iterator");
   var BUGGY_SAFARI_ITERATORS = false;
-  var IteratorPrototype;
-  var PrototypeOfArrayIteratorPrototype;
-  var arrayIterator;
+  var IteratorPrototype, PrototypeOfArrayIteratorPrototype, arrayIterator;
   if ([].keys) {
     arrayIterator = [].keys();
     if (!("next" in arrayIterator)) BUGGY_SAFARI_ITERATORS = true;
@@ -2793,11 +2903,7 @@ var require__mapCacheSet = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   module.exports = mapCacheSet;
 }));
 var require__MapCache = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-  var mapCacheClear = require__mapCacheClear();
-  var mapCacheDelete = require__mapCacheDelete();
-  var mapCacheGet = require__mapCacheGet();
-  var mapCacheHas = require__mapCacheHas();
-  var mapCacheSet = require__mapCacheSet();
+  var mapCacheClear = require__mapCacheClear(), mapCacheDelete = require__mapCacheDelete(), mapCacheGet = require__mapCacheGet(), mapCacheHas = require__mapCacheHas(), mapCacheSet = require__mapCacheSet();
   function MapCache(entries) {
     var index = -1, length = entries == null ? 0 : entries.length;
     this.clear();
@@ -2815,15 +2921,12 @@ var require__MapCache = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 var require__stackSet = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   require_es_array_push();
-  var ListCache = require__ListCache();
-  var Map2 = require__Map();
-  var MapCache = require__MapCache();
-  var LARGE_ARRAY_SIZE = 200;
+  var ListCache = require__ListCache(), Map2 = require__Map(), MapCache = require__MapCache();
   function stackSet(key, value) {
     var data = this.__data__;
     if (data instanceof ListCache) {
       var pairs = data.__data__;
-      if (!Map2 || pairs.length < LARGE_ARRAY_SIZE - 1) {
+      if (!Map2 || pairs.length < 199) {
         pairs.push([key, value]);
         this.size = ++data.size;
         return this;
@@ -2837,12 +2940,7 @@ var require__stackSet = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   module.exports = stackSet;
 }));
 var require__Stack = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-  var ListCache = require__ListCache();
-  var stackClear = require__stackClear();
-  var stackDelete = require__stackDelete();
-  var stackGet = require__stackGet();
-  var stackHas = require__stackHas();
-  var stackSet = require__stackSet();
+  var ListCache = require__ListCache(), stackClear = require__stackClear(), stackDelete = require__stackDelete(), stackGet = require__stackGet(), stackHas = require__stackHas(), stackSet = require__stackSet();
   function Stack(entries) {
     var data = this.__data__ = new ListCache(entries);
     this.size = data.size;
@@ -2870,9 +2968,7 @@ var require__setCacheHas = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 var require__SetCache = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   require_es_array_push();
-  var MapCache = require__MapCache();
-  var setCacheAdd = require__setCacheAdd();
-  var setCacheHas = require__setCacheHas();
+  var MapCache = require__MapCache(), setCacheAdd = require__setCacheAdd(), setCacheHas = require__setCacheHas();
   function SetCache(values) {
     var index = -1, length = values == null ? 0 : values.length;
     this.__data__ = new MapCache();
@@ -2898,11 +2994,8 @@ var require__cacheHas = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 var require__equalArrays = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   require_es_array_push();
-  var SetCache = require__SetCache();
-  var arraySome = require__arraySome();
-  var cacheHas = require__cacheHas();
-  var COMPARE_PARTIAL_FLAG = 1;
-  var COMPARE_UNORDERED_FLAG = 2;
+  var SetCache = require__SetCache(), arraySome = require__arraySome(), cacheHas = require__cacheHas();
+  var COMPARE_PARTIAL_FLAG = 1, COMPARE_UNORDERED_FLAG = 2;
   function equalArrays(array, other, bitmask, customizer, equalFunc, stack) {
     var isPartial = bitmask & COMPARE_PARTIAL_FLAG, arrLength = array.length, othLength = other.length;
     if (arrLength != othLength && !(isPartial && othLength > arrLength)) return false;
@@ -3122,27 +3215,11 @@ var require__setToArray = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   module.exports = setToArray;
 }));
 var require__equalByTag = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-  var Symbol2 = require__Symbol();
-  var Uint8Array2 = require__Uint8Array();
-  var eq = require_eq();
-  var equalArrays = require__equalArrays();
-  var mapToArray = require__mapToArray();
-  var setToArray = require__setToArray();
-  var COMPARE_PARTIAL_FLAG = 1;
-  var COMPARE_UNORDERED_FLAG = 2;
-  var boolTag = "[object Boolean]";
-  var dateTag = "[object Date]";
-  var errorTag = "[object Error]";
-  var mapTag = "[object Map]";
-  var numberTag = "[object Number]";
-  var regexpTag = "[object RegExp]";
-  var setTag = "[object Set]";
-  var stringTag = "[object String]";
-  var symbolTag = "[object Symbol]";
-  var arrayBufferTag = "[object ArrayBuffer]";
-  var dataViewTag = "[object DataView]";
-  var symbolProto = Symbol2 ? Symbol2.prototype : void 0;
-  var symbolValueOf = symbolProto ? symbolProto.valueOf : void 0;
+  var Symbol2 = require__Symbol(), Uint8Array2 = require__Uint8Array(), eq = require_eq(), equalArrays = require__equalArrays(), mapToArray = require__mapToArray(), setToArray = require__setToArray();
+  var COMPARE_PARTIAL_FLAG = 1, COMPARE_UNORDERED_FLAG = 2;
+  var boolTag = "[object Boolean]", dateTag = "[object Date]", errorTag = "[object Error]", mapTag = "[object Map]", numberTag = "[object Number]", regexpTag = "[object RegExp]", setTag = "[object Set]", stringTag = "[object String]", symbolTag = "[object Symbol]";
+  var arrayBufferTag = "[object ArrayBuffer]", dataViewTag = "[object DataView]";
+  var symbolProto = Symbol2 ? Symbol2.prototype : void 0, symbolValueOf = symbolProto ? symbolProto.valueOf : void 0;
   function equalByTag(object, other, tag, bitmask, customizer, equalFunc, stack) {
     switch (tag) {
       case dataViewTag:
@@ -3193,8 +3270,7 @@ var require_isArray = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   module.exports = Array.isArray;
 }));
 var require__baseGetAllKeys = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-  var arrayPush = require__arrayPush();
-  var isArray = require_isArray();
+  var arrayPush = require__arrayPush(), isArray = require_isArray();
   function baseGetAllKeys(object, keysFunc, symbolsFunc) {
     var result = keysFunc(object);
     return isArray(object) ? result : arrayPush(result, symbolsFunc(object));
@@ -3219,8 +3295,7 @@ var require_stubArray = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   module.exports = stubArray;
 }));
 var require__getSymbols = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-  var arrayFilter = require__arrayFilter();
-  var stubArray = require_stubArray();
+  var arrayFilter = require__arrayFilter(), stubArray = require_stubArray();
   var propertyIsEnumerable = Object.prototype.propertyIsEnumerable;
   var nativeGetSymbols = Object.getOwnPropertySymbols;
   module.exports = !nativeGetSymbols ? stubArray : function(object) {
@@ -3246,8 +3321,7 @@ var require_isObjectLike = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   module.exports = isObjectLike;
 }));
 var require__baseIsArguments = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-  var baseGetTag = require__baseGetTag();
-  var isObjectLike = require_isObjectLike();
+  var baseGetTag = require__baseGetTag(), isObjectLike = require_isObjectLike();
   var argsTag = "[object Arguments]";
   function baseIsArguments(value) {
     return isObjectLike(value) && baseGetTag(value) == argsTag;
@@ -3255,8 +3329,7 @@ var require__baseIsArguments = /* @__PURE__ */ __commonJSMin(((exports, module) 
   module.exports = baseIsArguments;
 }));
 var require_isArguments = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-  var baseIsArguments = require__baseIsArguments();
-  var isObjectLike = require_isObjectLike();
+  var baseIsArguments = require__baseIsArguments(), isObjectLike = require_isObjectLike();
   var objectProto = Object.prototype;
   var hasOwnProperty = objectProto.hasOwnProperty;
   var propertyIsEnumerable = objectProto.propertyIsEnumerable;
@@ -3273,8 +3346,7 @@ var require_stubFalse = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   module.exports = stubFalse;
 }));
 var require_isBuffer = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-  var root = require__root();
-  var stubFalse = require_stubFalse();
+  var root = require__root(), stubFalse = require_stubFalse();
   var freeExports = typeof exports == "object" && exports && !exports.nodeType && exports;
   var freeModule = freeExports && typeof module == "object" && module && !module.nodeType && module;
   var Buffer = freeModule && freeModule.exports === freeExports ? root.Buffer : void 0;
@@ -3298,33 +3370,9 @@ var require_isLength = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   module.exports = isLength;
 }));
 var require__baseIsTypedArray = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-  var baseGetTag = require__baseGetTag();
-  var isLength = require_isLength();
-  var isObjectLike = require_isObjectLike();
-  var argsTag = "[object Arguments]";
-  var arrayTag = "[object Array]";
-  var boolTag = "[object Boolean]";
-  var dateTag = "[object Date]";
-  var errorTag = "[object Error]";
-  var funcTag = "[object Function]";
-  var mapTag = "[object Map]";
-  var numberTag = "[object Number]";
-  var objectTag = "[object Object]";
-  var regexpTag = "[object RegExp]";
-  var setTag = "[object Set]";
-  var stringTag = "[object String]";
-  var weakMapTag = "[object WeakMap]";
-  var arrayBufferTag = "[object ArrayBuffer]";
-  var dataViewTag = "[object DataView]";
-  var float32Tag = "[object Float32Array]";
-  var float64Tag = "[object Float64Array]";
-  var int8Tag = "[object Int8Array]";
-  var int16Tag = "[object Int16Array]";
-  var int32Tag = "[object Int32Array]";
-  var uint8Tag = "[object Uint8Array]";
-  var uint8ClampedTag = "[object Uint8ClampedArray]";
-  var uint16Tag = "[object Uint16Array]";
-  var uint32Tag = "[object Uint32Array]";
+  var baseGetTag = require__baseGetTag(), isLength = require_isLength(), isObjectLike = require_isObjectLike();
+  var argsTag = "[object Arguments]", arrayTag = "[object Array]", boolTag = "[object Boolean]", dateTag = "[object Date]", errorTag = "[object Error]", funcTag = "[object Function]", mapTag = "[object Map]", numberTag = "[object Number]", objectTag = "[object Object]", regexpTag = "[object RegExp]", setTag = "[object Set]", stringTag = "[object String]", weakMapTag = "[object WeakMap]";
+  var arrayBufferTag = "[object ArrayBuffer]", dataViewTag = "[object DataView]", float32Tag = "[object Float32Array]", float64Tag = "[object Float64Array]", int8Tag = "[object Int8Array]", int16Tag = "[object Int16Array]", int32Tag = "[object Int32Array]", uint8Tag = "[object Uint8Array]", uint8ClampedTag = "[object Uint8ClampedArray]", uint16Tag = "[object Uint16Array]", uint32Tag = "[object Uint32Array]";
   var typedArrayTags = {};
   typedArrayTags[float32Tag] = typedArrayTags[float64Tag] = typedArrayTags[int8Tag] = typedArrayTags[int16Tag] = typedArrayTags[int32Tag] = typedArrayTags[uint8Tag] = typedArrayTags[uint8ClampedTag] = typedArrayTags[uint16Tag] = typedArrayTags[uint32Tag] = true;
   typedArrayTags[argsTag] = typedArrayTags[arrayTag] = typedArrayTags[arrayBufferTag] = typedArrayTags[boolTag] = typedArrayTags[dataViewTag] = typedArrayTags[dateTag] = typedArrayTags[errorTag] = typedArrayTags[funcTag] = typedArrayTags[mapTag] = typedArrayTags[numberTag] = typedArrayTags[objectTag] = typedArrayTags[regexpTag] = typedArrayTags[setTag] = typedArrayTags[stringTag] = typedArrayTags[weakMapTag] = false;
@@ -3356,20 +3404,13 @@ var require__nodeUtil = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   })();
 }));
 var require_isTypedArray = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-  var baseIsTypedArray = require__baseIsTypedArray();
-  var baseUnary = require__baseUnary();
-  var nodeUtil = require__nodeUtil();
+  var baseIsTypedArray = require__baseIsTypedArray(), baseUnary = require__baseUnary(), nodeUtil = require__nodeUtil();
   var nodeIsTypedArray = nodeUtil && nodeUtil.isTypedArray;
   module.exports = nodeIsTypedArray ? baseUnary(nodeIsTypedArray) : baseIsTypedArray;
 }));
 var require__arrayLikeKeys = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   require_es_array_push();
-  var baseTimes = require__baseTimes();
-  var isArguments = require_isArguments();
-  var isArray = require_isArray();
-  var isBuffer = require_isBuffer();
-  var isIndex = require__isIndex();
-  var isTypedArray = require_isTypedArray();
+  var baseTimes = require__baseTimes(), isArguments = require_isArguments(), isArray = require_isArray(), isBuffer = require_isBuffer(), isIndex = require__isIndex(), isTypedArray = require_isTypedArray();
   var hasOwnProperty = Object.prototype.hasOwnProperty;
   function arrayLikeKeys(value, inherited) {
     var isArr = isArray(value), isArg = !isArr && isArguments(value), isBuff = !isArr && !isArg && isBuffer(value), isType = !isArr && !isArg && !isBuff && isTypedArray(value), skipIndexes = isArr || isArg || isBuff || isType, result = skipIndexes ? baseTimes(value.length, String) : [], length = result.length;
@@ -3399,8 +3440,7 @@ var require__nativeKeys = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 var require__baseKeys = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   require_es_array_push();
-  var isPrototype = require__isPrototype();
-  var nativeKeys = require__nativeKeys();
+  var isPrototype = require__isPrototype(), nativeKeys = require__nativeKeys();
   var hasOwnProperty = Object.prototype.hasOwnProperty;
   function baseKeys(object) {
     if (!isPrototype(object)) return nativeKeys(object);
@@ -3411,26 +3451,21 @@ var require__baseKeys = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   module.exports = baseKeys;
 }));
 var require_isArrayLike = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-  var isFunction = require_isFunction();
-  var isLength = require_isLength();
+  var isFunction = require_isFunction(), isLength = require_isLength();
   function isArrayLike(value) {
     return value != null && isLength(value.length) && !isFunction(value);
   }
   module.exports = isArrayLike;
 }));
 var require_keys = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-  var arrayLikeKeys = require__arrayLikeKeys();
-  var baseKeys = require__baseKeys();
-  var isArrayLike = require_isArrayLike();
+  var arrayLikeKeys = require__arrayLikeKeys(), baseKeys = require__baseKeys(), isArrayLike = require_isArrayLike();
   function keys(object) {
     return isArrayLike(object) ? arrayLikeKeys(object) : baseKeys(object);
   }
   module.exports = keys;
 }));
 var require__getAllKeys = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-  var baseGetAllKeys = require__baseGetAllKeys();
-  var getSymbols = require__getSymbols();
-  var keys = require_keys();
+  var baseGetAllKeys = require__baseGetAllKeys(), getSymbols = require__getSymbols(), keys = require_keys();
   function getAllKeys(object) {
     return baseGetAllKeys(object, keys, getSymbols);
   }
@@ -3686,9 +3721,7 @@ var require_detach_transferable = /* @__PURE__ */ __commonJSMin(((exports, modul
   var PROPER_STRUCTURED_CLONE_TRANSFER = require_structured_clone_proper_transfer();
   var structuredClone = globalThis2.structuredClone;
   var TypeError2 = globalThis2.TypeError;
-  var supported;
-  var nativeTransfer;
-  var markDetached;
+  var supported, nativeTransfer, markDetached;
   var isSupported = function() {
     if (supported !== void 0) return supported;
     var ArrayBuffer2 = globalThis2.ArrayBuffer;
@@ -3841,24 +3874,10 @@ var require__getTag = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   require_es_array_buffer_detached();
   require_es_array_buffer_transfer();
   require_es_array_buffer_transfer_to_fixed_length();
-  var DataView2 = require__DataView();
-  var Map2 = require__Map();
-  var Promise2 = require__Promise();
-  var Set2 = require__Set();
-  var WeakMap2 = require__WeakMap();
-  var baseGetTag = require__baseGetTag();
-  var toSource = require__toSource();
-  var mapTag = "[object Map]";
-  var objectTag = "[object Object]";
-  var promiseTag = "[object Promise]";
-  var setTag = "[object Set]";
-  var weakMapTag = "[object WeakMap]";
+  var DataView2 = require__DataView(), Map2 = require__Map(), Promise2 = require__Promise(), Set2 = require__Set(), WeakMap2 = require__WeakMap(), baseGetTag = require__baseGetTag(), toSource = require__toSource();
+  var mapTag = "[object Map]", objectTag = "[object Object]", promiseTag = "[object Promise]", setTag = "[object Set]", weakMapTag = "[object WeakMap]";
   var dataViewTag = "[object DataView]";
-  var dataViewCtorString = toSource(DataView2);
-  var mapCtorString = toSource(Map2);
-  var promiseCtorString = toSource(Promise2);
-  var setCtorString = toSource(Set2);
-  var weakMapCtorString = toSource(WeakMap2);
+  var dataViewCtorString = toSource(DataView2), mapCtorString = toSource(Map2), promiseCtorString = toSource(Promise2), setCtorString = toSource(Set2), weakMapCtorString = toSource(WeakMap2);
   var getTag = baseGetTag;
   if (DataView2 && getTag(new DataView2(/* @__PURE__ */ new ArrayBuffer(1))) != dataViewTag || Map2 && getTag(new Map2()) != mapTag || Promise2 && getTag(Promise2.resolve()) != promiseTag || Set2 && getTag(new Set2()) != setTag || WeakMap2 && getTag(new WeakMap2()) != weakMapTag) getTag = function(value) {
     var result = baseGetTag(value), Ctor = result == objectTag ? value.constructor : void 0, ctorString = Ctor ? toSource(Ctor) : "";
@@ -3879,18 +3898,9 @@ var require__getTag = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   module.exports = getTag;
 }));
 var require__baseIsEqualDeep = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-  var Stack = require__Stack();
-  var equalArrays = require__equalArrays();
-  var equalByTag = require__equalByTag();
-  var equalObjects = require__equalObjects();
-  var getTag = require__getTag();
-  var isArray = require_isArray();
-  var isBuffer = require_isBuffer();
-  var isTypedArray = require_isTypedArray();
+  var Stack = require__Stack(), equalArrays = require__equalArrays(), equalByTag = require__equalByTag(), equalObjects = require__equalObjects(), getTag = require__getTag(), isArray = require_isArray(), isBuffer = require_isBuffer(), isTypedArray = require_isTypedArray();
   var COMPARE_PARTIAL_FLAG = 1;
-  var argsTag = "[object Arguments]";
-  var arrayTag = "[object Array]";
-  var objectTag = "[object Object]";
+  var argsTag = "[object Arguments]", arrayTag = "[object Array]", objectTag = "[object Object]";
   var hasOwnProperty = Object.prototype.hasOwnProperty;
   function baseIsEqualDeep(object, other, bitmask, customizer, equalFunc, stack) {
     var objIsArr = isArray(object), othIsArr = isArray(other), objTag = objIsArr ? arrayTag : getTag(object), othTag = othIsArr ? arrayTag : getTag(other);
@@ -3921,8 +3931,7 @@ var require__baseIsEqualDeep = /* @__PURE__ */ __commonJSMin(((exports, module) 
   module.exports = baseIsEqualDeep;
 }));
 var require__baseIsEqual = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-  var baseIsEqualDeep = require__baseIsEqualDeep();
-  var isObjectLike = require_isObjectLike();
+  var baseIsEqualDeep = require__baseIsEqualDeep(), isObjectLike = require_isObjectLike();
   function baseIsEqual(value, other, bitmask, customizer, stack) {
     if (value === other) return true;
     if (value == null || other == null || !isObjectLike(value) && !isObjectLike(other)) return value !== value && other !== other;
@@ -4419,7 +4428,13 @@ var FModal_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
       }
     }
   },
-  emits: ["close"],
+  emits: [
+    /**
+    * Event that is dispatched when the escape button or the close button is pressed.
+    * When opened with `openModal()` the modal is closed when this event is triggered.
+    */
+    "close"
+  ],
   data() {
     return {
       nonModalFocusableElements: [],
@@ -4572,26 +4587,7 @@ function _sfc_render$49(_ctx, _cache, $props, $setup, $data, $options) {
   ])], 2)])], 32)])], 10, _hoisted_1$79);
 }
 var FModal_default = /* @__PURE__ */ _plugin_vue_export_helper_default(FModal_vue_vue_type_script_lang_default, [["render", _sfc_render$49]]);
-(/* @__PURE__ */ __commonJSMin((() => {
-  var $ = require_export();
-  var lengthOfArrayLike = require_length_of_array_like();
-  var toIndexedObject = require_to_indexed_object();
-  var createProperty = require_create_property();
-  var addToUnscopables = require_add_to_unscopables();
-  var $Array = Array;
-  $({
-    target: "Array",
-    proto: true
-  }, { toReversed: function toReversed() {
-    var O = toIndexedObject(this);
-    var len = lengthOfArrayLike(O);
-    var A = new $Array(len);
-    var k = 0;
-    for (; k < len; k++) createProperty(A, k, O[len - k - 1]);
-    return A;
-  } });
-  addToUnscopables("toReversed");
-})))();
+require_es_array_to_reversed();
 function prepareButtonList(src) {
   return src.map((it) => {
     var _it$event, _ref, _it$reason, _it$type;
@@ -4685,10 +4681,16 @@ var FConfirmModal_vue_vue_type_script_lang_default = /* @__PURE__ */ defineCompo
       }
     }
   },
-  emits: ["close", ...defaultButtons.map((it) => {
-    var _it$event;
-    return (_it$event = it.event) !== null && _it$event !== void 0 ? _it$event : "";
-  })],
+  emits: [
+    /**
+    * Emits reason for closing modal
+    */
+    "close",
+    ...defaultButtons.map((it) => {
+      var _it$event;
+      return (_it$event = it.event) !== null && _it$event !== void 0 ? _it$event : "";
+    })
+  ],
   computed: { preparedButtons() {
     const preparedButtonList = prepareButtonList(this.buttons);
     return config.buttonOrder === FKUIConfigButtonOrder.RIGHT_TO_LEFT ? preparedButtonList.toReversed() : preparedButtonList;
@@ -4972,83 +4974,6 @@ function _sfc_render$45(_ctx, _cache, $props, $setup, $data, $options) {
   })]);
 }
 var FErrorList_default = /* @__PURE__ */ _plugin_vue_export_helper_default(FErrorList_vue_vue_type_script_lang_default, [["render", _sfc_render$45]]);
-var require_es_iterator_every = /* @__PURE__ */ __commonJSMin((() => {
-  var $ = require_export();
-  var call = require_function_call();
-  var iterate = require_iterate();
-  var aCallable = require_a_callable();
-  var anObject = require_an_object();
-  var getIteratorDirect = require_get_iterator_direct();
-  var iteratorClose = require_iterator_close();
-  var everyWithoutClosingOnEarlyError = require_iterator_helper_without_closing_on_early_error()("every", TypeError);
-  $({
-    target: "Iterator",
-    proto: true,
-    real: true,
-    forced: everyWithoutClosingOnEarlyError
-  }, { every: function every(predicate) {
-    anObject(this);
-    try {
-      aCallable(predicate);
-    } catch (error2) {
-      iteratorClose(this, "throw", error2);
-    }
-    if (everyWithoutClosingOnEarlyError) return call(everyWithoutClosingOnEarlyError, this, predicate);
-    var record = getIteratorDirect(this);
-    var counter = 0;
-    return !iterate(record, function(value, stop) {
-      if (!predicate(value, counter++)) return stop();
-    }, {
-      IS_RECORD: true,
-      INTERRUPTED: true
-    }).stopped;
-  } });
-}));
-var require_es_iterator_filter = /* @__PURE__ */ __commonJSMin((() => {
-  var $ = require_export();
-  var call = require_function_call();
-  var aCallable = require_a_callable();
-  var anObject = require_an_object();
-  var getIteratorDirect = require_get_iterator_direct();
-  var createIteratorProxy = require_iterator_create_proxy();
-  var callWithSafeIterationClosing = require_call_with_safe_iteration_closing();
-  var IS_PURE = require_is_pure();
-  var iteratorClose = require_iterator_close();
-  var iteratorHelperThrowsOnInvalidIterator = require_iterator_helper_throws_on_invalid_iterator();
-  var iteratorHelperWithoutClosingOnEarlyError = require_iterator_helper_without_closing_on_early_error();
-  var FILTER_WITHOUT_THROWING_ON_INVALID_ITERATOR = !IS_PURE && !iteratorHelperThrowsOnInvalidIterator("filter", function() {
-  });
-  var filterWithoutClosingOnEarlyError = !IS_PURE && !FILTER_WITHOUT_THROWING_ON_INVALID_ITERATOR && iteratorHelperWithoutClosingOnEarlyError("filter", TypeError);
-  var FORCED = IS_PURE || FILTER_WITHOUT_THROWING_ON_INVALID_ITERATOR || filterWithoutClosingOnEarlyError;
-  var IteratorProxy = createIteratorProxy(function() {
-    var iterator = this.iterator;
-    var predicate = this.predicate;
-    var next = this.next;
-    var result, done, value;
-    while (true) {
-      result = anObject(call(next, iterator));
-      done = this.done = !!result.done;
-      if (done) return;
-      value = result.value;
-      if (callWithSafeIterationClosing(iterator, predicate, [value, this.counter++], true)) return value;
-    }
-  });
-  $({
-    target: "Iterator",
-    proto: true,
-    real: true,
-    forced: FORCED
-  }, { filter: function filter2(predicate) {
-    anObject(this);
-    try {
-      aCallable(predicate);
-    } catch (error2) {
-      iteratorClose(this, "throw", error2);
-    }
-    if (filterWithoutClosingOnEarlyError) return call(filterWithoutClosingOnEarlyError, this, predicate);
-    return new IteratorProxy(getIteratorDirect(this), { predicate });
-  } });
-}));
 require_es_iterator_every();
 require_es_iterator_filter();
 function cleanUpElements(vm) {
@@ -5096,7 +5021,19 @@ var FValidationGroup_default = /* @__PURE__ */ _plugin_vue_export_helper_default
       required: false
     }
   },
-  emits: ["group-validity", "update:modelValue"],
+  emits: [
+    /**
+    * Emitted when validation group has been updated.
+    *
+    * @type {GroupValidityEvent}
+    */
+    "group-validity",
+    /**
+    * V-model event.
+    * @type {GroupValidityEvent}
+    */
+    "update:modelValue"
+  ],
   data() {
     return { components: {} };
   },
@@ -5221,7 +5158,12 @@ var FValidationForm_vue_vue_type_script_lang_default = /* @__PURE__ */ defineCom
       }
     }
   },
-  emits: ["submit"],
+  emits: [
+    /**
+    * Emitted when form is successfully submitted.
+    */
+    "submit"
+  ],
   data() {
     return {
       validity: {
@@ -6432,7 +6374,18 @@ var ICalendarMonth_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComp
       required: true
     }
   },
-  emits: ["click", "update:modelValue"],
+  emits: [
+    /**
+    * `click` event.
+    * @type {string}
+    */
+    "click",
+    /**
+    * `v-model` event.
+    * @type {string}
+    */
+    "update:modelValue"
+  ],
   methods: {
     onClickDay(date) {
       this.$emit("click", date);
@@ -6551,7 +6504,16 @@ var ICalendarNavbar_vue_vue_type_script_lang_default = /* @__PURE__ */ defineCom
   },
   emits: [
     "change",
+    /**
+    * V-model event.
+    * @param value
+    * @type {FDate}
+    */
     "update:modelValue",
+    /**
+    * Emitted when year selector is opened or closed.
+    * @type {boolean}
+    */
     "update:yearSelectorOpen"
   ],
   computed: {
@@ -7579,9 +7541,7 @@ var require_array_buffer_view_core = /* @__PURE__ */ __commonJSMin(((exports, mo
   var TYPED_ARRAY_CONSTRUCTOR = "TypedArrayConstructor";
   var NATIVE_ARRAY_BUFFER_VIEWS = NATIVE_ARRAY_BUFFER && !!setPrototypeOf && classof(globalThis2.opera) !== "Opera";
   var TYPED_ARRAY_TAG_REQUIRED = false;
-  var NAME;
-  var Constructor;
-  var Prototype;
+  var NAME, Constructor, Prototype;
   var TypedArrayConstructorsList = {
     Int8Array: 1,
     Uint8Array: 1,
@@ -9908,7 +9868,21 @@ var IPopup_default = /* @__PURE__ */ _plugin_vue_export_helper_default(/* @__PUR
       default: false
     }
   },
-  emits: ["open", "close"],
+  emits: [
+    /**
+    * Emitted when popup is visible and placement is fully calculated.
+    */
+    "open",
+    /**
+    * Emitted when clicked outside of popup.
+    *
+    * Includes the reason for closing as event argument. One of:
+    *
+    * - `"click-outside"` - when clicking outside the popup with the mouse
+    * - `"escape"` - when closing the popup with the escape key.
+    */
+    "close"
+  ],
   setup() {
     return { abortSignal: useAbortSignal() };
   },
@@ -10599,9 +10573,27 @@ var IPopupMenu_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponen
     }
   },
   emits: [
+    /**
+    * Emitted when an item is selected and when tabbing out of the popup.
+    */
     "close",
+    /**
+    * Emitted when an item is selected.
+    *
+    * @type {string} item key
+    */
     "select",
+    /**
+    * V-model event. Emitted when an item is selected.
+    *
+    * @type {string} item key
+    */
     "update:modelValue",
+    /**
+    * V-model event. Emitted when item focus changes.
+    *
+    * @type {string} Key of focused item, or empty if no item focused.
+    */
     "update:focusedItem"
   ],
   data() {
@@ -11490,7 +11482,20 @@ var FTooltip_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent(
       }
     }
   },
-  emits: ["update:modelValue", "toggle"],
+  emits: [
+    /**
+    * v-model event.
+    *
+    * @param {boolean} value - Model value
+    */
+    "update:modelValue",
+    /**
+    * Emitted when the state of the tooltip (collapsed/expanded) changes.
+    *
+    * @param {{ isOpen: boolean }} event - New state of tooltip.
+    */
+    "toggle"
+  ],
   setup(props) {
     const provided = inject(tooltipAttachTo, null);
     const attachTo = toRef(props, "attachTo");
@@ -11970,7 +11975,19 @@ var FCheckboxField_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComp
       required: true
     }
   },
-  emits: ["change", "update:modelValue"],
+  emits: [
+    /**
+    * Emitted when the value of the checkbox changes.
+    *
+    * @type {anyType | anyType[]}
+    */
+    "change",
+    /**
+    * V-model event.
+    * @type {anyType | anyType[]}
+    */
+    "update:modelValue"
+  ],
   setup() {
     const { showDetails, getFieldsetLabelText } = useFieldset();
     return {
@@ -12743,7 +12760,19 @@ var FSelectField_vue_vue_type_script_lang_default = /* @__PURE__ */ defineCompon
       default: "sm-12"
     }
   },
-  emits: ["change", "update:modelValue"],
+  emits: [
+    /**
+    * Emitted when the value of the dropdown changes.
+    *
+    * @type {string}
+    */
+    "change",
+    /**
+    * V-model event.
+    * @type {string}
+    */
+    "update:modelValue"
+  ],
   setup() {
     return { textFieldTableMode: inject("textFieldTableMode", false) };
   },
@@ -15668,7 +15697,13 @@ var FTextField_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponen
     }
   },
   emits: [
+    /**
+    * @type {string}
+    */
     "blur",
+    /**
+    * @type {string}
+    */
     "change",
     "update:modelValue"
   ],
@@ -16052,8 +16087,19 @@ var FEmailTextField_vue_vue_type_script_lang_default = /* @__PURE__ */ defineCom
     }
   },
   emits: [
+    /**
+    * @type {string | number}
+    */
     "blur",
+    /**
+    * @type {string | number}
+    */
     "change",
+    /**
+    * V-model event.
+    *
+    * @type {string}
+    */
     "update:modelValue"
   ],
   data() {
@@ -16234,8 +16280,18 @@ var FPhoneTextField_default = /* @__PURE__ */ _plugin_vue_export_helper_default(
     extendedValidation: { type: Boolean }
   },
   emits: [
+    /**
+    * @type {string | number}
+    */
     "blur",
+    /**
+    * @type {string | number}
+    */
     "change",
+    /**
+    * V-model event.
+    * @type {string}
+    */
     "update:modelValue"
   ],
   data() {
@@ -16349,8 +16405,19 @@ var FSearchTextField_vue_vue_type_script_lang_default = /* @__PURE__ */ defineCo
     }
   },
   emits: [
+    /**
+    * @type {string | number}
+    */
     "blur",
+    /**
+    * @type {string | number}
+    */
     "change",
+    /**
+    * V-model event.
+    *
+    * @type {string}
+    */
     "update:modelValue"
   ],
   data() {
@@ -16751,45 +16818,7 @@ function filter(list, filterAttributes, searchString) {
   const searchTerms = searchString.split(/\s+/).map((word) => word.toLocaleLowerCase());
   return list.filter((item) => includesAllSearchTerms(item, filterAttributes, searchTerms));
 }
-var require_environment_is_cloudflare_or_gas = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-  var ENVIRONMENT = require_environment();
-  module.exports = ENVIRONMENT === "CLOUDFLARE" || ENVIRONMENT === "GAS";
-}));
-(/* @__PURE__ */ __commonJSMin((() => {
-  var $ = require_export();
-  var call = require_function_call();
-  var aCallable = require_a_callable();
-  var isArray = require_is_array();
-  var isCallable = require_is_callable();
-  var toIndexedObject = require_to_indexed_object();
-  var lengthOfArrayLike = require_length_of_array_like();
-  var createProperty = require_create_property();
-  var getBuiltInPrototypeMethod = require_get_built_in_prototype_method();
-  var addToUnscopables = require_add_to_unscopables();
-  var IS_CLOUDFLARE_OR_GAS = require_environment_is_cloudflare_or_gas();
-  var V8_VERSION = require_environment_v8_version();
-  var $Array = Array;
-  var nativeToSorted = $Array.prototype.toSorted;
-  var sort2 = getBuiltInPrototypeMethod("Array", "sort");
-  var FORCED = (V8_VERSION ? V8_VERSION >= 106 : IS_CLOUDFLARE_OR_GAS) && isCallable(nativeToSorted);
-  $({
-    target: "Array",
-    proto: true,
-    forced: FORCED
-  }, { toSorted: function toSorted(compareFn) {
-    if (compareFn !== void 0) aCallable(compareFn);
-    var O = toIndexedObject(this);
-    var length = lengthOfArrayLike(O);
-    if (length === 0) return [];
-    if (length === 1) return [O[0]];
-    if (FORCED && isArray(O)) return call(nativeToSorted, O, compareFn);
-    var A = new $Array(length);
-    var index = 0;
-    for (; index < length; index++) createProperty(A, index, O[index]);
-    return call(sort2, A, compareFn);
-  } });
-  addToUnscopables("toSorted");
-})))();
+require_es_array_to_sorted();
 function sort(list, options) {
   const { attribute, ascending } = options;
   const shallowCopy = [...list];
@@ -17718,7 +17747,19 @@ var FDatepickerField_vue_vue_type_script_lang_default = /* @__PURE__ */ defineCo
       required: false
     }
   },
-  emits: ["change", "update:modelValue"],
+  emits: [
+    /**
+    * Emitted when date changes.
+    *
+    * @type {string}
+    */
+    "change",
+    /**
+    * `v-model` event.
+    * @type {string}
+    */
+    "update:modelValue"
+  ],
   setup() {
     const defaultMinDate = FDate.now().addYears(-10);
     const defaultMaxDate = FDate.now().addYears(10);
@@ -18856,7 +18897,13 @@ var FDialogueTree_vue_vue_type_script_lang_default = /* @__PURE__ */ defineCompo
       required: true
     }
   },
-  emits: ["update:modelValue"],
+  emits: [
+    /**
+    * `v-model` event.
+    * @type {FDialogueTreeUserProgress}
+    */
+    "update:modelValue"
+  ],
   data() {
     return {
       currentStep: this.dialogueTree,
@@ -18990,7 +19037,13 @@ var FExpandablePanel_vue_vue_type_script_lang_default = /* @__PURE__ */ defineCo
       default: "Du har %VALUE% notifieringar."
     }
   },
-  emits: ["toggle"],
+  emits: [
+    /**
+    * Emitted when panel heading is clicked.
+    * @type {MouseEvent}
+    */
+    "toggle"
+  ],
   data() {
     return { height: void 0 };
   },
@@ -19139,7 +19192,13 @@ var FExpandableParagraph_vue_vue_type_script_lang_default = /* @__PURE__ */ defi
       default: () => ElementIdService.generateElementId()
     }
   },
-  emits: ["toggle"],
+  emits: [
+    /**
+    * Emitted when heading is clicked.
+    * @type {MouseEvent}
+    */
+    "toggle"
+  ],
   computed: {
     expandedClass() {
       return this.expanded ? "expandable-paragraph--open" : "expandable-paragraph--closed";
@@ -19365,7 +19424,14 @@ var FFileSelector_vue_vue_type_script_lang_default = /* @__PURE__ */ defineCompo
       }
     }
   },
-  emits: ["change"],
+  emits: [
+    /**
+    * Emitted when file changes.
+    *
+    * @type {FileList}
+    */
+    "change"
+  ],
   computed: {
     attrs() {
       return {
@@ -19500,7 +19566,19 @@ var FRadioField_vue_vue_type_script_lang_default = /* @__PURE__ */ defineCompone
       default: () => void 0
     }
   },
-  emits: ["change", "update:modelValue"],
+  emits: [
+    /**
+    * Emitted when the radio button is selected.
+    *
+    * @param {anyType} value - Value of the selected radio button.
+    */
+    "change",
+    /**
+    * V-model event.
+    * @type {anyType}
+    */
+    "update:modelValue"
+  ],
   setup() {
     const { sharedName, showDetails, getFieldsetLabelText } = useFieldset();
     return {
@@ -21509,7 +21587,10 @@ var FMinimizablePanel_default = /* @__PURE__ */ defineComponent({
     const $t2 = useTranslate();
     const closePrefix = $t2("fkui.minimizable-panel.close", "Minimera");
     const openPrefix = $t2("fkui.minimizable-panel.open", "\xC5terst\xE4ll");
-    const defaultContext = $t2("fkui.minimizable-panel.context", "panel");
+    const defaultContext = (
+      /** Del av skärmläsartext för knapp. */
+      $t2("fkui.minimizable-panel.context", "panel")
+    );
     const isOpen = ref(__props.initial === "expanded");
     const overlay = ref(false);
     const offset2 = ref(void 0);
@@ -21688,7 +21769,23 @@ var FNavigationMenu_vue_vue_type_script_lang_default = /* @__PURE__ */ defineCom
       default: "Popupmeny"
     }
   },
-  emits: ["selectedRoute", "update:route"],
+  emits: [
+    /**
+    * Event that is dispatched when a menu item is selected, for example, by clicking on the item.
+    * In most use cases the event payload is used to call Vue `router.push()` from the consumer code.
+    *
+    * @param route
+    * @type {string}
+    */
+    "selectedRoute",
+    /**
+    * V-model event to update route property.
+    *
+    * @param route
+    * @type {string}
+    */
+    "update:route"
+  ],
   setup() {
     return {
       isMounted: ref(false),
@@ -22373,7 +22470,12 @@ var FPaginator_default = /* @__PURE__ */ defineComponent({
   setup(__props) {
     const resolvedNavigatorLabel = computed(() => {
       var _props$navigatorLabe;
-      return (_props$navigatorLabe = __props.navigatorLabel) !== null && _props$navigatorLabe !== void 0 ? _props$navigatorLabe : $t2("fkui.paginator.defaultNavigatorLabel", "Navigera mellan sidor");
+      return (_props$navigatorLabe = __props.navigatorLabel) !== null && _props$navigatorLabe !== void 0 ? _props$navigatorLabe : (
+        /**
+        * Default ARIA label for navigator.
+        */
+        $t2("fkui.paginator.defaultNavigatorLabel", "Navigera mellan sidor")
+      );
     });
     const $t2 = useTranslate();
     const paginateDataset = inject(paginateDatasetKey, {
@@ -22395,28 +22497,48 @@ var FPaginator_default = /* @__PURE__ */ defineComponent({
       numberOfPages: numberOfPages.value,
       maxPagesShown: maxPagesShown$1.value
     }));
-    const nextButtonLabel = computed(() => $t2("fkui.paginator.next", "N\xE4sta"));
-    const previousButtonLabel = computed(() => $t2("fkui.paginator.previous", "F\xF6reg\xE5ende"));
-    const pageCounterAriaLabel = computed(() => $t2("fkui.paginator.page-counter-aria", "Sida {{ currentPage }} av {{ numberOfPages }}", {
+    const nextButtonLabel = computed(() => (
       /**
-      * The current page number.
+      * "Next" button.
       */
-      currentPage: currentPage.value,
+      $t2("fkui.paginator.next", "N\xE4sta")
+    ));
+    const previousButtonLabel = computed(() => (
       /**
-      * The total number of pages.
+      * "Previous" button.
       */
-      numberOfPages: numberOfPages.value
-    }));
-    const pageCounterLabel = computed(() => $t2("fkui.paginator.page-counter", "{{ currentPage }} av {{ numberOfPages }}", {
+      $t2("fkui.paginator.previous", "F\xF6reg\xE5ende")
+    ));
+    const pageCounterAriaLabel = computed(() => (
       /**
-      * The current page number.
+      * Page counter (shown for screen readers).
       */
-      currentPage: currentPage.value,
+      $t2("fkui.paginator.page-counter-aria", "Sida {{ currentPage }} av {{ numberOfPages }}", {
+        /**
+        * The current page number.
+        */
+        currentPage: currentPage.value,
+        /**
+        * The total number of pages.
+        */
+        numberOfPages: numberOfPages.value
+      })
+    ));
+    const pageCounterLabel = computed(() => (
       /**
-      * The total number of pages.
+      * Page counter.
       */
-      numberOfPages: numberOfPages.value
-    }));
+      $t2("fkui.paginator.page-counter", "{{ currentPage }} av {{ numberOfPages }}", {
+        /**
+        * The current page number.
+        */
+        currentPage: currentPage.value,
+        /**
+        * The total number of pages.
+        */
+        numberOfPages: numberOfPages.value
+      })
+    ));
     function pageLabel(page) {
       return $t2("fkui.paginator.page-label", "Sida {{ page }}", {
         /**
@@ -22711,7 +22833,17 @@ var FTextareaField_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComp
       }
     }
   },
-  emits: ["input", "update:modelValue"],
+  emits: [
+    /**
+    * @type {string}
+    */
+    "input",
+    /**
+    * V-model event.
+    * @type {string}
+    */
+    "update:modelValue"
+  ],
   data() {
     return {
       validityMode: "INITIAL",
@@ -22940,8 +23072,22 @@ var FWizard_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
     }
   },
   emits: [
+    /**
+    * Emitted when wizard is canceled, i.e.
+    * user pressing 'Avbryt' button.
+    *
+    * Passes a boolean indicating if it was cancelled on the final step.
+    */
     "cancel",
+    /**
+    * Emitted when wizard is finished, i.e.
+    * user pressing 'Fortsätt' button in last step.
+    */
     "completed",
+    /**
+    * V-model event.
+    * @type {FWizardKey}
+    */
     "update:modelValue"
   ],
   data() {

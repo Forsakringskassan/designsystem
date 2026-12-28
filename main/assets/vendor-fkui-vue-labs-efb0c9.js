@@ -223,8 +223,7 @@ var require_environment_v8_version = /* @__PURE__ */ __commonJSMin(((exports, mo
   var Deno2 = globalThis2.Deno;
   var versions = process && process.versions || Deno2 && Deno2.version;
   var v8 = versions && ENVIRONMENT !== "BUN" && versions.v8;
-  var match;
-  var version;
+  var match, version;
   if (v8) {
     match = v8.split(".");
     version = match[0] > 0 && match[0] < 4 ? 1 : +(match[0] + match[1]);
@@ -548,9 +547,7 @@ var require_internal_state = /* @__PURE__ */ __commonJSMin(((exports, module) =>
   var OBJECT_ALREADY_INITIALIZED = "Object already initialized";
   var TypeError2 = globalThis2.TypeError;
   var WeakMap = globalThis2.WeakMap;
-  var set;
-  var get;
-  var has;
+  var set, get, has;
   var enforce = function(it) {
     return has(it) ? get(it) : set(it, {});
   };
@@ -1327,9 +1324,7 @@ var require_detach_transferable = /* @__PURE__ */ __commonJSMin(((exports, modul
   var PROPER_STRUCTURED_CLONE_TRANSFER = require_structured_clone_proper_transfer();
   var structuredClone = globalThis2.structuredClone;
   var TypeError2 = globalThis2.TypeError;
-  var supported;
-  var nativeTransfer;
-  var markDetached;
+  var supported, nativeTransfer, markDetached;
   var isSupported = function() {
     if (supported !== void 0) return supported;
     var ArrayBuffer2 = globalThis2.ArrayBuffer;
@@ -1494,9 +1489,7 @@ var require_iterators_core = /* @__PURE__ */ __commonJSMin(((exports, module) =>
   var IS_PURE = require_is_pure();
   var ITERATOR = wellKnownSymbol("iterator");
   var BUGGY_SAFARI_ITERATORS = false;
-  var IteratorPrototype;
-  var PrototypeOfArrayIteratorPrototype;
-  var arrayIterator;
+  var IteratorPrototype, PrototypeOfArrayIteratorPrototype, arrayIterator;
   if ([].keys) {
     arrayIterator = [].keys();
     if (!("next" in arrayIterator)) BUGGY_SAFARI_ITERATORS = true;
@@ -1877,9 +1870,7 @@ var require_array_buffer_view_core = /* @__PURE__ */ __commonJSMin(((exports, mo
   var TYPED_ARRAY_CONSTRUCTOR = "TypedArrayConstructor";
   var NATIVE_ARRAY_BUFFER_VIEWS = NATIVE_ARRAY_BUFFER && !!setPrototypeOf && classof(globalThis2.opera) !== "Opera";
   var TYPED_ARRAY_TAG_REQUIRED = false;
-  var NAME;
-  var Constructor;
-  var Prototype;
+  var NAME, Constructor, Prototype;
   var TypedArrayConstructorsList = {
     Int8Array: 1,
     Uint8Array: 1,

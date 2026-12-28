@@ -1,3 +1,5 @@
+/* istanbul ignore file */
+/* istanbul ignore file */
 // \0rolldown/runtime.js
 var __defProp$2 = Object.defineProperty;
 var __exportAll = (all, flags) => {
@@ -36,7 +38,7 @@ var __exportAll = (all, flags) => {
 		if (link.ep) return;
 		link.ep = true;
 		const fetchOpts = getFetchOpts(link);
-		fetch(link.href, fetchOpts);
+		fetch(link.href, fetchOpts).catch(() => {});
 	}
 })();
 // ../../node_modules/@vue/shared/dist/shared.esm-bundler.js
@@ -4471,7 +4473,7 @@ function updateProps(instance, rawProps, rawPrevProps, optimized) {
 			} else delete props[key];
 		}
 		if (attrs !== rawCurrentProps) {
-			for (const key in attrs) if (!rawProps || !hasOwn(rawProps, key) && true) {
+			for (const key in attrs) if (!rawProps || !hasOwn(rawProps, key)) {
 				delete attrs[key];
 				hasAttrsChanged = true;
 			}
@@ -4764,11 +4766,9 @@ function baseCreateRenderer(options, createHydrationFns) {
 		else if (transition && !transition.persisted) el[deferredEnterKey] = true;
 		hostInsert(el, container, anchor);
 		if ((vnodeHook = props && props.onVnodeMounted) || needCallTransitionHooks || dirs) queuePostRenderEffect(() => {
-			try {
-				vnodeHook && invokeVNodeHook(vnodeHook, parentComponent, vnode);
-				needCallTransitionHooks && transition.enter(el);
-				dirs && invokeDirectiveHook(vnode, null, parentComponent, "mounted");
-			} finally {}
+			vnodeHook && invokeVNodeHook(vnodeHook, parentComponent, vnode);
+			needCallTransitionHooks && transition.enter(el);
+			dirs && invokeDirectiveHook(vnode, null, parentComponent, "mounted");
 		}, parentSuspense);
 	};
 	const setScopeId = (el, vnode, scopeId, slotScopeIds, parentComponent) => {
@@ -10201,7 +10201,7 @@ function genHoists(hoists, context) {
 	context.pure = false;
 }
 function genNodeListAsArray(nodes, context) {
-	const multilines = nodes.length > 3 || false;
+	const multilines = nodes.length > 3;
 	context.push(`[`);
 	multilines && context.indent();
 	genNodeList(nodes, context, multilines);
@@ -10359,7 +10359,7 @@ function genObjectExpression(node, context) {
 		push(`{}`, -2, node);
 		return;
 	}
-	const multilines = properties.length > 1 || false;
+	const multilines = properties.length > 1;
 	push(multilines ? `{` : `{ `);
 	multilines && indent();
 	for (let i = 0; i < properties.length; i++) {
@@ -11293,7 +11293,7 @@ var transformModel$1 = (dir, node, context) => {
 		context.onError(createCompilerError(45, exp.loc));
 		return createTransformProps();
 	}
-	if (!expString.trim() || !isMemberExpression(exp) && true) {
+	if (!expString.trim() || !isMemberExpression(exp)) {
 		context.onError(createCompilerError(42, exp.loc));
 		return createTransformProps();
 	}
@@ -16919,8 +16919,7 @@ var require_environment_v8_version = /* @__PURE__ */ __commonJSMin(((exports, mo
 	var Deno = globalThis.Deno;
 	var versions = process && process.versions || Deno && Deno.version;
 	var v8 = versions && ENVIRONMENT !== "BUN" && versions.v8;
-	var match;
-	var version;
+	var match, version;
 	if (v8) {
 		match = v8.split(".");
 		version = match[0] > 0 && match[0] < 4 ? 1 : +(match[0] + match[1]);
@@ -17240,9 +17239,7 @@ var require_internal_state = /* @__PURE__ */ __commonJSMin(((exports, module) =>
 	var OBJECT_ALREADY_INITIALIZED = "Object already initialized";
 	var TypeError = globalThis.TypeError;
 	var WeakMap = globalThis.WeakMap;
-	var set;
-	var get;
-	var has;
+	var set, get, has;
 	var enforce = function(it) {
 		return has(it) ? get(it) : set(it, {});
 	};
@@ -17733,7 +17730,7 @@ var require_add_to_unscopables = /* @__PURE__ */ __commonJSMin(((exports, module
 		defineProperty(ArrayPrototype[UNSCOPABLES], key, UNSCOPABLE);
 	};
 }));
-(/* @__PURE__ */ __commonJSMin((() => {
+var require_es_array_includes = /* @__PURE__ */ __commonJSMin((() => {
 	var $ = require_export();
 	var $includes = require_array_includes().includes;
 	var fails = require_fails();
@@ -17750,7 +17747,143 @@ var require_add_to_unscopables = /* @__PURE__ */ __commonJSMin(((exports, module
 		return $includes(this, el, arguments.length > 1 ? arguments[1] : void 0);
 	} });
 	addToUnscopables("includes");
-})))();
+}));
+var require_es_array_to_reversed = /* @__PURE__ */ __commonJSMin((() => {
+	var $ = require_export();
+	var lengthOfArrayLike = require_length_of_array_like();
+	var toIndexedObject = require_to_indexed_object();
+	var createProperty = require_create_property();
+	var addToUnscopables = require_add_to_unscopables();
+	var $Array = Array;
+	$({
+		target: "Array",
+		proto: true
+	}, { toReversed: function toReversed() {
+		var O = toIndexedObject(this);
+		var len = lengthOfArrayLike(O);
+		var A = new $Array(len);
+		var k = 0;
+		for (; k < len; k++) createProperty(A, k, O[len - k - 1]);
+		return A;
+	} });
+	addToUnscopables("toReversed");
+}));
+var require_es_iterator_every = /* @__PURE__ */ __commonJSMin((() => {
+	var $ = require_export();
+	var call = require_function_call();
+	var iterate = require_iterate();
+	var aCallable = require_a_callable();
+	var anObject = require_an_object();
+	var getIteratorDirect = require_get_iterator_direct();
+	var iteratorClose = require_iterator_close();
+	var everyWithoutClosingOnEarlyError = require_iterator_helper_without_closing_on_early_error()("every", TypeError);
+	$({
+		target: "Iterator",
+		proto: true,
+		real: true,
+		forced: everyWithoutClosingOnEarlyError
+	}, { every: function every(predicate) {
+		anObject(this);
+		try {
+			aCallable(predicate);
+		} catch (error) {
+			iteratorClose(this, "throw", error);
+		}
+		if (everyWithoutClosingOnEarlyError) return call(everyWithoutClosingOnEarlyError, this, predicate);
+		var record = getIteratorDirect(this);
+		var counter = 0;
+		return !iterate(record, function(value, stop) {
+			if (!predicate(value, counter++)) return stop();
+		}, {
+			IS_RECORD: true,
+			INTERRUPTED: true
+		}).stopped;
+	} });
+}));
+var require_es_iterator_filter = /* @__PURE__ */ __commonJSMin((() => {
+	var $ = require_export();
+	var call = require_function_call();
+	var aCallable = require_a_callable();
+	var anObject = require_an_object();
+	var getIteratorDirect = require_get_iterator_direct();
+	var createIteratorProxy = require_iterator_create_proxy();
+	var callWithSafeIterationClosing = require_call_with_safe_iteration_closing();
+	var IS_PURE = require_is_pure();
+	var iteratorClose = require_iterator_close();
+	var iteratorHelperThrowsOnInvalidIterator = require_iterator_helper_throws_on_invalid_iterator();
+	var iteratorHelperWithoutClosingOnEarlyError = require_iterator_helper_without_closing_on_early_error();
+	var FILTER_WITHOUT_THROWING_ON_INVALID_ITERATOR = !IS_PURE && !iteratorHelperThrowsOnInvalidIterator("filter", function() {});
+	var filterWithoutClosingOnEarlyError = !IS_PURE && !FILTER_WITHOUT_THROWING_ON_INVALID_ITERATOR && iteratorHelperWithoutClosingOnEarlyError("filter", TypeError);
+	var FORCED = IS_PURE || FILTER_WITHOUT_THROWING_ON_INVALID_ITERATOR || filterWithoutClosingOnEarlyError;
+	var IteratorProxy = createIteratorProxy(function() {
+		var iterator = this.iterator;
+		var predicate = this.predicate;
+		var next = this.next;
+		var result, done, value;
+		while (true) {
+			result = anObject(call(next, iterator));
+			done = this.done = !!result.done;
+			if (done) return;
+			value = result.value;
+			if (callWithSafeIterationClosing(iterator, predicate, [value, this.counter++], true)) return value;
+		}
+	});
+	$({
+		target: "Iterator",
+		proto: true,
+		real: true,
+		forced: FORCED
+	}, { filter: function filter(predicate) {
+		anObject(this);
+		try {
+			aCallable(predicate);
+		} catch (error) {
+			iteratorClose(this, "throw", error);
+		}
+		if (filterWithoutClosingOnEarlyError) return call(filterWithoutClosingOnEarlyError, this, predicate);
+		return new IteratorProxy(getIteratorDirect(this), { predicate });
+	} });
+}));
+var require_environment_is_cloudflare_or_gas = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	var ENVIRONMENT = require_environment();
+	module.exports = ENVIRONMENT === "CLOUDFLARE" || ENVIRONMENT === "GAS";
+}));
+var require_es_array_to_sorted = /* @__PURE__ */ __commonJSMin((() => {
+	var $ = require_export();
+	var call = require_function_call();
+	var aCallable = require_a_callable();
+	var isArray = require_is_array();
+	var isCallable = require_is_callable();
+	var toIndexedObject = require_to_indexed_object();
+	var lengthOfArrayLike = require_length_of_array_like();
+	var createProperty = require_create_property();
+	var getBuiltInPrototypeMethod = require_get_built_in_prototype_method();
+	var addToUnscopables = require_add_to_unscopables();
+	var IS_CLOUDFLARE_OR_GAS = require_environment_is_cloudflare_or_gas();
+	var V8_VERSION = require_environment_v8_version();
+	var $Array = Array;
+	var nativeToSorted = $Array.prototype.toSorted;
+	var sort = getBuiltInPrototypeMethod("Array", "sort");
+	var FORCED = (V8_VERSION ? V8_VERSION >= 106 : IS_CLOUDFLARE_OR_GAS) && isCallable(nativeToSorted);
+	$({
+		target: "Array",
+		proto: true,
+		forced: FORCED
+	}, { toSorted: function toSorted(compareFn) {
+		if (compareFn !== void 0) aCallable(compareFn);
+		var O = toIndexedObject(this);
+		var length = lengthOfArrayLike(O);
+		if (length === 0) return [];
+		if (length === 1) return [O[0]];
+		if (FORCED && isArray(O)) return call(nativeToSorted, O, compareFn);
+		var A = new $Array(length);
+		var index = 0;
+		for (; index < length; index++) createProperty(A, index, O[index]);
+		return call(sort, A, compareFn);
+	} });
+	addToUnscopables("toSorted");
+}));
+require_es_array_includes();
 var require_is_array = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var classof = require_classof_raw();
 	module.exports = Array.isArray || function isArray(argument) {
@@ -18450,7 +18583,7 @@ var _hoisted_3$43 = {
 	key: 3,
 	class: "spinner--after"
 };
-var FButton_default = /* @__PURE__ */ defineComponent({
+var FButton_default = /*@__PURE__*/ defineComponent({
 	inheritAttrs: false,
 	__name: "FButton",
 	props: {
@@ -18682,7 +18815,6 @@ var TranslationMixin = { methods: { $t: translate } };
 function useTranslate() {
 	return translate;
 }
-/* istanbul ignore file */
 var require__listCacheClear = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	/**
 	* Removes all key-value entries from the list cache.
@@ -18832,11 +18964,7 @@ var require__listCacheSet = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 	module.exports = listCacheSet;
 }));
 var require__ListCache = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var listCacheClear = require__listCacheClear();
-	var listCacheDelete = require__listCacheDelete();
-	var listCacheGet = require__listCacheGet();
-	var listCacheHas = require__listCacheHas();
-	var listCacheSet = require__listCacheSet();
+	var listCacheClear = require__listCacheClear(), listCacheDelete = require__listCacheDelete(), listCacheGet = require__listCacheGet(), listCacheHas = require__listCacheHas(), listCacheSet = require__listCacheSet();
 	/**
 	* Creates an list cache object.
 	*
@@ -18989,12 +19117,9 @@ var require__objectToString = /* @__PURE__ */ __commonJSMin(((exports, module) =
 	module.exports = objectToString;
 }));
 var require__baseGetTag = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var Symbol = require__Symbol();
-	var getRawTag = require__getRawTag();
-	var objectToString = require__objectToString();
+	var Symbol = require__Symbol(), getRawTag = require__getRawTag(), objectToString = require__objectToString();
 	/** `Object#toString` result references. */
-	var nullTag = "[object Null]";
-	var undefinedTag = "[object Undefined]";
+	var nullTag = "[object Null]", undefinedTag = "[object Undefined]";
 	/** Built-in value references. */
 	var symToStringTag = Symbol ? Symbol.toStringTag : void 0;
 	/**
@@ -19043,13 +19168,9 @@ var require_isObject = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = isObject;
 }));
 var require_isFunction = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var baseGetTag = require__baseGetTag();
-	var isObject = require_isObject();
+	var baseGetTag = require__baseGetTag(), isObject = require_isObject();
 	/** `Object#toString` result references. */
-	var asyncTag = "[object AsyncFunction]";
-	var funcTag = "[object Function]";
-	var genTag = "[object GeneratorFunction]";
-	var proxyTag = "[object Proxy]";
+	var asyncTag = "[object AsyncFunction]", funcTag = "[object Function]", genTag = "[object GeneratorFunction]", proxyTag = "[object Proxy]";
 	/**
 	* Checks if `value` is classified as a `Function` object.
 	*
@@ -19120,10 +19241,7 @@ var require__toSource = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = toSource;
 }));
 var require__baseIsNative = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var isFunction = require_isFunction();
-	var isMasked = require__isMasked();
-	var isObject = require_isObject();
-	var toSource = require__toSource();
+	var isFunction = require_isFunction(), isMasked = require__isMasked(), isObject = require_isObject(), toSource = require__toSource();
 	/**
 	* Used to match `RegExp`
 	* [syntax characters](http://ecma-international.org/ecma-262/7.0/#sec-patterns).
@@ -19132,8 +19250,7 @@ var require__baseIsNative = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 	/** Used to detect host constructors (Safari). */
 	var reIsHostCtor = /^\[object .+?Constructor\]$/;
 	/** Used for built-in method references. */
-	var funcProto = Function.prototype;
-	var objectProto = Object.prototype;
+	var funcProto = Function.prototype, objectProto = Object.prototype;
 	/** Used to resolve the decompiled source of functions. */
 	var funcToString = funcProto.toString;
 	/** Used to check objects for own properties. */
@@ -19169,8 +19286,7 @@ var require__getValue = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = getValue;
 }));
 var require__getNative = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var baseIsNative = require__baseIsNative();
-	var getValue = require__getValue();
+	var baseIsNative = require__baseIsNative(), getValue = require__getValue();
 	/**
 	* Gets the native function at `key` of `object`.
 	*
@@ -19291,11 +19407,7 @@ var require__hashSet = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = hashSet;
 }));
 var require__Hash = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var hashClear = require__hashClear();
-	var hashDelete = require__hashDelete();
-	var hashGet = require__hashGet();
-	var hashHas = require__hashHas();
-	var hashSet = require__hashSet();
+	var hashClear = require__hashClear(), hashDelete = require__hashDelete(), hashGet = require__hashGet(), hashHas = require__hashHas(), hashSet = require__hashSet();
 	/**
 	* Creates a hash object.
 	*
@@ -19319,9 +19431,7 @@ var require__Hash = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = Hash;
 }));
 var require__mapCacheClear = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var Hash = require__Hash();
-	var ListCache = require__ListCache();
-	var Map = require__Map();
+	var Hash = require__Hash(), ListCache = require__ListCache(), Map = require__Map();
 	/**
 	* Removes all key-value entries from the map.
 	*
@@ -19400,9 +19510,7 @@ var require_iterators_core = /* @__PURE__ */ __commonJSMin(((exports, module) =>
 	var IS_PURE = require_is_pure();
 	var ITERATOR = wellKnownSymbol("iterator");
 	var BUGGY_SAFARI_ITERATORS = false;
-	var IteratorPrototype;
-	var PrototypeOfArrayIteratorPrototype;
-	var arrayIterator;
+	var IteratorPrototype, PrototypeOfArrayIteratorPrototype, arrayIterator;
 	if ([].keys) {
 		arrayIterator = [].keys();
 		if (!("next" in arrayIterator)) BUGGY_SAFARI_ITERATORS = true;
@@ -19802,11 +19910,7 @@ var require__mapCacheSet = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = mapCacheSet;
 }));
 var require__MapCache = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var mapCacheClear = require__mapCacheClear();
-	var mapCacheDelete = require__mapCacheDelete();
-	var mapCacheGet = require__mapCacheGet();
-	var mapCacheHas = require__mapCacheHas();
-	var mapCacheSet = require__mapCacheSet();
+	var mapCacheClear = require__mapCacheClear(), mapCacheDelete = require__mapCacheDelete(), mapCacheGet = require__mapCacheGet(), mapCacheHas = require__mapCacheHas(), mapCacheSet = require__mapCacheSet();
 	/**
 	* Creates a map cache object to store key-value pairs.
 	*
@@ -19831,11 +19935,7 @@ var require__MapCache = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 var require__stackSet = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	require_es_array_push();
-	var ListCache = require__ListCache();
-	var Map = require__Map();
-	var MapCache = require__MapCache();
-	/** Used as the size to enable large array optimizations. */
-	var LARGE_ARRAY_SIZE = 200;
+	var ListCache = require__ListCache(), Map = require__Map(), MapCache = require__MapCache();
 	/**
 	* Sets the stack `key` to `value`.
 	*
@@ -19850,7 +19950,7 @@ var require__stackSet = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		var data = this.__data__;
 		if (data instanceof ListCache) {
 			var pairs = data.__data__;
-			if (!Map || pairs.length < LARGE_ARRAY_SIZE - 1) {
+			if (!Map || pairs.length < 199) {
 				pairs.push([key, value]);
 				this.size = ++data.size;
 				return this;
@@ -19864,12 +19964,7 @@ var require__stackSet = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = stackSet;
 }));
 var require__Stack = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var ListCache = require__ListCache();
-	var stackClear = require__stackClear();
-	var stackDelete = require__stackDelete();
-	var stackGet = require__stackGet();
-	var stackHas = require__stackHas();
-	var stackSet = require__stackSet();
+	var ListCache = require__ListCache(), stackClear = require__stackClear(), stackDelete = require__stackDelete(), stackGet = require__stackGet(), stackHas = require__stackHas(), stackSet = require__stackSet();
 	/**
 	* Creates a stack cache object to store key-value pairs.
 	*
@@ -19924,9 +20019,7 @@ var require__setCacheHas = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 var require__SetCache = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	require_es_array_push();
-	var MapCache = require__MapCache();
-	var setCacheAdd = require__setCacheAdd();
-	var setCacheHas = require__setCacheHas();
+	var MapCache = require__MapCache(), setCacheAdd = require__setCacheAdd(), setCacheHas = require__setCacheHas();
 	/**
 	*
 	* Creates an array cache object to store unique values.
@@ -19978,12 +20071,9 @@ var require__cacheHas = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 var require__equalArrays = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	require_es_array_push();
-	var SetCache = require__SetCache();
-	var arraySome = require__arraySome();
-	var cacheHas = require__cacheHas();
+	var SetCache = require__SetCache(), arraySome = require__arraySome(), cacheHas = require__cacheHas();
 	/** Used to compose bitmasks for value comparisons. */
-	var COMPARE_PARTIAL_FLAG = 1;
-	var COMPARE_UNORDERED_FLAG = 2;
+	var COMPARE_PARTIAL_FLAG = 1, COMPARE_UNORDERED_FLAG = 2;
 	/**
 	* A specialized version of `baseIsEqualDeep` for arrays with support for
 	* partial deep comparisons.
@@ -20230,30 +20320,14 @@ var require__setToArray = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = setToArray;
 }));
 var require__equalByTag = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var Symbol = require__Symbol();
-	var Uint8Array = require__Uint8Array();
-	var eq = require_eq();
-	var equalArrays = require__equalArrays();
-	var mapToArray = require__mapToArray();
-	var setToArray = require__setToArray();
+	var Symbol = require__Symbol(), Uint8Array = require__Uint8Array(), eq = require_eq(), equalArrays = require__equalArrays(), mapToArray = require__mapToArray(), setToArray = require__setToArray();
 	/** Used to compose bitmasks for value comparisons. */
-	var COMPARE_PARTIAL_FLAG = 1;
-	var COMPARE_UNORDERED_FLAG = 2;
+	var COMPARE_PARTIAL_FLAG = 1, COMPARE_UNORDERED_FLAG = 2;
 	/** `Object#toString` result references. */
-	var boolTag = "[object Boolean]";
-	var dateTag = "[object Date]";
-	var errorTag = "[object Error]";
-	var mapTag = "[object Map]";
-	var numberTag = "[object Number]";
-	var regexpTag = "[object RegExp]";
-	var setTag = "[object Set]";
-	var stringTag = "[object String]";
-	var symbolTag = "[object Symbol]";
-	var arrayBufferTag = "[object ArrayBuffer]";
-	var dataViewTag = "[object DataView]";
+	var boolTag = "[object Boolean]", dateTag = "[object Date]", errorTag = "[object Error]", mapTag = "[object Map]", numberTag = "[object Number]", regexpTag = "[object RegExp]", setTag = "[object Set]", stringTag = "[object String]", symbolTag = "[object Symbol]";
+	var arrayBufferTag = "[object ArrayBuffer]", dataViewTag = "[object DataView]";
 	/** Used to convert symbols to primitives and strings. */
-	var symbolProto = Symbol ? Symbol.prototype : void 0;
-	var symbolValueOf = symbolProto ? symbolProto.valueOf : void 0;
+	var symbolProto = Symbol ? Symbol.prototype : void 0, symbolValueOf = symbolProto ? symbolProto.valueOf : void 0;
 	/**
 	* A specialized version of `baseIsEqualDeep` for comparing objects of
 	* the same `toStringTag`.
@@ -20324,8 +20398,7 @@ var require_isArray = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = Array.isArray;
 }));
 var require__baseGetAllKeys = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var arrayPush = require__arrayPush();
-	var isArray = require_isArray();
+	var arrayPush = require__arrayPush(), isArray = require_isArray();
 	/**
 	* The base implementation of `getAllKeys` and `getAllKeysIn` which uses
 	* `keysFunc` and `symbolsFunc` to get the enumerable property names and
@@ -20388,8 +20461,7 @@ var require_stubArray = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = stubArray;
 }));
 var require__getSymbols = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var arrayFilter = require__arrayFilter();
-	var stubArray = require_stubArray();
+	var arrayFilter = require__arrayFilter(), stubArray = require_stubArray();
 	/** Built-in value references. */
 	var propertyIsEnumerable = Object.prototype.propertyIsEnumerable;
 	var nativeGetSymbols = Object.getOwnPropertySymbols;
@@ -20449,8 +20521,7 @@ var require_isObjectLike = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = isObjectLike;
 }));
 var require__baseIsArguments = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var baseGetTag = require__baseGetTag();
-	var isObjectLike = require_isObjectLike();
+	var baseGetTag = require__baseGetTag(), isObjectLike = require_isObjectLike();
 	/** `Object#toString` result references. */
 	var argsTag = "[object Arguments]";
 	/**
@@ -20466,8 +20537,7 @@ var require__baseIsArguments = /* @__PURE__ */ __commonJSMin(((exports, module) 
 	module.exports = baseIsArguments;
 }));
 var require_isArguments = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var baseIsArguments = require__baseIsArguments();
-	var isObjectLike = require_isObjectLike();
+	var baseIsArguments = require__baseIsArguments(), isObjectLike = require_isObjectLike();
 	/** Used for built-in method references. */
 	var objectProto = Object.prototype;
 	/** Used to check objects for own properties. */
@@ -20500,8 +20570,7 @@ var require_stubFalse = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = stubFalse;
 }));
 var require_isBuffer = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var root = require__root();
-	var stubFalse = require_stubFalse();
+	var root = require__root(), stubFalse = require_stubFalse();
 	/** Detect free variable `exports`. */
 	var freeExports = typeof exports == "object" && exports && !exports.nodeType && exports;
 	/** Detect free variable `module`. */
@@ -20565,34 +20634,10 @@ var require_isLength = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = isLength;
 }));
 var require__baseIsTypedArray = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var baseGetTag = require__baseGetTag();
-	var isLength = require_isLength();
-	var isObjectLike = require_isObjectLike();
+	var baseGetTag = require__baseGetTag(), isLength = require_isLength(), isObjectLike = require_isObjectLike();
 	/** `Object#toString` result references. */
-	var argsTag = "[object Arguments]";
-	var arrayTag = "[object Array]";
-	var boolTag = "[object Boolean]";
-	var dateTag = "[object Date]";
-	var errorTag = "[object Error]";
-	var funcTag = "[object Function]";
-	var mapTag = "[object Map]";
-	var numberTag = "[object Number]";
-	var objectTag = "[object Object]";
-	var regexpTag = "[object RegExp]";
-	var setTag = "[object Set]";
-	var stringTag = "[object String]";
-	var weakMapTag = "[object WeakMap]";
-	var arrayBufferTag = "[object ArrayBuffer]";
-	var dataViewTag = "[object DataView]";
-	var float32Tag = "[object Float32Array]";
-	var float64Tag = "[object Float64Array]";
-	var int8Tag = "[object Int8Array]";
-	var int16Tag = "[object Int16Array]";
-	var int32Tag = "[object Int32Array]";
-	var uint8Tag = "[object Uint8Array]";
-	var uint8ClampedTag = "[object Uint8ClampedArray]";
-	var uint16Tag = "[object Uint16Array]";
-	var uint32Tag = "[object Uint32Array]";
+	var argsTag = "[object Arguments]", arrayTag = "[object Array]", boolTag = "[object Boolean]", dateTag = "[object Date]", errorTag = "[object Error]", funcTag = "[object Function]", mapTag = "[object Map]", numberTag = "[object Number]", objectTag = "[object Object]", regexpTag = "[object RegExp]", setTag = "[object Set]", stringTag = "[object String]", weakMapTag = "[object WeakMap]";
+	var arrayBufferTag = "[object ArrayBuffer]", dataViewTag = "[object DataView]", float32Tag = "[object Float32Array]", float64Tag = "[object Float64Array]", int8Tag = "[object Int8Array]", int16Tag = "[object Int16Array]", int32Tag = "[object Int32Array]", uint8Tag = "[object Uint8Array]", uint8ClampedTag = "[object Uint8ClampedArray]", uint16Tag = "[object Uint16Array]", uint32Tag = "[object Uint32Array]";
 	/** Used to identify `toStringTag` values of typed arrays. */
 	var typedArrayTags = {};
 	typedArrayTags[float32Tag] = typedArrayTags[float64Tag] = typedArrayTags[int8Tag] = typedArrayTags[int16Tag] = typedArrayTags[int32Tag] = typedArrayTags[uint8Tag] = typedArrayTags[uint8ClampedTag] = typedArrayTags[uint16Tag] = typedArrayTags[uint32Tag] = true;
@@ -20641,20 +20686,13 @@ var require__nodeUtil = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	}();
 }));
 var require_isTypedArray = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var baseIsTypedArray = require__baseIsTypedArray();
-	var baseUnary = require__baseUnary();
-	var nodeUtil = require__nodeUtil();
+	var baseIsTypedArray = require__baseIsTypedArray(), baseUnary = require__baseUnary(), nodeUtil = require__nodeUtil();
 	var nodeIsTypedArray = nodeUtil && nodeUtil.isTypedArray;
 	module.exports = nodeIsTypedArray ? baseUnary(nodeIsTypedArray) : baseIsTypedArray;
 }));
 var require__arrayLikeKeys = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	require_es_array_push();
-	var baseTimes = require__baseTimes();
-	var isArguments = require_isArguments();
-	var isArray = require_isArray();
-	var isBuffer = require_isBuffer();
-	var isIndex = require__isIndex();
-	var isTypedArray = require_isTypedArray();
+	var baseTimes = require__baseTimes(), isArguments = require_isArguments(), isArray = require_isArray(), isBuffer = require_isBuffer(), isIndex = require__isIndex(), isTypedArray = require_isTypedArray();
 	/** Used to check objects for own properties. */
 	var hasOwnProperty = Object.prototype.hasOwnProperty;
 	/**
@@ -20709,8 +20747,7 @@ var require__nativeKeys = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 var require__baseKeys = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	require_es_array_push();
-	var isPrototype = require__isPrototype();
-	var nativeKeys = require__nativeKeys();
+	var isPrototype = require__isPrototype(), nativeKeys = require__nativeKeys();
 	/** Used to check objects for own properties. */
 	var hasOwnProperty = Object.prototype.hasOwnProperty;
 	/**
@@ -20729,8 +20766,7 @@ var require__baseKeys = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = baseKeys;
 }));
 var require_isArrayLike = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var isFunction = require_isFunction();
-	var isLength = require_isLength();
+	var isFunction = require_isFunction(), isLength = require_isLength();
 	/**
 	* Checks if `value` is array-like. A value is considered array-like if it's
 	* not a function and has a `value.length` that's an integer greater than or
@@ -20762,9 +20798,7 @@ var require_isArrayLike = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = isArrayLike;
 }));
 var require_keys = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var arrayLikeKeys = require__arrayLikeKeys();
-	var baseKeys = require__baseKeys();
-	var isArrayLike = require_isArrayLike();
+	var arrayLikeKeys = require__arrayLikeKeys(), baseKeys = require__baseKeys(), isArrayLike = require_isArrayLike();
 	/**
 	* Creates an array of the own enumerable property names of `object`.
 	*
@@ -20799,9 +20833,7 @@ var require_keys = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = keys;
 }));
 var require__getAllKeys = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var baseGetAllKeys = require__baseGetAllKeys();
-	var getSymbols = require__getSymbols();
-	var keys = require_keys();
+	var baseGetAllKeys = require__baseGetAllKeys(), getSymbols = require__getSymbols(), keys = require_keys();
 	/**
 	* Creates an array of own enumerable property names and symbols of `object`.
 	*
@@ -21075,9 +21107,7 @@ var require_detach_transferable = /* @__PURE__ */ __commonJSMin(((exports, modul
 	var PROPER_STRUCTURED_CLONE_TRANSFER = require_structured_clone_proper_transfer();
 	var structuredClone = globalThis.structuredClone;
 	var TypeError = globalThis.TypeError;
-	var supported;
-	var nativeTransfer;
-	var markDetached;
+	var supported, nativeTransfer, markDetached;
 	var isSupported = function() {
 		if (supported !== void 0) return supported;
 		var ArrayBuffer = globalThis.ArrayBuffer;
@@ -21228,26 +21258,12 @@ var require__getTag = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	require_es_array_buffer_detached();
 	require_es_array_buffer_transfer();
 	require_es_array_buffer_transfer_to_fixed_length();
-	var DataView = require__DataView();
-	var Map = require__Map();
-	var Promise = require__Promise();
-	var Set = require__Set();
-	var WeakMap = require__WeakMap();
-	var baseGetTag = require__baseGetTag();
-	var toSource = require__toSource();
+	var DataView = require__DataView(), Map = require__Map(), Promise = require__Promise(), Set = require__Set(), WeakMap = require__WeakMap(), baseGetTag = require__baseGetTag(), toSource = require__toSource();
 	/** `Object#toString` result references. */
-	var mapTag = "[object Map]";
-	var objectTag = "[object Object]";
-	var promiseTag = "[object Promise]";
-	var setTag = "[object Set]";
-	var weakMapTag = "[object WeakMap]";
+	var mapTag = "[object Map]", objectTag = "[object Object]", promiseTag = "[object Promise]", setTag = "[object Set]", weakMapTag = "[object WeakMap]";
 	var dataViewTag = "[object DataView]";
 	/** Used to detect maps, sets, and weakmaps. */
-	var dataViewCtorString = toSource(DataView);
-	var mapCtorString = toSource(Map);
-	var promiseCtorString = toSource(Promise);
-	var setCtorString = toSource(Set);
-	var weakMapCtorString = toSource(WeakMap);
+	var dataViewCtorString = toSource(DataView), mapCtorString = toSource(Map), promiseCtorString = toSource(Promise), setCtorString = toSource(Set), weakMapCtorString = toSource(WeakMap);
 	/**
 	* Gets the `toStringTag` of `value`.
 	*
@@ -21270,20 +21286,11 @@ var require__getTag = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = getTag;
 }));
 var require__baseIsEqualDeep = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var Stack = require__Stack();
-	var equalArrays = require__equalArrays();
-	var equalByTag = require__equalByTag();
-	var equalObjects = require__equalObjects();
-	var getTag = require__getTag();
-	var isArray = require_isArray();
-	var isBuffer = require_isBuffer();
-	var isTypedArray = require_isTypedArray();
+	var Stack = require__Stack(), equalArrays = require__equalArrays(), equalByTag = require__equalByTag(), equalObjects = require__equalObjects(), getTag = require__getTag(), isArray = require_isArray(), isBuffer = require_isBuffer(), isTypedArray = require_isTypedArray();
 	/** Used to compose bitmasks for value comparisons. */
 	var COMPARE_PARTIAL_FLAG = 1;
 	/** `Object#toString` result references. */
-	var argsTag = "[object Arguments]";
-	var arrayTag = "[object Array]";
-	var objectTag = "[object Object]";
+	var argsTag = "[object Arguments]", arrayTag = "[object Array]", objectTag = "[object Object]";
 	/** Used to check objects for own properties. */
 	var hasOwnProperty = Object.prototype.hasOwnProperty;
 	/**
@@ -21329,8 +21336,7 @@ var require__baseIsEqualDeep = /* @__PURE__ */ __commonJSMin(((exports, module) 
 	module.exports = baseIsEqualDeep;
 }));
 var require__baseIsEqual = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var baseIsEqualDeep = require__baseIsEqualDeep();
-	var isObjectLike = require_isObjectLike();
+	var baseIsEqualDeep = require__baseIsEqualDeep(), isObjectLike = require_isObjectLike();
 	/**
 	* The base implementation of `_.isEqual` which supports partial comparisons
 	* and tracks traversed objects.
@@ -21422,9 +21428,6 @@ var require_es_iterator_some = /* @__PURE__ */ __commonJSMin((() => {
 var import_isEqual = /* @__PURE__ */ __toESM$1(require_isEqual());
 require_es_iterator_constructor();
 require_es_iterator_some();
-/**
-* @public
-*/
 var TableScroll = /* @__PURE__ */ function(TableScroll) {
 	TableScroll["HORIZONTAL"] = "horizontal";
 	TableScroll["NONE"] = "none";
@@ -21557,9 +21560,6 @@ var require_es_map_get_or_insert_computed = /* @__PURE__ */ __commonJSMin((() =>
 }));
 require_es_map_get_or_insert();
 require_es_map_get_or_insert_computed();
-/**
-* @public
-*/
 var FKUIConfigButtonOrder = /* @__PURE__ */ function(FKUIConfigButtonOrder) {
 	FKUIConfigButtonOrder[FKUIConfigButtonOrder["LEFT_TO_RIGHT"] = 0] = "LEFT_TO_RIGHT";
 	FKUIConfigButtonOrder[FKUIConfigButtonOrder["RIGHT_TO_LEFT"] = 1] = "RIGHT_TO_LEFT";
@@ -21830,7 +21830,12 @@ var FModal_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent({
 			}
 		}
 	},
-	emits: ["close"],
+	emits: [
+	/**
+	* Event that is dispatched when the escape button or the close button is pressed.
+	* When opened with `openModal()` the modal is closed when this event is triggered.
+	*/
+	"close"],
 	data() {
 		return {
 			nonModalFocusableElements: [],
@@ -21983,26 +21988,7 @@ function _sfc_render$49(_ctx, _cache, $props, $setup, $data, $options) {
 	])], 2)])], 32)])], 10, _hoisted_1$79);
 }
 var FModal_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(FModal_vue_vue_type_script_lang_default, [["render", _sfc_render$49]]);
-(/* @__PURE__ */ __commonJSMin((() => {
-	var $ = require_export();
-	var lengthOfArrayLike = require_length_of_array_like();
-	var toIndexedObject = require_to_indexed_object();
-	var createProperty = require_create_property();
-	var addToUnscopables = require_add_to_unscopables();
-	var $Array = Array;
-	$({
-		target: "Array",
-		proto: true
-	}, { toReversed: function toReversed() {
-		var O = toIndexedObject(this);
-		var len = lengthOfArrayLike(O);
-		var A = new $Array(len);
-		var k = 0;
-		for (; k < len; k++) createProperty(A, k, O[len - k - 1]);
-		return A;
-	} });
-	addToUnscopables("toReversed");
-})))();
+require_es_array_to_reversed();
 /**
 * @public
 */
@@ -22102,7 +22088,11 @@ var FConfirmModal_vue_vue_type_script_lang_default = /*@__PURE__*/ defineCompone
 			}
 		}
 	},
-	emits: ["close", ...defaultButtons.map((it) => {
+	emits: [
+	/**
+	* Emits reason for closing modal
+	*/
+	"close", ...defaultButtons.map((it) => {
 		var _it$event;
 		return (_it$event = it.event) !== null && _it$event !== void 0 ? _it$event : "";
 	})],
@@ -22188,7 +22178,7 @@ var FLOAT = [
 function _sfc_render$47(_ctx, _cache, $props, $setup, $data, $options) {
 	return openBlock(), createElementBlock("div", { class: normalizeClass(["iflex", _ctx.classList]) }, [renderSlot(_ctx.$slots, "default")], 2);
 }
-var IFlex_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(/* @__PURE__ */ defineComponent({
+var IFlex_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(/*@__PURE__*/ defineComponent({
 	name: "IFlex",
 	inheritAttrs: true,
 	props: {
@@ -22250,7 +22240,7 @@ var IFlex_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(/* @__PURE
 function _sfc_render$46(_ctx, _cache, $props, $setup, $data, $options) {
 	return openBlock(), createElementBlock("div", { class: normalizeClass(["iflex__item", _ctx.classList]) }, [renderSlot(_ctx.$slots, "default")], 2);
 }
-var IFlexItem_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(/* @__PURE__ */ defineComponent({
+var IFlexItem_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(/*@__PURE__*/ defineComponent({
 	name: "IFlexItem",
 	inheritAttrs: true,
 	props: {
@@ -22393,82 +22383,6 @@ function _sfc_render$45(_ctx, _cache, $props, $setup, $data, $options) {
 	})]);
 }
 var FErrorList_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(FErrorList_vue_vue_type_script_lang_default, [["render", _sfc_render$45]]);
-var require_es_iterator_every = /* @__PURE__ */ __commonJSMin((() => {
-	var $ = require_export();
-	var call = require_function_call();
-	var iterate = require_iterate();
-	var aCallable = require_a_callable();
-	var anObject = require_an_object();
-	var getIteratorDirect = require_get_iterator_direct();
-	var iteratorClose = require_iterator_close();
-	var everyWithoutClosingOnEarlyError = require_iterator_helper_without_closing_on_early_error()("every", TypeError);
-	$({
-		target: "Iterator",
-		proto: true,
-		real: true,
-		forced: everyWithoutClosingOnEarlyError
-	}, { every: function every(predicate) {
-		anObject(this);
-		try {
-			aCallable(predicate);
-		} catch (error) {
-			iteratorClose(this, "throw", error);
-		}
-		if (everyWithoutClosingOnEarlyError) return call(everyWithoutClosingOnEarlyError, this, predicate);
-		var record = getIteratorDirect(this);
-		var counter = 0;
-		return !iterate(record, function(value, stop) {
-			if (!predicate(value, counter++)) return stop();
-		}, {
-			IS_RECORD: true,
-			INTERRUPTED: true
-		}).stopped;
-	} });
-}));
-var require_es_iterator_filter = /* @__PURE__ */ __commonJSMin((() => {
-	var $ = require_export();
-	var call = require_function_call();
-	var aCallable = require_a_callable();
-	var anObject = require_an_object();
-	var getIteratorDirect = require_get_iterator_direct();
-	var createIteratorProxy = require_iterator_create_proxy();
-	var callWithSafeIterationClosing = require_call_with_safe_iteration_closing();
-	var IS_PURE = require_is_pure();
-	var iteratorClose = require_iterator_close();
-	var iteratorHelperThrowsOnInvalidIterator = require_iterator_helper_throws_on_invalid_iterator();
-	var iteratorHelperWithoutClosingOnEarlyError = require_iterator_helper_without_closing_on_early_error();
-	var FILTER_WITHOUT_THROWING_ON_INVALID_ITERATOR = !IS_PURE && !iteratorHelperThrowsOnInvalidIterator("filter", function() {});
-	var filterWithoutClosingOnEarlyError = !IS_PURE && !FILTER_WITHOUT_THROWING_ON_INVALID_ITERATOR && iteratorHelperWithoutClosingOnEarlyError("filter", TypeError);
-	var FORCED = IS_PURE || FILTER_WITHOUT_THROWING_ON_INVALID_ITERATOR || filterWithoutClosingOnEarlyError;
-	var IteratorProxy = createIteratorProxy(function() {
-		var iterator = this.iterator;
-		var predicate = this.predicate;
-		var next = this.next;
-		var result, done, value;
-		while (true) {
-			result = anObject(call(next, iterator));
-			done = this.done = !!result.done;
-			if (done) return;
-			value = result.value;
-			if (callWithSafeIterationClosing(iterator, predicate, [value, this.counter++], true)) return value;
-		}
-	});
-	$({
-		target: "Iterator",
-		proto: true,
-		real: true,
-		forced: FORCED
-	}, { filter: function filter(predicate) {
-		anObject(this);
-		try {
-			aCallable(predicate);
-		} catch (error) {
-			iteratorClose(this, "throw", error);
-		}
-		if (filterWithoutClosingOnEarlyError) return call(filterWithoutClosingOnEarlyError, this, predicate);
-		return new IteratorProxy(getIteratorDirect(this), { predicate });
-	} });
-}));
 require_es_iterator_every();
 require_es_iterator_filter();
 /**
@@ -22495,7 +22409,7 @@ function _sfc_render$44(_ctx, _cache, $props, $setup, $data, $options) {
 		onComponentUnmount: _cache[1] || (_cache[1] = (...args) => _ctx.onComponentUnmount && _ctx.onComponentUnmount(...args))
 	}, [renderSlot(_ctx.$slots, "default")], 32);
 }
-var FValidationGroup_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(/* @__PURE__ */ defineComponent({
+var FValidationGroup_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(/*@__PURE__*/ defineComponent({
 	name: "FValidationGroup",
 	props: {
 		/**
@@ -22526,7 +22440,18 @@ var FValidationGroup_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1
 			required: false
 		}
 	},
-	emits: ["group-validity", "update:modelValue"],
+	emits: [
+	/**
+	* Emitted when validation group has been updated.
+	*
+	* @type {GroupValidityEvent}
+	*/
+	"group-validity", 
+	/**
+	* V-model event.
+	* @type {GroupValidityEvent}
+	*/
+	"update:modelValue"],
 	data() {
 		return { components: {} };
 	},
@@ -22559,9 +22484,6 @@ var FValidationGroup_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1
 		}
 	}
 }), [["render", _sfc_render$44]]);
-/**
-* @public
-*/
 var FValidationFormAction = /* @__PURE__ */ function(FValidationFormAction) {
 	FValidationFormAction[FValidationFormAction["CONTINUE"] = 0] = "CONTINUE";
 	FValidationFormAction[FValidationFormAction["CANCEL"] = 1] = "CANCEL";
@@ -22653,7 +22575,11 @@ var FValidationForm_vue_vue_type_script_lang_default = /*@__PURE__*/ defineCompo
 			}
 		}
 	},
-	emits: ["submit"],
+	emits: [
+	/**
+	* Emitted when form is successfully submitted.
+	*/
+	"submit"],
 	data() {
 		return {
 			validity: {
@@ -22761,7 +22687,7 @@ var FFormModal_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent(
 	name: "FFormModal",
 	components: {
 		FModal: FModal_default,
-		FValidationForm: /* @__PURE__ */ _plugin_vue_export_helper_default$1(FValidationForm_vue_vue_type_script_lang_default, [["render", _sfc_render$43]])
+		FValidationForm: /*#__PURE__*/ _plugin_vue_export_helper_default$1(FValidationForm_vue_vue_type_script_lang_default, [["render", _sfc_render$43]])
 	},
 	mixins: [TranslationMixin],
 	inheritAttrs: true,
@@ -23116,9 +23042,6 @@ require_es_iterator_for_each();
 require_es_array_buffer_detached();
 require_es_array_buffer_transfer();
 require_es_array_buffer_transfer_to_fixed_length();
-/**
-* @public
-*/
 var MenuAction = /* @__PURE__ */ function(MenuAction) {
 	MenuAction[MenuAction["MOVE_NEXT"] = 0] = "MOVE_NEXT";
 	MenuAction[MenuAction["MOVE_PREV"] = 1] = "MOVE_PREV";
@@ -23297,7 +23220,6 @@ var ValidationPlugin = { install(app) {
 	app.directive("validation", ValidationDirective);
 	app.directive("validationPrefix", ValidationPrefixDirective);
 } };
-/* istanbul ignore file */
 /**
 * Creates an `AbortSignal` which is aborted when the underlying component is
 * unmounted. Useful for cancelling pending work, e.g. debounced functions or
@@ -24187,9 +24109,7 @@ var require_array_buffer_view_core = /* @__PURE__ */ __commonJSMin(((exports, mo
 	var TYPED_ARRAY_CONSTRUCTOR = "TypedArrayConstructor";
 	var NATIVE_ARRAY_BUFFER_VIEWS = NATIVE_ARRAY_BUFFER && !!setPrototypeOf && classof(globalThis.opera) !== "Opera";
 	var TYPED_ARRAY_TAG_REQUIRED = false;
-	var NAME;
-	var Constructor;
-	var Prototype;
+	var NAME, Constructor, Prototype;
 	var TypedArrayConstructorsList = {
 		Int8Array: 1,
 		Uint8Array: 1,
@@ -25620,35 +25540,17 @@ function getElement(anchor) {
 	if (typeof anchor === "string") return document.querySelector(`#${anchor}`);
 	return anchor;
 }
-/**
-* @public
-*/
 var Placement = /* @__PURE__ */ function(Placement) {
-	/** popup below and alignment towards the left edge. */
 	Placement["A"] = "A";
-	/** popup below and alignment towards the right edge. */
 	Placement["B"] = "B";
-	/** popup above and alignment towards the left edge. */
 	Placement["C"] = "C";
-	/** popup above and alignment towards the right edge. */
 	Placement["D"] = "D";
-	/** popup right of anchor vertically centered. */
 	Placement["E"] = "E";
-	/** popup left of anchor vertically centered. */
 	Placement["F"] = "F";
-	/** popup to the right of the anchor at the top of the area. */
 	Placement["G"] = "G";
-	/** popup to the left of the anchor at the top of the area. */
 	Placement["H"] = "H";
-	/** popup vertically and horizontally centered in area. */
 	Placement["I"] = "I";
-	/**
-	* Fallback
-	* - If inline is set to never, the popup is positioned below the anchor without inlining.
-	* - If inline is set to auto, the popup will appear inline below the anchor.
-	*/
 	Placement["Fallback"] = "Fallback";
-	/** Placement not calculated. */
 	Placement["NotCalculated"] = "NotCalculated";
 	return Placement;
 }({});
@@ -25938,7 +25840,7 @@ function _sfc_render$34(_ctx, _cache, $props, $setup, $data, $options) {
 		placement: _ctx.placement
 	})))], 544)], 16)], 8, ["to", "disabled"])) : createCommentVNode("v-if", true);
 }
-var IPopup_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(/* @__PURE__ */ defineComponent({
+var IPopup_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(/*@__PURE__*/ defineComponent({
 	name: "IPopup",
 	inheritAttrs: false,
 	props: {
@@ -26028,7 +25930,20 @@ var IPopup_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(/* @__PUR
 			default: false
 		}
 	},
-	emits: ["open", "close"],
+	emits: [
+	/**
+	* Emitted when popup is visible and placement is fully calculated.
+	*/
+	"open", 
+	/**
+	* Emitted when clicked outside of popup.
+	*
+	* Includes the reason for closing as event argument. One of:
+	*
+	* - `"click-outside"` - when clicking outside the popup with the mouse
+	* - `"escape"` - when closing the popup with the escape key.
+	*/
+	"close"],
 	setup() {
 		return { abortSignal: useAbortSignal() };
 	},
@@ -26280,7 +26195,7 @@ var _hoisted_1$67 = {
 	class: "popup-error__wrapper"
 };
 var POPUP_SPACING = 10;
-var IPopupError_default = /* @__PURE__ */ defineComponent({
+var IPopupError_default = /*@__PURE__*/ defineComponent({
 	__name: "IPopupError",
 	props: {
 		isOpen: { type: Boolean },
@@ -26476,7 +26391,7 @@ function computeListboxRect(anchor, options, root = document.documentElement, { 
 var _hoisted_1$66 = ["onKeyup"];
 var _hoisted_2$46 = { ref: "content" };
 var teleportDisabled = false;
-var IPopupListbox_default = /* @__PURE__ */ defineComponent({
+var IPopupListbox_default = /*@__PURE__*/ defineComponent({
 	__name: "IPopupListbox",
 	props: {
 		isOpen: { type: Boolean },
@@ -26798,7 +26713,7 @@ var _hoisted_3$33 = [
 	"aria-selected",
 	"onClick"
 ];
-var IComboboxDropdown_default = /* @__PURE__ */ defineComponent({
+var IComboboxDropdown_default = /*@__PURE__*/ defineComponent({
 	__name: "IComboboxDropdown",
 	props: {
 		id: {},
@@ -26865,7 +26780,7 @@ var IComboboxDropdown_default = /* @__PURE__ */ defineComponent({
 	}
 });
 var _hoisted_1$61 = ["aria-label"];
-var IComboboxToggleButton_default = /* @__PURE__ */ defineComponent({
+var IComboboxToggleButton_default = /*@__PURE__*/ defineComponent({
 	__name: "IComboboxToggleButton",
 	props: { isOpen: { type: Boolean } },
 	emits: ["toggle"],
@@ -27257,7 +27172,18 @@ var FCheckboxField_vue_vue_type_script_lang_default = /*@__PURE__*/ defineCompon
 			required: true
 		}
 	},
-	emits: ["change", "update:modelValue"],
+	emits: [
+	/**
+	* Emitted when the value of the checkbox changes.
+	*
+	* @type {anyType | anyType[]}
+	*/
+	"change", 
+	/**
+	* V-model event.
+	* @type {anyType | anyType[]}
+	*/
+	"update:modelValue"],
 	setup() {
 		const { showDetails, getFieldsetLabelText } = useFieldset();
 		return {
@@ -27493,7 +27419,7 @@ var _hoisted_5$18 = {
 	key: 0,
 	class: "contextmenu__separator"
 };
-var FContextMenu_default = /* @__PURE__ */ defineComponent({
+var FContextMenu_default = /*@__PURE__*/ defineComponent({
 	__name: "FContextMenu",
 	props: {
 		isOpen: { type: Boolean },
@@ -27740,7 +27666,7 @@ function replaceItem(target, source) {
 	for (const key of Object.keys(dst)) if (!keep.has(key)) Reflect.deleteProperty(dst, key);
 }
 var _hoisted_1$56 = { class: "crud-dataset" };
-var FCrudDataset_default = /* @__PURE__ */ defineComponent({
+var FCrudDataset_default = /*@__PURE__*/ defineComponent({
 	__name: "FCrudDataset",
 	props: {
 		modelValue: { default: () => void 0 },
@@ -28088,7 +28014,18 @@ var FSelectField_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponen
 			default: "sm-12"
 		}
 	},
-	emits: ["change", "update:modelValue"],
+	emits: [
+	/**
+	* Emitted when the value of the dropdown changes.
+	*
+	* @type {string}
+	*/
+	"change", 
+	/**
+	* V-model event.
+	* @type {string}
+	*/
+	"update:modelValue"],
 	setup() {
 		return { textFieldTableMode: inject("textFieldTableMode", false) };
 	},
@@ -28210,7 +28147,7 @@ var _hoisted_3$27 = {
 	tabindex: "-1",
 	class: "table-ng__cell table-ng__cell--expand"
 };
-var ITableExpandButton_default = /* @__PURE__ */ defineComponent({
+var ITableExpandButton_default = /*@__PURE__*/ defineComponent({
 	__name: "ITableExpandButton",
 	props: {
 		isExpandable: { type: Boolean },
@@ -28245,7 +28182,7 @@ var ITableExpandButton_default = /* @__PURE__ */ defineComponent({
 	}
 });
 var _hoisted_1$52 = ["colspan"];
-var ITableExpandable_default = /* @__PURE__ */ defineComponent({
+var ITableExpandable_default = /*@__PURE__*/ defineComponent({
 	__name: "ITableExpandable",
 	props: { colspan: {} },
 	setup(__props) {
@@ -28537,7 +28474,7 @@ var inputFieldConfig = {
 	}
 };
 var _hoisted_1$51 = ["aria-sort", "onKeydown"];
-var ITableHeader_default = /* @__PURE__ */ defineComponent({
+var ITableHeader_default = /*@__PURE__*/ defineComponent({
 	__name: "ITableHeader",
 	props: {
 		column: {},
@@ -28660,7 +28597,7 @@ var _hoisted_2$37 = [
 	"indeterminate",
 	"aria-label"
 ];
-var ITableHeaderSelectable_default = /* @__PURE__ */ defineComponent({
+var ITableHeaderSelectable_default = /*@__PURE__*/ defineComponent({
 	__name: "ITableHeaderSelectable",
 	props: {
 		selectable: {},
@@ -28703,7 +28640,7 @@ function isVisible(visible, row) {
 }
 var _hoisted_1$49 = { class: "table-ng__cell table-ng__cell--checkbox" };
 var _hoisted_2$36 = ["checked", "aria-label"];
-var ITableCheckbox_default = /* @__PURE__ */ defineComponent({
+var ITableCheckbox_default = /*@__PURE__*/ defineComponent({
 	__name: "ITableCheckbox",
 	props: {
 		column: {},
@@ -28736,7 +28673,7 @@ var ITableCheckbox_default = /* @__PURE__ */ defineComponent({
 });
 var _hoisted_1$48 = { class: "table-ng__cell table-ng__cell--radio" };
 var _hoisted_2$35 = ["checked", "aria-label"];
-var ITableRadio_default = /* @__PURE__ */ defineComponent({
+var ITableRadio_default = /*@__PURE__*/ defineComponent({
 	__name: "ITableRadio",
 	props: {
 		column: {},
@@ -28772,7 +28709,7 @@ var _hoisted_1$47 = {
 	tabindex: "-1",
 	class: "table-ng__cell"
 };
-var ITableSelectable_default = /* @__PURE__ */ defineComponent({
+var ITableSelectable_default = /*@__PURE__*/ defineComponent({
 	__name: "ITableSelectable",
 	props: {
 		selectable: {},
@@ -29203,7 +29140,7 @@ var _hoisted_2$34 = {
 	tabindex: "-1",
 	class: "table-ng__cell"
 };
-var ITableAnchor_default = /* @__PURE__ */ defineComponent({
+var ITableAnchor_default = /*@__PURE__*/ defineComponent({
 	__name: "ITableAnchor",
 	props: {
 		column: {},
@@ -29241,7 +29178,7 @@ var ITableAnchor_default = /* @__PURE__ */ defineComponent({
 });
 var _hoisted_1$45 = { class: "table-ng__cell table-ng__cell--button" };
 var _hoisted_2$33 = { class: "sr-only" };
-var ITableButton_default = /* @__PURE__ */ defineComponent({
+var ITableButton_default = /*@__PURE__*/ defineComponent({
 	__name: "ITableButton",
 	props: {
 		column: {},
@@ -29279,7 +29216,7 @@ var ITableButton_default = /* @__PURE__ */ defineComponent({
 	}
 });
 var _hoisted_1$44 = { class: "sr-only" };
-var ITableMenu_default = /* @__PURE__ */ defineComponent({
+var ITableMenu_default = /*@__PURE__*/ defineComponent({
 	__name: "ITableMenu",
 	props: {
 		column: {},
@@ -29370,7 +29307,7 @@ var _hoisted_1$43 = {
 	class: "table-ng__cell table-ng__cell--rowheader",
 	scope: "row"
 };
-var ITableRowheader_default = /* @__PURE__ */ defineComponent({
+var ITableRowheader_default = /*@__PURE__*/ defineComponent({
 	__name: "ITableRowheader",
 	props: {
 		row: {},
@@ -29402,7 +29339,7 @@ var _hoisted_7$10 = {
 	key: 0,
 	class: "table-ng__cell--static__text"
 };
-var ITableSelect_default = /* @__PURE__ */ defineComponent({
+var ITableSelect_default = /*@__PURE__*/ defineComponent({
 	__name: "ITableSelect",
 	props: {
 		row: {},
@@ -29811,7 +29748,7 @@ var _hoisted_4$20 = {
 	ref: "arrowAnchor",
 	"aria-hidden": "true"
 };
-var ITableText_default = /* @__PURE__ */ defineComponent({
+var ITableText_default = /*@__PURE__*/ defineComponent({
 	__name: "ITableText",
 	props: {
 		row: {},
@@ -30730,7 +30667,7 @@ var _hoisted_9$4 = [
 var _hoisted_10$2 = { key: 3 };
 var _hoisted_11$2 = ["aria-rowindex"];
 var _hoisted_12$2 = ["colspan"];
-var FTable_default = /* @__PURE__ */ defineComponent({
+var FTable_default = /*@__PURE__*/ defineComponent({
 	__name: "FTable",
 	props: /*@__PURE__*/ mergeModels({
 		columns: {},
@@ -31234,7 +31171,13 @@ var FTextField_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent(
 		}
 	},
 	emits: [
+		/**
+		* @type {string}
+		*/
 		"blur",
+		/**
+		* @type {string}
+		*/
 		"change",
 		"update:modelValue"
 	],
@@ -31612,8 +31555,19 @@ var FSearchTextField_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComp
 		}
 	},
 	emits: [
+		/**
+		* @type {string | number}
+		*/
 		"blur",
+		/**
+		* @type {string | number}
+		*/
 		"change",
+		/**
+		* V-model event.
+		*
+		* @type {string}
+		*/
 		"update:modelValue"
 	],
 	data() {
@@ -31740,45 +31694,7 @@ function filter(list, filterAttributes, searchString) {
 	const searchTerms = searchString.split(/\s+/).map((word) => word.toLocaleLowerCase());
 	return list.filter((item) => includesAllSearchTerms(item, filterAttributes, searchTerms));
 }
-var require_environment_is_cloudflare_or_gas = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var ENVIRONMENT = require_environment();
-	module.exports = ENVIRONMENT === "CLOUDFLARE" || ENVIRONMENT === "GAS";
-}));
-(/* @__PURE__ */ __commonJSMin((() => {
-	var $ = require_export();
-	var call = require_function_call();
-	var aCallable = require_a_callable();
-	var isArray = require_is_array();
-	var isCallable = require_is_callable();
-	var toIndexedObject = require_to_indexed_object();
-	var lengthOfArrayLike = require_length_of_array_like();
-	var createProperty = require_create_property();
-	var getBuiltInPrototypeMethod = require_get_built_in_prototype_method();
-	var addToUnscopables = require_add_to_unscopables();
-	var IS_CLOUDFLARE_OR_GAS = require_environment_is_cloudflare_or_gas();
-	var V8_VERSION = require_environment_v8_version();
-	var $Array = Array;
-	var nativeToSorted = $Array.prototype.toSorted;
-	var sort = getBuiltInPrototypeMethod("Array", "sort");
-	var FORCED = (V8_VERSION ? V8_VERSION >= 106 : IS_CLOUDFLARE_OR_GAS) && isCallable(nativeToSorted);
-	$({
-		target: "Array",
-		proto: true,
-		forced: FORCED
-	}, { toSorted: function toSorted(compareFn) {
-		if (compareFn !== void 0) aCallable(compareFn);
-		var O = toIndexedObject(this);
-		var length = lengthOfArrayLike(O);
-		if (length === 0) return [];
-		if (length === 1) return [O[0]];
-		if (FORCED && isArray(O)) return call(nativeToSorted, O, compareFn);
-		var A = new $Array(length);
-		var index = 0;
-		for (; index < length; index++) createProperty(A, index, O[index]);
-		return call(sort, A, compareFn);
-	} });
-	addToUnscopables("toSorted");
-})))();
+require_es_array_to_sorted();
 /**
 * @internal
 */
@@ -32008,7 +31924,7 @@ var _hoisted_2$28 = { class: "sort-filter-dataset__search" };
 var _hoisted_3$22 = ["value"];
 var _hoisted_4$17 = ["value"];
 var NBSP = "\xA0";
-var FSortFilterDataset_default = /* @__PURE__ */ defineComponent({
+var FSortFilterDataset_default = /*@__PURE__*/ defineComponent({
 	__name: "FSortFilterDataset",
 	props: {
 		data: {},
@@ -32358,7 +32274,18 @@ var FRadioField_vue_vue_type_script_lang_default = /*@__PURE__*/ defineComponent
 			default: () => void 0
 		}
 	},
-	emits: ["change", "update:modelValue"],
+	emits: [
+	/**
+	* Emitted when the radio button is selected.
+	*
+	* @param {anyType} value - Value of the selected radio button.
+	*/
+	"change", 
+	/**
+	* V-model event.
+	* @type {anyType}
+	*/
+	"update:modelValue"],
 	setup() {
 		const { sharedName, showDetails, getFieldsetLabelText } = useFieldset();
 		return {
@@ -32507,7 +32434,7 @@ function _sfc_render$13(_ctx, _cache, $props, $setup, $data, $options) {
 	], 34);
 }
 var FRadioField_default = /*#__PURE__*/ _plugin_vue_export_helper_default$1(FRadioField_vue_vue_type_script_lang_default, [["render", _sfc_render$13]]);
-({ .../* @__PURE__ */ defineComponent({ computed: { ariaLabel() {
+({ .../*@__PURE__*/ defineComponent({ computed: { ariaLabel() {
 	const content = renderSlotText(this.$slots.default);
 	if (!content) throw new Error("`f-logo` requires text content.");
 	return content;
@@ -32519,7 +32446,7 @@ var downKeys = ["Down", "ArrowDown"];
 * @internal
 */
 var paginateDatasetKey = Symbol("paginateDataset");
-var FPaginateDataset_default = /* @__PURE__ */ defineComponent({
+var FPaginateDataset_default = /*@__PURE__*/ defineComponent({
 	__name: "FPaginateDataset",
 	props: /*@__PURE__*/ mergeModels({
 		modelValue: {},
@@ -32670,7 +32597,7 @@ var _hoisted_4$1 = { class: "paginator__page-counter" };
 var _hoisted_5$1 = { class: "sr-only" };
 var _hoisted_6$1 = { "aria-hidden": "" };
 var _hoisted_7$1 = ["aria-label"];
-var FPaginator_default = /* @__PURE__ */ defineComponent({
+var FPaginator_default = /*@__PURE__*/ defineComponent({
 	__name: "FPaginator",
 	props: {
 		numberOfPages: { default: () => void 0 },
@@ -32681,7 +32608,11 @@ var FPaginator_default = /* @__PURE__ */ defineComponent({
 	setup(__props) {
 		const resolvedNavigatorLabel = computed(() => {
 			var _props$navigatorLabe;
-			return (_props$navigatorLabe = __props.navigatorLabel) !== null && _props$navigatorLabe !== void 0 ? _props$navigatorLabe : $t("fkui.paginator.defaultNavigatorLabel", "Navigera mellan sidor");
+			return (_props$navigatorLabe = __props.navigatorLabel) !== null && _props$navigatorLabe !== void 0 ? _props$navigatorLabe : 
+			/**
+			* Default ARIA label for navigator.
+			*/
+			$t("fkui.paginator.defaultNavigatorLabel", "Navigera mellan sidor");
 		});
 		const $t = useTranslate();
 		const paginateDataset = inject(paginateDatasetKey, {
@@ -32703,9 +32634,21 @@ var FPaginator_default = /* @__PURE__ */ defineComponent({
 			numberOfPages: numberOfPages.value,
 			maxPagesShown: maxPagesShown$1.value
 		}));
-		const nextButtonLabel = computed(() => $t("fkui.paginator.next", "Nästa"));
-		const previousButtonLabel = computed(() => $t("fkui.paginator.previous", "Föregående"));
-		const pageCounterAriaLabel = computed(() => $t("fkui.paginator.page-counter-aria", "Sida {{ currentPage }} av {{ numberOfPages }}", {
+		const nextButtonLabel = computed(() => 
+		/**
+		* "Next" button.
+		*/
+		$t("fkui.paginator.next", "Nästa"));
+		const previousButtonLabel = computed(() => 
+		/**
+		* "Previous" button.
+		*/
+		$t("fkui.paginator.previous", "Föregående"));
+		const pageCounterAriaLabel = computed(() => 
+		/**
+		* Page counter (shown for screen readers).
+		*/
+		$t("fkui.paginator.page-counter-aria", "Sida {{ currentPage }} av {{ numberOfPages }}", {
 			/**
 			* The current page number.
 			*/
@@ -32715,7 +32658,11 @@ var FPaginator_default = /* @__PURE__ */ defineComponent({
 			*/
 			numberOfPages: numberOfPages.value
 		}));
-		const pageCounterLabel = computed(() => $t("fkui.paginator.page-counter", "{{ currentPage }} av {{ numberOfPages }}", {
+		const pageCounterLabel = computed(() => 
+		/**
+		* Page counter.
+		*/
+		$t("fkui.paginator.page-counter", "{{ currentPage }} av {{ numberOfPages }}", {
 			/**
 			* The current page number.
 			*/
@@ -33433,7 +33380,7 @@ function normalizeSlot(slot, data) {
 /**
 * Component to display the current route the user is at.
 */
-var RouterView = /* @__PURE__ */ defineComponent({
+var RouterView = /*#__PURE__*/ defineComponent({
 	name: "RouterView",
 	inheritAttrs: false,
 	props: {
@@ -34953,7 +34900,7 @@ var TopNavigation_default = /*#__PURE__*/ _plugin_vue_export_helper_default(_sfc
 // src/App.vue?vue&type=script&setup=true&lang.ts
 var _hoisted_1$4 = { id: "app" };
 // src/App.vue
-var App_default = /*#__PURE__*/ _plugin_vue_export_helper_default(/* @__PURE__ */ defineComponent({
+var App_default = /*#__PURE__*/ _plugin_vue_export_helper_default(/*@__PURE__*/ defineComponent({
 	__name: "App",
 	setup(__props) {
 		const route = useRoute();
@@ -34980,10 +34927,8 @@ var Rr$1 = (e, t) => {
 		enumerable: !0
 	});
 };
-var Ut$1 = (e, t, r) => os(e, typeof t != "symbol" ? t + "" : t, r);
-var ls = (e, t, r) => t.has(e) || Or$1("Cannot " + r);
-var Fe$1 = (e, t, r) => (ls(e, t, "read from private field"), r ? r.call(e) : t.get(e));
-var Mr$1 = (e, t, r) => t.has(e) ? Or$1("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, r);
+var Ut$1 = (e, t, r) => os(e, typeof t != "symbol" ? t + "" : t, r), ls = (e, t, r) => t.has(e) || Or$1("Cannot " + r);
+var Fe$1 = (e, t, r) => (ls(e, t, "read from private field"), r ? r.call(e) : t.get(e)), Mr$1 = (e, t, r) => t.has(e) ? Or$1("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, r);
 var as = {};
 Rr$1(as, {
 	languages: () => Yi$1,
@@ -34994,8 +34939,7 @@ Rr$1(as, {
 var Ee$1 = (e, t) => (r, n, ...i) => r | 1 && n == null ? void 0 : (t.call(n) ?? n[e]).apply(n, i);
 var cs = String.prototype.replaceAll ?? function(e, t) {
 	return e.global ? this.replace(e, t) : this.split(e).join(t);
-};
-var w$1 = Ee$1("replaceAll", function() {
+}, w$1 = Ee$1("replaceAll", function() {
 	if (typeof this == "string") return cs;
 });
 function ps(e) {
@@ -35004,24 +34948,8 @@ function ps(e) {
 var M$1 = Ee$1("at", function() {
 	if (Array.isArray(this) || typeof this == "string") return ps;
 });
-var ms = () => {};
-var He$1 = ms;
-var Ve$1 = "string";
-var Ue$1 = "array";
-var lt$1 = "cursor";
-var be$1 = "indent";
-var we$1 = "align";
-var ct$1 = "trim";
-var ke$1 = "group";
-var Te$1 = "fill";
-var ye$1 = "if-break";
-var xe$1 = "indent-if-break";
-var ut$1 = "line-suffix";
-var pt$1 = "line-suffix-boundary";
-var $$1 = "line";
-var ht$1 = "label";
-var Ae$1 = "break-parent";
-var mt$1 = /* @__PURE__ */ new Set([
+var ms = () => {}, He$1 = ms;
+var Ve$1 = "string", Ue$1 = "array", lt$1 = "cursor", be$1 = "indent", we$1 = "align", ct$1 = "trim", ke$1 = "group", Te$1 = "fill", ye$1 = "if-break", xe$1 = "indent-if-break", ut$1 = "line-suffix", pt$1 = "line-suffix-boundary", $$1 = "line", ht$1 = "label", Ae$1 = "break-parent", mt$1 = /* @__PURE__ */ new Set([
 	lt$1,
 	be$1,
 	we$1,
@@ -35068,8 +34996,7 @@ var Wt$1 = class extends Error {
 	constructor(t) {
 		super(gs(t)), this.doc = t;
 	}
-};
-var Br$1 = Wt$1;
+}, Br$1 = Wt$1;
 function Gt$1(e, t) {
 	if (typeof e == "string") return t(e);
 	let r = /* @__PURE__ */ new Map();
@@ -35119,10 +35046,7 @@ function A$1(e, t = qr$1) {
 	return Gt$1(e, (r) => typeof r == "string" ? P(t, r.split(`
 `)) : r);
 }
-var I$1 = He$1;
-var dt$1 = He$1;
-var Fr = He$1;
-var Hr$1 = He$1;
+var I$1 = He$1, dt$1 = He$1, Fr = He$1, Hr$1 = He$1;
 function N(e) {
 	return I$1(e), {
 		type: be$1,
@@ -35177,16 +35101,13 @@ function P(e, t) {
 	for (let n = 0; n < t.length; n++) n !== 0 && r.push(e), r.push(t[n]);
 	return r;
 }
-var _ = { type: $$1 };
-var T$1 = {
+var _ = { type: $$1 }, T$1 = {
 	type: $$1,
 	soft: !0
-};
-var E = [{
+}, E = [{
 	type: $$1,
 	hard: !0
-}, B$1];
-var qr$1 = [{
+}, B$1], qr$1 = [{
 	type: $$1,
 	hard: !0,
 	literal: !0
@@ -35282,8 +35203,7 @@ var jt$1 = class extends Error {
 	constructor(t, r, n = "type") {
 		super(`Unexpected ${r} node ${n}: ${JSON.stringify(t[n])}.`), this.node = t;
 	}
-};
-var Gr$1 = jt$1;
+}, Gr$1 = jt$1;
 function Y$1(e, t = !0) {
 	return [N([T$1, e]), t ? T$1 : ""];
 }
@@ -35315,8 +35235,7 @@ var zr$1 = bs;
 var O$1 = Object.hasOwn ?? Function.prototype.call.bind(Object.prototype.hasOwnProperty);
 var ks = Array.prototype.toReversed ?? function() {
 	return [...this].reverse();
-};
-var $r$1 = Ee$1("toReversed", function() {
+}, $r$1 = Ee$1("toReversed", function() {
 	if (Array.isArray(this)) return ks;
 });
 function ys() {
@@ -35341,8 +35260,7 @@ function Ls(e) {
 function Yt$1(e) {
 	return xs ? Ls(e) : As(e);
 }
-var Yr$1 = (e) => String(e).split(/[/\\]/).pop();
-var Kr$1 = (e) => String(e).startsWith("file:");
+var Yr$1 = (e) => String(e).split(/[/\\]/).pop(), Kr$1 = (e) => String(e).startsWith("file:");
 function Ns(e) {
 	return Array.isArray(e) && e.length > 0;
 }
@@ -35355,7 +35273,6 @@ function Xr$1(e, t) {
 function Ps(e, t) {
 	if (t) return e.find(({ name: r }) => r.toLowerCase() === t) ?? e.find(({ aliases: r }) => r?.includes(t)) ?? e.find(({ extensions: r }) => r?.includes(`.${t}`));
 }
-var Ds = void 0;
 function Qr$1(e, t) {
 	if (t) {
 		if (Kr$1(t)) try {
@@ -35368,7 +35285,7 @@ function Qr$1(e, t) {
 }
 function Is(e, t) {
 	let r = $r$1(0, e.plugins).flatMap((i) => i.languages ?? []);
-	return (Ps(r, t.language) ?? Xr$1(r, t.physicalFile) ?? Xr$1(r, t.file) ?? Qr$1(r, t.physicalFile) ?? Qr$1(r, t.file) ?? Ds?.(r, t.physicalFile))?.parsers[0];
+	return (Ps(r, t.language) ?? Xr$1(r, t.physicalFile) ?? Xr$1(r, t.file) ?? Qr$1(r, t.physicalFile) ?? Qr$1(r, t.file) ?? void 0)?.parsers[0];
 }
 var _t$1 = Is;
 var St$1 = Symbol.for("PRETTIER_IS_FRONT_MATTER");
@@ -35399,7 +35316,7 @@ ${t}`, r), s = n;
 		explicitLanguage: n || null,
 		value: e.slice(r + 1, i),
 		startDelimiter: t,
-		endDelimiter: l.slice(-We$1),
+		endDelimiter: l.slice(-3),
 		raw: l,
 		start: {
 			line: 1,
@@ -35431,8 +35348,7 @@ function Bs(e) {
 	} : { content: e };
 }
 var Kt$1 = Bs;
-var Jr$1 = "inline";
-var Xt$1 = {
+var Jr$1 = "inline", Xt$1 = {
 	area: "none",
 	base: "none",
 	basefont: "none",
@@ -35517,9 +35433,7 @@ var Xt$1 = {
 	object: "inline-block",
 	video: "inline-block",
 	audio: "inline-block"
-};
-var Zr$1 = "normal";
-var Qt$1 = {
+}, Zr$1 = "normal", Qt$1 = {
 	listing: "pre",
 	plaintext: "pre",
 	pre: "pre",
@@ -35532,13 +35446,8 @@ function qs(e) {
 	return e.kind === "element" && !e.hasExplicitNamespace && !["html", "svg"].includes(e.namespace);
 }
 var oe$1 = qs;
-var Fs = (e) => e?.kind === "element" && O$1(e.attrMap, "ngNonBindable");
-var Hs = /* @__PURE__ */ new WeakMap();
-var en$1 = (e) => !!e && Le$1(Hs, e, (t) => Fs(t) || en$1(t.parent));
-var tn$1 = (e, t) => t.parser === "angular" && en$1(e);
-var Vs = (e) => w$1(0, e, /^[\t\f\r ]*\n/g, "");
-var Ct$1 = (e) => Vs(y$1.trimEnd(e));
-var rn$1 = (e) => {
+var Fs = (e) => e?.kind === "element" && O$1(e.attrMap, "ngNonBindable"), Hs = /* @__PURE__ */ new WeakMap(), en$1 = (e) => !!e && Le$1(Hs, e, (t) => Fs(t) || en$1(t.parent)), tn$1 = (e, t) => t.parser === "angular" && en$1(e);
+var Vs = (e) => w$1(0, e, /^[\t\f\r ]*\n/g, ""), Ct$1 = (e) => Vs(y$1.trimEnd(e)), rn$1 = (e) => {
 	let t = e, r = y$1.getLeadingWhitespace(t);
 	r && (t = t.slice(r.length));
 	let n = y$1.getTrailingWhitespace(t);
@@ -35762,8 +35671,7 @@ function yt$1(e, t) {
 	let { value: r } = e;
 	return /^PRETTIER_HTML_PLACEHOLDER_\d+_\d+_IN_JS$/.test(r) || t.parser === "lwc" && r.startsWith("{") && r.endsWith("}");
 }
-var vn$1 = /\{\{(.+?)\}\}/s;
-var Cn$1 = ({ node: { value: e } }) => vn$1.test(e);
+var vn$1 = /\{\{(.+?)\}\}/s, Cn$1 = ({ node: { value: e } }) => vn$1.test(e);
 async function En$1(e, t, r) {
 	let n = k$1(r.node), i = [];
 	for (let [s, a] of n.split(vn$1).entries()) if (s % 2 === 0) i.push(A$1(a));
@@ -35818,8 +35726,7 @@ var bn$1 = [
 	test: (r, n) => n.parser === "angular" && e(r),
 	print: t
 }));
-var wn$1 = ({ node: e }, t) => !t.parentParser && e.fullName === "class" && !e.value.includes("{{");
-var kn$1 = (e, t, r) => w$1(0, k$1(r.node).trim(), /\s+/g, " ");
+var wn$1 = ({ node: e }, t) => !t.parentParser && e.fullName === "class" && !e.value.includes("{{"), kn$1 = (e, t, r) => w$1(0, k$1(r.node).trim(), /\s+/g, " ");
 var sa = /* @__PURE__ */ new Set([
 	"onabort",
 	"onafterprint",
@@ -35911,9 +35818,7 @@ var sa = /* @__PURE__ */ new Set([
 	"onvolumechange",
 	"onwaiting",
 	"onwheel"
-]);
-var Tn$1 = ({ node: e }, t) => sa.has(e.fullName) && !t.parentParser && !e.value.includes("{{");
-var yn$1 = (e, t, r) => x(k$1(r.node), e, {
+]), Tn$1 = ({ node: e }, t) => sa.has(e.fullName) && !t.parentParser && !e.value.includes("{{"), yn$1 = (e, t, r) => x(k$1(r.node), e, {
 	parser: "babel",
 	__isHtmlInlineEventHandler: !0
 }, () => !1);
@@ -35939,12 +35844,7 @@ function Nn$1(e) {
 	return e === "	" || e === `
 ` || e === "\f" || e === "\r" || e === " ";
 }
-var oa = /^[ \t\n\r\u000c]+/;
-var la = /^[, \t\n\r\u000c]+/;
-var ca = /^[^ \t\n\r\u000c]+/;
-var ua = /[,]+$/;
-var Pn$1 = /^\d+$/;
-var pa = /^-?(?:[0-9]+|[0-9]*\.[0-9]+)(?:[eE][+-]?[0-9]+)?$/;
+var oa = /^[ \t\n\r\u000c]+/, la = /^[, \t\n\r\u000c]+/, ca = /^[^ \t\n\r\u000c]+/, ua = /[,]+$/, Pn$1 = /^\d+$/, pa = /^-?(?:[0-9]+|[0-9]*\.[0-9]+)(?:[eE][+-]?[0-9]+)?$/;
 function ha(e) {
 	let t = e.length, r, n, i, s, a, o = 0, l;
 	function c(h) {
@@ -35993,13 +35893,11 @@ function ha(e) {
 	}
 }
 var Dn$1 = ha;
-var In$1 = (e) => e.node.fullName === "srcset" && (e.parent.fullName === "img" || e.parent.fullName === "source");
-var On$1 = {
+var In$1 = (e) => e.node.fullName === "srcset" && (e.parent.fullName === "img" || e.parent.fullName === "source"), On$1 = {
 	width: "w",
 	height: "h",
 	density: "x"
-};
-var ma = Object.keys(On$1);
+}, ma = Object.keys(On$1);
 function Rn$1(e, t, r) {
 	let i = Dn$1(k$1(r.node)), s = ma.filter((h) => i.some((f) => O$1(f, h)));
 	if (s.length > 1) throw new Error("Mixed descriptor in srcset is not supported");
@@ -36016,8 +35914,7 @@ function Rn$1(e, t, r) {
 		return g;
 	})));
 }
-var Mn$1 = ({ node: e }, t) => e.fullName === "style" && !t.parentParser && !e.value.includes("{{");
-var Bn$1 = async (e, t, r) => Y$1(await e(k$1(r.node), {
+var Mn$1 = ({ node: e }, t) => e.fullName === "style" && !t.parentParser && !e.value.includes("{{"), Bn$1 = async (e, t, r) => Y$1(await e(k$1(r.node), {
 	parser: "css",
 	__isHTMLStyleAttribute: !0
 }));
@@ -36166,8 +36063,7 @@ function ba(e) {
 	};
 }
 var Wn$1 = Ea;
-var W$1 = (e) => e.sourceSpan.start.offset;
-var Z$1 = (e) => e.sourceSpan.end.offset;
+var W$1 = (e) => e.sourceSpan.start.offset, Z$1 = (e) => e.sourceSpan.end.offset;
 function je$1(e, t) {
 	return [e.isSelfClosing ? "" : wa(e, t), ue$1(e, t)];
 }
@@ -36417,8 +36313,7 @@ var Oa = /* @__PURE__ */ new Set([
 	"switchValueSourceSpan",
 	"expSourceSpan",
 	"valueSourceSpan"
-]);
-var Ra = /* @__PURE__ */ new Set([
+]), Ra = /* @__PURE__ */ new Set([
 	"if",
 	"else if",
 	"for",
@@ -36436,11 +36331,8 @@ function sr$1(e, t, r) {
 }
 sr$1.ignoredProperties = Oa;
 var Xn$1 = "format";
-var Qn$1 = /^\s*<!--\s*@(?:noformat|noprettier)\s*-->/;
-var Jn$1 = /^\s*<!--\s*@(?:format|prettier)\s*-->/;
-var Zn$1 = (e) => Jn$1.test(e);
-var ei$1 = (e) => Qn$1.test(e);
-var ti$1 = (e) => `<!-- @${Xn$1} -->
+var Qn$1 = /^\s*<!--\s*@(?:noformat|noprettier)\s*-->/, Jn$1 = /^\s*<!--\s*@(?:format|prettier)\s*-->/;
+var Zn$1 = (e) => Jn$1.test(e), ei$1 = (e) => Qn$1.test(e), ti$1 = (e) => `<!-- @${Xn$1} -->
 
 ${e}`;
 var ri$1 = /* @__PURE__ */ new Map([
@@ -36530,8 +36422,7 @@ function ii$1(e, t, r) {
 function si$1(e) {
 	return !(e.next?.kind === "angularControlFlowBlock" && ri$1.get(e.name)?.has(e.next.name));
 }
-var Ma = (e) => e?.kind === "angularControlFlowBlock" && (e.name === "case" || e.name === "default");
-var Ba = (e) => e?.kind === "angularControlFlowBlock" && e.name === "default never";
+var Ma = (e) => e?.kind === "angularControlFlowBlock" && (e.name === "case" || e.name === "default"), Ba = (e) => e?.kind === "angularControlFlowBlock" && e.name === "default never";
 function qa(e) {
 	return Ma(e) && e.endSourceSpan && e.endSourceSpan.start.offset === e.endSourceSpan.end.offset;
 }
@@ -36571,16 +36462,13 @@ function li$1(e, t, r) {
 var ci$1 = Object.freeze({
 	character: "'",
 	codePoint: 39
-});
-var ui = Object.freeze({
+}), ui = Object.freeze({
 	character: "\"",
 	codePoint: 34
-});
-var Ha = Object.freeze({
+}), Ha = Object.freeze({
 	preferred: ci$1,
 	alternate: ui
-});
-var Va = Object.freeze({
+}), Va = Object.freeze({
 	preferred: ui,
 	alternate: ci$1
 });
@@ -36674,8 +36562,7 @@ function Pe$1(e) {
 function fe$1(e, t) {
 	return e ? `:${e}:${t}` : t;
 }
-var tt$1;
-var Ga = "math";
+var tt$1, Ga = "math";
 var cr$1 = () => Object.create(null);
 function za() {
 	return tt$1 || (tt$1 = cr$1(), te$1(1, void 0, [["iframe", ["srcdoc"]], ["*", ["innerHTML", "outerHTML"]]]), te$1(2, void 0, [["*", ["style"]]]), te$1(4, void 0, [
@@ -36753,17 +36640,13 @@ function gi$1(e, t, r) {
 	}
 	return s ?? 0;
 }
-var ur$1 = { name: "custom-elements" };
-var pr$1 = { name: "no-errors-schema" };
+var ur$1 = { name: "custom-elements" }, pr$1 = { name: "no-errors-schema" };
 var $a = /-+([a-z0-9])/g;
 function _i$1(e) {
 	return e.replace($a, (...t) => t[1].toUpperCase());
 }
 var Si$1 = class {};
-var ja = "boolean";
-var Ya = "number";
-var Ka = "string";
-var Xa = "object";
+var ja = "boolean", Ya = "number", Ka = "string", Xa = "object";
 function Dt$1(e) {
 	let [r, n] = ee$1(e.toLowerCase(), !1);
 	return r === "svg" || r === "math" ? `:${r}:${n}` : n;
@@ -36954,8 +36837,7 @@ var Qa = [
 	":math:munder^:math:|",
 	":math:munderover^:math:|",
 	":math:semantics^:math:|"
-];
-var vi$1 = new Map(Object.entries({
+], vi$1 = new Map(Object.entries({
 	class: "className",
 	for: "htmlFor",
 	formaction: "formAction",
@@ -37010,9 +36892,7 @@ var vi$1 = new Map(Object.entries({
 	"aria-valuemin": "ariaValueMin",
 	"aria-valuenow": "ariaValueNow",
 	"aria-valuetext": "ariaValueText"
-}));
-var Ja = Array.from(vi$1).reduce((e, [t, r]) => (e.set(t, r), e), /* @__PURE__ */ new Map());
-var Ci = class extends Si$1 {
+})), Ja = Array.from(vi$1).reduce((e, [t, r]) => (e.set(t, r), e), /* @__PURE__ */ new Map()), Ci = class extends Si$1 {
 	_schema = /* @__PURE__ */ new Map();
 	_eventSchema = /* @__PURE__ */ new Map();
 	constructor() {
@@ -37161,9 +37041,7 @@ var m = class {
 	getContentType(e) {
 		return typeof this.contentType == "object" ? (e === void 0 ? void 0 : this.contentType[e]) ?? this.contentType.default : this.contentType;
 	}
-};
-var Ei;
-var rt$1;
+}, Ei, rt$1;
 function De$1(e) {
 	return rt$1 || (Ei = new m({ canSelfClose: !0 }), rt$1 = Object.assign(Object.create(null), {
 		base: new m({ isVoid: !0 }),
@@ -37347,15 +37225,13 @@ var Ie$1 = class bi {
 		}
 		return null;
 	}
-};
-var nt$1 = class {
+}, nt$1 = class {
 	content;
 	url;
 	constructor(e, t) {
 		this.content = e, this.url = t;
 	}
-};
-var p = class {
+}, p = class {
 	start;
 	end;
 	fullStart;
@@ -37366,11 +37242,9 @@ var p = class {
 	toString() {
 		return this.start.file.content.substring(this.start.offset, this.end.offset);
 	}
-};
-var eo$1 = (function(e) {
+}, eo$1 = (function(e) {
 	return e[e.WARNING = 0] = "WARNING", e[e.ERROR = 1] = "ERROR", e;
-})({});
-var re$1 = class extends Error {
+})({}), re$1 = class extends Error {
 	span;
 	msg;
 	level;
@@ -37393,8 +37267,7 @@ var de$1 = class {
 	constructor(e, t) {
 		this.sourceSpan = e, this.i18n = t;
 	}
-};
-var wi$1 = class extends de$1 {
+}, wi$1 = class extends de$1 {
 	value;
 	tokens;
 	constructor(e, t, r, n) {
@@ -37404,8 +37277,7 @@ var wi$1 = class extends de$1 {
 		return e.visitText(this, t);
 	}
 	kind = "text";
-};
-var ki$1 = class extends de$1 {
+}, ki$1 = class extends de$1 {
 	value;
 	tokens;
 	constructor(e, t, r, n) {
@@ -37415,8 +37287,7 @@ var ki$1 = class extends de$1 {
 		return e.visitCdata(this, t);
 	}
 	kind = "cdata";
-};
-var Ti$1 = class extends de$1 {
+}, Ti$1 = class extends de$1 {
 	switchValue;
 	type;
 	cases;
@@ -37428,8 +37299,7 @@ var Ti$1 = class extends de$1 {
 		return e.visitExpansion(this, t);
 	}
 	kind = "expansion";
-};
-var yi$1 = class {
+}, yi$1 = class {
 	value;
 	expression;
 	sourceSpan;
@@ -37442,8 +37312,7 @@ var yi$1 = class {
 		return e.visitExpansionCase(this, t);
 	}
 	kind = "expansionCase";
-};
-var xi$1 = class extends de$1 {
+}, xi$1 = class extends de$1 {
 	name;
 	value;
 	keySpan;
@@ -37459,8 +37328,7 @@ var xi$1 = class extends de$1 {
 	get nameSpan() {
 		return this.keySpan;
 	}
-};
-var Ai$1 = class {
+}, Ai$1 = class {
 	value;
 	type;
 	sourceSpan;
@@ -37471,8 +37339,7 @@ var Ai$1 = class {
 		return e.visitStartTagComment ? e.visitStartTagComment(this, t) : void 0;
 	}
 	kind = "startTagComment";
-};
-var ne$1 = class extends de$1 {
+}, ne$1 = class extends de$1 {
 	name;
 	attrs;
 	directives;
@@ -37490,8 +37357,7 @@ var ne$1 = class extends de$1 {
 		return e.visitElement(this, t);
 	}
 	kind = "element";
-};
-var Li$1 = class {
+}, Li$1 = class {
 	value;
 	sourceSpan;
 	constructor(e, t) {
@@ -37501,8 +37367,7 @@ var Li$1 = class {
 		return e.visitComment(this, t);
 	}
 	kind = "comment";
-};
-var Ni = class {
+}, Ni = class {
 	value;
 	sourceSpan;
 	constructor(e, t) {
@@ -37512,8 +37377,7 @@ var Ni = class {
 		return e.visitDocType(this, t);
 	}
 	kind = "docType";
-};
-var ge$1 = class extends de$1 {
+}, ge$1 = class extends de$1 {
 	name;
 	parameters;
 	children;
@@ -37527,8 +37391,7 @@ var ge$1 = class extends de$1 {
 		return e.visitBlock(this, t);
 	}
 	kind = "block";
-};
-var G$1 = class extends de$1 {
+}, G$1 = class extends de$1 {
 	componentName;
 	tagName;
 	fullName;
@@ -37546,8 +37409,7 @@ var G$1 = class extends de$1 {
 		return e.visitComponent(this, t);
 	}
 	kind = "component";
-};
-var Pi$1 = class {
+}, Pi$1 = class {
 	name;
 	attrs;
 	sourceSpan;
@@ -37560,8 +37422,7 @@ var Pi$1 = class {
 		return e.visitDirective(this, t);
 	}
 	kind = "directive";
-};
-var hr$1 = class {
+}, hr$1 = class {
 	expression;
 	sourceSpan;
 	constructor(e, t) {
@@ -37573,8 +37434,7 @@ var hr$1 = class {
 	kind = "blockParameter";
 	startSourceSpan = null;
 	endSourceSpan = null;
-};
-var mr = class {
+}, mr = class {
 	name;
 	value;
 	sourceSpan;
@@ -39830,14 +39690,10 @@ var io$1 = [
 	"@boundary",
 	"@error",
 	"@content"
-];
-var st$1 = {
+], st$1 = {
 	start: "{{",
 	end: "}}"
-};
-var so$1 = /^default[^\S\r\n]+never/;
-var ao$1 = /^else[^\S\r\n]+if/;
-var oo$1 = class {
+}, so$1 = /^default[^\S\r\n]+never/, ao$1 = /^else[^\S\r\n]+if/, oo$1 = class {
 	_getTagContentType;
 	_cursor;
 	_tokenizeIcu;
@@ -40501,8 +40357,7 @@ var Fi$1 = class _r {
 	locationFromCursor(t) {
 		return new Ie$1(t.file, t.state.offset, t.state.line, t.state.column);
 	}
-};
-var go$1 = class Sr extends Fi$1 {
+}, go$1 = class Sr extends Fi$1 {
 	internalState;
 	constructor(t, r) {
 		t instanceof Sr ? (super(t), this.internalState = { ...t.internalState }) : (super(t, r), this.internalState = this.state);
@@ -40553,8 +40408,7 @@ var go$1 = class Sr extends Fi$1 {
 		if (isNaN(i)) throw t.state = t.internalState, new vr$1("Invalid hexadecimal escape sequence", t);
 		return i;
 	}
-};
-var vr$1 = class extends Error {
+}, vr$1 = class extends Error {
 	msg;
 	cursor;
 	constructor(e, t) {
@@ -40569,15 +40423,13 @@ var L$1 = class Ui extends re$1 {
 	constructor(t, r, n) {
 		super(r, n), this.elementName = t;
 	}
-};
-var _o$1 = class {
+}, _o$1 = class {
 	rootNodes;
 	errors;
 	constructor(e, t) {
 		this.rootNodes = e, this.errors = t;
 	}
-};
-var Wi$1 = class {
+}, Wi$1 = class {
 	getTagDefinition;
 	constructor(e) {
 		this.getTagDefinition = e;
@@ -40589,8 +40441,7 @@ var Wi$1 = class {
 		} : o, r), u = r && r.canSelfClose || !1, d = r && r.allowHtmComponentClosingTags || !1, S = new So(c.tokens, a, u, d, n);
 		return S.build(), new _o$1(S.rootNodes, [...c.errors, ...S.errors]);
 	}
-};
-var So = class Gi {
+}, So = class Gi {
 	tokens;
 	tagDefinitionResolver;
 	canSelfClose;
@@ -41288,8 +41139,7 @@ var wr$1 = {
 		description: "Enforce single attribute per line in HTML, Vue and JSX."
 	}
 };
-var Ki$1 = "HTML";
-var Xi = {
+var Ki$1 = "HTML", Xi = {
 	bracketSameLine: wr$1.bracketSameLine,
 	htmlWhitespaceSensitivity: {
 		category: Ki$1,
@@ -41860,8 +41710,7 @@ var Ji$1 = /* @__PURE__ */ new Map([
 		"src",
 		"width"
 	])]
-]);
-var Zi = /* @__PURE__ */ new Set([
+]), Zi = /* @__PURE__ */ new Set([
 	"accesskey",
 	"autocapitalize",
 	"autocorrect",
@@ -42054,12 +41903,7 @@ var qt$1 = {
 	children: !0,
 	cases: !0,
 	expression: !0
-};
-var es = /* @__PURE__ */ new Set(["parent"]);
-var ie$1;
-var yr$1;
-var xr$1;
-var Be$1 = class Be {
+}, es = /* @__PURE__ */ new Set(["parent"]), ie$1, yr$1, xr$1, Be$1 = class Be {
 	constructor(t = {}) {
 		Mr$1(this, ie$1);
 		Ut$1(this, "kind");
@@ -42222,7 +42066,7 @@ var Ar$1 = class extends fr$1 {
 		});
 	}
 	visit(t, { parseOptions: r }) {
-		$o$1(t), jo$1(t, r), Ko$1(t, r), Yo$1(t);
+		$o$1(t), jo$1(t, r), Ko$1(t, r), Yo(t);
 	}
 };
 function is(e, t, r, n) {
@@ -42287,7 +42131,7 @@ function jo$1(e, t) {
 		!e.namespace || e.namespace === r.implicitNamespacePrefix || oe$1(e) ? e.tagDefinition = r : e.tagDefinition = De$1("");
 	}
 }
-function Yo$1(e) {
+function Yo(e) {
 	e.sourceSpan && e.endSourceSpan && (e.sourceSpan = new p(e.sourceSpan.start, e.endSourceSpan.end));
 }
 function Ko$1(e, t) {
@@ -42385,27 +42229,22 @@ function at$1(e) {
 		locEnd: Z$1
 	};
 }
-var Jo = at$1(Ht$1);
-var Zo$1 = /* @__PURE__ */ new Set(["mj-style", "mj-raw"]);
-var el = at$1({
+var Jo = at$1(Ht$1), Zo$1 = /* @__PURE__ */ new Set(["mj-style", "mj-raw"]), el = at$1({
 	...Ht$1,
 	name: "mjml",
 	shouldParseAsRawText: (e) => Zo$1.has(e)
-});
-var tl = at$1({
+}), tl = at$1({
 	name: "angular",
 	tokenizeAngularBlocks: !0,
 	tokenizeAngularLetDeclaration: !0,
 	allowStartTagComments: !0
-});
-var rl = at$1({
+}), rl = at$1({
 	name: "vue",
 	isTagNameCaseSensitive: !0,
 	shouldParseAsRawText(e, t, r, n) {
 		return e.toLowerCase() !== "html" && !r && (e !== "template" || n.some(({ name: i, value: s }) => i === "lang" && s !== "html" && s !== "" && s !== void 0));
 	}
-});
-var nl = at$1({
+}), nl = at$1({
 	name: "lwc",
 	canSelfClose: !1
 });
@@ -42431,8 +42270,7 @@ xt({}, {
 var Q = (t, e) => (r, n, ...o) => r | 1 && n == null ? void 0 : (e.call(n) ?? n[t]).apply(n, o);
 var Yu = String.prototype.replaceAll ?? function(t, e) {
 	return t.global ? this.replace(t, e) : this.split(t).join(e);
-};
-var ue = Q("replaceAll", function() {
+}, ue = Q("replaceAll", function() {
 	if (typeof this == "string") return Yu;
 });
 var we = class {
@@ -42578,22 +42416,14 @@ var Tt = class extends we {
 	removeEmpty(e) {
 		return e;
 	}
-};
-var dr = new Tt();
+}, dr = new Tt();
 function Nt(t, e, r) {
 	return dr.diff(t, e, r);
 }
-var Uu = () => {};
-var I = Uu;
-var Er = "cr";
-var Cr = "crlf";
-var Wu = "lf";
-var Bt = "\r";
-var hr = `\r
-`;
-var ze = `
-`;
-var $u = ze;
+var Uu = () => {}, I = Uu;
+var Er = "cr", Cr = "crlf", Wu = "lf", Bt = "\r", hr = `\r
+`, ze = `
+`, $u = ze;
 function gr(t) {
 	let e = t.indexOf(Bt);
 	return e !== -1 ? t.charAt(e + 1) === ze ? Cr : Er : Wu;
@@ -42621,22 +42451,7 @@ function Ku(t) {
 var A = Q("at", function() {
 	if (Array.isArray(this) || typeof this == "string") return Ku;
 });
-var K = "string";
-var V = "array";
-var W = "cursor";
-var R = "indent";
-var L = "align";
-var v = "trim";
-var T = "group";
-var b = "fill";
-var B = "if-break";
-var M = "indent-if-break";
-var Y = "line-suffix";
-var j = "line-suffix-boundary";
-var y = "line";
-var k = "label";
-var w = "break-parent";
-var Ge = /* @__PURE__ */ new Set([
+var K = "string", V = "array", W = "cursor", R = "indent", L = "align", v = "trim", T = "group", b = "fill", B = "if-break", M = "indent-if-break", Y = "line-suffix", j = "line-suffix-boundary", y = "line", k = "label", w = "break-parent", Ge = /* @__PURE__ */ new Set([
 	W,
 	R,
 	L,
@@ -42689,8 +42504,7 @@ var St = class extends Error {
 	constructor(e) {
 		super(Xu(e)), this.doc = e;
 	}
-};
-var ee = St;
+}, ee = St;
 var Ar = {};
 function Qu(t, e, r, n) {
 	let o = [t];
@@ -42926,10 +42740,7 @@ function Ce(t, e) {
 		contents: e(t.contents)
 	} : e(t);
 }
-var S = I;
-var Xe = I;
-var Pr = I;
-var br = I;
+var S = I, Xe = I, Pr = I, br = I;
 function ie(t) {
 	return S(t), {
 		type: R,
@@ -43013,22 +42824,17 @@ function Yr(t, e) {
 		contents: e
 	} : e;
 }
-var et = { type: y };
-var jr = {
+var et = { type: y }, jr = {
 	type: y,
 	soft: !0
-};
-var ke = {
+}, ke = {
 	type: y,
 	hard: !0
-};
-var $ = [ke, ce];
-var Pt = {
+}, $ = [ke, ce], Pt = {
 	type: y,
 	hard: !0,
 	literal: !0
-};
-var qe = [Pt, ce];
+}, qe = [Pt, ce];
 function Ie(t) {
 	return S(t), {
 		type: Y,
@@ -43112,9 +42918,7 @@ function Wr(t) {
 	}
 }
 var $r = () => /[#*0-9]\uFE0F?\u20E3|[\xA9\xAE\u203C\u2049\u2122\u2139\u2194-\u2199\u21A9\u21AA\u231A\u231B\u2328\u23CF\u23ED-\u23EF\u23F1\u23F2\u23F8-\u23FA\u24C2\u25AA\u25AB\u25B6\u25C0\u25FB\u25FC\u25FE\u2600-\u2604\u260E\u2611\u2614\u2615\u2618\u2620\u2622\u2623\u2626\u262A\u262E\u262F\u2638-\u263A\u2640\u2642\u2648-\u2653\u265F\u2660\u2663\u2665\u2666\u2668\u267B\u267E\u267F\u2692\u2694-\u2697\u2699\u269B\u269C\u26A0\u26A7\u26AA\u26B0\u26B1\u26BD\u26BE\u26C4\u26C8\u26CF\u26D1\u26E9\u26F0-\u26F5\u26F7\u26F8\u26FA\u2702\u2708\u2709\u270F\u2712\u2714\u2716\u271D\u2721\u2733\u2734\u2744\u2747\u2757\u2763\u27A1\u2934\u2935\u2B05-\u2B07\u2B1B\u2B1C\u2B55\u3030\u303D\u3297\u3299]\uFE0F?|[\u261D\u270C\u270D](?:\uD83C[\uDFFB-\uDFFF]|\uFE0F)?|[\u270A\u270B](?:\uD83C[\uDFFB-\uDFFF])?|[\u23E9-\u23EC\u23F0\u23F3\u25FD\u2693\u26A1\u26AB\u26C5\u26CE\u26D4\u26EA\u26FD\u2705\u2728\u274C\u274E\u2753-\u2755\u2795-\u2797\u27B0\u27BF\u2B50]|\u26D3\uFE0F?(?:\u200D\uD83D\uDCA5)?|\u26F9(?:\uD83C[\uDFFB-\uDFFF]|\uFE0F)?(?:\u200D[\u2640\u2642]\uFE0F?)?|\u2764\uFE0F?(?:\u200D(?:\uD83D\uDD25|\uD83E\uDE79))?|\uD83C(?:[\uDC04\uDD70\uDD71\uDD7E\uDD7F\uDE02\uDE37\uDF21\uDF24-\uDF2C\uDF36\uDF7D\uDF96\uDF97\uDF99-\uDF9B\uDF9E\uDF9F\uDFCD\uDFCE\uDFD4-\uDFDF\uDFF5\uDFF7]\uFE0F?|[\uDF85\uDFC2\uDFC7](?:\uD83C[\uDFFB-\uDFFF])?|[\uDFC4\uDFCA](?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D[\u2640\u2642]\uFE0F?)?|[\uDFCB\uDFCC](?:\uD83C[\uDFFB-\uDFFF]|\uFE0F)?(?:\u200D[\u2640\u2642]\uFE0F?)?|[\uDCCF\uDD8E\uDD91-\uDD9A\uDE01\uDE1A\uDE2F\uDE32-\uDE36\uDE38-\uDE3A\uDE50\uDE51\uDF00-\uDF20\uDF2D-\uDF35\uDF37-\uDF43\uDF45-\uDF4A\uDF4C-\uDF7C\uDF7E-\uDF84\uDF86-\uDF93\uDFA0-\uDFC1\uDFC5\uDFC6\uDFC8\uDFC9\uDFCF-\uDFD3\uDFE0-\uDFF0\uDFF8-\uDFFF]|\uDDE6\uD83C[\uDDE8-\uDDEC\uDDEE\uDDF1\uDDF2\uDDF4\uDDF6-\uDDFA\uDDFC\uDDFD\uDDFF]|\uDDE7\uD83C[\uDDE6\uDDE7\uDDE9-\uDDEF\uDDF1-\uDDF4\uDDF6-\uDDF9\uDDFB\uDDFC\uDDFE\uDDFF]|\uDDE8\uD83C[\uDDE6\uDDE8\uDDE9\uDDEB-\uDDEE\uDDF0-\uDDF7\uDDFA-\uDDFF]|\uDDE9\uD83C[\uDDEA\uDDEC\uDDEF\uDDF0\uDDF2\uDDF4\uDDFF]|\uDDEA\uD83C[\uDDE6\uDDE8\uDDEA\uDDEC\uDDED\uDDF7-\uDDFA]|\uDDEB\uD83C[\uDDEE-\uDDF0\uDDF2\uDDF4\uDDF7]|\uDDEC\uD83C[\uDDE6\uDDE7\uDDE9-\uDDEE\uDDF1-\uDDF3\uDDF5-\uDDFA\uDDFC\uDDFE]|\uDDED\uD83C[\uDDF0\uDDF2\uDDF3\uDDF7\uDDF9\uDDFA]|\uDDEE\uD83C[\uDDE8-\uDDEA\uDDF1-\uDDF4\uDDF6-\uDDF9]|\uDDEF\uD83C[\uDDEA\uDDF2\uDDF4\uDDF5]|\uDDF0\uD83C[\uDDEA\uDDEC-\uDDEE\uDDF2\uDDF3\uDDF5\uDDF7\uDDFC\uDDFE\uDDFF]|\uDDF1\uD83C[\uDDE6-\uDDE8\uDDEE\uDDF0\uDDF7-\uDDFB\uDDFE]|\uDDF2\uD83C[\uDDE6\uDDE8-\uDDED\uDDF0-\uDDFF]|\uDDF3\uD83C[\uDDE6\uDDE8\uDDEA-\uDDEC\uDDEE\uDDF1\uDDF4\uDDF5\uDDF7\uDDFA\uDDFF]|\uDDF4\uD83C\uDDF2|\uDDF5\uD83C[\uDDE6\uDDEA-\uDDED\uDDF0-\uDDF3\uDDF7-\uDDF9\uDDFC\uDDFE]|\uDDF6\uD83C\uDDE6|\uDDF7\uD83C[\uDDEA\uDDF4\uDDF8\uDDFA\uDDFC]|\uDDF8\uD83C[\uDDE6-\uDDEA\uDDEC-\uDDF4\uDDF7-\uDDF9\uDDFB\uDDFD-\uDDFF]|\uDDF9\uD83C[\uDDE6\uDDE8\uDDE9\uDDEB-\uDDED\uDDEF-\uDDF4\uDDF7\uDDF9\uDDFB\uDDFC\uDDFF]|\uDDFA\uD83C[\uDDE6\uDDEC\uDDF2\uDDF3\uDDF8\uDDFE\uDDFF]|\uDDFB\uD83C[\uDDE6\uDDE8\uDDEA\uDDEC\uDDEE\uDDF3\uDDFA]|\uDDFC\uD83C[\uDDEB\uDDF8]|\uDDFD\uD83C\uDDF0|\uDDFE\uD83C[\uDDEA\uDDF9]|\uDDFF\uD83C[\uDDE6\uDDF2\uDDFC]|\uDF44(?:\u200D\uD83D\uDFEB)?|\uDF4B(?:\u200D\uD83D\uDFE9)?|\uDFC3(?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D(?:[\u2640\u2642]\uFE0F?(?:\u200D\u27A1\uFE0F?)?|\u27A1\uFE0F?))?|\uDFF3\uFE0F?(?:\u200D(?:\u26A7\uFE0F?|\uD83C\uDF08))?|\uDFF4(?:\u200D\u2620\uFE0F?|\uDB40\uDC67\uDB40\uDC62\uDB40(?:\uDC65\uDB40\uDC6E\uDB40\uDC67|\uDC73\uDB40\uDC63\uDB40\uDC74|\uDC77\uDB40\uDC6C\uDB40\uDC73)\uDB40\uDC7F)?)|\uD83D(?:[\uDC3F\uDCFD\uDD49\uDD4A\uDD6F\uDD70\uDD73\uDD76-\uDD79\uDD87\uDD8A-\uDD8D\uDDA5\uDDA8\uDDB1\uDDB2\uDDBC\uDDC2-\uDDC4\uDDD1-\uDDD3\uDDDC-\uDDDE\uDDE1\uDDE3\uDDE8\uDDEF\uDDF3\uDDFA\uDECB\uDECD-\uDECF\uDEE0-\uDEE5\uDEE9\uDEF0\uDEF3]\uFE0F?|[\uDC42\uDC43\uDC46-\uDC50\uDC66\uDC67\uDC6B-\uDC6D\uDC72\uDC74-\uDC76\uDC78\uDC7C\uDC83\uDC85\uDC8F\uDC91\uDCAA\uDD7A\uDD95\uDD96\uDE4C\uDE4F\uDEC0\uDECC](?:\uD83C[\uDFFB-\uDFFF])?|[\uDC6E-\uDC71\uDC73\uDC77\uDC81\uDC82\uDC86\uDC87\uDE45-\uDE47\uDE4B\uDE4D\uDE4E\uDEA3\uDEB4\uDEB5](?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D[\u2640\u2642]\uFE0F?)?|[\uDD74\uDD90](?:\uD83C[\uDFFB-\uDFFF]|\uFE0F)?|[\uDC00-\uDC07\uDC09-\uDC14\uDC16-\uDC25\uDC27-\uDC3A\uDC3C-\uDC3E\uDC40\uDC44\uDC45\uDC51-\uDC65\uDC6A\uDC79-\uDC7B\uDC7D-\uDC80\uDC84\uDC88-\uDC8E\uDC90\uDC92-\uDCA9\uDCAB-\uDCFC\uDCFF-\uDD3D\uDD4B-\uDD4E\uDD50-\uDD67\uDDA4\uDDFB-\uDE2D\uDE2F-\uDE34\uDE37-\uDE41\uDE43\uDE44\uDE48-\uDE4A\uDE80-\uDEA2\uDEA4-\uDEB3\uDEB7-\uDEBF\uDEC1-\uDEC5\uDED0-\uDED2\uDED5-\uDED9\uDEDC-\uDEDF\uDEEB\uDEEC\uDEF4-\uDEFC\uDFE0-\uDFEB\uDFF0]|\uDC08(?:\u200D\u2B1B)?|\uDC15(?:\u200D\uD83E\uDDBA)?|\uDC26(?:\u200D(?:\u2B1B|\uD83D\uDD25))?|\uDC3B(?:\u200D\u2744\uFE0F?)?|\uDC41\uFE0F?(?:\u200D\uD83D\uDDE8\uFE0F?)?|\uDC68(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:\uDC8B\u200D\uD83D)?\uDC68|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDC68\uDC69]\u200D\uD83D(?:\uDC66(?:\u200D\uD83D\uDC66)?|\uDC67(?:\u200D\uD83D[\uDC66\uDC67])?)|[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC66(?:\u200D\uD83D\uDC66)?|\uDC67(?:\u200D\uD83D[\uDC66\uDC67])?)|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3]))|\uD83C(?:\uDFFB(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:\uDC8B\u200D\uD83D)?\uDC68\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC68\uD83C[\uDFFC-\uDFFF])|\uD83E(?:[\uDD1D\uDEEF]\u200D\uD83D\uDC68\uD83C[\uDFFC-\uDFFF]|[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3])))?|\uDFFC(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:\uDC8B\u200D\uD83D)?\uDC68\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC68\uD83C[\uDFFB\uDFFD-\uDFFF])|\uD83E(?:[\uDD1D\uDEEF]\u200D\uD83D\uDC68\uD83C[\uDFFB\uDFFD-\uDFFF]|[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3])))?|\uDFFD(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:\uDC8B\u200D\uD83D)?\uDC68\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC68\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF])|\uD83E(?:[\uDD1D\uDEEF]\u200D\uD83D\uDC68\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF]|[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3])))?|\uDFFE(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:\uDC8B\u200D\uD83D)?\uDC68\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC68\uD83C[\uDFFB-\uDFFD\uDFFF])|\uD83E(?:[\uDD1D\uDEEF]\u200D\uD83D\uDC68\uD83C[\uDFFB-\uDFFD\uDFFF]|[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3])))?|\uDFFF(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:\uDC8B\u200D\uD83D)?\uDC68\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC68\uD83C[\uDFFB-\uDFFE])|\uD83E(?:[\uDD1D\uDEEF]\u200D\uD83D\uDC68\uD83C[\uDFFB-\uDFFE]|[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3])))?))?|\uDC69(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:\uDC8B\u200D\uD83D)?[\uDC68\uDC69]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC66(?:\u200D\uD83D\uDC66)?|\uDC67(?:\u200D\uD83D[\uDC66\uDC67])?|\uDC69\u200D\uD83D(?:\uDC66(?:\u200D\uD83D\uDC66)?|\uDC67(?:\u200D\uD83D[\uDC66\uDC67])?))|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3]))|\uD83C(?:\uDFFB(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:[\uDC68\uDC69]|\uDC8B\u200D\uD83D[\uDC68\uDC69])\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC69\uD83C[\uDFFC-\uDFFF])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3]|\uDD1D\u200D\uD83D[\uDC68\uDC69]\uD83C[\uDFFC-\uDFFF]|\uDEEF\u200D\uD83D\uDC69\uD83C[\uDFFC-\uDFFF])))?|\uDFFC(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:[\uDC68\uDC69]|\uDC8B\u200D\uD83D[\uDC68\uDC69])\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC69\uD83C[\uDFFB\uDFFD-\uDFFF])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3]|\uDD1D\u200D\uD83D[\uDC68\uDC69]\uD83C[\uDFFB\uDFFD-\uDFFF]|\uDEEF\u200D\uD83D\uDC69\uD83C[\uDFFB\uDFFD-\uDFFF])))?|\uDFFD(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:[\uDC68\uDC69]|\uDC8B\u200D\uD83D[\uDC68\uDC69])\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC69\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3]|\uDD1D\u200D\uD83D[\uDC68\uDC69]\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF]|\uDEEF\u200D\uD83D\uDC69\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF])))?|\uDFFE(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:[\uDC68\uDC69]|\uDC8B\u200D\uD83D[\uDC68\uDC69])\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC69\uD83C[\uDFFB-\uDFFD\uDFFF])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3]|\uDD1D\u200D\uD83D[\uDC68\uDC69]\uD83C[\uDFFB-\uDFFD\uDFFF]|\uDEEF\u200D\uD83D\uDC69\uD83C[\uDFFB-\uDFFD\uDFFF])))?|\uDFFF(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D\uD83D(?:[\uDC68\uDC69]|\uDC8B\u200D\uD83D[\uDC68\uDC69])\uD83C[\uDFFB-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83D\uDC69\uD83C[\uDFFB-\uDFFE])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3]|\uDD1D\u200D\uD83D[\uDC68\uDC69]\uD83C[\uDFFB-\uDFFE]|\uDEEF\u200D\uD83D\uDC69\uD83C[\uDFFB-\uDFFE])))?))?|\uDD75(?:\uD83C[\uDFFB-\uDFFF]|\uFE0F)?(?:\u200D[\u2640\u2642]\uFE0F?)?|\uDE2E(?:\u200D\uD83D\uDCA8)?|\uDE35(?:\u200D\uD83D\uDCAB)?|\uDE36(?:\u200D\uD83C\uDF2B\uFE0F?)?|\uDE42(?:\u200D[\u2194\u2195]\uFE0F?)?|\uDEB6(?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D(?:[\u2640\u2642]\uFE0F?(?:\u200D\u27A1\uFE0F?)?|\u27A1\uFE0F?))?)|\uD83E(?:[\uDD0C\uDD0F\uDD18-\uDD1F\uDD30-\uDD34\uDD36\uDD77\uDDB5\uDDB6\uDDBB\uDDD2\uDDD3\uDDD5\uDEC3-\uDEC5\uDEF0\uDEF2-\uDEFA](?:\uD83C[\uDFFB-\uDFFF])?|[\uDD26\uDD35\uDD37-\uDD39\uDD3C-\uDD3E\uDDB8\uDDB9\uDDCD\uDDCF\uDDD4\uDDD6-\uDDDD](?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D[\u2640\u2642]\uFE0F?)?|[\uDDDE\uDDDF](?:\u200D[\u2640\u2642]\uFE0F?)?|[\uDD0D\uDD0E\uDD10-\uDD17\uDD20-\uDD25\uDD27-\uDD2F\uDD3A\uDD3F-\uDD45\uDD47-\uDD76\uDD78-\uDDB4\uDDB7\uDDBA\uDDBC-\uDDCC\uDDD0\uDDE0-\uDDFF\uDE70-\uDE7C\uDE80-\uDEC2\uDEC6\uDEC8\uDECC-\uDEDD\uDEDF-\uDEEB\uDEEF]|\uDDCE(?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D(?:[\u2640\u2642]\uFE0F?(?:\u200D\u27A1\uFE0F?)?|\u27A1\uFE0F?))?|\uDDD1(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\uD83C[\uDF3E\uDF73\uDF7C\uDF84\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3\uDE70]|\uDD1D\u200D\uD83E\uDDD1|\uDDD1\u200D\uD83E\uDDD2(?:\u200D\uD83E\uDDD2)?|\uDDD2(?:\u200D\uD83E\uDDD2)?))|\uD83C(?:\uDFFB(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D(?:\uD83D\uDC8B\u200D)?\uD83E\uDDD1\uD83C[\uDFFC-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF84\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83E\uDDD1\uD83C[\uDFFC-\uDFFF])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3\uDE70]|\uDD1D\u200D\uD83E\uDDD1\uD83C[\uDFFB-\uDFFF]|\uDEEF\u200D\uD83E\uDDD1\uD83C[\uDFFC-\uDFFF])))?|\uDFFC(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D(?:\uD83D\uDC8B\u200D)?\uD83E\uDDD1\uD83C[\uDFFB\uDFFD-\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF84\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83E\uDDD1\uD83C[\uDFFB\uDFFD-\uDFFF])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3\uDE70]|\uDD1D\u200D\uD83E\uDDD1\uD83C[\uDFFB-\uDFFF]|\uDEEF\u200D\uD83E\uDDD1\uD83C[\uDFFB\uDFFD-\uDFFF])))?|\uDFFD(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D(?:\uD83D\uDC8B\u200D)?\uD83E\uDDD1\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF84\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83E\uDDD1\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3\uDE70]|\uDD1D\u200D\uD83E\uDDD1\uD83C[\uDFFB-\uDFFF]|\uDEEF\u200D\uD83E\uDDD1\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF])))?|\uDFFE(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D(?:\uD83D\uDC8B\u200D)?\uD83E\uDDD1\uD83C[\uDFFB-\uDFFD\uDFFF]|\uD83C[\uDF3E\uDF73\uDF7C\uDF84\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83E\uDDD1\uD83C[\uDFFB-\uDFFD\uDFFF])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3\uDE70]|\uDD1D\u200D\uD83E\uDDD1\uD83C[\uDFFB-\uDFFF]|\uDEEF\u200D\uD83E\uDDD1\uD83C[\uDFFB-\uDFFD\uDFFF])))?|\uDFFF(?:\u200D(?:[\u2695\u2696\u2708]\uFE0F?|\u2764\uFE0F?\u200D(?:\uD83D\uDC8B\u200D)?\uD83E\uDDD1\uD83C[\uDFFB-\uDFFE]|\uD83C[\uDF3E\uDF73\uDF7C\uDF84\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D(?:[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uDC30\u200D\uD83E\uDDD1\uD83C[\uDFFB-\uDFFE])|\uD83E(?:[\uDDAF\uDDBC\uDDBD](?:\u200D\u27A1\uFE0F?)?|[\uDDB0-\uDDB3\uDE70]|\uDD1D\u200D\uD83E\uDDD1\uD83C[\uDFFB-\uDFFF]|\uDEEF\u200D\uD83E\uDDD1\uD83C[\uDFFB-\uDFFE])))?))?|\uDEF1(?:\uD83C(?:\uDFFB(?:\u200D\uD83E\uDEF2\uD83C[\uDFFC-\uDFFF])?|\uDFFC(?:\u200D\uD83E\uDEF2\uD83C[\uDFFB\uDFFD-\uDFFF])?|\uDFFD(?:\u200D\uD83E\uDEF2\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF])?|\uDFFE(?:\u200D\uD83E\uDEF2\uD83C[\uDFFB-\uDFFD\uDFFF])?|\uDFFF(?:\u200D\uD83E\uDEF2\uD83C[\uDFFB-\uDFFE])?))?)/g;
-var zr = 12288;
-var Gr = 65510;
-var Kr = [
+var zr = 12288, Gr = 65510, Kr = [
 	12288,
 	12288,
 	65281,
@@ -43122,9 +42926,7 @@ var Kr = [
 	65504,
 	65510
 ];
-var Hr = 4352;
-var Jr = 262141;
-var bt = [
+var Hr = 4352, Jr = 262141, bt = [
 	4352,
 	4447,
 	8986,
@@ -43398,10 +43200,8 @@ function io(t) {
 }
 var tt = (t) => t < zr || t > Gr ? !1 : kt(Kr, t);
 var It = (t) => t >= uo && t <= oo ? !0 : t < Hr || t > Jr ? !1 : kt(bt, t);
-var so = /^(?:[\xA9\xAE\u203C\u2049\u2122\u2139\u2194-\u2199\u21A9\u21AA\u2328\u23CF\u23ED-\u23EF\u23F1\u23F2\u23F8-\u23FA\u24C2\u25AA\u25AB\u25B6\u25C0\u25FB\u25FC\u2600-\u2604\u260E\u2611\u2618\u2620\u2622\u2623\u2626\u262A\u262E\u262F\u2638-\u263A\u2640\u2642\u265F\u2660\u2663\u2665\u2666\u2668\u267B\u267E\u2692\u2694-\u2697\u2699\u269B\u269C\u26A0\u26A7\u26B0\u26B1\u26C8\u26CF\u26D1\u26D3\u26E9\u26F0\u26F1\u26F4\u26F7\u26F8\u2702\u2708\u2709\u270F\u2712\u2714\u2716\u271D\u2721\u2733\u2734\u2744\u2747\u2763\u2764\u27A1\u2934\u2935\u2B05-\u2B07]|\uD83C[\uDD70\uDD71\uDD7E\uDD7F\uDF21\uDF24-\uDF2C\uDF36\uDF7D\uDF96\uDF97\uDF99-\uDF9B\uDF9E\uDF9F\uDFCD\uDFCE\uDFD4-\uDFDF\uDFF3\uDFF5\uDFF7]|\uD83D[\uDC3F\uDC41\uDCFD\uDD49\uDD4A\uDD6F\uDD70\uDD73\uDD76-\uDD79\uDD87\uDD8A-\uDD8D\uDDA5\uDDA8\uDDB1\uDDB2\uDDBC\uDDC2-\uDDC4\uDDD1-\uDDD3\uDDDC-\uDDDE\uDDE1\uDDE3\uDDE8\uDDEF\uDDF3\uDDFA\uDECB\uDECD-\uDECF\uDEE0-\uDEE5\uDEE9\uDEF0\uDEF3])$/;
-var Xr = (t) => so.test(t);
-var ao = /[^\x20-\x7F]/;
-var Do = /[\p{Nonspacing_Mark}\p{Enclosing_Mark}]/u;
+var so = /^(?:[\xA9\xAE\u203C\u2049\u2122\u2139\u2194-\u2199\u21A9\u21AA\u2328\u23CF\u23ED-\u23EF\u23F1\u23F2\u23F8-\u23FA\u24C2\u25AA\u25AB\u25B6\u25C0\u25FB\u25FC\u2600-\u2604\u260E\u2611\u2618\u2620\u2622\u2623\u2626\u262A\u262E\u262F\u2638-\u263A\u2640\u2642\u265F\u2660\u2663\u2665\u2666\u2668\u267B\u267E\u2692\u2694-\u2697\u2699\u269B\u269C\u26A0\u26A7\u26B0\u26B1\u26C8\u26CF\u26D1\u26D3\u26E9\u26F0\u26F1\u26F4\u26F7\u26F8\u2702\u2708\u2709\u270F\u2712\u2714\u2716\u271D\u2721\u2733\u2734\u2744\u2747\u2763\u2764\u27A1\u2934\u2935\u2B05-\u2B07]|\uD83C[\uDD70\uDD71\uDD7E\uDD7F\uDF21\uDF24-\uDF2C\uDF36\uDF7D\uDF96\uDF97\uDF99-\uDF9B\uDF9E\uDF9F\uDFCD\uDFCE\uDFD4-\uDFDF\uDFF3\uDFF5\uDFF7]|\uD83D[\uDC3F\uDC41\uDCFD\uDD49\uDD4A\uDD6F\uDD70\uDD73\uDD76-\uDD79\uDD87\uDD8A-\uDD8D\uDDA5\uDDA8\uDDB1\uDDB2\uDDBC\uDDC2-\uDDC4\uDDD1-\uDDD3\uDDDC-\uDDDE\uDDE1\uDDE3\uDDE8\uDDEF\uDDF3\uDDFA\uDECB\uDECD-\uDECF\uDEE0-\uDEE5\uDEE9\uDEF0\uDEF3])$/, Xr = (t) => so.test(t);
+var ao = /[^\x20-\x7F]/, Do = /[\p{Nonspacing_Mark}\p{Enclosing_Mark}]/u;
 function co(t) {
 	if (!t) return 0;
 	if (!ao.test(t)) return t.length;
@@ -43414,9 +43214,7 @@ function co(t) {
 	return e;
 }
 var Re = co;
-var lo = { type: 0 };
-var fo = { type: 1 };
-var Rt = {
+var lo = { type: 0 }, fo = { type: 1 }, Rt = {
 	value: "",
 	length: 0,
 	queue: [],
@@ -43531,11 +43329,8 @@ var Lt = class {
 			positions: this.#u
 		};
 	}
-};
-var tn = Lt;
-var H = Symbol("MODE_BREAK");
-var Z = Symbol("MODE_FLAT");
-var vt = Symbol("DOC_FILL_PRINTED_LENGTH");
+}, tn = Lt;
+var H = Symbol("MODE_BREAK"), Z = Symbol("MODE_FLAT"), vt = Symbol("DOC_FILL_PRINTED_LENGTH");
 function nt(t, e, r, n, o, u) {
 	if (r === Number.POSITIVE_INFINITY) return !0;
 	let i = e.length, a = !1, s = [t], D = "";
@@ -43939,8 +43734,7 @@ var Mt = class {
 			Array.isArray(n) || (yield n);
 		}
 	}
-};
-var un = Mt;
+}, un = Mt;
 function Fo(t) {
 	return Array.isArray(t) && t.length > 0;
 }
@@ -43963,10 +43757,7 @@ function _e(t) {
 		return i === -1 || i === u ? i : !1;
 	};
 }
-var on = _e(/\s/);
-var U = _e(" 	");
-var ot = _e(",; 	");
-var it = _e(/[^\n\r]/);
+var on = _e(/\s/), U = _e(" 	"), ot = _e(",; 	"), it = _e(/[^\n\r]/);
 var sn = (t) => t === `
 ` || t === "\r" || t === "\u2028" || t === "\u2029";
 function Co(t, e, r) {
@@ -44208,8 +43999,7 @@ function Cn(t) {
 var hn = () => I;
 var ve = class extends Error {
 	name = "ConfigError";
-};
-var Me = class extends Error {
+}, Me = class extends Error {
 	name = "UndefinedParserError";
 };
 var pe = Object.hasOwn ?? Function.prototype.call.bind(Object.prototype.hasOwnProperty);
@@ -44501,8 +44291,7 @@ function Po(t) {
 }
 var bo = Array.prototype.toReversed ?? function() {
 	return [...this].reverse();
-};
-var yn = Q("toReversed", function() {
+}, yn = Q("toReversed", function() {
 	if (Array.isArray(this)) return bo;
 });
 function Io() {
@@ -44527,8 +44316,7 @@ function vo(t) {
 function Wt(t) {
 	return Ro ? vo(t) : Lo(t);
 }
-var An = (t) => String(t).split(/[/\\]/).pop();
-var xn = (t) => String(t).startsWith("file:");
+var An = (t) => String(t).split(/[/\\]/).pop(), xn = (t) => String(t).startsWith("file:");
 function Tn(t, e) {
 	if (!e) return;
 	let r = An(e).toLowerCase();
@@ -44537,7 +44325,6 @@ function Tn(t, e) {
 function Mo(t, e) {
 	if (e) return t.find(({ name: r }) => r.toLowerCase() === e) ?? t.find(({ aliases: r }) => r?.includes(e)) ?? t.find(({ extensions: r }) => r?.includes(`.${e}`));
 }
-var Yo = void 0;
 function Nn(t, e) {
 	if (e) {
 		if (xn(e)) try {
@@ -44550,7 +44337,7 @@ function Nn(t, e) {
 }
 function jo(t, e) {
 	let r = yn(0, t.plugins).flatMap((o) => o.languages ?? []);
-	return (Mo(r, e.language) ?? Tn(r, e.physicalFile) ?? Tn(r, e.file) ?? Nn(r, e.physicalFile) ?? Nn(r, e.file) ?? Yo?.(r, e.physicalFile))?.parsers[0];
+	return (Mo(r, e.language) ?? Tn(r, e.physicalFile) ?? Tn(r, e.file) ?? Nn(r, e.physicalFile) ?? Nn(r, e.file) ?? void 0)?.parsers[0];
 }
 var Dt = jo;
 var se = {
@@ -44563,16 +44350,13 @@ var se = {
 	},
 	pair: ({ key: t, value: e }) => se.value({ [t]: e })
 };
-var Bn = new Proxy(String, { get: () => Bn });
-var G = Bn;
+var Bn = new Proxy(String, { get: () => Bn }), G = Bn;
 var wn = (t, e, { descriptor: r }) => {
 	let n = [`${G.yellow(typeof t == "string" ? r.key(t) : r.pair(t))} is deprecated`];
 	return e && n.push(`we now treat it as ${G.blue(typeof e == "string" ? r.key(e) : r.pair(e))}`), n.join("; ") + ".";
 };
-var ct = Symbol.for("vnopts.VALUE_NOT_EXIST");
-var xe = Symbol.for("vnopts.VALUE_UNCHANGED");
-var Sn = " ".repeat(2);
-var Pn = (t, e, r) => {
+var ct = Symbol.for("vnopts.VALUE_NOT_EXIST"), xe = Symbol.for("vnopts.VALUE_UNCHANGED");
+var Sn = " ".repeat(2), Pn = (t, e, r) => {
 	let { text: n, list: o } = r.normalizeExpectedResult(r.schemas[t].expected(r)), u = [];
 	return n && u.push(On(t, e, n, r.descriptor)), o && u.push([On(t, e, o.title, r.descriptor)].concat(o.values.map((i) => bn(i, r.loggerPrintWidth))).join(`
 `)), kn(u, r.loggerPrintWidth);
@@ -44595,8 +44379,7 @@ function kn(t, e) {
 `, 1)[0].length);
 	return o > e && o > u ? n : r;
 }
-var Te = [];
-var $t = [];
+var Te = [], $t = [];
 function lt(t, e, r) {
 	if (t === e) return 0;
 	let n = r?.maxDistance, o = t;
@@ -44937,10 +44720,7 @@ var Ye = class extends O {
 		return typeof e == "string";
 	}
 };
-var $n = se;
-var zn = ft;
-var Gn = Pn;
-var Kn = wn;
+var $n = se, zn = ft, Gn = Pn, Kn = wn;
 var yt = class {
 	constructor(e, r) {
 		let { logger: n = console, loggerPrintWidth: o = 80, descriptor: u = $n, unknown: i = zn, invalid: a = Gn, deprecated: s = Kn, missing: D = () => !1, required: c = () => !1, preprocess: p = (m) => m, postprocess: f = () => xe } = r || {};
@@ -45161,18 +44941,15 @@ var Ho = Array.prototype.findLast ?? function(t) {
 		let r = this[e];
 		if (t(r, e, this)) return r;
 	}
-};
-var Xt = Q("findLast", function() {
+}, Xt = Q("findLast", function() {
 	if (Array.isArray(this)) return Ho;
 });
-var Jn = Symbol.for("PRETTIER_IS_FRONT_MATTER");
-var Qt = [];
+var Jn = Symbol.for("PRETTIER_IS_FRONT_MATTER"), Qt = [];
 function qo(t) {
 	return !!t?.[Jn];
 }
 var me = qo;
-var qn = /* @__PURE__ */ new Set(["yaml", "toml"]);
-var je = ({ node: t }) => me(t) && qn.has(t.language);
+var qn = /* @__PURE__ */ new Set(["yaml", "toml"]), je = ({ node: t }) => me(t) && qn.has(t.language);
 async function Zt(t, e, r, n) {
 	let { node: o } = r, { language: u } = o;
 	if (!qn.has(u)) return;
@@ -45206,8 +44983,7 @@ var Xn = /* @__PURE__ */ new Set([
 	"enclosingNode",
 	"precedingNode",
 	"followingNode"
-]);
-var Zo = (t) => Object.keys(t).filter((e) => !Xn.has(e));
+]), Zo = (t) => Object.keys(t).filter((e) => !Xn.has(e));
 function ei(t, e) {
 	let r = t ? (n) => t(n, Xn) : Zo;
 	return e ? new Proxy(r, { apply: (n, o, u) => me(u[0]) ? Qt : Reflect.apply(n, o, u) }) : r;
@@ -45582,8 +45358,7 @@ var su = di;
 var Fi = Array.prototype.findLastIndex ?? function(t) {
 	for (let e = this.length - 1; e >= 0; e--) if (t(this[e], e, this)) return e;
 	return -1;
-};
-var au = Q("findLastIndex", function() {
+}, au = Q("findLastIndex", function() {
 	if (Array.isArray(this)) return Fi;
 });
 function h(t) {
@@ -45749,8 +45524,7 @@ var lu = /* @__PURE__ */ new Set([
 	"NullLiteral",
 	"UnaryExpression",
 	"TemplateLiteral"
-]);
-var Ai = /* @__PURE__ */ new Set([
+]), Ai = /* @__PURE__ */ new Set([
 	"OperationDefinition",
 	"FragmentDefinition",
 	"VariableDefinition",
@@ -45994,9 +45768,7 @@ var Bi = {
 	literallineWithoutBreakParent: Pt,
 	label: Yr,
 	concat: (t) => t
-};
-var wi = { printDocToString: he };
-var Si = {
+}, wi = { printDocToString: he }, Si = {
 	willBreak: Nr,
 	traverseDoc: Oe,
 	findInDoc: Ke,
@@ -46082,16 +45854,13 @@ var Nu = Li;
 var Bu = Object.freeze({
 	character: "'",
 	codePoint: 39
-});
-var wu = Object.freeze({
+}), wu = Object.freeze({
 	character: "\"",
 	codePoint: 34
-});
-var vi = Object.freeze({
+}), vi = Object.freeze({
 	preferred: Bu,
 	alternate: wu
-});
-var Mi = Object.freeze({
+}), Mi = Object.freeze({
 	preferred: wu,
 	alternate: Bu
 });
@@ -46155,8 +45924,7 @@ async function ku(t, e) {
 async function Hi(t, e) {
 	return await ku(t, e) === t;
 }
-var Ji = Fe(at, 0);
-var qi = {
+var Ji = Fe(at, 0), qi = {
 	parse: Fe(Cu),
 	formatAST: Fe(hu),
 	formatDoc: Fe(gu),
@@ -46228,7 +45996,9 @@ var require_core = __commonJS({ "node_modules/highlight.js/lib/core.js"(exports,
 		objects.forEach(function(obj) {
 			for (const key in obj) result[key] = obj[key];
 		});
-		return result;
+		return (
+		/** @type {T} */
+		result);
 	}
 	var SPAN_CLOSE = "</span>";
 	var emitsWrappingTags = (node) => {
@@ -46838,7 +46608,9 @@ var require_core = __commonJS({ "node_modules/highlight.js/lib/core.js"(exports,
 			return mm;
 		}
 		function compileMode(mode, parent) {
-			const cmode = mode;
+			const cmode = 
+			/** @type CompiledMode */
+			mode;
 			if (mode.isCompiled) return cmode;
 			[
 				scopeClassName,
@@ -48709,7 +48481,7 @@ var FTableColumnLiveExample_default = /*#__PURE__*/ _plugin_vue_export_helper_de
 	} }
 }), [["render", _sfc_render]]);
 // ../../packages/vue/src/components/FTable/tests/FTableCrudDatasetModal.vue
-var FTableCrudDatasetModal_default = /* @__PURE__ */ defineComponent({
+var FTableCrudDatasetModal_default = /*@__PURE__*/ defineComponent({
 	__name: "FTableCrudDatasetModal",
 	props: { row: {} },
 	emits: ["close"],
@@ -48756,7 +48528,7 @@ var FTableCrudDatasetModal_default = /* @__PURE__ */ defineComponent({
 	}
 });
 // ../../packages/vue/src/components/FTable/tests/FTableCrudDatasetExample.vue
-var FTableCrudDatasetExample_default = /* @__PURE__ */ defineComponent({
+var FTableCrudDatasetExample_default = /*@__PURE__*/ defineComponent({
 	__name: "FTableCrudDatasetExample",
 	setup(__props) {
 		const crud = useTemplateRef("crud");
@@ -48860,7 +48632,7 @@ var FTableCrudDatasetExample_default = /* @__PURE__ */ defineComponent({
 	}
 });
 // ../../packages/vue/src/components/FTable/tests/FTableDynamicContextmenuExample.vue
-var FTableDynamicContextmenuExample_default = /* @__PURE__ */ defineComponent({
+var FTableDynamicContextmenuExample_default = /*@__PURE__*/ defineComponent({
 	__name: "FTableDynamicContextmenuExample",
 	setup(__props) {
 		const statuses = ["Utkast", "Godkänd"];
@@ -48998,7 +48770,7 @@ var FTableDynamicContextmenuExample_default = /* @__PURE__ */ defineComponent({
 // ../../packages/vue/src/components/FTable/tests/FTableInputFieldsExample.vue?vue&type=script&setup=true&lang.ts
 var _hoisted_1$2 = { id: "all" };
 // ../../packages/vue/src/components/FTable/tests/FTableInputFieldsExample.vue
-var FTableInputFieldsExample_default = /* @__PURE__ */ defineComponent({
+var FTableInputFieldsExample_default = /*@__PURE__*/ defineComponent({
 	__name: "FTableInputFieldsExample",
 	setup(__props) {
 		const columns1 = defineTableColumns([
@@ -49244,7 +49016,7 @@ var FTableInputFieldsExample_default = /* @__PURE__ */ defineComponent({
 	}
 });
 // ../../packages/vue/src/components/FTable/tests/FTableNavigationExample.vue
-var FTableNavigationExample_default = /* @__PURE__ */ defineComponent({
+var FTableNavigationExample_default = /*@__PURE__*/ defineComponent({
 	__name: "FTableNavigationExample",
 	setup(__props) {
 		const tableRef = useTemplateRef("table");
@@ -49385,7 +49157,7 @@ var FTableNavigationExample_default = /* @__PURE__ */ defineComponent({
 // ../../packages/vue/src/components/FTable/tests/FTableSortFilterExample.vue?vue&type=script&setup=true&lang.ts
 var _hoisted_1$1 = { "data-test": "selected-count" };
 // ../../packages/vue/src/components/FTable/tests/FTableSortFilterExample.vue
-var FTableSortFilterExample_default = /* @__PURE__ */ defineComponent({
+var FTableSortFilterExample_default = /*@__PURE__*/ defineComponent({
 	__name: "FTableSortFilterExample",
 	setup(__props) {
 		const tableRef = useTemplateRef("table");
@@ -49495,7 +49267,7 @@ var FTableSortFilterExample_default = /* @__PURE__ */ defineComponent({
 // ../../packages/vue/src/components/FTable/tests/FTableSortFilterPaginationExample.vue?vue&type=script&setup=true&lang.ts
 var _hoisted_1 = { "data-test": "selected-count" };
 // ../../packages/vue/src/components/FTable/tests/FTableSortFilterPaginationExample.vue
-var FTableSortFilterPaginationExample_default = /* @__PURE__ */ defineComponent({
+var FTableSortFilterPaginationExample_default = /*@__PURE__*/ defineComponent({
 	__name: "FTableSortFilterPaginationExample",
 	setup(__props) {
 		const tableRef = useTemplateRef("table");
