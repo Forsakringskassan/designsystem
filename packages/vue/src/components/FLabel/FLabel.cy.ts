@@ -5,6 +5,7 @@ import {
     densityWrapperWidth,
 } from "@fkui/test-utils/vue";
 import { FLabelPageObject } from "../../cypress";
+import { colorSchemes } from "../../cypress/color-scheme";
 import FLabel from "./FLabel.vue";
 
 function createComponent(template: string): DefineComponent {
@@ -77,10 +78,16 @@ describe("FLabel", () => {
             },
         });
 
-        it(`should be densified`, () => {
-            cy.viewport(densityWrapperWidth, densityWrapperHeight);
-            cy.mount(DensityComponent);
-            cy.toMatchScreenshot();
-        });
+        for (const colorScheme of colorSchemes) {
+            it(colorScheme.description, () => {
+                cy.prefersColorScheme(colorScheme.value);
+                cy.forcedColors(colorScheme.mode);
+                cy.viewport(densityWrapperWidth, densityWrapperHeight);
+                cy.mount(DensityComponent);
+                cy.toMatchScreenshot({
+                    baseDelay: 500,
+                });
+            });
+        }
     });
 });
