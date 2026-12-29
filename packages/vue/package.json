@@ -76,7 +76,7 @@
     "vite": "8.4.6",
     "vitest": "5.1.2",
     "vue": "3.5.48",
-    "vue-router": "5.7.6"
+    "vue-router": "5.7.7"
   },
   "peerDependencies": {
     "@fkui/date": "^7.2.0",
