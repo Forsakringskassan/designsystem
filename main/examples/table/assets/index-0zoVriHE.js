@@ -32759,7 +32759,7 @@ page });
 });
 // ../../node_modules/vue-router/dist/injectionSymbols-2bf5de2c.js
 /*!
-* vue-router v5.7.6
+* vue-router v5.7.7
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -32866,7 +32866,7 @@ var routerViewLocationKey = Symbol("");
 var routerViewOnRouteRenderedKey = Symbol("");
 // ../../node_modules/vue-router/dist/typeGuards-a487bc08.js
 /*!
-* vue-router v5.7.6
+* vue-router v5.7.7
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -33173,7 +33173,7 @@ function isRouteName(name) {
 }
 // ../../node_modules/vue-router/dist/RouterView-9b4182bc.js
 /*!
-* vue-router v5.7.6
+* vue-router v5.7.7
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -33428,7 +33428,7 @@ var RouterView = /*#__PURE__*/ defineComponent({
 });
 // ../../node_modules/vue-router/dist/devtools-e9b65c50.js
 /*!
-* vue-router v5.7.6
+* vue-router v5.7.7
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -33887,7 +33887,7 @@ function useCallbacks() {
 }
 // ../../node_modules/vue-router/dist/navigationGuards-a8eb8303.js
 /*!
-* vue-router v5.7.6
+* vue-router v5.7.7
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -33977,7 +33977,7 @@ function extractChangingRecords(to, from) {
 }
 // ../../node_modules/vue-router/dist/useApi-d90e6499.js
 /*!
-* vue-router v5.7.6
+* vue-router v5.7.7
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
@@ -33991,7 +33991,7 @@ function useRoute(_name) {
 }
 // ../../node_modules/vue-router/dist/vue-router.js
 /*!
-* vue-router v5.7.6
+* vue-router v5.7.7
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
