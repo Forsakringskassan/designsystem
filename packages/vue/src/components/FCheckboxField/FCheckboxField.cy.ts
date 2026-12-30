@@ -6,6 +6,7 @@ import {
     densityWrapperWidth,
 } from "@fkui/test-utils/vue";
 import { FFieldsetPageObject } from "../../cypress";
+import { colorSchemes } from "../../cypress/color-scheme";
 import { FFieldset } from "../FFieldset";
 import { FTooltip } from "../FTooltip";
 import FCheckboxField from "./FCheckboxField.vue";
@@ -147,7 +148,7 @@ describe("FCheckboxField", () => {
 
         const checkboxFirst = fieldset.checkBox(checkboxField.first);
         checkboxFirst.checkbox().focus().blur();
-        fieldset.el().click();
+        fieldset.el().realClick();
         fieldset.label.errorMessage().should("not.exist");
     });
 
@@ -156,7 +157,7 @@ describe("FCheckboxField", () => {
 
         const checkboxFirst = fieldset.checkBox(checkboxField.first);
         checkboxFirst.checkbox().focus().blur();
-        fieldset.el().click();
+        fieldset.el().realClick();
 
         fieldset.label.errorMessage().should("exist");
         fieldset.label
@@ -292,21 +293,19 @@ describe("FCheckboxField", () => {
         });
     });
 
-    describe("Visual forcedColor", () => {
-        const forcedColorModes = ["none", "dark", "light"] as const;
-
-        for (const mode of Object.values(forcedColorModes)) {
-            it(`should render correct styling for mode, ${mode} (visual)`, () => {
-                if (mode !== "none") {
-                    cy.prefersColorScheme(mode);
-                    cy.forcedColors("active");
-                }
-
+    describe("Visual", () => {
+        for (const colorScheme of colorSchemes) {
+            it(colorScheme.description, () => {
+                cy.prefersColorScheme(colorScheme.value);
+                cy.forcedColors(colorScheme.mode);
                 cy.mount(createComponent(defaultTemplate));
 
                 fieldset.tooltip.iButton().should("exist");
-                fieldset.tooltip.iButton().click();
-                fieldset.checkBox(checkboxField.first).select();
+                fieldset.tooltip.iButton().realClick();
+                //select first checkbox
+                cy.realPress("Tab");
+                cy.realPress("Tab");
+                cy.realPress("Space");
 
                 fieldset.el().toMatchScreenshot({ baseDelay: 500 });
             });
