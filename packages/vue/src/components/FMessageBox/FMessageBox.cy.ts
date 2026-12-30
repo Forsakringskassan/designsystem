@@ -4,6 +4,7 @@ import {
     densityWrapperHeight,
     densityWrapperWidth,
 } from "@fkui/test-utils/vue";
+import { colorSchemes } from "../../cypress/color-scheme";
 
 import FMessageBox from "./FMessageBox.vue";
 
@@ -103,15 +104,11 @@ it("should have approved default design", () => {
     cy.toMatchScreenshot();
 });
 
-describe("Visual forcedColor", () => {
-    const forcedColorModes = ["none", "dark", "light"] as const;
-
-    for (const mode of Object.values(forcedColorModes)) {
-        it(`Should render short design correct forced color, ${mode} (visual)`, () => {
-            if (mode !== "none") {
-                cy.prefersColorScheme(mode);
-                cy.forcedColors("active");
-            }
+describe("Visual", () => {
+    for (const colorScheme of colorSchemes) {
+        it(`should render short design ${colorScheme.description}`, () => {
+            cy.prefersColorScheme(colorScheme.value);
+            cy.forcedColors(colorScheme.mode);
             const ScreenshotComponent = defineComponent({
                 template: /* HTML */ `
                     <div>
@@ -127,7 +124,9 @@ describe("Visual forcedColor", () => {
 
             cy.mount(ScreenshotComponent);
             cy.viewport(200, 400);
-            cy.toMatchScreenshot();
+            cy.toMatchScreenshot({
+                baseDelay: 500,
+            });
         });
     }
 });
