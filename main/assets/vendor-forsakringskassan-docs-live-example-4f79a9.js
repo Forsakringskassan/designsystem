@@ -5779,26 +5779,6 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 ));
 var require_core = __commonJS({
   "node_modules/highlight.js/lib/core.js"(exports, module) {
-    function deepFreeze(obj) {
-      if (obj instanceof Map) {
-        obj.clear = obj.delete = obj.set = function() {
-          throw new Error("map is read-only");
-        };
-      } else if (obj instanceof Set) {
-        obj.add = obj.clear = obj.delete = function() {
-          throw new Error("set is read-only");
-        };
-      }
-      Object.freeze(obj);
-      Object.getOwnPropertyNames(obj).forEach((name) => {
-        const prop = obj[name];
-        const type = typeof prop;
-        if ((type === "object" || type === "function") && !Object.isFrozen(prop)) {
-          deepFreeze(prop);
-        }
-      });
-      return obj;
-    }
     var Response = class {
       /**
        * @param {CompiledMode} mode
@@ -5829,6 +5809,16 @@ var require_core = __commonJS({
         /** @type {T} */
         result
       );
+    }
+    function deepFreeze(obj) {
+      if (obj === null || typeof obj !== "object" || Object.isFrozen(obj)) {
+        return obj;
+      }
+      Object.freeze(obj);
+      for (const name of Object.getOwnPropertyNames(obj)) {
+        deepFreeze(obj[name]);
+      }
+      return obj;
     }
     var SPAN_CLOSE = "</span>";
     var emitsWrappingTags = (node) => {
@@ -6677,7 +6667,7 @@ var require_core = __commonJS({
       }
       return mode;
     }
-    var version = "11.12.0";
+    var version = "11.13.0";
     var HTMLInjectionError = class extends Error {
       constructor(reason, html) {
         super(reason);
@@ -6799,7 +6789,7 @@ var require_core = __commonJS({
               return;
             }
             result2 = _highlight(top.subLanguage, modeBuffer, true, continuations[top.subLanguage]);
-            continuations[top.subLanguage] = /** @type {CompiledMode} */
+            continuations[top.subLanguage] = /** @type {CompiledMode[]} */
             result2._top;
           } else {
             result2 = highlightAuto(modeBuffer, top.subLanguage.length ? top.subLanguage : null);
@@ -6856,10 +6846,12 @@ var require_core = __commonJS({
               modeBuffer = "";
             }
           }
-          top = Object.create(mode, { parent: { value: top } });
+          modeStack.push(mode);
+          top = mode;
           return top;
         }
-        function endOfMode(mode, match, matchPlusRemainder) {
+        function endOfMode(stackIndex, match, matchPlusRemainder) {
+          const mode = modeStack[stackIndex];
           let matched = startsWith(mode.endRe, matchPlusRemainder);
           if (matched) {
             if (mode["on:end"]) {
@@ -6868,15 +6860,16 @@ var require_core = __commonJS({
               if (resp.isMatchIgnored) matched = false;
             }
             if (matched) {
-              while (mode.endsParent && mode.parent) {
-                mode = mode.parent;
+              while (modeStack[stackIndex].endsParent && stackIndex > 0) {
+                stackIndex--;
               }
-              return mode;
+              return stackIndex;
             }
           }
-          if (mode.endsWithParent) {
-            return endOfMode(mode.parent, match, matchPlusRemainder);
+          if (mode.endsWithParent && stackIndex > 0) {
+            return endOfMode(stackIndex - 1, match, matchPlusRemainder);
           }
+          return null;
         }
         function doIgnore(lexeme) {
           if (top.matcher.regexIndex === 0) {
@@ -6914,10 +6907,11 @@ var require_core = __commonJS({
         function doEndMatch(match) {
           const lexeme = match[0];
           const matchPlusRemainder = codeToHighlight.substring(match.index);
-          const endMode = endOfMode(top, match, matchPlusRemainder);
-          if (!endMode) {
+          const endIndex = endOfMode(modeStack.length - 1, match, matchPlusRemainder);
+          if (endIndex === null) {
             return NO_MATCH;
           }
+          const endMode = modeStack[endIndex];
           const origin = top;
           if (top.endScope && top.endScope._wrap) {
             processBuffer();
@@ -6936,28 +6930,28 @@ var require_core = __commonJS({
               modeBuffer = lexeme;
             }
           }
-          do {
+          while (modeStack.length > endIndex) {
             if (top.scope) {
               emitter.closeNode();
             }
             if (!top.skip && !top.subLanguage) {
               relevance += top.relevance;
             }
-            top = top.parent;
-          } while (top !== endMode.parent);
+            modeStack.pop();
+            top = modeStack[modeStack.length - 1];
+          }
           if (endMode.starts) {
             startNewMode(endMode.starts, match);
           }
           return origin.returnEnd ? 0 : lexeme.length;
         }
         function processContinuations() {
-          const list = [];
-          for (let current = top; current !== language; current = current.parent) {
-            if (current.scope) {
-              list.unshift(current.scope);
+          for (let i = 1; i < modeStack.length; i++) {
+            const scope = modeStack[i].scope;
+            if (scope) {
+              emitter.openNode(scope);
             }
           }
-          list.forEach((item) => emitter.openNode(item));
         }
         let lastMatch = {};
         function processLexeme(textBeforeMatch, match) {
@@ -7011,7 +7005,8 @@ var require_core = __commonJS({
         }
         const md = compileLanguage(language);
         let result = "";
-        let top = continuation || md;
+        const modeStack = continuation ? continuation.slice() : [md];
+        let top = modeStack[modeStack.length - 1];
         const continuations = {};
         const emitter = new options.__emitter(options);
         processContinuations();
@@ -7049,7 +7044,7 @@ var require_core = __commonJS({
             relevance,
             illegal: false,
             _emitter: emitter,
-            _top: top
+            _top: modeStack
           };
         } catch (err) {
           if (err.message && err.message.includes("Illegal")) {
@@ -7075,7 +7070,7 @@ var require_core = __commonJS({
               relevance: 0,
               errorRaised: err,
               _emitter: emitter,
-              _top: top
+              _top: modeStack
             };
           } else {
             throw err;
@@ -7087,7 +7082,7 @@ var require_core = __commonJS({
           value: escape(code),
           illegal: false,
           relevance: 0,
-          _top: PLAINTEXT_LANGUAGE,
+          _top: [PLAINTEXT_LANGUAGE],
           _emitter: new options.__emitter(options)
         };
         result._emitter.addText(code);
@@ -7180,18 +7175,19 @@ var require_core = __commonJS({
         deprecated("10.6.0", "initHighlightingOnLoad() deprecated.  Use highlightAll() now.");
       }
       let wantsHighlight = false;
-      function highlightAll() {
+      function highlightAll(userOptions) {
+        const root = userOptions && userOptions.root || document;
         function boot() {
-          highlightAll();
+          highlightAll(userOptions);
         }
-        if (document.readyState === "loading") {
+        if (root === document && document.readyState === "loading") {
           if (!wantsHighlight) {
             window.addEventListener("DOMContentLoaded", boot, false);
           }
           wantsHighlight = true;
           return;
         }
-        const blocks = document.querySelectorAll(options.cssSelector);
+        const blocks = root.querySelectorAll(options.cssSelector);
         blocks.forEach(highlightElement);
       }
       function registerLanguage(languageName, languageDefinition) {
