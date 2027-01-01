@@ -1,14 +1,18 @@
 # Default reviewers
-* @ext @dvitamin @NicklasWei @MCFK @udenius @jensviklander @emmeliv @irosvall @denniskjellin
+
+- @Forsakringskassan/fkds-design
 
 # Code changes
-packages/ @atfkassan @ext @dvitamin @NicklasWei @MCFK @TMFKse @jameseklund @udenius @jensviklander @MatsWilson @emmeliv @irosvall @niklasfk @jaken22 @denniskjellin
+
+packages/ @Forsakringskassan/fkds-design
 
 # Documentation changes
-docs/ @atfkassan @ext @dvitamin @NicklasWei @MCFK @Marie-Jakobsson @kristinalindstrom @udenius @jensviklander @MatsWilson @emmeliv @irosvall @niklasfk @jaken22 @denniskjellin
+
+docs/ @Forsakringskassan/fkds-design @Marie-Jakobsson
 
 # Dependency updates
-package.json @ext @dvitamin @MCFK @NicklasWei @udenius @jensviklander @emmeliv @irosvall @denniskjellin
-package-lock.json @ext @dvitamin @MCFK @NicklasWei @udenius @jensviklander @emmeliv @irosvall @denniskjellin
-internal/*/package.json @dvitamin @ext @MCFK @NicklasWei @udenius @jensviklander @emmeliv @irosvall @denniskjellin
-packages/*/package.json @dvitamin @ext @MCFK @NicklasWei @udenius @jensviklander @emmeliv @irosvall @denniskjellin
+
+package.json @Forsakringskassan/fkds-plattform
+package-lock.json @ext @Forsakringskassan/fkds-plattform
+internal/_/package.json @Forsakringskassan/fkds-plattform
+packages/_/package.json @Forsakringskassan/fkds-plattform
