@@ -8,55 +8,93 @@ search:
         - tabell
 ---
 
-Kolumnernas bredd i tabellen kan justeras med olika parametrar.
-
-## Användning
-
 ```import
 FTableWidthExample.vue
 ```
 
-- `Frukt` kolumnen har `"grow"`.
-- `Land` kolumnen har `width` `"13rem"` satt.
-- `Pris per kilo` kolumnen har `"shrink"`.
+Det går att ställa in kolumnbredderna i tabellen på olika sätt.
 
-### `size`
+I exempel ovan har kolumnerna följande inställningar:
 
-Är det föredragna sättet att justera kolumnbredder på eftersom det är mest responsivt.
+- Frukt-kolumnen har `"grow"`.
+- Land-kolumnen har `"width"` `"13rem"` satt.
+- Pris per kilo-kolumnen har `"shrink"`.
 
-- `"grow"` kolumnen tar upp så mycket utrymme den kan.
-- `"shrink"` kolumnen tar upp så lite den kan utan att kapa innehållet.
+§§§ Användning
 
-### `width`
+En kolumn kan ta upp så mycket respektive så lite utrymme som den kan i bredd av tabellen.
+Vi rekommenderar att du sätter kolumnbredder på detta sätt för att få en responsiv tabell.
 
-Används för att sätta en mer specifik bredd än vad `size` kan ge.
-Skrivs som `"50%"`.
+En kolumn kan också ha en mer specifik bredd.
+Du sätter en specifik bredd genom att ange hur stor andel (i procent) av tabellens totala bredd som kolumenen ska ta.
+I det här fallet kan kolumnen både växa och krympa.
 
-Enhet:
+Du kan också ange en fast bredd i pixlar, rem eller ch, men använd detta med försiktighet eftersom tabellen blir mindre responsiv.
 
-- `"%"`
+§§§ Kod
 
-Kolumnen tar upp den precentuella angivna delen.
-Den kan både växa och krympa.
+## Växlande kolumnbredd
 
-Enheter:
+Vi rekommenderar att du i första hand använder `size` för att sätta kolumnbredder.
+Detta ger den mest repsonsiva tabellen.
+Kolumnbredden kommer antingen ta upp så mycket respektive så lite utrymme som den kan i bredd.
 
-- `"px"`
-- `"rem"`
-- `"ch"`
+- `"grow"`: kolumnen tar upp så mycket utrymme den kan.
+- `"shrink"`: kolumnen tar upp så lite utrymme den kan utan att kapa innehållet.
 
-Sätter en bredd som inte kan bli mindre eller större än det som är satt.
-Bör användas med försiktighet eftersom det gör tabellen mindre responsiv.
+## Fast kolumnbredd
 
-Kräver att en kolumn i tabellen får växa med `"grow"` för att inte själv växa.
-Om tabellen bara har kolumner med `"shrink"` och tabellen får växa kommer kolumnen med `width` satt att växa.
+Använd `width` för att sätta en mer specifik kolumnbredd.
+Vi rekommenderar att du i första hand anger kolumnbredd i andelar (procent).
 
-## Användning av procent på kolumnerna
+Kolumner med procent på `width` fungerar mest intuitivt ihop med andra kolumner med procent:
+
+```diff
+[
+    {
+        type: "text",
+        header: "Frukt",
+        key: "namn",
++       width: "30%",
+    },
+    {
+        type: "text",
+        header: "Land",
+        key: "land",
++       width: "50%",
+    },
+    {
+        type: "text:currency",
+        header: "Pris per kilo",
+        key: "pris",
++       width: "20%",
+    },
+]
+```
 
 ```import
 FTableWidthPercentExample.vue
 ```
 
-- `Frukt` kolumnen har `"30%"`.
-- `Land` kolumnen har `"50%"`.
-- `Pris per kilo` kolumnen har `"20%"`.
+Du kan också sätta bredd för kolumn genom att ange en storlek och enhet. Detta ger den minst responsiva tabellen så använd med försiktighet.
+
+Använd någon av nedan enheter för att sätta en fast bredd:
+
+- `"px"`
+- `"rem"`
+- `"ch"`.
+
+```diff
+{
+    type: "text",
+    header: "Land",
+    key: "land",
++   width: "13rem",
+}
+```
+
+```import
+FTableWidthExample.vue
+```
+
+§§§

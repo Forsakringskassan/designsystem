@@ -125,7 +125,7 @@ Till exempel innebär `key: "name"` att kolumnen läser från och skriver till `
 Om kolumnen bygger på ett fält i raden är `key` normalt det tydligaste valet, även när du senare behöver komplettera med annan logik.
 Om du behöver styra läsning eller skrivning på ett annat sätt finns det stöd för det i `FTable`.
 
-Läs mer i dokumentationen om {@link code#mappa_data_till_kolumner Mappa data till kolumner}.
+Läs mer i dokumentationen om {@link FTable#mappa_data_till_kolumner Mappa data till kolumner}.
 
 ## Formatering flyttas in i kolumntypen
 
