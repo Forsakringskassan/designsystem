@@ -1,5 +1,6 @@
 import { type DefineComponent, defineComponent } from "vue";
 import { FNavigationMenuPageobject } from "../../cypress";
+import { colorSchemes } from "../../cypress/color-scheme";
 import FNavigationMenu from "./FNavigationMenu.vue";
 
 const navMenu = new FNavigationMenuPageobject();
@@ -105,7 +106,7 @@ describe("on resize", () => {
         setViewport(VIEWPORT.LOW_OVERFLOW);
         cy.mount(createComponent());
 
-        navMenu.popupItem().click();
+        navMenu.popupItem().realClick();
         popupMenu.el().should("exist");
 
         setViewport(VIEWPORT.NO_OVERFLOW);
@@ -135,28 +136,28 @@ describe("on select item", () => {
     it("should emit selectedRoute", () => {
         cy.mount(createComponent());
         cy.get(selectedRouteId).should("have.text", "");
-        navMenu.item(0).click();
+        navMenu.item(0).realClick();
         cy.get(selectedRouteId).should("have.text", "ROUTE_1");
     });
 
     it("should emit selectedRoute when item is selected in popup menu", () => {
         cy.mount(createComponent());
-        navMenu.popupItem().click();
-        popupMenu.item(0).click();
+        navMenu.popupItem().realClick();
+        popupMenu.item(0).realClick();
         cy.get(selectedRouteId).should("have.text", "ROUTE_8");
     });
 
     it("should update route v-model", () => {
         cy.mount(createComponent());
         cy.get(modelRouteId).should("have.text", "");
-        navMenu.item(0).click();
+        navMenu.item(0).realClick();
         cy.get(modelRouteId).should("have.text", "ROUTE_1");
     });
 
     it("should update route v-model when item is selected in popup menu", () => {
         cy.mount(createComponent());
-        navMenu.popupItem().click();
-        popupMenu.item(0).click();
+        navMenu.popupItem().realClick();
+        popupMenu.item(0).realClick();
         cy.get(modelRouteId).should("have.text", "ROUTE_8");
     });
 
@@ -165,7 +166,7 @@ describe("on select item", () => {
         navMenu
             .item(5)
             .should("not.have.class", "imenu__list__item--highlight");
-        navMenu.item(5).click();
+        navMenu.item(5).realClick();
         navMenu.item(5).should("have.class", "imenu__list__item--highlight");
     });
 
@@ -174,8 +175,8 @@ describe("on select item", () => {
         navMenu
             .popupItem()
             .should("not.have.class", "imenu__list__item--highlight");
-        navMenu.popupItem().click();
-        popupMenu.item(0).click();
+        navMenu.popupItem().realClick();
+        popupMenu.item(0).realClick();
         navMenu
             .popupItem()
             .should("have.class", "imenu__list__item--highlight");
@@ -185,11 +186,11 @@ describe("on select item", () => {
         cy.mount(createComponent());
 
         // Select item in popup menu.
-        navMenu.popupItem().click();
-        popupMenu.item(0).click();
+        navMenu.popupItem().realClick();
+        popupMenu.item(0).realClick();
 
         // Reopen popup menu (selected item should be highlighted).
-        navMenu.popupItem().click();
+        navMenu.popupItem().realClick();
         popupMenu
             .item(0)
             .should("have.class", "ipopupmenu__list__item--highlight");
@@ -199,7 +200,7 @@ describe("on select item", () => {
         cy.mount(createComponent());
 
         // Select an item.
-        navMenu.item(5).click();
+        navMenu.item(5).realClick();
         navMenu.item(5).should("have.class", "imenu__list__item--highlight");
 
         // Resize to move selected item to popup menu (popup item should be highlighted).
@@ -210,7 +211,7 @@ describe("on select item", () => {
             .should("have.class", "imenu__list__item--highlight");
 
         // Selected item should still be highlighted (now in popup menu).
-        navMenu.popupItem().click();
+        navMenu.popupItem().realClick();
         popupMenu
             .item(4)
             .should("have.class", "ipopupmenu__list__item--highlight");
@@ -221,7 +222,7 @@ describe("on select item", () => {
         cy.mount(createComponent());
 
         // Select an item in popup menu (should highlight popup item).
-        navMenu.popupItem().click();
+        navMenu.popupItem().realClick();
         popupMenu.item(4).click();
         navMenu
             .popupItem()
@@ -238,7 +239,7 @@ describe("on select item", () => {
         cy.mount(createComponent());
 
         cy.url().should("not.contain", "#href-10");
-        navMenu.item(9).click();
+        navMenu.item(9).realClick();
         cy.url().should("contain", "#href-10");
 
         // Restore URL state.
@@ -359,4 +360,23 @@ describe("on key pressed", () => {
             popupMenu.el().should("not.exist");
         });
     });
+});
+
+describe("Visual", () => {
+    beforeEach(() => {
+        // Minimize screenshot image
+        setViewport({ height: 200, width: VIEWPORT.LOW_OVERFLOW.width });
+    });
+
+    for (const colorScheme of colorSchemes) {
+        it(`popup menu low overflowing (${colorScheme.description})`, () => {
+            cy.prefersColorScheme(colorScheme.value);
+            cy.forcedColors(colorScheme.mode);
+            cy.mount(createComponent());
+
+            navMenu.itemLink(0).realClick();
+
+            cy.toMatchScreenshot({ baseDelay: 500 });
+        });
+    }
 });
