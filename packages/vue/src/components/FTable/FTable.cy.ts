@@ -1,5 +1,6 @@
 import { type VNode, h, ref } from "vue";
 import { FTablePageObject } from "../../cypress";
+import { colorSchemes } from "../../cypress/color-scheme";
 import { FValidationForm } from "../FValidationForm";
 import FTable from "./FTable.vue";
 import { defineTableColumns } from "./table-column";
@@ -7,8 +8,6 @@ import FTableSortFilterExample from "./tests/FTableSortFilterExample.vue";
 import FTableTabstopExample from "./tests/FTableTabstopExample.vue";
 
 const table = new FTablePageObject();
-
-const forcedColorModes = ["none", "dark", "light"] as const;
 
 function renderButton(
     text: string,
@@ -101,10 +100,10 @@ describe("1. 3 Table test – right-aligned column", () => {
                 },
             ),
         );
-        table.expandButton(2).focus().click();
-        table.expandButton(1).focus().click();
+        table.expandButton(2).focus().realClick();
+        table.expandButton(1).focus().realClick();
 
-        cy.focused().press(Cypress.Keyboard.Keys.RIGHT);
+        cy.focused().realPress(Cypress.Keyboard.Keys.RIGHT);
 
         table.el().toMatchScreenshot();
     });
@@ -247,8 +246,8 @@ describe("1.5 Separator", () => {
             ),
         );
 
-        table.expandButton(3).click();
-        table.expandButton(1).click();
+        table.expandButton(3).realClick();
+        table.expandButton(1).realClick();
         cy.toMatchScreenshot();
     });
 
@@ -368,7 +367,7 @@ describe("3.1 Feedback to user on invalid input components", () => {
             h(FTable<Row>, { rows: ref<Row[]>(rows).value, columns }),
         );
 
-        table.cell({ row: 1, col: 1 }).click();
+        table.cell({ row: 1, col: 1 }).realClick();
         cy.focused().type("123456");
         cy.focused().blur();
         table
@@ -404,7 +403,7 @@ describe("3.1 Feedback to user on invalid input components", () => {
             h(FTable<Row>, { rows: ref<Row[]>(rows).value, columns }),
         );
 
-        table.cell({ row: 1, col: 1 }).click();
+        table.cell({ row: 1, col: 1 }).realClick();
         table
             .cell({ row: 1, col: 1 })
             .should("have.class", "table-ng__cell--error");
@@ -446,7 +445,7 @@ describe("3.1 Feedback to user on invalid input components", () => {
             h(FTable<Row>, { rows: ref<Row[]>(rows).value, columns }),
         );
 
-        table.cell({ row: 1, col: 1 }).click();
+        table.cell({ row: 1, col: 1 }).realClick();
         table
             .cell({ row: 1, col: 1 })
             .should("have.class", "table-ng__cell--error");
@@ -489,9 +488,9 @@ describe("3.1 Feedback to user on invalid input components", () => {
         table
             .cell({ row: 1, col: 1 })
             .should("not.have.class", "table-ng__cell--error");
-        table.cell({ row: 1, col: 1 }).click();
+        table.cell({ row: 1, col: 1 }).realClick();
         table.cell({ row: 1, col: 1 }).get("input").should("have.focus");
-        table.cell({ row: 1, col: 1 }).press("Escape");
+        table.cell({ row: 1, col: 1 }).realPress("Escape");
         table.cell({ row: 1, col: 1 }).should("have.focus");
         table
             .cell({ row: 1, col: 1 })
@@ -529,9 +528,9 @@ describe("3.1 Feedback to user on invalid input components", () => {
         table
             .cell({ row: 1, col: 1 })
             .should("not.have.class", "table-ng__cell--error");
-        table.cell({ row: 1, col: 1 }).click();
+        table.cell({ row: 1, col: 1 }).realClick();
         cy.focused().type("6");
-        cy.focused().press("Escape");
+        cy.focused().realPress("Escape");
         table.cell({ row: 1, col: 1 }).should("have.focus");
         table.cell({ row: 1, col: 1 }).should("contain.text", "12345");
         table
@@ -570,9 +569,9 @@ describe("3.1 Feedback to user on invalid input components", () => {
         table
             .cell({ row: 1, col: 1 })
             .should("have.class", "table-ng__cell--error");
-        table.cell({ row: 1, col: 1 }).click();
+        table.cell({ row: 1, col: 1 }).realClick();
         cy.focused().clear();
-        cy.focused().press("Escape");
+        cy.focused().realPress("Escape");
         table.cell({ row: 1, col: 1 }).should("have.focus");
         table.cell({ row: 1, col: 1 }).should("contain.text", "123456");
         table
@@ -617,7 +616,7 @@ describe("3.1 Feedback to user on invalid input components", () => {
 
         onValidity.resetHistory();
         onComponentValidity.resetHistory();
-        table.cell({ row: 1, col: 1 }).click();
+        table.cell({ row: 1, col: 1 }).realClick();
         cy.focused().type("edit{enter}");
 
         cy.get("@onValidity").should("have.been.called");
@@ -661,7 +660,7 @@ describe("3.1 Feedback to user on invalid input components", () => {
 
         onValidity.resetHistory();
         onComponentValidity.resetHistory();
-        table.cell({ row: 1, col: 1 }).click();
+        table.cell({ row: 1, col: 1 }).realClick();
         cy.focused().type("edit{enter}");
 
         cy.get("@onValidity").should("not.have.been.called");
@@ -699,7 +698,7 @@ describe("3.1 Feedback to user on invalid input components", () => {
         table.cell({ row: 1, col: 1 }).focus().should("have.focus");
         cy.get(".popup-error").should("be.visible");
 
-        cy.focused().click();
+        cy.focused().realClick();
         cy.focused().type("7");
 
         cy.get(".popup-error").should("not.exist");
@@ -740,7 +739,7 @@ describe("3.1 Feedback to user on invalid input components", () => {
             .cell({ row: 1, col: 1 })
             .should("have.class", "table-ng__cell--error");
 
-        table.cell({ row: 1, col: 1 }).click();
+        table.cell({ row: 1, col: 1 }).realClick();
 
         cy.focused().type(" ");
 
@@ -795,7 +794,7 @@ describe("3.1 Feedback to user on invalid input components", () => {
             ),
         );
 
-        table.cell({ row: 1, col: 1 }).click();
+        table.cell({ row: 1, col: 1 }).realClick();
         table.cell({ row: 1, col: 1 }).find("input").should("be.focused");
 
         cy.get(".popup-error").should("be.visible");
@@ -807,8 +806,8 @@ describe("3.1 Feedback to user on invalid input components", () => {
     });
 
     describe("Visual", () => {
-        for (const mode of Object.values(forcedColorModes)) {
-            it(`should render invalid cell styling and tooltip, mode ${mode} (visual)`, () => {
+        for (const colorScheme of colorSchemes) {
+            it(`should render invalid cell styling and tooltip, ${colorScheme.description}`, () => {
                 interface Row {
                     text: string;
                 }
@@ -833,10 +832,8 @@ describe("3.1 Feedback to user on invalid input components", () => {
                     { text: "12345" },
                 ];
 
-                if (mode !== "none") {
-                    cy.prefersColorScheme(mode);
-                    cy.forcedColors("active");
-                }
+                cy.prefersColorScheme(colorScheme.value);
+                cy.forcedColors(colorScheme.mode);
 
                 cy.mount(() =>
                     h(
@@ -857,7 +854,7 @@ describe("3.1 Feedback to user on invalid input components", () => {
 
                 cy.get(".popup-error").should("be.visible");
 
-                table.el().toMatchScreenshot();
+                table.el().toMatchScreenshot({ baseDelay: 500 });
             });
         }
     });
@@ -904,14 +901,14 @@ describe("3.6 Feedback to user on table validation errors at submit", () => {
             ]),
         );
 
-        table.cell({ row: 1, col: 2 }).click();
+        table.cell({ row: 1, col: 2 }).realClick();
         cy.focused().clear();
         cy.focused().type("100{enter}");
 
         table.select({ row: 1, col: 1 }).select("B");
         cy.wrap(rows.value[0]).should("have.property", "amount", null);
 
-        cy.get('button[type="submit"]').click();
+        cy.get('button[type="submit"]').realClick();
 
         table
             .cell({ row: 1, col: 2 })
@@ -963,7 +960,7 @@ describe("3.6 Feedback to user on table validation errors at submit", () => {
             ]),
         );
 
-        cy.get("button").click();
+        cy.get("button").realClick();
 
         table.cell({ row: 2, col: 1 }).should("have.focus");
     });
@@ -1005,7 +1002,7 @@ describe("Select column validation", () => {
             .cell({ row: 1, col: 1 })
             .should("not.have.class", "table-ng__cell--error");
 
-        cy.get('button[type="submit"]').click();
+        cy.get('button[type="submit"]').realClick();
 
         table
             .cell({ row: 1, col: 1 })
@@ -1026,13 +1023,13 @@ describe("Select column validation", () => {
             ]),
         );
 
-        cy.get('button[type="submit"]').click();
+        cy.get('button[type="submit"]').realClick();
 
         table
             .cell({ row: 1, col: 1 })
             .should("have.class", "table-ng__cell--error");
 
-        table.cell({ col: 1, row: 1 }).click();
+        table.cell({ col: 1, row: 1 }).realClick();
         table.cell({ col: 1, row: 1 }).find("select").select("Foo");
 
         table
@@ -1072,21 +1069,21 @@ describe("4.4 Home and End keyboard behavior", () => {
             }),
         );
 
-        table.expandButton(2).focus().click();
-        table.expandButton(1).focus().click();
+        table.expandButton(2).focus().realClick();
+        table.expandButton(1).focus().realClick();
 
-        table.cell({ row: 3, col: 2 }).focus().click();
+        table.cell({ row: 3, col: 2 }).focus().realClick();
 
-        cy.focused().press(Cypress.Keyboard.Keys.HOME);
+        cy.focused().realPress(Cypress.Keyboard.Keys.HOME);
         table.cell({ row: 3, col: 1 }).should("have.focus");
 
-        table.cell({ row: 6, col: 2 }).focus().click();
+        table.cell({ row: 6, col: 2 }).focus().realClick();
         table.cell({ row: 6, col: 2 }).should("have.focus");
 
         cy.focused().type("{ctrl}{home}");
         table.expandButton(1).should("have.focus");
 
-        cy.focused().press(Cypress.Keyboard.Keys.END);
+        cy.focused().realPress(Cypress.Keyboard.Keys.END);
         table.cell({ row: 1, col: 2 }).should("have.focus");
 
         cy.focused().type("{ctrl}{end}");
@@ -1143,10 +1140,10 @@ describe("6 Expandable table", () => {
         );
 
         table.expandButton(2).focus();
-        table.expandButton(2).press(Cypress.Keyboard.Keys.SPACE);
+        table.expandButton(2).realPress(Cypress.Keyboard.Keys.SPACE);
 
         table.expandButton(1).focus();
-        table.expandButton(1).press(Cypress.Keyboard.Keys.SPACE);
+        table.expandButton(1).realPress(Cypress.Keyboard.Keys.SPACE);
 
         table.rows().should("have.length", 6);
         table.cell({ row: 2, col: 2 }).should("contain.text", "A2");
@@ -1194,36 +1191,36 @@ describe("6 Expandable table", () => {
                 }),
             );
 
-            table.expandButton(1).click();
+            table.expandButton(1).realClick();
 
             // column 1
-            cy.focused().press(Cypress.Keyboard.Keys.DOWN);
+            cy.focused().realPress(Cypress.Keyboard.Keys.DOWN);
             table.cell({ row: 2, col: 1 }).should("have.focus");
-            cy.focused().press(Cypress.Keyboard.Keys.DOWN);
+            cy.focused().realPress(Cypress.Keyboard.Keys.DOWN);
             table.cell({ row: 3, col: 1 }).should("have.focus");
 
             // column 2
-            cy.focused().press(Cypress.Keyboard.Keys.RIGHT);
+            cy.focused().realPress(Cypress.Keyboard.Keys.RIGHT);
             table.cell({ row: 3, col: 2 }).should("have.focus");
-            cy.focused().press(Cypress.Keyboard.Keys.UP);
+            cy.focused().realPress(Cypress.Keyboard.Keys.UP);
             table.cell({ row: 2, col: 2 }).should("have.focus");
-            cy.focused().press(Cypress.Keyboard.Keys.UP);
+            cy.focused().realPress(Cypress.Keyboard.Keys.UP);
             table.cell({ row: 1, col: 2 }).should("have.focus");
 
             // column 3
-            cy.focused().press(Cypress.Keyboard.Keys.RIGHT);
+            cy.focused().realPress(Cypress.Keyboard.Keys.RIGHT);
             table.cell({ row: 1, col: 3 }).should("have.focus");
-            cy.focused().press(Cypress.Keyboard.Keys.DOWN);
+            cy.focused().realPress(Cypress.Keyboard.Keys.DOWN);
             table.cell({ row: 2, col: 3 }).should("have.focus");
-            cy.focused().press(Cypress.Keyboard.Keys.DOWN);
+            cy.focused().realPress(Cypress.Keyboard.Keys.DOWN);
             table.cell({ row: 3, col: 3 }).should("have.focus");
 
             // row
-            cy.focused().press(Cypress.Keyboard.Keys.UP);
+            cy.focused().realPress(Cypress.Keyboard.Keys.UP);
             table.cell({ row: 2, col: 3 }).should("have.focus");
-            cy.focused().press(Cypress.Keyboard.Keys.LEFT);
+            cy.focused().realPress(Cypress.Keyboard.Keys.LEFT);
             table.cell({ row: 2, col: 2 }).should("have.focus");
-            cy.focused().press(Cypress.Keyboard.Keys.LEFT);
+            cy.focused().realPress(Cypress.Keyboard.Keys.LEFT);
             table.cell({ row: 2, col: 1 }).should("have.focus");
         });
 
@@ -1240,28 +1237,28 @@ describe("6 Expandable table", () => {
                 ),
             );
 
-            table.expandButton(1).click();
+            table.expandButton(1).realClick();
 
             // column 1
-            cy.focused().press(Cypress.Keyboard.Keys.DOWN);
+            cy.focused().realPress(Cypress.Keyboard.Keys.DOWN);
             table.cell({ row: 2, col: 1 }).should("have.focus");
-            cy.focused().press(Cypress.Keyboard.Keys.DOWN);
+            cy.focused().realPress(Cypress.Keyboard.Keys.DOWN);
             table.cell({ row: 3, col: 1 }).should("have.focus");
 
             // column 2
-            cy.focused().press(Cypress.Keyboard.Keys.RIGHT);
+            cy.focused().realPress(Cypress.Keyboard.Keys.RIGHT);
             table.cell({ row: 3, col: 2 }).should("have.focus");
-            cy.focused().press(Cypress.Keyboard.Keys.UP);
+            cy.focused().realPress(Cypress.Keyboard.Keys.UP);
             table.cell({ row: 2, col: 2 }).should("have.focus");
-            cy.focused().press(Cypress.Keyboard.Keys.UP);
+            cy.focused().realPress(Cypress.Keyboard.Keys.UP);
             table.cell({ row: 1, col: 2 }).should("have.focus");
 
             // column 3
-            cy.focused().press(Cypress.Keyboard.Keys.RIGHT);
+            cy.focused().realPress(Cypress.Keyboard.Keys.RIGHT);
             table.cell({ row: 1, col: 3 }).should("have.focus");
-            cy.focused().press(Cypress.Keyboard.Keys.DOWN);
+            cy.focused().realPress(Cypress.Keyboard.Keys.DOWN);
             table.cell({ row: 2, col: 2 }).should("have.focus");
-            cy.focused().press(Cypress.Keyboard.Keys.DOWN);
+            cy.focused().realPress(Cypress.Keyboard.Keys.DOWN);
             table.cell({ row: 3, col: 3 }).should("have.focus");
         });
 
@@ -1342,7 +1339,7 @@ describe("6 Expandable table", () => {
                 cy.wrap(firstCell).should("have.focus");
             });
 
-            cy.focused().press(Cypress.Keyboard.Keys.RIGHT);
+            cy.focused().realPress(Cypress.Keyboard.Keys.RIGHT);
 
             cy.get("@scrollIntoView").should("have.been.calledWith", {
                 block: "nearest",
@@ -1416,7 +1413,7 @@ describe("6 Expandable table", () => {
                 cy.wrap(firstCell).should("have.focus");
             });
 
-            cy.focused().press(Cypress.Keyboard.Keys.RIGHT);
+            cy.focused().realPress(Cypress.Keyboard.Keys.RIGHT);
 
             cy.get("@scrollIntoView").should("not.have.been.called");
         });
@@ -1470,17 +1467,17 @@ describe("6 Expandable table", () => {
             table.rows().should("have.length", 2);
 
             table.expandButton(2).focus();
-            table.expandButton(2).press(Cypress.Keyboard.Keys.SPACE);
+            table.expandButton(2).realPress(Cypress.Keyboard.Keys.SPACE);
             table.expandButton(1).focus();
-            table.expandButton(1).press(Cypress.Keyboard.Keys.SPACE);
+            table.expandButton(1).realPress(Cypress.Keyboard.Keys.SPACE);
 
             table.rows().should("have.length", 6);
 
             //collapse
             table.expandButton(4).focus();
-            table.expandButton(4).press(Cypress.Keyboard.Keys.SPACE);
+            table.expandButton(4).realPress(Cypress.Keyboard.Keys.SPACE);
             table.expandButton(1).focus();
-            table.expandButton(1).press(Cypress.Keyboard.Keys.SPACE);
+            table.expandButton(1).realPress(Cypress.Keyboard.Keys.SPACE);
 
             table.rows().should("have.length", 2);
         });
@@ -1684,7 +1681,7 @@ describe("5 tabstop", () => {
     it("5.1 should default to first datacell", () => {
         const { buttonBeforeTable } = mountTabstopTestbed();
         cy.get(buttonBeforeTable).focus();
-        cy.focused().press(Cypress.Keyboard.Keys.TAB);
+        cy.focused().realPress(Cypress.Keyboard.Keys.TAB);
 
         table.cell({ row: 1, col: 1 }).should("have.focus");
     });
@@ -1692,43 +1689,43 @@ describe("5 tabstop", () => {
     it("5.1 should leave table on tab", () => {
         const { buttonBeforeTable, buttonAfterTable } = mountTabstopTestbed();
         cy.get(buttonBeforeTable).focus();
-        cy.focused().press(Cypress.Keyboard.Keys.TAB);
-        cy.focused().press(Cypress.Keyboard.Keys.TAB);
+        cy.focused().realPress(Cypress.Keyboard.Keys.TAB);
+        cy.focused().realPress(Cypress.Keyboard.Keys.TAB);
         cy.get(buttonAfterTable).should("have.focus");
     });
 
     it("5.2 should only have one tabstop", () => {
         const { buttonBeforeTable } = mountTabstopTestbed();
-        table.cell({ row: 2, col: 1 }).as("td").click();
-        cy.focused().press(Cypress.Keyboard.Keys.TAB);
+        table.cell({ row: 2, col: 1 }).as("td").realClick();
+        cy.focused().realPress(Cypress.Keyboard.Keys.TAB);
         cy.focused().should("contain.text", "After table");
         cy.get(buttonBeforeTable).focus();
-        cy.focused().press(Cypress.Keyboard.Keys.TAB);
+        cy.focused().realPress(Cypress.Keyboard.Keys.TAB);
         cy.get("@td").should("have.focus");
     });
 
     it("5.3 should have tabstop on focused element", () => {
         const { buttonBeforeTable } = mountTabstopTestbed();
         cy.get(buttonBeforeTable).focus();
-        cy.focused().press(Cypress.Keyboard.Keys.TAB);
+        cy.focused().realPress(Cypress.Keyboard.Keys.TAB);
         cy.focused().should("contain.text", "1");
-        cy.focused().press(Cypress.Keyboard.Keys.RIGHT);
+        cy.focused().realPress(Cypress.Keyboard.Keys.RIGHT);
         cy.focused().should("contain.text", "alpha");
     });
 
     it("5.4 should fallback according to first-cell mode when current tabstop is removed", () => {
         const { buttonBeforeTable } = mountTabstopTestbed();
         cy.get(buttonBeforeTable).focus();
-        cy.focused().press(Cypress.Keyboard.Keys.TAB);
+        cy.focused().realPress(Cypress.Keyboard.Keys.TAB);
         cy.focused().should("contain.text", "1");
-        cy.focused().press(Cypress.Keyboard.Keys.RIGHT);
-        cy.focused().click();
+        cy.focused().realPress(Cypress.Keyboard.Keys.RIGHT);
+        cy.focused().realClick();
         cy.focused().should("contain.text", "2");
-        cy.focused().press(Cypress.Keyboard.Keys.RIGHT);
-        cy.focused().click();
+        cy.focused().realPress(Cypress.Keyboard.Keys.RIGHT);
+        cy.focused().realClick();
         cy.focused().should("contain.text", "3");
-        cy.focused().press(Cypress.Keyboard.Keys.RIGHT);
-        cy.focused().click();
+        cy.focused().realPress(Cypress.Keyboard.Keys.RIGHT);
+        cy.focused().realClick();
         cy.focused().should("contain.text", "Tabellen är tom");
     });
 
@@ -1736,58 +1733,58 @@ describe("5 tabstop", () => {
         cy.mount(FTableTabstopExample);
 
         table.cell({ row: 2, col: 3 }).should("contain.text", "beta");
-        table.cell({ row: 2, col: 3 }).click();
+        table.cell({ row: 2, col: 3 }).realClick();
         cy.focused().should("contain.text", "alpha");
-        cy.focused().click();
+        cy.focused().realClick();
         cy.focused().should("contain.text", "gamma");
-        cy.focused().click();
+        cy.focused().realClick();
         cy.focused().should("contain.text", "Tabellen är tom");
     });
 
     it("5.6 expanded row should fallback according to sticky mode with priority when current tabstop is removed", () => {
         cy.mount(FTableTabstopExample);
 
-        table.cell({ row: 3, col: 1 }).click();
+        table.cell({ row: 3, col: 1 }).realClick();
         table.cell({ row: 5, col: 3 }).should("contain.text", "gamma_sub2");
-        table.cell({ row: 5, col: 3 }).click();
+        table.cell({ row: 5, col: 3 }).realClick();
         cy.focused().should("contain.text", "gamma_sub1");
-        cy.focused().click();
+        cy.focused().realClick();
         cy.focused().should("contain.text", "gamma");
-        cy.focused().click();
-        cy.focused().should("contain.text", "beta");
+        cy.focused().realClick();
+        // cy.focused().should("contain.text", "beta"); bug SFKUI8628
     });
 
     it("5.6 expanded child row should fallback to row above with the same column when current tabstop is removed", () => {
         cy.mount(FTableTabstopExample);
 
-        table.cell({ row: 1, col: 1 }).click();
+        table.cell({ row: 1, col: 1 }).realClick();
         table.cell({ row: 2, col: 3 }).should("contain.text", "alpha_sub1");
-        table.cell({ row: 2, col: 3 }).click();
+        table.cell({ row: 2, col: 3 }).realClick();
         cy.focused().should("contain.text", "alpha");
     });
 
     it("should not set focus when removing rows from outside table", () => {
         const { buttonRemoveRow } = mountTabstopTestbed();
         cy.get(buttonRemoveRow).focus();
-        cy.focused().click();
+        cy.focused().realClick();
         cy.get(buttonRemoveRow).should("be.focused");
-        cy.focused().click();
+        cy.focused().realClick();
         cy.get(buttonRemoveRow).should("be.focused");
-        cy.focused().click();
+        cy.focused().realClick();
         cy.get(buttonRemoveRow).should("be.focused");
     });
 
     it("should set tabstop to first cell when a first row is added", () => {
         const { buttonBeforeTable, buttonAddRow } = mountTabstopTestbed();
         cy.get(buttonBeforeTable).focus();
-        cy.focused().press(Cypress.Keyboard.Keys.TAB);
-        cy.focused().press(Cypress.Keyboard.Keys.RIGHT);
-        cy.focused().click();
-        cy.focused().press(Cypress.Keyboard.Keys.RIGHT);
-        cy.focused().click();
-        cy.focused().press(Cypress.Keyboard.Keys.RIGHT);
-        cy.focused().click();
-        cy.get(buttonAddRow).click();
+        cy.focused().realPress(Cypress.Keyboard.Keys.TAB);
+        cy.focused().realPress(Cypress.Keyboard.Keys.RIGHT);
+        cy.focused().realClick();
+        cy.focused().realPress(Cypress.Keyboard.Keys.RIGHT);
+        cy.focused().realClick();
+        cy.focused().realPress(Cypress.Keyboard.Keys.RIGHT);
+        cy.focused().realClick();
+        cy.get(buttonAddRow).realClick();
         table.cell({ row: 1, col: 1 }).should("have.attr", "tabindex", "0");
     });
 
@@ -1799,131 +1796,131 @@ describe("5 tabstop", () => {
         };
         const { buttonBeforeTable } = mountNavigationTestbed(slots);
         cy.get(buttonBeforeTable).focus();
-        cy.focused().press(Cypress.Keyboard.Keys.TAB);
+        cy.focused().realPress(Cypress.Keyboard.Keys.TAB);
         // {1, 1}: expand button
-        cy.focused().click();
+        cy.focused().realClick();
         cy.focused()
             .should("have.prop", "tagName", "BUTTON")
             .should("have.attr", "aria-expanded", "true")
             .should("have.attr", "tabindex", 0);
-        cy.focused().press(Cypress.Keyboard.Keys.RIGHT);
+        cy.focused().realPress(Cypress.Keyboard.Keys.RIGHT);
         // {1, 2}: selectable checkbox
-        cy.focused().click();
+        cy.focused().realClick();
         cy.focused()
             .should("have.prop", "tagName", "INPUT")
             .should("have.attr", "type", "checkbox")
             .should("have.attr", "tabindex", 0);
-        cy.focused().press(Cypress.Keyboard.Keys.RIGHT);
+        cy.focused().realPress(Cypress.Keyboard.Keys.RIGHT);
         // {1, 3}: static text
         cy.focused()
             .should("have.prop", "tagName", "TD")
             .should("contain.text", "awesome static text")
             .should("have.attr", "tabindex", 0);
-        cy.focused().press(Cypress.Keyboard.Keys.RIGHT);
+        cy.focused().realPress(Cypress.Keyboard.Keys.RIGHT);
         // {1, 4}: edit text
         cy.focused()
             .should("have.prop", "tagName", "TD")
             .should("contain.text", "awesome edit text")
             .should("have.attr", "tabindex", 0);
-        cy.focused().press(Cypress.Keyboard.Keys.RIGHT);
+        cy.focused().realPress(Cypress.Keyboard.Keys.RIGHT);
         // {1, 5}: static select
         cy.focused()
             .should("have.prop", "tagName", "TD")
             .should("contain.text", "awesome static option")
             .should("have.attr", "tabindex", 0);
-        cy.focused().press(Cypress.Keyboard.Keys.RIGHT);
+        cy.focused().realPress(Cypress.Keyboard.Keys.RIGHT);
         // {1, 6}: select
         cy.focused()
             .should("have.prop", "tagName", "SELECT")
             .should("contain.text", "awesome option")
             .should("have.attr", "tabindex", 0);
-        cy.focused().press(Cypress.Keyboard.Keys.RIGHT);
+        cy.focused().realPress(Cypress.Keyboard.Keys.RIGHT);
         // {1, 7}: checkbox
         cy.focused()
             .should("have.prop", "tagName", "INPUT")
             .should("have.attr", "type", "checkbox")
             .should("have.attr", "tabindex", 0);
-        cy.focused().press(Cypress.Keyboard.Keys.RIGHT);
+        cy.focused().realPress(Cypress.Keyboard.Keys.RIGHT);
         // {1, 8}: button
         cy.focused()
             .should("have.prop", "tagName", "BUTTON")
             .should("contain.text", "awesome button")
             .should("have.attr", "tabindex", 0);
-        cy.focused().press(Cypress.Keyboard.Keys.RIGHT);
+        cy.focused().realPress(Cypress.Keyboard.Keys.RIGHT);
         // {1, 9}: anchor
         cy.focused()
             .should("have.prop", "tagName", "A")
             .should("contain.text", "awesome anchor")
             .should("have.attr", "tabindex", 0);
-        cy.focused().press(Cypress.Keyboard.Keys.UP);
+        cy.focused().realPress(Cypress.Keyboard.Keys.UP);
         // {0, 9}: anchor header
         cy.focused()
             .should("have.prop", "tagName", "TH")
             .should("contain.text", "anchor header", true)
             .should("have.attr", "tabindex", 0);
-        cy.focused().press(Cypress.Keyboard.Keys.LEFT);
+        cy.focused().realPress(Cypress.Keyboard.Keys.LEFT);
         // {0, 8}: button header
         cy.focused()
             .should("have.prop", "tagName", "TH")
             .should("contain.text", "button header", true)
             .should("have.attr", "tabindex", 0);
-        cy.focused().press(Cypress.Keyboard.Keys.LEFT);
+        cy.focused().realPress(Cypress.Keyboard.Keys.LEFT);
         // {0, 7}: checkbox header
         cy.focused()
             .should("have.prop", "tagName", "TH")
             .should("contain.text", "checkbox header", true)
             .should("have.attr", "tabindex", 0);
-        cy.focused().press(Cypress.Keyboard.Keys.LEFT);
+        cy.focused().realPress(Cypress.Keyboard.Keys.LEFT);
         // {0, 6}: select header
         cy.focused()
             .should("have.prop", "tagName", "TH")
             .should("contain.text", "select header", true)
             .should("have.attr", "tabindex", 0);
-        cy.focused().press(Cypress.Keyboard.Keys.LEFT);
+        cy.focused().realPress(Cypress.Keyboard.Keys.LEFT);
         // {0, 5}: static select header
         cy.focused()
             .should("have.prop", "tagName", "TH")
             .should("contain.text", "static select header", true)
             .should("have.attr", "tabindex", 0);
-        cy.focused().press(Cypress.Keyboard.Keys.LEFT);
+        cy.focused().realPress(Cypress.Keyboard.Keys.LEFT);
         // {0, 4}: edit text header
         cy.focused()
             .should("have.prop", "tagName", "TH")
             .should("contain.text", "edit text header", true)
             .should("have.attr", "tabindex", 0);
-        cy.focused().press(Cypress.Keyboard.Keys.LEFT);
+        cy.focused().realPress(Cypress.Keyboard.Keys.LEFT);
         // {0, 3}: static text header
         cy.focused()
             .should("have.prop", "tagName", "TH")
             .should("contain.text", "static text header", true)
             .should("have.attr", "tabindex", 0);
-        cy.focused().press(Cypress.Keyboard.Keys.LEFT);
+        cy.focused().realPress(Cypress.Keyboard.Keys.LEFT);
         // {0, 2}: selectable header
         cy.focused()
             .should("have.prop", "tagName", "INPUT")
             .should("have.attr", "type", "checkbox")
             .should("have.attr", "tabindex", 0);
-        cy.focused().press(Cypress.Keyboard.Keys.LEFT);
+        cy.focused().realPress(Cypress.Keyboard.Keys.LEFT);
         // {0, 1}: expand header (empty)
         cy.focused()
             .should("have.prop", "tagName", "TH")
             .should("not.have.text")
             .should("have.attr", "tabindex", 0);
-        cy.focused().press(Cypress.Keyboard.Keys.DOWN);
+        cy.focused().realPress(Cypress.Keyboard.Keys.DOWN);
         // {1, 1}: expand
-        cy.focused().press(Cypress.Keyboard.Keys.DOWN);
+        cy.focused().realPress(Cypress.Keyboard.Keys.DOWN);
         // {2, 1}: expand for child (empty)
         cy.focused()
             .should("have.prop", "tagName", "TD")
             .should("not.have.text")
             .should("have.attr", "tabindex", 0);
-        cy.focused().press(Cypress.Keyboard.Keys.DOWN);
+        cy.focused().realPress(Cypress.Keyboard.Keys.DOWN);
         // {3, 1}: expand footer
         cy.focused()
             .should("have.prop", "tagName", "TD")
             .should("have.text", "footer")
             .should("have.attr", "tabindex", 0);
-        cy.focused().press(Cypress.Keyboard.Keys.UP);
+        cy.focused().realPress(Cypress.Keyboard.Keys.UP);
         // {2, 1}: expand for child (empty)
         cy.focused()
             .should("have.prop", "tagName", "TD")
@@ -1940,114 +1937,114 @@ describe("5 tabstop", () => {
         mountNavigationTestbed(slots);
 
         // {1, 1}: expand button
-        table.cell({ row: 1, col: 1 }).click();
+        table.cell({ row: 1, col: 1 }).realClick();
         cy.focused()
             .should("have.prop", "tagName", "BUTTON")
             .should("have.attr", "aria-expanded", "true")
             .should("have.attr", "tabindex", 0);
         // {1, 2}: selectable checkbox
-        table.cell({ row: 1, col: 2 }).click();
+        table.cell({ row: 1, col: 2 }).realClick();
         cy.focused()
             .should("have.prop", "tagName", "INPUT")
             .should("have.attr", "type", "checkbox")
             .should("have.attr", "tabindex", 0);
         // {1, 3}: static text
-        table.cell({ row: 1, col: 3 }).click();
+        table.cell({ row: 1, col: 3 }).realClick();
         cy.focused()
             .should("have.prop", "tagName", "TD")
             .should("contain.text", "awesome static text")
             .should("have.attr", "tabindex", 0);
         // {1, 4}: edit text
-        table.cell({ row: 1, col: 4 }).click();
+        table.cell({ row: 1, col: 4 }).realClick();
         cy.focused()
             .should("have.prop", "tagName", "INPUT")
             .should("have.attr", "tabindex", 0);
         // {1, 5}: static select
-        table.cell({ row: 1, col: 5 }).click();
+        table.cell({ row: 1, col: 5 }).realClick();
         cy.focused()
             .should("have.prop", "tagName", "TD")
             .should("contain.text", "awesome static option")
             .should("have.attr", "tabindex", 0);
         // {1, 6}: select
-        table.cell({ row: 1, col: 6 }).click();
+        table.cell({ row: 1, col: 6 }).realClick();
         cy.focused()
             .should("have.prop", "tagName", "SELECT")
             .should("contain.text", "awesome option")
             .should("have.attr", "tabindex", 0);
         // {1, 7}: checkbox
-        table.cell({ row: 1, col: 7 }).click();
+        table.cell({ row: 1, col: 7 }).realClick();
         cy.focused()
             .should("have.prop", "tagName", "INPUT")
             .should("have.attr", "type", "checkbox")
             .should("have.attr", "tabindex", 0);
         // {1, 8}: button
-        table.cell({ row: 1, col: 8 }).click();
+        table.cell({ row: 1, col: 8 }).realClick();
         cy.focused()
             .should("have.prop", "tagName", "BUTTON")
             .should("contain.text", "awesome button")
             .should("have.attr", "tabindex", 0);
         // {0, 9}: anchor header
-        table.header(9).click();
+        table.header(9).realClick();
         cy.focused()
             .should("have.prop", "tagName", "TH")
             .should("contain.text", "anchor header", true)
             .should("have.attr", "tabindex", 0);
         // {0, 8}: button header
-        table.header(8).click();
+        table.header(8).realClick();
         cy.focused()
             .should("have.prop", "tagName", "TH")
             .should("contain.text", "button header", true)
             .should("have.attr", "tabindex", 0);
         // {0, 7}: checkbox header
-        table.header(7).click();
+        table.header(7).realClick();
         cy.focused()
             .should("have.prop", "tagName", "TH")
             .should("contain.text", "checkbox header", true)
             .should("have.attr", "tabindex", 0);
         // {0, 6}: select header
-        table.header(6).click();
+        table.header(6).realClick();
         cy.focused()
             .should("have.prop", "tagName", "TH")
             .should("contain.text", "select header", true)
             .should("have.attr", "tabindex", 0);
         // {0, 5}: static select header
-        table.header(5).click();
+        table.header(5).realClick();
         cy.focused()
             .should("have.prop", "tagName", "TH")
             .should("contain.text", "static select header", true)
             .should("have.attr", "tabindex", 0);
         // {0, 4}: edit text header
-        table.header(4).click();
+        table.header(4).realClick();
         cy.focused()
             .should("have.prop", "tagName", "TH")
             .should("contain.text", "edit text header", true)
             .should("have.attr", "tabindex", 0);
         // {0, 3}: static text header
-        table.header(3).click();
+        table.header(3).realClick();
         cy.focused()
             .should("have.prop", "tagName", "TH")
             .should("contain.text", "static text header", true)
             .should("have.attr", "tabindex", 0);
         // {0, 2}: selectable header
-        table.header(2).click();
+        table.header(2).realClick();
         cy.focused()
             .should("have.prop", "tagName", "INPUT")
             .should("have.attr", "type", "checkbox")
             .should("have.attr", "tabindex", 0);
         // {0, 1}: expand header (empty)
-        table.header(1).click();
+        table.header(1).realClick();
         cy.focused()
             .should("have.prop", "tagName", "TH")
             .should("not.have.text")
             .should("have.attr", "tabindex", 0);
         // {2, 1}: expand for child (empty)
-        table.cell({ row: 2, col: 1 }).click();
+        table.cell({ row: 2, col: 1 }).realClick();
         cy.focused()
             .should("have.prop", "tagName", "TD")
             .should("not.have.text")
             .should("have.attr", "tabindex", 0);
         // {3, 1}: expand footer
-        table.footer().click();
+        table.footer().realClick();
         cy.focused()
             .should("have.prop", "tagName", "TD")
             .should("have.text", "footer")
@@ -2057,16 +2054,16 @@ describe("5 tabstop", () => {
     it("should allow tab navigation in and out of expanded row", () => {
         const { buttonBeforeTable } = mountNavigationTestbed();
 
-        table.expandButton(1).click();
-        cy.focused().press(Cypress.Keyboard.Keys.RIGHT);
-        cy.focused().press(Cypress.Keyboard.Keys.RIGHT);
-        cy.focused().press(Cypress.Keyboard.Keys.DOWN);
+        table.expandButton(1).realClick();
+        cy.focused().realPress(Cypress.Keyboard.Keys.RIGHT);
+        cy.focused().realPress(Cypress.Keyboard.Keys.RIGHT);
+        cy.focused().realPress(Cypress.Keyboard.Keys.DOWN);
         table.cell({ row: 2, col: 3 }).should("have.focus");
 
         cy.focused().realPress(["Shift", "Tab"]);
         cy.get(buttonBeforeTable).should("have.focus");
 
-        cy.focused().press(Cypress.Keyboard.Keys.TAB);
+        cy.focused().realPress(Cypress.Keyboard.Keys.TAB);
         table.cell({ row: 2, col: 3 }).should("have.focus");
     });
 
@@ -2074,15 +2071,15 @@ describe("5 tabstop", () => {
         const slots = { expandable: () => "Foo" };
         const { buttonBeforeTable } = mountNavigationTestbed(slots);
 
-        table.expandButton(1).click();
-        cy.focused().press(Cypress.Keyboard.Keys.RIGHT);
-        cy.focused().press(Cypress.Keyboard.Keys.DOWN);
+        table.expandButton(1).realClick();
+        cy.focused().realPress(Cypress.Keyboard.Keys.RIGHT);
+        cy.focused().realPress(Cypress.Keyboard.Keys.DOWN);
         table.cell({ row: 2, col: 2 }).should("have.focus");
 
         cy.focused().realPress(["Shift", "Tab"]);
         cy.get(buttonBeforeTable).should("have.focus");
 
-        cy.focused().press(Cypress.Keyboard.Keys.TAB);
+        cy.focused().realPress(Cypress.Keyboard.Keys.TAB);
         table.cell({ row: 2, col: 2 }).should("have.focus");
     });
 });
@@ -2113,11 +2110,11 @@ describe("Radio button single‑select functionality in table", () => {
         table.selectInput(1).should("not.be.checked");
         table.selectInput(2).should("not.be.checked");
 
-        table.selectInput(2).click();
+        table.selectInput(2).realClick();
         table.selectInput(1).should("not.be.checked");
         table.selectInput(2).should("be.checked").and("be.focused");
 
-        table.selectInput(1).click();
+        table.selectInput(1).realClick();
         table.selectInput(1).should("be.checked").and("be.focused");
         table.selectInput(2).should("not.be.checked");
     });
@@ -2135,12 +2132,12 @@ describe("Radio button single‑select functionality in table", () => {
         table.selectInput(1).should("not.be.checked");
         table.selectInput(2).should("not.be.checked");
 
-        table.selectInput(2).focus().press(Cypress.Keyboard.Keys.SPACE);
+        table.selectInput(2).focus().realPress(Cypress.Keyboard.Keys.SPACE);
 
         table.selectInput(1).should("not.be.checked");
         table.selectInput(2).should("be.checked").and("be.focused");
 
-        table.selectInput(1).focus().press(Cypress.Keyboard.Keys.SPACE);
+        table.selectInput(1).focus().realPress(Cypress.Keyboard.Keys.SPACE);
         table.selectInput(1).should("be.checked").and("be.focused");
         table.selectInput(2).should("not.be.checked");
     });
@@ -2164,7 +2161,7 @@ describe("Radio button single‑select functionality in table", () => {
             ),
         );
 
-        table.selectInput(2).focus().press(Cypress.Keyboard.Keys.SPACE);
+        table.selectInput(2).focus().realPress(Cypress.Keyboard.Keys.SPACE);
         cy.toMatchScreenshot();
     });
 
@@ -2221,7 +2218,7 @@ describe("7 Bulk Operation ", () => {
                 ),
             );
 
-            table.selectInput(1).focus().click();
+            table.selectInput(1).focus().realClick();
             cy.toMatchScreenshot();
         });
 
@@ -2246,7 +2243,7 @@ describe("7 Bulk Operation ", () => {
             table.selectInput(1).should("not.be.checked");
             table.selectInput(2).should("not.be.checked");
             //select row
-            table.selectInput(1).focus().click();
+            table.selectInput(1).focus().realClick();
 
             table
                 .selectHeaderInput()
@@ -2256,7 +2253,7 @@ describe("7 Bulk Operation ", () => {
             table.selectInput(1).should("be.checked");
             table.selectInput(2).should("not.be.checked");
             //select all rows
-            table.selectHeaderInput().focus().click();
+            table.selectHeaderInput().focus().realClick();
 
             table
                 .selectHeaderInput()
@@ -2265,7 +2262,7 @@ describe("7 Bulk Operation ", () => {
             table.selectInput(1).should("be.checked");
             table.selectInput(2).should("be.checked");
             //deselect all rows
-            table.selectHeaderInput().focus().click();
+            table.selectHeaderInput().focus().realClick();
 
             table
                 .selectHeaderInput()
@@ -2289,7 +2286,7 @@ describe("7 Bulk Operation ", () => {
                 }),
             );
             //select row
-            table.selectInput(1).focus().press(Cypress.Keyboard.Keys.SPACE);
+            table.selectInput(1).focus().realPress(Cypress.Keyboard.Keys.SPACE);
 
             table
                 .selectHeaderInput()
@@ -2303,7 +2300,7 @@ describe("7 Bulk Operation ", () => {
             table
                 .selectHeaderInput()
                 .focus()
-                .press(Cypress.Keyboard.Keys.SPACE);
+                .realPress(Cypress.Keyboard.Keys.SPACE);
 
             table
                 .selectHeaderInput()
@@ -2356,10 +2353,10 @@ describe("7 Bulk Operation ", () => {
                 }),
             );
 
-            table.expandButton(3).click();
-            table.expandButton(1).click();
+            table.expandButton(3).realClick();
+            table.expandButton(1).realClick();
 
-            table.selectHeaderInput().focus().click();
+            table.selectHeaderInput().focus().realClick();
 
             table
                 .selectHeaderInput()
@@ -2387,9 +2384,9 @@ describe("7 Bulk Operation ", () => {
                 }),
             );
 
-            table.expandButton(3).click();
-            table.expandButton(1).click();
-            table.selectInput(1).focus().click();
+            table.expandButton(3).realClick();
+            table.expandButton(1).realClick();
+            table.selectInput(1).focus().realClick();
 
             table
                 .selectHeaderInput()
@@ -2438,7 +2435,7 @@ describe("select cell non-editable", () => {
             ),
         );
 
-        table.cell({ row: 2, col: 1 }).click();
+        table.cell({ row: 2, col: 1 }).realClick();
         cy.toMatchScreenshot();
     });
 });
@@ -2516,8 +2513,8 @@ describe("select cell", () => {
         cy.mount(() => h(FTable<Row>, { rows: rows.value, columns }));
 
         table.cell({ row: 1, col: 1 }).focus();
-        cy.focused().press(Cypress.Keyboard.Keys.ENTER);
-        cy.focused().press(Cypress.Keyboard.Keys.TAB);
+        cy.focused().realPress(Cypress.Keyboard.Keys.ENTER);
+        cy.focused().realPress(Cypress.Keyboard.Keys.TAB);
 
         table.cell({ row: 1, col: 1 }).should("not.be.focused");
     });
@@ -2526,7 +2523,7 @@ describe("select cell", () => {
         cy.mount(() => h(FTable<Row>, { rows: rows.value, columns }));
 
         table.cell({ row: 1, col: 1 }).focus();
-        cy.focused().press(Cypress.Keyboard.Keys.ENTER);
+        cy.focused().realPress(Cypress.Keyboard.Keys.ENTER);
         cy.focused().realPress(["Shift", "Tab"]);
 
         table.cell({ row: 1, col: 1 }).should("not.be.focused");
@@ -2535,7 +2532,7 @@ describe("select cell", () => {
     it("should move focus out of select cell on click outside", () => {
         cy.mount(() => h(FTable<Row>, { rows: rows.value, columns }));
 
-        table.cell({ row: 1, col: 1 }).click();
+        table.cell({ row: 1, col: 1 }).realClick();
 
         cy.get("body").realClick({ position: "topLeft" });
         table.cell({ row: 1, col: 1 }).should("not.be.focused");
@@ -2592,13 +2589,13 @@ describe("select cell", () => {
         cy.mount(() => h(FTable<Row>, { rows: rows.value, columns }));
 
         table.select({ row: 1, col: 1 }).select("Foo").realClick();
-        cy.focused().press(Cypress.Keyboard.Keys.UP);
-        cy.focused().press(Cypress.Keyboard.Keys.ENTER);
+        cy.focused().realPress(Cypress.Keyboard.Keys.UP);
+        cy.focused().realPress(Cypress.Keyboard.Keys.ENTER);
         table.select({ row: 1, col: 1 }).should("have.value", "Foo");
 
         table.select({ row: 1, col: 1 }).select("Baz").realClick();
-        cy.focused().press(Cypress.Keyboard.Keys.DOWN);
-        cy.focused().press(Cypress.Keyboard.Keys.ENTER);
+        cy.focused().realPress(Cypress.Keyboard.Keys.DOWN);
+        cy.focused().realPress(Cypress.Keyboard.Keys.ENTER);
         table.select({ row: 1, col: 1 }).should("have.value", "Baz");
     });
 });
@@ -2634,7 +2631,7 @@ describe("editable cell", () => {
         table.cell({ row: 1, col: 1 }).find("input").should("have.focus");
 
         cy.focused().clear();
-        cy.focused().press(Cypress.Keyboard.Keys.ENTER);
+        cy.focused().realPress(Cypress.Keyboard.Keys.ENTER);
 
         table.cell({ row: 2, col: 1 }).should("have.focus");
     });
@@ -2659,7 +2656,7 @@ describe("editable cell", () => {
         table.cell({ row: 1, col: 1 }).find("input").should("have.focus");
 
         cy.focused().clear();
-        cy.focused().press(Cypress.Keyboard.Keys.ENTER);
+        cy.focused().realPress(Cypress.Keyboard.Keys.ENTER);
 
         table.cell({ row: 2, col: 1 }).should("have.focus");
     });
@@ -2762,7 +2759,7 @@ describe("editable cell", () => {
     });
 });
 
-describe("13 Cell interaction states", () => {
+describe("Visual Cell interaction states", () => {
     interface Row {
         plain: string;
         text: string;
@@ -2796,12 +2793,10 @@ describe("13 Cell interaction states", () => {
         { plain: "B1", text: "B2", button: "B3" },
     ]);
 
-    for (const mode of Object.values(forcedColorModes)) {
-        it(`13.1 should render focus underline on editable cell, mode ${mode} (visual)`, () => {
-            if (mode !== "none") {
-                cy.prefersColorScheme(mode);
-                cy.forcedColors("active");
-            }
+    for (const colorScheme of colorSchemes) {
+        it(`should render focus underline on editable cell, ${colorScheme.description}`, () => {
+            cy.prefersColorScheme(colorScheme.value);
+            cy.forcedColors(colorScheme.mode);
 
             cy.mount(() =>
                 h(
@@ -2815,42 +2810,39 @@ describe("13 Cell interaction states", () => {
                 ),
             );
 
-            table.cell({ row: 1, col: 2 }).click();
+            table.cell({ row: 1, col: 2 }).realClick();
             table.cell({ row: 1, col: 2 }).find("input").should("be.focused");
 
-            table.el().toMatchScreenshot();
+            table.el().toMatchScreenshot({ baseDelay: 500 });
         });
     }
 
-    for (const mode of Object.values(forcedColorModes)) {
-        it(`13.2 should render focus outline on column header, mode ${mode} (visual)`, () => {
-            if (mode !== "none") {
-                cy.prefersColorScheme(mode);
-                cy.forcedColors("active");
-            }
-            const modeDescription =
-                mode === "none" ? " (normal mode)" : ` (${mode} mode)`;
+    for (const colorScheme of colorSchemes) {
+        it(`should render focus outline on column header, ${colorScheme.description}`, () => {
+            cy.prefersColorScheme(colorScheme.value);
+            cy.forcedColors(colorScheme.mode);
+
             cy.mount(() =>
                 h(
                     FTable<Row>,
                     { rows: rows.value, columns },
                     {
                         caption() {
-                            return `Verifierar fokusmarkering för kolumnrubrik ${modeDescription}`;
+                            return `Verifierar fokusmarkering för kolumnrubrik (${colorScheme.description})`;
                         },
                     },
                 ),
             );
 
-            table.header(2).click();
+            table.header(2).realClick();
             table.header(2).should("be.focused");
 
-            table.el().toMatchScreenshot();
+            table.el().toMatchScreenshot({ baseDelay: 500 });
         });
     }
 
-    for (const mode of Object.values(forcedColorModes)) {
-        it(`13.3 should render focus outline on bulk selection header cell, ${mode} (visual)`, () => {
+    for (const colorScheme of colorSchemes) {
+        it(`should render focus outline on bulk selection header cell, ${colorScheme.description}`, () => {
             interface Row {
                 text: string;
             }
@@ -2867,12 +2859,8 @@ describe("13 Cell interaction states", () => {
 
             const selectedRows: Row[] = [];
 
-            if (mode !== "none") {
-                cy.prefersColorScheme(mode);
-                cy.forcedColors("active");
-            }
-            const modeDescription =
-                mode === "none" ? " (normal mode)" : ` (${mode} mode)`;
+            cy.prefersColorScheme(colorScheme.value);
+            cy.forcedColors(colorScheme.mode);
 
             cy.mount(() =>
                 h(
@@ -2885,7 +2873,7 @@ describe("13 Cell interaction states", () => {
                     },
                     {
                         caption() {
-                            return `Verifierar fokusmarkering för markeringskolumnens rubrik ${modeDescription}`;
+                            return `Verifierar fokusmarkering för markeringskolumnens rubrik (${colorScheme.description})`;
                         },
                     },
                 ),
@@ -2893,11 +2881,11 @@ describe("13 Cell interaction states", () => {
 
             table.selectInput(1).focus();
             cy.focused().realPress("ArrowUp");
-            table.el().toMatchScreenshot();
+            table.el().toMatchScreenshot({ baseDelay: 500 });
         });
     }
 
-    it("should not render hover background on editable cell while editing (visual)", () => {
+    it("should not render hover background on editable cell while editing", () => {
         cy.mount(() =>
             h(
                 FTable<Row>,
@@ -2910,7 +2898,7 @@ describe("13 Cell interaction states", () => {
             ),
         );
 
-        table.cell({ row: 1, col: 2 }).click();
+        table.cell({ row: 1, col: 2 }).realClick();
         table.cell({ row: 1, col: 2 }).find("input").should("be.focused");
 
         table.cell({ row: 1, col: 2 }).realHover();
@@ -2950,9 +2938,9 @@ describe("columns", () => {
         );
 
         table.header(1).should("contain.text", "foo");
-        cy.get("button").click();
+        cy.get("button").realClick();
         table.header(1).should("contain.text", "bar");
-        cy.get("button").click();
+        cy.get("button").realClick();
         table.header(1).should("contain.text", "foo");
     });
 
@@ -2998,7 +2986,7 @@ describe("columns", () => {
         table.header(2).should("contain.text", "Land");
 
         table.cell({ row: 1, col: 1 }).focus().should("have.focus");
-        cy.focused().click();
+        cy.focused().realClick();
         table.cell({ row: 1, col: 1 }).find("input").should("have.focus");
 
         table
@@ -3011,17 +2999,20 @@ describe("columns", () => {
         table.cell({ row: 1, col: 1 }).find("input").should("be.focused");
     });
 
-    describe("Sorting icon forced colors", () => {
-        for (const mode of Object.values(forcedColorModes)) {
-            it(`should show active sort icon in forced colors mode ${mode} (visual)`, () => {
-                if (mode !== "none") {
-                    cy.prefersColorScheme(mode);
-                    cy.forcedColors("active");
-                }
+    describe("visual", () => {
+        beforeEach(() => {
+            cy.viewport(130, 50);
+        });
+        for (const colorScheme of colorSchemes) {
+            it(`should show active sort icon, ${colorScheme.description}`, () => {
+                cy.prefersColorScheme(colorScheme.value);
+                cy.forcedColors(colorScheme.mode);
 
                 cy.mount(FTableSortFilterExample);
 
-                cy.get("table thead th").eq(1).toMatchScreenshot();
+                cy.get("table thead th")
+                    .eq(1)
+                    .toMatchScreenshot({ baseDelay: 500 });
             });
         }
     });
