@@ -88,12 +88,12 @@ FormatPluginDate.vue
 `v-format:date-range` använder ISO-format som standard "2025-01-01 – 2025-12-31".
 För ett mer läsbart datumintervall använder du `format: "human"`:
 
+- Samma datum: "2 oktober 2000"
 - Samma månad: "3–5 maj 2000"
 - Samma år: "5 juni – 5 juli 2000"
 - Olika år: "4 juni 2000 – 16 februari 2001"
 
-När perioden innehåller endast en dag skrivs den som t.ex. "2 – 2 januari 2000".
-Konsumenten ansvarar för att hantera presentationen av en-dagsperioder.
+När perioden innehåller endast en dag skrivs den som t.ex. "2 januari 2000".
 
 ```import
 date-range.ts
