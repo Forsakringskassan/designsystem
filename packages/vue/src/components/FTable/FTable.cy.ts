@@ -3079,6 +3079,41 @@ describe("with wrapping text cell values", () => {
 
         table.el().toMatchScreenshot();
     });
+
+    it("should wrap text next to a shrink column", () => {
+        const row = {
+            text: "This long text should wrap onto several lines in the narrow table.",
+            value: "33",
+        };
+        const columns = defineTableColumns<typeof row>([
+            {
+                type: "text",
+                header: "This long header text should wrap onto several lines in the narrow table.",
+                key: "text",
+                wrap: true,
+                size: "shrink",
+            },
+            {
+                type: "text",
+                header: "A long shrink column header",
+                key: "value",
+                size: "shrink",
+            },
+        ]);
+
+        cy.viewport(350, 300);
+        cy.mount(() =>
+            h(
+                "div",
+                { style: { width: "320px" } },
+                h(FTable<typeof row>, {
+                    rows: [row],
+                    columns,
+                }),
+            ),
+        );
+        table.el().toMatchScreenshot();
+    });
 });
 
 describe("visible", () => {
