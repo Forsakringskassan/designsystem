@@ -5,6 +5,7 @@ import {
     FModalPageObject,
     FSelectFieldPageObject,
 } from "../../cypress";
+import { colorSchemes } from "../../cypress/color-scheme";
 import { openModal } from "../../utils";
 
 const VIEWPORT = {
@@ -214,7 +215,7 @@ describe("FModal", () => {
          * with the component, close it if a test left it open */
         cy.get("body").then((body) => {
             if (body.find(modal.selector).length > 0) {
-                modal.closeCross().click();
+                modal.closeCross().realClick();
             }
         });
         modal.el().should("not.exist");
@@ -223,7 +224,7 @@ describe("FModal", () => {
     it("should provide a page object that can access any necessary elements", () => {
         modalSelector.dropdown().select(modalType.standard);
         modal.el().should("not.exist");
-        cy.get(openModalButton).click();
+        cy.get(openModalButton).realClick();
         modal.el().should("be.visible");
 
         modal.title().should("contain.text", "Träutensilierna");
@@ -239,59 +240,85 @@ describe("FModal", () => {
         modal.typeOfModal().should("be.equal", "");
     });
 
-    it("standard should have approved design", () => {
-        modalSelector.dropdown().select(modalType.standard);
-        cy.get(openModalButton).click();
-        modal.el().toMatchScreenshot();
-    });
+    describe("Visual", () => {
+        for (const colorScheme of colorSchemes) {
+            it(`standard ${colorScheme.description}`, () => {
+                cy.prefersColorScheme(colorScheme.value);
+                cy.forcedColors(colorScheme.mode);
+                modalSelector.dropdown().select(modalType.standard);
+                cy.get(openModalButton).realClick();
+                modal.el().toMatchScreenshot({
+                    baseDelay: 500,
+                });
+            });
+        }
 
-    it("information should have approved design", () => {
-        modalSelector.dropdown().select(modalType.information);
-        cy.get(openModalButton).click();
-        modal.el().toMatchScreenshot();
-    });
+        for (const colorScheme of colorSchemes) {
+            it(`information ${colorScheme.description}`, () => {
+                cy.prefersColorScheme(colorScheme.value);
+                cy.forcedColors(colorScheme.mode);
+                modalSelector.dropdown().select(modalType.information);
+                cy.get(openModalButton).realClick();
+                modal.el().toMatchScreenshot({
+                    baseDelay: 500,
+                });
+            });
+        }
 
-    it("warning should have approved design", () => {
-        modalSelector.dropdown().select(modalType.warning);
-        cy.get(openModalButton).click();
-        modal.el().toMatchScreenshot();
-    });
+        for (const colorScheme of colorSchemes) {
+            it(`warning ${colorScheme.description}`, () => {
+                cy.prefersColorScheme(colorScheme.value);
+                cy.forcedColors(colorScheme.mode);
+                modalSelector.dropdown().select(modalType.warning);
+                cy.get(openModalButton).realClick();
+                modal.el().toMatchScreenshot({
+                    baseDelay: 500,
+                });
+            });
+        }
 
-    it("error should have approved design", () => {
-        modalSelector.dropdown().select(modalType.error);
-        cy.get(openModalButton).click();
-        modal.el().toMatchScreenshot();
+        for (const colorScheme of colorSchemes) {
+            it(`error ${colorScheme.description}`, () => {
+                cy.prefersColorScheme(colorScheme.value);
+                cy.forcedColors(colorScheme.mode);
+                modalSelector.dropdown().select(modalType.error);
+                cy.get(openModalButton).realClick();
+                modal.el().toMatchScreenshot({
+                    baseDelay: 500,
+                });
+            });
+        }
     });
 
     it("should close window on cross clicked", () => {
         modalSelector.dropdown().select(modalType.standard);
-        cy.get(openModalButton).click();
-        modal.closeCross().click();
+        cy.get(openModalButton).realClick();
+        modal.closeCross().realClick();
         modal.el().should("not.exist");
     });
 
     it("should close window on primary button clicked", () => {
         modalSelector.dropdown().select(modalType.standard);
-        cy.get(openModalButton).click();
-        modal.primaryButton().click();
+        cy.get(openModalButton).realClick();
+        modal.primaryButton().realClick();
         modal.el().should("not.exist");
     });
 
     it("should close window on secondary button clicked", () => {
         modalSelector.dropdown().select(modalType.standard);
-        cy.get(openModalButton).click();
-        modal.secondaryButton().click();
+        cy.get(openModalButton).realClick();
+        modal.secondaryButton().realClick();
         modal.el().should("not.exist");
     });
 
     describe("focus", () => {
         it("default should set focus when modal is opened and closed", () => {
             cy.mount(createComponent("on"));
-            cy.get(openModalButton).click();
+            cy.get(openModalButton).realClick();
 
             cy.focused().should("have.class", "modal__title");
 
-            modal.primaryButton().click();
+            modal.primaryButton().realClick();
             cy.focused().should(
                 "have.attr",
                 "data-test",
@@ -301,28 +328,28 @@ describe("FModal", () => {
 
         it("default should set focus on button that opened modal when modal is closed", () => {
             cy.mount(createComponent("on"));
-            cy.get(openModalButton).click();
-            modal.secondaryButton().click();
+            cy.get(openModalButton).realClick();
+            modal.secondaryButton().realClick();
             cy.get(openModalButton).should("have.focus");
         });
 
         it("should be able to disable focus strategy", () => {
             cy.mount(createComponent("off"));
-            cy.get('[data-test="open-example-modal-button"]').click();
+            cy.get('[data-test="open-example-modal-button"]').realClick();
             cy.focused().should(
                 "have.attr",
                 "data-test",
                 "open-example-modal-button",
             );
-            modal.primaryButton().click();
+            modal.primaryButton().realClick();
             cy.focused().should("not.exist");
         });
 
         it("should be able to disable close focus", () => {
             cy.mount(createComponent("open"));
-            cy.get('[data-test="open-example-modal-button"]').click();
+            cy.get('[data-test="open-example-modal-button"]').realClick();
             cy.focused().should("have.class", "modal__title");
-            modal.primaryButton().click();
+            modal.primaryButton().realClick();
             cy.focused().should("not.exist");
         });
     });
@@ -356,9 +383,9 @@ it("should retain scroll by default when closed", () => {
 
     cy.viewport(VIEWPORT.width, VIEWPORT.height);
     cy.mount(testComponent);
-    cy.get('[data-test="open-edit-modal-button"]').click();
+    cy.get('[data-test="open-edit-modal-button"]').realClick();
     const modal = new FFormModalPageObject(".modal");
-    modal.primaryButton().click();
+    modal.primaryButton().realClick();
     modal.el().should("not.exist");
     cy.window().its("scrollY").should("not.equal", 0);
 });
