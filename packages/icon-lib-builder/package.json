@@ -27,7 +27,7 @@
     "!scripts/**/*.spec.js"
   ],
   "dependencies": {
-    "sass": "1.109.0",
+    "sass": "2.3.0",
     "svgo": "4.1.0"
   },
   "devDependencies": {
